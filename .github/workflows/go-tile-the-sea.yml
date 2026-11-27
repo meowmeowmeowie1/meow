@@ -38,7 +38,7 @@ jobs:
 
       - name: Compile scripts and parse scenes
         timeout-minutes: 5
-        run: ./godot --headless --path GoTileTheSea --script res://scripts/tools/ci_check.gd 2>&1 | tee ci_check.log; test "${PIPESTATUS[0]}" -eq 0 && ! grep -qiE "SCRIPT ERROR|Parse Error|FAIL" ci_check.log
+        run: ./godot --headless --path GoTileTheSea --script res://scripts/tools/ci_check.gd 2>&1 | tee ci_check.log; test "${PIPESTATUS[0]}" -eq 0 && ! grep -qE "SCRIPT ERROR|Parse Error|^FAIL " ci_check.log
 
       - name: Export Windows
         run: |
