@@ -1,0 +1,16 @@
+// SteamPipe build script. Fill in your App ID and depot IDs from Steamworks,
+// then upload with:
+//   steamcmd +login <account> +run_app_build <absolute path to this file> +quit
+"AppBuild"
+{
+	"AppID" "YOUR_APP_ID"
+	"Desc" "Go Tile the Sea 0.1.0"
+	"BuildOutput" "../build/steam_output/"
+	"ContentRoot" "../build/"
+	"SetLive" ""            // leave empty, then set the build live in Steamworks > Builds
+	"Depots"
+	{
+		"YOUR_WINDOWS_DEPOT_ID" "depot_windows.vdf"
+		"YOUR_LINUX_DEPOT_ID" "depot_linux.vdf"
+	}
+}

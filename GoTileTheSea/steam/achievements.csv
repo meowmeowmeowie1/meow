@@ -1,0 +1,11 @@
+api_name,display_name_en,display_name_ar,description_en,description_ar
+ACH_FIRST_TILE,First Tile,أول بلاطة,Set your first tile in the sea.,ثبّت أول بلاطة في البحر.
+ACH_FIRST_CONTRACT,Paid Work,شغل بفلوس,Complete your first contract.,خلّص أول عقد.
+ACH_BOAT,Captain,كابتن,Buy the small boat.,اشتر القارب الصغير.
+ACH_SEA_KHOBAR,Khobar Bound,على الخبر,Reach Khobar Beach.,وصلت شاطئ الخبر.
+ACH_SEA_GULF,Gulf Contractor,مقاول الخليج,Reach the Arabian Gulf.,وصلت الخليج العربي.
+ACH_SEA_RED,Reef Respecter,صديق الشعاب,Reach the Red Sea.,وصلت البحر الأحمر.
+ACH_LAST_METER,The Last Meter,آخر متر,Tile the last meter and read the boss's message.,بلّطت آخر متر وقرأت رسالة المدير.
+ACH_WHALE,Occupational Hazard,مخاطر المهنة,Lose tiles to a whale.,حوت شال بلاطك.
+ACH_TILES_1000,A Thousand Tocks,ألف طقة,Set 1000 tiles in total.,ثبّت ألف بلاطة.
+ACH_STORM,Storm Survivor,ناجي العاصفة,Hold your work through a full storm.,صمد شغلك خلال عاصفة كاملة.

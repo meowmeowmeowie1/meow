@@ -1,0 +1,7 @@
+# Godot 4
+.godot/
+build/
+export/
+*.tmp
+# GodotSteam binaries are downloaded separately (see README.md)
+addons/godotsteam/
