@@ -2,8 +2,10 @@ extends SceneTree
 ## Headless sanity check used by CI:
 ##   godot --headless --path . --script res://scripts/tools/ci_check.gd
 ## Compiles every GDScript file and parses every scene. Exits 1 on any error.
+## Runs from _initialize() so the autoload singletons (Game, Loc, Sfx, SteamBridge)
+## are already registered as globals when the scripts are compiled.
 
-func _init() -> void:
+func _initialize() -> void:
 	var failed := 0
 	var scripts := _collect("res://scripts", ".gd")
 	for path in scripts:
