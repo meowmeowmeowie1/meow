@@ -1,0 +1,59 @@
+name: Go Tile the Sea - export builds
+
+on:
+  push:
+    paths:
+      - "GoTileTheSea/**"
+      - ".github/workflows/go-tile-the-sea.yml"
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.4.1"
+
+jobs:
+  export:
+    name: Export Windows + Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot and export templates
+        run: |
+          set -euo pipefail
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSL -o godot.zip "$BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+          chmod +x godot
+          curl -sSL -o templates.tpz "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          TPL="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$TPL"
+          unzip -q templates.tpz -d tpl
+          mv tpl/templates/* "$TPL/"
+          ./godot --headless --version
+
+      - name: Import project
+        run: ./godot --headless --path GoTileTheSea --import || true
+
+      - name: Export Windows
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/GoTileTheSea/build/windows"
+          ./godot --headless --path GoTileTheSea --export-release "Windows Desktop" "$GITHUB_WORKSPACE/GoTileTheSea/build/windows/GoTileTheSea.exe"
+
+      - name: Export Linux
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/GoTileTheSea/build/linux"
+          ./godot --headless --path GoTileTheSea --export-release "Linux" "$GITHUB_WORKSPACE/GoTileTheSea/build/linux/GoTileTheSea.x86_64"
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoTileTheSea-windows
+          path: GoTileTheSea/build/windows/
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoTileTheSea-linux
+          path: GoTileTheSea/build/linux/
