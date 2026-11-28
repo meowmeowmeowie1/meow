@@ -1,5 +1,6 @@
 ﻿#region
 
+using Dalamud;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.EzIpcManager;
@@ -19,7 +20,17 @@ internal sealed class BossModIPC(
     Version validVersion)
     : ReusableIPC(pluginName, validVersion)
 {
-    public bool HasAutomaticActionsQueued()
+    private bool IsPluginLoaded()
+    {
+        if (PluginIsLoaded)
+            return true;
+
+        PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
+                        $"Plugin is not loaded.");
+        return false;
+    }
+
+    private bool HasAutomaticActionsQueuedCore()
     {
         if (!IsEnabled)
         {
@@ -45,248 +56,192 @@ internal sealed class BossModIPC(
         }
     }
 
-    private object? GetTickService()
+    private bool CallIpc(Func<bool> ipc, string name)
     {
-        var tickServiceType = Plugin.GetType().Assembly.GetType("BossMod.Services.TickService");
-        if (tickServiceType is null)
+        if (!IsEnabled)
         {
-            PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access TickServiceType");
-            return null;
+            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
+                            $"IPC is not enabled.");
+            return false;
         }
 
-        var host = Plugin.GetType().BaseType.GetProperty("Host").GetValue(Plugin);
-        if (host is null)
+        try
         {
-            PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access Host");
-            return null;
+            var result = ipc();
+            PluginLog.Verbose(
+                $"[ConflictingPlugins] [{PluginName}] `{name}`: {result}");
+            return result;
         }
-
-        var services = host.GetType().GetProperty("Services").GetValue(host);
-        if (services is null)
+        catch (Exception e)
         {
-            PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access Services");
-            return null;
+            PluginLog.Warning($"[ConflictingPlugins] [{PluginName}] " +
+                              $"`{name}` failed: " +
+                              e.ToStringFull());
+            return false;
         }
-
-        var tickServiceValue = services.GetType().GetMethod("GetService").Invoke(services, [tickServiceType]);
-        if (tickServiceValue is null)
-        {
-            PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access TickServiceValue");
-            return null;
-        }
-
-        return tickServiceValue;
     }
 
-    private IEnumerable<object?> GetModules(bool isReborn)
+    private object? GetRebornRotationManager()
     {
-        var entryPoint = isReborn ? Plugin : GetTickService();
+        var rotationManager = Plugin.GetFoP("_rotation");
+        if (rotationManager is not null)
+            return rotationManager;
 
-        var rotationManager = entryPoint.GetFoP("_rotation");
-        if (rotationManager is null)
+        PluginLog.Debug(
+            $"[ConflictingPlugins] [{PluginName}] Could not access RotationManager");
+        return null;
+    }
+
+    private static IEnumerable<object?> GetIndexedItems(object collection)
+    {
+        var collectionType = collection.GetType();
+        var count = (int)collectionType.GetProperty("Count")!.GetValue(collection)!;
+        var itemProperty = collectionType.GetProperty("Item")!;
+
+        for (var index = 0; index < count; index++)
+            yield return itemProperty.GetValue(collection, [index]);
+    }
+
+    private object? GetManualQueueConfig(object? amex)
+    {
+        if (amex is null)
         {
             PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access RotationManager");
-            yield return null;
+                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx field");
+            return null;
         }
 
-        if (isReborn)
+        var manualQueue = amex.GetFoP("_manualQueue");
+        if (manualQueue is null)
         {
-            var preset = rotationManager.GetFoP("Preset");
-            if (preset != null)
-            {
-                var modules = preset.GetFoP("Modules");
-                var c = (int)modules.GetType().GetProperty("Count")!.GetValue(modules)!;
-                for (int i = 0; i < c; i++)
-                {
-                    var item = modules.GetType().GetProperty("Item")!.GetValue(modules, new object[] { i });
-                    yield return item;
-                }
-            }
+            PluginLog.Debug(
+                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual field");
+            return null;
         }
 
-        var presets = isReborn ? rotationManager.GetFoP("ActiveModules") : rotationManager.GetFoP("Presets");
+        var manualQueueConfig = manualQueue.GetFoP("_config");
+        if (manualQueueConfig is null)
+            PluginLog.Debug(
+                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual.Config field");
+
+        return manualQueueConfig;
+    }
+
+    private bool IsManualQueueSettingEnabled(
+        object? amex,
+        string settingName,
+        string settingLogName)
+    {
+        var manualQueueConfig = GetManualQueueConfig(amex);
+        if (manualQueueConfig is null)
+            return false;
+
+        var enabled = manualQueueConfig.GetFoP<bool>(settingName);
+        PluginLog.Verbose(
+            $"[ConflictingPlugins] [{PluginName}] `{settingLogName}`: {enabled}");
+        return enabled;
+    }
+
+    public bool HasAutomaticActionsQueued() => HasAutomaticActionsQueuedCore();
+
+    private IEnumerable<object?> GetRebornModules()
+    {
+        var rotationManager = GetRebornRotationManager();
+        if (rotationManager is null)
+            yield break;
+
+        var preset = rotationManager.GetFoP("Preset");
+        var presetModules = preset?.GetFoP("Modules");
+        if (presetModules is not null)
+            foreach (var module in GetIndexedItems(presetModules))
+                yield return module;
+
+        var presets = rotationManager.GetFoP("ActiveModules");
         if (presets is null)
         {
             PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access Presets");
-            yield return null;
+                $"[ConflictingPlugins] [{PluginName}] Could not access Presets");
+            yield break;
         }
 
-
-        var count = (int)presets.GetType().GetProperty("Count")!.GetValue(presets)!;
-        for (int i = 0; i < count; i++)
+        foreach (var item in GetIndexedItems(presets))
         {
-            var item = presets.GetType().GetProperty("Item")!.GetValue(presets, new object[] { i });
-            if (item is null)
-                continue;
-
-            var modules = isReborn ? item?.GetFoP("Module") : item?.GetFoP("Modules");
-            if (modules is null)
-            {
-                continue;
-            }
-            if (isReborn)
-            {
-                yield return modules;
-            }
-            else
-            {
-                var modCount = (int)modules.GetType().GetProperty("Count").GetValue(modules)!;
-
-                for (int p = 0; p < modCount; p++)
-                {
-                    var module = modules.GetType().GetProperty("Item")!.GetValue(modules, new object[] { p });
-                    yield return module;
-                }
-            }
+            var module = item?.GetFoP("Module");
+            if (module is not null)
+                yield return module;
         }
     }
 
-    private IEnumerable<object?> GetModuleTypes(bool isReborn)
+    private IEnumerable<object?> GetRebornModuleTypes()
     {
-        foreach (var module in GetModules(isReborn))
+        foreach (var module in GetRebornModules())
         {
-            var moduleType = module.GetType().GetProperty("Type").GetValue(module);
+            if (module is null)
+                continue;
+
+            var moduleType = module.GetType().GetProperty("Type")?.GetValue(module);
             yield return moduleType;
         }
     }
 
-    private IEnumerable<object?> GetPresets(bool isReborn)
+    private IEnumerable<object?> GetRebornPresets()
     {
-        var entryPoint = isReborn ? Plugin : GetTickService();
-
-        var rotationManager = entryPoint.GetFoP("_rotation");
+        var rotationManager = GetRebornRotationManager();
         if (rotationManager is null)
-        {
-            PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access RotationManager");
-            yield return null;
-        }
+            yield break;
 
-        if (isReborn)
-        {
-            var preset = rotationManager.GetFoP("Preset");
-            yield return preset;
-        }
+        yield return rotationManager.GetFoP("Preset");
 
-        var presets = isReborn ? rotationManager.GetFoP("ActiveModules") : rotationManager.GetFoP("Presets");
+        var presets = rotationManager.GetFoP("ActiveModules");
         if (presets is null)
         {
             PluginLog.Debug(
-                    $"[ConflictingPlugins] [{PluginName}] Could not access Presets");
-            yield return null;
+                $"[ConflictingPlugins] [{PluginName}] Could not access Presets");
+            yield break;
         }
 
+        foreach (var preset in GetIndexedItems(presets))
+            yield return preset;
+    }
 
-        var count = (int)presets.GetType().GetProperty("Count")!.GetValue(presets)!;
-        for (int i = 0; i < count; i++)
-        {
-            var item = presets.GetType().GetProperty("Item")!.GetValue(presets, new object[] { i });
-            yield return item;
-        }
+    private static bool IsAutoTargetModule(object? module)
+    {
+        var moduleType = module?.GetType().GetProperty("Type")?.GetValue(module);
+        return moduleType is Type type && type.FullName.Contains("AutoTarget");
     }
 
     public bool IsAutoTargetingEnabled(bool isReborn)
     {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
+        if (!isReborn)
+            return CallIpc(_isAutoTargetActive, "Rotation.IsAutoTargetActive");
+
+        if (!IsPluginLoaded())
             return false;
-        }
 
-        var presets = GetPresets(isReborn);
-        foreach (var preset in presets)
+        foreach (var preset in GetRebornPresets())
         {
-            if (preset.GetFoP<string>("Name") == "VBM Multibox")
+            if (preset is null || preset.GetFoP<string>("Name") == "VBM Multibox")
                 continue;
 
-            var modules = isReborn ? preset?.GetFoP("Module") : preset?.GetFoP("Modules");
-            if (modules is null)
-            {
-                continue;
-            }
-            if (isReborn)
-            {
-                var moduleType = modules.GetType().GetProperty("Type").GetValue(modules);
-                if (moduleType is Type t && t.FullName.Contains("AutoTarget"))
-                    return true;
-            }
-            else
-            {
-                var modCount = (int)modules.GetType().GetProperty("Count").GetValue(modules)!;
-
-                for (int p = 0; p < modCount; p++)
-                {
-                    var module = modules.GetType().GetProperty("Item")!.GetValue(modules, new object[] { p });
-                    var moduleType = module.GetType().GetProperty("Type").GetValue(module);
-                    if (moduleType is Type t && t.FullName.Contains("AutoTarget"))
-                        return true;
-                }
-            }
+            if (IsAutoTargetModule(preset.GetFoP("Module")))
+                return true;
         }
 
         return false;
     }
 
-    public bool IsUsingCustomQueuing()
-    {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
-            return false;
-        }
-
-        var tickServiceValue = GetTickService();
-
-        var amex = tickServiceValue.GetFoP("_amex");
-        if (amex == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx field");
-            return false;
-        }
-
-        var manualQueue = amex.GetFoP("_manualQueue");
-        if (manualQueue == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual field");
-            return false;
-        }
-
-        var manualQueueConfig = manualQueue.GetFoP("_config");
-        if (manualQueueConfig == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual.Config field");
-            return false;
-        }
-
-        var customQueuingEnabled = manualQueueConfig.GetFoP<bool>("UseManualQueue");
-
-        PluginLog.Verbose(
-            $"[ConflictingPlugins] [{PluginName}] `ManualQueue.Enabled`: {customQueuingEnabled}");
-
-        return customQueuingEnabled;
-    }
+    public bool IsUsingCustomQueuing() =>
+        CallIpc(_isManualQueueEnabled, "Rotation.ActionTweaks.IsManualQueueEnabled");
 
     public bool IsUsingAutorotation(bool isReborn)
     {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
-            return false;
-        }
+        if (!isReborn)
+            return CallIpc(_isAutorotationActive, "Rotation.IsAutorotationActive");
 
-        var modules = GetModuleTypes(isReborn);
+        if (!IsPluginLoaded())
+            return false;
+
+        var modules = GetRebornModuleTypes();
         foreach (var module in modules)
         {
             if (module is Type mt && !mt.FullName.Contains("MiscAI"))
@@ -296,114 +251,34 @@ internal sealed class BossModIPC(
         return false;
     }
 
-    public bool HasAutomaticActionsQueuedReborn()
-    {
-        if (!IsEnabled)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"IPC is not enabled.");
-            return false;
-        }
-
-        try
-        {
-            var hasEntries = _hasEntries();
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] `ActionQueue.HasEntries`: " +
-                hasEntries);
-            return hasEntries;
-        }
-        catch (Exception e)
-        {
-            PluginLog.Warning($"[ConflictingPlugins] [{PluginName}] " +
-                              $"`ActionQueue.HasEntries` failed:" +
-                              e.ToStringFull());
-            return false;
-        }
-    }
+    public bool HasAutomaticActionsQueuedReborn() => HasAutomaticActionsQueuedCore();
 
     public bool IsUsingCustomQueuingReborn()
     {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
+        if (!IsPluginLoaded())
             return false;
-        }
 
-        var amex = Plugin.GetFoP("_amex");
-        if (amex == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx field");
-            return false;
-        }
-
-        var manualQueue = amex.GetFoP("_manualQueue");
-        if (manualQueue == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual field");
-            return false;
-        }
-
-        var manualQueueConfig = manualQueue.GetFoP("_config");
-        if (manualQueueConfig == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual.Config field");
-            return false;
-        }
-
-        var customQueuingEnabled = manualQueueConfig.GetFoP<bool>("UseManualQueue");
-
-        PluginLog.Verbose(
-            $"[ConflictingPlugins] [{PluginName}] `ManualQueue.Enabled`: {customQueuingEnabled}");
-
-        return customQueuingEnabled;
+        return IsManualQueueSettingEnabled(
+            Plugin.GetFoP("_amex"), "UseManualQueue", "ManualQueue.Enabled");
     }
 
     public bool IsAITargetingEnabled(bool isReborn)
     {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
+        if (!isReborn)
+            return CallIpc(_isAiAutoTargetEnabled, "AI.IsAutoTargetEnabled");
+
+        if (!IsPluginLoaded())
             return false;
-        }
 
-        var entryPoint = isReborn ? Plugin : GetTickService();
-        if (isReborn)
-        {
-            var ai = Plugin.GetFoP("_ai");
-            var beh = ai.GetType().GetField("Beh").GetValue(ai);
-            var enabled = beh is not null;
+        var ai = Plugin.GetFoP("_ai");
+        var beh = ai.GetType().GetField("Beh").GetValue(ai);
+        if (beh is null)
+            return false;
 
-            if (!enabled)
-                return false;
+        var config = beh.GetFoP("_config");
+        var target = config.GetFoP<bool>("ManualTarget");
 
-            var config = beh.GetFoP("_config");
-            var target = config.GetFoP<bool>("ManualTarget");
-
-            return !target;
-        }
-        else
-        {
-            var rotationManager = entryPoint.GetFoP("_rotation");
-            if (rotationManager is null)
-            {
-                PluginLog.Debug(
-                        $"[ConflictingPlugins] [{PluginName}] Could not access RotationManager");
-                return false;
-            }
-
-            var ai = isReborn ? Plugin.GetFoP("_aiConfig") : rotationManager.GetFoP("_aiConfig");
-
-            var enabled = ai.GetFoP<bool>("Enabled");
-            var target = ai.GetFoP<bool>("ForbidActions");
-
-            return enabled && !target;
-        }
+        return !target;
     }
 
     public DateTime LastModified()
@@ -423,45 +298,16 @@ internal sealed class BossModIPC(
         }
     }
 
-    internal bool IsSmartTargetEnabled()
+    internal bool IsSmartTargetEnabled(bool isReborn)
     {
-        if (!PluginIsLoaded)
-        {
-            PluginLog.Debug($"[ConflictingPlugins] [{PluginName}] " +
-                            $"Plugin is not loaded.");
+        if (!isReborn)
+            return CallIpc(_isSmartTargetingEnabled, "Rotation.ActionTweaks.IsSmartTargetingEnabled");
+
+        if (!IsPluginLoaded())
             return false;
-        }
 
-        var amex = Plugin.GetFoP("_amex");
-        if (amex == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx field");
-            return false;
-        }
-
-        var manualQueue = amex.GetFoP("_manualQueue");
-        if (manualQueue == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual field");
-            return false;
-        }
-
-        var manualQueueConfig = manualQueue.GetFoP("_config");
-        if (manualQueueConfig == null)
-        {
-            PluginLog.Debug(
-                $"[ConflictingPlugins] [{PluginName}] Could not access AMEx.Manual.Config field");
-            return false;
-        }
-
-        var smartTargetEnabled = manualQueueConfig.GetFoP<bool>("SmartTargeting");
-
-        PluginLog.Verbose(
-            $"[ConflictingPlugins] [{PluginName}] `SmartTarget.Enabled`: {smartTargetEnabled}");
-
-        return smartTargetEnabled;
+        return IsManualQueueSettingEnabled(
+            Plugin.GetFoP("_amex"), "SmartTargeting", "SmartTarget.Enabled");
     }
 
 #pragma warning disable CS0649, CS8618 // Complaints of the method
@@ -470,5 +316,20 @@ internal sealed class BossModIPC(
 
     [EzIPC("BossMod.Configuration.LastModified", false)]
     private readonly Func<DateTime> _lastModified = null!;
+
+    [EzIPC("BossMod.Rotation.IsAutoTargetActive", false)]
+    private readonly Func<bool> _isAutoTargetActive = null!;
+
+    [EzIPC("BossMod.Rotation.IsAutorotationActive", false)]
+    private readonly Func<bool> _isAutorotationActive = null!;
+
+    [EzIPC("BossMod.Rotation.ActionTweaks.IsManualQueueEnabled", false)]
+    private readonly Func<bool> _isManualQueueEnabled = null!;
+
+    [EzIPC("BossMod.Rotation.ActionTweaks.IsSmartTargetingEnabled", false)]
+    private readonly Func<bool> _isSmartTargetingEnabled = null!;
+
+    [EzIPC("BossMod.AI.IsAutoTargetEnabled", false)]
+    private readonly Func<bool> _isAiAutoTargetEnabled = null!;
 #pragma warning restore CS8618, CS0649
 }
