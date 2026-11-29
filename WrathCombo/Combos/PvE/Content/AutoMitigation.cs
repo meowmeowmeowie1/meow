@@ -9,6 +9,7 @@ using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using System;
 using System.Collections.Generic;
+using WrathCombo.Data;
 using WrathCombo.Data.BattleData;
 using WrathCombo.Extensions;
 using WrathCombo.Services.IPC_Subscriber;
@@ -57,7 +58,43 @@ internal static class AutoMitigation
     /// <summary>Divine Veil's barrier status (PLD has no constant for it).</summary>
     private const ushort DivineVeilBarrier = 1362;
 
+    /// <summary>The game's "no object" id (ground-targeted casts).</summary>
+    private const ulong InvalidObjectId = 0xE0000000;
+
+    /// <summary>
+    ///     Extra reach granted to a self-centred circle before it is ruled out as
+    ///     unable to hit me (hit tests are not exact on our side).
+    /// </summary>
+    private const float CircleReachSlack = 2f;
+
+    /// <summary>
+    ///     A castbar / timeline time that shows up within this many seconds of a
+    ///     marker-only ETA, for a hit at most <see cref="MaxRefineEta" /> away,
+    ///     is the same hit getting a real time, not a new one.
+    /// </summary>
+    private const float RefineWindow = 8f;
+
+    private const float MaxRefineEta = 10f;
+
     #region Detection
+
+    /// <summary>One action handed out for an event.</summary>
+    private sealed class HandOut
+    {
+        /// <summary>Charges the action had when it was handed out.</summary>
+        public uint Charges;
+
+        /// <summary>When it was handed out.</summary>
+        public long Tick;
+
+        /// <summary>
+        ///     Latched once the press was seen (a charge gone, or the game
+        ///     reporting the action used after the hand-out), so a short recast
+        ///     (Holy Sheltron) or a regenerating charge (Radiant Aegis) cannot
+        ///     make it look unpressed again within the same event.
+        /// </summary>
+        public bool Spent;
+    }
 
     /// <summary>
     ///     One kind of incoming damage. Remembers which actions were already
@@ -70,17 +107,27 @@ internal static class AutoMitigation
         public float Eta = float.PositiveInfinity;
         public string Source = "none";
 
-        /// <summary>Actions handed out this event → charges they had at hand-out.</summary>
-        public readonly Dictionary<uint, uint> Fired = [];
+        /// <summary>Actions handed out this event.</summary>
+        public readonly Dictionary<uint, HandOut> Fired = [];
 
         /// <summary>Bumped every time a new event starts.</summary>
         public int Generation;
 
         private float _lastFinite = float.PositiveInfinity;
         private long _lastSeen = -1;
+        private long _eventStart = -1;
+        private bool _lastWeak;
         private bool _ended;
 
-        public void Update(float eta, string source, long now)
+        /// <param name="eta">Seconds until the hit, +∞ for none.</param>
+        /// <param name="source">Where the ETA came from (debug display).</param>
+        /// <param name="weakTiming">
+        ///     The ETA is a guess from a marker rather than a castbar / timeline
+        ///     time. A precise time that then shows up for the same hit refines
+        ///     the running event instead of starting (and funding) a new one.
+        /// </param>
+        /// <param name="now">Current tick.</param>
+        public void Update(float eta, string source, bool weakTiming, long now)
         {
             Eta = eta;
             Source = source;
@@ -95,18 +142,29 @@ internal static class AutoMitigation
             // Compare against where the previous countdown would be by now, so a
             // gap in evaluation (Performance Mode, button not on a hotbar) does
             // not look like a new event while a genuinely later cast still does.
+            // The projection is clamped at 0: a marker that keeps saying "now"
+            // must not count as a new hit on every sparse evaluation.
             var elapsed = _lastSeen < 0 ? 0f : (now - _lastSeen) / 1000f;
-            var newEvent = _ended || _lastSeen < 0 ||
-                           eta > _lastFinite - elapsed + 1.5f;
-            if (newEvent)
+            var projected = MathF.Max(0f, _lastFinite - elapsed);
+            var later = eta > projected + 1.5f;
+
+            // A marker usually shows before (or as) the castbar of the same hit;
+            // the castbar then merely puts a real time on it.
+            var refined = later && _lastWeak && !weakTiming &&
+                          eta <= MaxRefineEta &&
+                          (now - _eventStart) / 1000f <= RefineWindow;
+
+            if (_ended || _lastSeen < 0 || (later && !refined))
             {
                 Fired.Clear();
                 Generation++;
+                _eventStart = now;
             }
 
             _ended = false;
             _lastFinite = eta;
             _lastSeen = now;
+            _lastWeak = weakTiming;
         }
     }
 
@@ -136,8 +194,8 @@ internal static class AutoMitigation
         var player = LocalPlayer;
         if (player is null)
         {
-            Raidwide.Update(float.PositiveInfinity, "none", now);
-            Tankbuster.Update(float.PositiveInfinity, "none", now);
+            Raidwide.Update(float.PositiveInfinity, "none", false, now);
+            Tankbuster.Update(float.PositiveInfinity, "none", false, now);
             return;
         }
 
@@ -151,9 +209,12 @@ internal static class AutoMitigation
         // 1. Castbars. Known ids count from any hostile (raidwides are often cast
         //    by invisible helper actors that never hold enmity). The shape-based
         //    heuristics are limited to enemies fighting me / my party, or to any
-        //    enemy inside a duty, so another group's mob in Bozja, a FATE or a
-        //    far-away pack never spends cooldowns.
-        var inDuty = InDuty();
+        //    enemy inside an instanced duty. Field operations (Bozja, Eureka,
+        //    Occult Crescent) are duties full of other groups' fights, so they
+        //    keep the engagement requirement, and a self-centred circle only
+        //    counts if it can actually reach me; so another group's mob, a FATE
+        //    or a far-away pack never spends cooldowns.
+        var inDuty = InDuty() && !ContentCheck.IsInFieldOperations;
         var bossTargetingMe = false;
         foreach (var obj in Svc.Objects)
         {
@@ -179,7 +240,8 @@ internal static class AutoMitigation
             if (!BattleData.IgnoreRaidwide(castId))
             {
                 var isRaidwide = BattleData.IsRaidwide(castId) ||
-                                 (relevant && hasSheet && sheet.CastType is 2 or 5 && sheet.EffectRange >= 30);
+                                 (relevant && hasSheet && sheet.CastType is 2 or 5 && sheet.EffectRange >= 30 &&
+                                  (sheet.CastType != 2 || CircleReachesMe(caster, sheet.EffectRange, player)));
                 if (isRaidwide && remaining < rw)
                 {
                     rw = remaining;
@@ -187,12 +249,18 @@ internal static class AutoMitigation
                 }
             }
 
-            // Tankbuster: a known id while the caster's target is me (cones, lines
-            // and point-blank busters are not "cast at" the tank but still hit
-            // its target), or a boss casting a single-target action at me.
-            var knownBuster = targetingMe && BattleData.IsTankbuster(castId);
+            // Tankbuster: a known id aimed at me, or a boss casting a single-target
+            // action at me. A cast aimed at a specific player lands on that player
+            // whatever the caster's current target is (enmity can move mid-cast);
+            // self / untargeted casts (cones, lines, point-blanks) land on the
+            // caster's current target.
+            var castTarget = caster.CastTargetObjectId;
+            var castAtSomeone = castTarget != 0 && castTarget != InvalidObjectId &&
+                                castTarget != caster.GameObjectId;
+            var aimedAtMe = castAtSomeone ? castTarget == playerId : targetingMe;
+            var knownBuster = aimedAtMe && BattleData.IsTankbuster(castId);
             var isBuster = knownBuster ||
-                           (caster.CastTargetObjectId == playerId &&
+                           (castTarget == playerId &&
                             hasSheet && sheet.CastType == 1 && TargetIsBoss(caster));
             if (isBuster && remaining < tb)
             {
@@ -205,12 +273,15 @@ internal static class AutoMitigation
         // 2. VFX markers, only when no castbar already gave a precise ETA (a
         //    marker is up for the whole cast, so it must not pull the ETA to 0
         //    and bypass the lead time).
+        var rwWeak = false;
+        var tbWeak = false;
         if (float.IsPositiveInfinity(rw) &&
-            CheckForSharedDamageEffect(out _, out var stackTarget, StackMarkerRange) &&
-            IsMyStack(stackTarget, playerId))
+            CheckForSharedDamageEffect(out var multiHit, out _, out var stackTarget, StackMarkerRange) &&
+            IsMyStack(stackTarget, playerId, multiHit))
         {
             rw = 0f;
             rwSource = "stack marker";
+            rwWeak = true;
         }
 
         if (float.IsPositiveInfinity(tb) && HasIncomingTankBusterEffect(out var markerAge))
@@ -220,6 +291,7 @@ internal static class AutoMitigation
             tb = float.IsNaN(markerAge) ? 0f : MathF.Max(0f, MarkerAssumedLead - markerAge);
             tbSource = "marker";
             tbHeuristic = false;
+            tbWeak = true;
         }
 
         // 3. BossModReborn fight timeline
@@ -230,6 +302,7 @@ internal static class AutoMitigation
             {
                 rw = timelineRaidwide;
                 rwSource = "timeline";
+                rwWeak = false;
             }
 
             // The timeline does not know who the buster is aimed at; only react
@@ -241,11 +314,12 @@ internal static class AutoMitigation
                 tb = timelineBuster;
                 tbSource = "timeline";
                 tbHeuristic = false;
+                tbWeak = false;
             }
         }
 
-        Raidwide.Update(rw, rwSource, now);
-        Tankbuster.Update(tb, tbSource, now);
+        Raidwide.Update(rw, rwSource, rwWeak, now);
+        Tankbuster.Update(tb, tbSource, tbWeak, now);
         TankbusterIsHeuristic = tbHeuristic;
     }
 
@@ -261,14 +335,28 @@ internal static class AutoMitigation
             or NameplateKind.HostileEngagedSelfUndamaged;
 
     /// <summary>
-    ///     Whether a stack marker is one I am part of: on me, on a party member
-    ///     or a marker object within <see cref="StackMarkerRange" /> (the shared
-    ///     helper skips the party / distance filter when only one marker exists).
+    ///     Whether a stack marker is one I am part of: on me, or within
+    ///     <see cref="StackMarkerRange" /> on a party member, on a helper NPC /
+    ///     marker object, or on anyone for a multi-hit (raid-wide) stack. The
+    ///     shared helper applies no distance filter when only one marker exists,
+    ///     hence the range check here.
     /// </summary>
-    private static bool IsMyStack(IGameObject? target, ulong playerId) =>
+    private static bool IsMyStack(IGameObject? target, ulong playerId, bool multiHit) =>
         target is not null &&
         (target.GameObjectId == playerId ||
-         (target.IsWithinRange(StackMarkerRange) && (target.IsInParty() || target is IBattleNpc)));
+         (target.IsWithinRange(StackMarkerRange) &&
+          (multiHit || target.IsInParty() || target is IBattleNpc)));
+
+    /// <summary>
+    ///     Whether a circle centred on the caster with this radius reaches me
+    ///     (a far-away pack's point-blank AoE is not my raidwide).
+    /// </summary>
+    private static bool CircleReachesMe(IGameObject caster, float radius, IGameObject player)
+    {
+        var dx = caster.Position.X - player.Position.X;
+        var dz = caster.Position.Z - player.Position.Z;
+        return MathF.Sqrt(dx * dx + dz * dz) <= radius + player.HitboxRadius + CircleReachSlack;
+    }
 
     #endregion
 
@@ -347,19 +435,19 @@ internal static class AutoMitigation
 
     /// <summary>
     ///     Picks the action to press for an event: keep returning an action that
-    ///     was already handed out but not pressed yet while it still qualifies,
-    ///     give its budget back if it stopped qualifying before being pressed,
-    ///     otherwise hand out the highest-priority candidate while the event
-    ///     budget allows.
+    ///     was handed out but not pressed yet while it still qualifies, give its
+    ///     budget back if it stopped qualifying before being pressed, otherwise
+    ///     hand out the highest-priority candidate not yet handed out this event
+    ///     while the event budget allows.
     /// </summary>
     private static bool TrySelect(Channel channel, int budget, List<uint> candidates, out uint action)
     {
         uint refund = 0;
-        foreach (var (handedOut, chargesThen) in channel.Fired)
+        foreach (var (handedOut, handOut) in channel.Fired)
         {
-            // Pressed: a charge (or the single use) is gone. Multi-charge actions
-            // like Radiant Aegis stay "ready" after one press, hence the compare.
-            if (GetRemainingCharges(handedOut) < chargesThen)
+            if (!handOut.Spent && WasPressed(handedOut, handOut))
+                handOut.Spent = true;
+            if (handOut.Spent)
                 continue;
 
             if (candidates.Contains(handedOut))
@@ -376,16 +464,36 @@ internal static class AutoMitigation
         if (refund != 0)
             channel.Fired.Remove(refund);
 
-        if (candidates.Count > 0 && channel.Fired.Count < Math.Max(1, budget))
+        if (channel.Fired.Count < Math.Max(1, budget))
         {
-            action = candidates[0];
-            channel.Fired[action] = GetRemainingCharges(action);
-            return true;
+            foreach (var candidate in candidates)
+            {
+                // Already pressed this event: a multi-charge action (Radiant
+                // Aegis) is still "ready", but its shield would only refresh.
+                if (channel.Fired.ContainsKey(candidate))
+                    continue;
+
+                action = candidate;
+                channel.Fired[candidate] = new HandOut
+                {
+                    Charges = GetRemainingCharges(candidate),
+                    Tick = Environment.TickCount64,
+                };
+                return true;
+            }
         }
 
         action = 0;
         return false;
     }
+
+    /// <summary>
+    ///     Whether a handed-out action was pressed: a charge (or the single use)
+    ///     is gone, or the game reported the action used after the hand-out.
+    /// </summary>
+    private static bool WasPressed(uint actionId, HandOut handOut) =>
+        GetRemainingCharges(actionId) < handOut.Charges ||
+        (ActionTimestamps.TryGetValue(actionId, out var used) && used >= handOut.Tick);
 
     private static void AddReady(List<uint> list, uint actionId)
     {
@@ -405,18 +513,21 @@ internal static class AutoMitigation
         // debuff / tether; optionally keep the big cooldowns for confirmed ones.
         var shortOnly = TankbusterIsHeuristic && All.Config.AllAutoMitTankbusterShortOnly;
 
+        // The short mitigations are one-per-hit as well: never hand one out
+        // while its own status is still running.
         switch (job)
         {
-            case Job.PLD when GetJobGauge<PLDGauge>().OathGauge >= 50:
+            case Job.PLD when GetJobGauge<PLDGauge>().OathGauge >= 50 &&
+                              !player.HasStatusEffects([PLD.Buffs.Sheltron, PLD.Buffs.HolySheltron]):
                 AddReady(list, OriginalHook(PLD.Sheltron)); // Holy Sheltron
                 break;
-            case Job.WAR:
+            case Job.WAR when !player.HasStatusEffects([WAR.Buffs.RawIntuition, WAR.Buffs.BloodwhettingDefenseLong]):
                 AddReady(list, OriginalHook(WAR.RawIntuition)); // Bloodwhetting
                 break;
-            case Job.DRK when player.CurrentMp >= 3000:
+            case Job.DRK when player.CurrentMp >= 3000 && !player.HasStatus(DRK.Buffs.BlackestNightShield):
                 AddReady(list, DRK.BlackestNight);
                 break;
-            case Job.GNB:
+            case Job.GNB when !player.HasStatusEffects([GNB.Buffs.HeartOfStone, GNB.Buffs.HeartOfCorundum]):
                 AddReady(list, OriginalHook(GNB.HeartOfStone)); // Heart of Corundum
                 break;
         }

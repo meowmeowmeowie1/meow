@@ -136,9 +136,19 @@ internal abstract partial class CustomComboFunctions
     /// <param name="partyMember">Returns a Game Object if the effect is on a party member.</param>
     /// <param name="maxDistance">Maximum distance to the effect</param>
     public static bool CheckForSharedDamageEffect(out bool isMultiHit,
-        out IGameObject? partyMember, float maxDistance = 30f)
+        out IGameObject? partyMember, float maxDistance = 30f) =>
+        CheckForSharedDamageEffect(out isMultiHit, out partyMember, out _, maxDistance);
+
+    /// <inheritdoc cref="CheckForSharedDamageEffect(out bool, out IGameObject?, float)" />
+    /// <param name="markerTarget">
+    ///     Returns the object the chosen marker is attached to, whether or not it
+    ///     is a party member (an alliance player or a helper NPC / marker object).
+    /// </param>
+    public static bool CheckForSharedDamageEffect(out bool isMultiHit,
+        out IGameObject? partyMember, out IGameObject? markerTarget, float maxDistance = 30f)
     {
         partyMember = null;
+        markerTarget = null;
         isMultiHit = false;
 
         bool MH = false; //holder for isMultiHit
@@ -214,6 +224,7 @@ internal abstract partial class CustomComboFunctions
 
         //return only party member object (Don't want to illegally dash to Alliance or NPCs)
         isMultiHit = MH;
+        markerTarget = bestTarget;
         partyMember = bestTarget.IsInParty() ? bestTarget : null;
         return true;
     }
