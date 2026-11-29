@@ -76,6 +76,13 @@ internal static class AutoMitigation
 
     private const float MaxRefineEta = 10f;
 
+    /// <summary>
+    ///     How far past zero a castbar / timeline countdown may project before it
+    ///     counts as having landed (so anything seen after it is the next hit).
+    ///     Covers the few frames a finishing castbar can read 0.
+    /// </summary>
+    private const float ExpiredSlack = 0.5f;
+
     #region Detection
 
     /// <summary>One action handed out for an event.</summary>
@@ -100,7 +107,8 @@ internal static class AutoMitigation
     ///     One kind of incoming damage. Remembers which actions were already
     ///     handed out for the current event so a single raidwide does not burn
     ///     every cooldown; the event is considered over when the ETA jumps up
-    ///     (a new cast / timeline entry) or the ETA disappeared in between.
+    ///     (a new cast / timeline entry), its countdown ran out, or the ETA
+    ///     disappeared in between.
     /// </summary>
     private sealed class Channel
     {
@@ -126,8 +134,15 @@ internal static class AutoMitigation
         ///     time. A precise time that then shows up for the same hit refines
         ///     the running event instead of starting (and funding) a new one.
         /// </param>
+        /// <param name="markerUp">
+        ///     The channel's marker (stack / tankbuster VFX) is currently shown.
+        ///     A precise time may only refine a marker event while the marker is
+        ///     still up: a marker stays for the whole cast of its own hit, so a
+        ///     castbar seen after it went away is the next hit, however sparsely
+        ///     the evaluation ran in between.
+        /// </param>
         /// <param name="now">Current tick.</param>
-        public void Update(float eta, string source, bool weakTiming, long now)
+        public void Update(float eta, string source, bool weakTiming, bool markerUp, long now)
         {
             Eta = eta;
             Source = source;
@@ -142,19 +157,28 @@ internal static class AutoMitigation
             // Compare against where the previous countdown would be by now, so a
             // gap in evaluation (Performance Mode, button not on a hotbar) does
             // not look like a new event while a genuinely later cast still does.
-            // The projection is clamped at 0: a marker that keeps saying "now"
-            // must not count as a new hit on every sparse evaluation.
             var elapsed = _lastSeen < 0 ? 0f : (now - _lastSeen) / 1000f;
-            var projected = MathF.Max(0f, _lastFinite - elapsed);
-            var later = eta > projected + 1.5f;
+            var projected = _lastFinite - elapsed;
+
+            // A precise countdown that ran out during the gap has landed: any
+            // time seen after it is the next hit, even one that is almost over
+            // when first seen. A marker's "now" is not a countdown (it keeps
+            // reading 0 for as long as the marker is shown), so it never expires.
+            var expired = !_lastWeak && projected < -ExpiredSlack;
+
+            // Otherwise a time well past the projection is a new hit. The
+            // projection is clamped at 0 here: a marker that keeps saying "now"
+            // must not count as a new hit on every sparse evaluation.
+            var later = eta > MathF.Max(0f, projected) + 1.5f;
 
             // A marker usually shows before (or as) the castbar of the same hit;
-            // the castbar then merely puts a real time on it.
-            var refined = later && _lastWeak && !weakTiming &&
+            // the castbar then merely puts a real time on it - while the marker
+            // is still up. Once it is gone, the castbar is the next hit.
+            var refined = later && _lastWeak && !weakTiming && markerUp &&
                           eta <= MaxRefineEta &&
                           (now - _eventStart) / 1000f <= RefineWindow;
 
-            if (_ended || _lastSeen < 0 || (later && !refined))
+            if (_ended || _lastSeen < 0 || expired || (later && !refined))
             {
                 Fired.Clear();
                 Generation++;
@@ -194,8 +218,8 @@ internal static class AutoMitigation
         var player = LocalPlayer;
         if (player is null)
         {
-            Raidwide.Update(float.PositiveInfinity, "none", false, now);
-            Tankbuster.Update(float.PositiveInfinity, "none", false, now);
+            Raidwide.Update(float.PositiveInfinity, "none", false, false, now);
+            Tankbuster.Update(float.PositiveInfinity, "none", false, false, now);
             return;
         }
 
@@ -236,12 +260,23 @@ internal static class AutoMitigation
             var remaining = MathF.Max(0f, caster.TotalCastTime - caster.CurrentCastTime);
             var hasSheet = ActionSheet.TryGetValue(castId, out var sheet);
 
-            // Raidwide: known id, or a 30y+ self-centred / ground circle
+            // Where the cast is aimed: 0 / the "no object" id / the caster itself
+            // mean a self or ground cast; anything else is a specific object.
+            var castTarget = caster.CastTargetObjectId;
+            var castAtSomeone = castTarget != 0 && castTarget != InvalidObjectId &&
+                                castTarget != caster.GameObjectId;
+
+            // Raidwide: known id, or a 30y+ circle / ground circle. A CastType 2
+            // circle is centred on the cast target (the caster for self casts, a
+            // helper at the arena centre or a player otherwise), so that is where
+            // the reach test is centred; an unresolvable target is let through.
             if (!BattleData.IgnoreRaidwide(castId))
             {
+                var centre = castAtSomeone ? castTarget.GetObject() : caster;
                 var isRaidwide = BattleData.IsRaidwide(castId) ||
                                  (relevant && hasSheet && sheet.CastType is 2 or 5 && sheet.EffectRange >= 30 &&
-                                  (sheet.CastType != 2 || CircleReachesMe(caster, sheet.EffectRange, player)));
+                                  (sheet.CastType != 2 || centre is null ||
+                                   CircleReachesMe(centre, sheet.EffectRange, player)));
                 if (isRaidwide && remaining < rw)
                 {
                     rw = remaining;
@@ -254,9 +289,6 @@ internal static class AutoMitigation
             // whatever the caster's current target is (enmity can move mid-cast);
             // self / untargeted casts (cones, lines, point-blanks) land on the
             // caster's current target.
-            var castTarget = caster.CastTargetObjectId;
-            var castAtSomeone = castTarget != 0 && castTarget != InvalidObjectId &&
-                                castTarget != caster.GameObjectId;
             var aimedAtMe = castAtSomeone ? castTarget == playerId : targetingMe;
             var knownBuster = aimedAtMe && BattleData.IsTankbuster(castId);
             var isBuster = knownBuster ||
@@ -270,21 +302,24 @@ internal static class AutoMitigation
             }
         }
 
-        // 2. VFX markers, only when no castbar already gave a precise ETA (a
-        //    marker is up for the whole cast, so it must not pull the ETA to 0
-        //    and bypass the lead time).
+        // 2. VFX markers. A marker is up for the whole cast, so it only sets the
+        //    ETA when no castbar already gave a precise one (it must not pull the
+        //    ETA to 0 and bypass the lead time). Whether it is up at all is
+        //    always passed on, so the channel can tell a castbar that refines
+        //    the marker's hit from one that belongs to the next hit.
         var rwWeak = false;
         var tbWeak = false;
-        if (float.IsPositiveInfinity(rw) &&
-            CheckForSharedDamageEffect(out var multiHit, out _, out var stackTarget, StackMarkerRange) &&
-            IsMyStack(stackTarget, playerId, multiHit))
+        var stackUp = CheckForSharedDamageEffect(out var multiHit, out _, out var stackTarget, StackMarkerRange) &&
+                      IsMyStack(stackTarget, playerId, multiHit);
+        if (stackUp && float.IsPositiveInfinity(rw))
         {
             rw = 0f;
             rwSource = "stack marker";
             rwWeak = true;
         }
 
-        if (float.IsPositiveInfinity(tb) && HasIncomingTankBusterEffect(out var markerAge))
+        var busterMarkerUp = HasIncomingTankBusterEffect(out var markerAge);
+        if (busterMarkerUp && float.IsPositiveInfinity(tb))
         {
             // No castbar to go by: estimate the hit from how long the marker has
             // been up, so the (short) mitigation is not popped the moment it shows.
@@ -318,8 +353,8 @@ internal static class AutoMitigation
             }
         }
 
-        Raidwide.Update(rw, rwSource, rwWeak, now);
-        Tankbuster.Update(tb, tbSource, tbWeak, now);
+        Raidwide.Update(rw, rwSource, rwWeak, stackUp, now);
+        Tankbuster.Update(tb, tbSource, tbWeak, busterMarkerUp, now);
         TankbusterIsHeuristic = tbHeuristic;
     }
 
@@ -348,13 +383,13 @@ internal static class AutoMitigation
           (multiHit || target.IsInParty() || target is IBattleNpc)));
 
     /// <summary>
-    ///     Whether a circle centred on the caster with this radius reaches me
-    ///     (a far-away pack's point-blank AoE is not my raidwide).
+    ///     Whether a circle of this radius centred on <paramref name="centre" />
+    ///     reaches me (a far-away pack's point-blank AoE is not my raidwide).
     /// </summary>
-    private static bool CircleReachesMe(IGameObject caster, float radius, IGameObject player)
+    private static bool CircleReachesMe(IGameObject centre, float radius, IGameObject player)
     {
-        var dx = caster.Position.X - player.Position.X;
-        var dz = caster.Position.Z - player.Position.Z;
+        var dx = centre.Position.X - player.Position.X;
+        var dz = centre.Position.Z - player.Position.Z;
         return MathF.Sqrt(dx * dx + dz * dz) <= radius + player.HitboxRadius + CircleReachSlack;
     }
 
