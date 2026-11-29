@@ -57,6 +57,18 @@ internal partial class All
                         "Only mitigate while fighting a boss, so cooldowns are not spent on trash packs.");
                     UserConfig.DrawAdditionalBoolChoice(AllAutoMitTimeline, "Use BossModReborn's timeline",
                         "If BossModReborn is installed and has a module for the current fight, its timeline (next raidwide / tankbuster) is read too, so mitigation is queued even for instant or untelegraphed hits. Ignored when BossModReborn is not loaded.");
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlans, "Follow fight mitigation plans",
+                        "In duties that have a mitigation plan (the ultimates, transcribed from community mitigation sheets), use the plan's cooldown assignments for your job. Untick a hit below to skip it, for example when your co-tank invulns it.");
+                    if (AllAutoMitPlans)
+                    {
+                        ImGui.Indent();
+                        UserConfig.DrawSliderFloat(1f, 10f, AllAutoMitPlanLead,
+                            "Plan lead time: start a row's actions this many seconds before its hit", decimals: 1);
+                        UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Plan only",
+                            "While a plan covers your job, do not also react generically to castbars, markers or the timeline, so cooldowns are not spent on hits the plan assigns elsewhere.");
+                        Content.MitigationPlans.DrawConfig();
+                        ImGui.Unindent();
+                    }
                     break;
 
                 case Preset.ALL_Healer_RescueRetargeting:
@@ -87,11 +99,14 @@ internal partial class All
             AllAutoMitTankbusterShortOnly = new("AllAutoMitTankbusterShortOnly"),
             AllAutoMitHeals = new("AllAutoMitHeals"),
             AllAutoMitBossOnly = new("AllAutoMitBossOnly"),
-            AllAutoMitTimeline = new("AllAutoMitTimeline", true);
+            AllAutoMitTimeline = new("AllAutoMitTimeline", true),
+            AllAutoMitPlans = new("AllAutoMitPlans", true),
+            AllAutoMitPlanOnly = new("AllAutoMitPlanOnly", true);
 
         public static readonly UserFloat
             AllAutoMitRaidwideLead = new("AllAutoMitRaidwideLead", 5f),
-            AllAutoMitTankbusterLead = new("AllAutoMitTankbusterLead", 3f);
+            AllAutoMitTankbusterLead = new("AllAutoMitTankbusterLead", 3f),
+            AllAutoMitPlanLead = new("AllAutoMitPlanLead", 5f);
 
         public static readonly UserInt
             AllAutoMitRaidwideBudget = new("AllAutoMitRaidwideBudget", 1),

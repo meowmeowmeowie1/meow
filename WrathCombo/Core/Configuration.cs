@@ -476,6 +476,12 @@ public partial class Configuration : IPluginConfiguration
 
     public Dictionary<uint, uint> IgnoredNPCs { get; set; } = new();
 
+    /// Auto-mitigation: the fight plan chosen per territory (plan name); absent = automatic.
+    public Dictionary<uint, string> AutoMitPlanSelection { get; set; } = [];
+
+    /// Auto-mitigation: plan rows (hits) the player turned off, by plan name.
+    public Dictionary<string, HashSet<string>> AutoMitPlanDisabledEntries { get; set; } = [];
+
     /// MyTweak master kill-switch: when true, combo icon replacement, the
     /// Performance-Mode press path, Auto-Rotation, the action-press mirror and
     /// the Next Action tracker all short-circuit. Slash: /mytweak disable | enable,

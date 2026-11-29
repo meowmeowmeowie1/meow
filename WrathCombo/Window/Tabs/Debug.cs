@@ -1352,6 +1352,7 @@ internal class Debug : ConfigWindow, IDisposable
             CustomStyleText("Auto-Mit Raidwide:", AutoMitigation.DebugRaidwide);
             CustomStyleText("Auto-Mit Tankbuster:", AutoMitigation.DebugTankbuster);
             CustomStyleText("Auto-Mit Timeline:", AutoMitigation.DebugTimeline);
+            CustomStyleText("Auto-Mit Plan:", AutoMitigation.DebugPlan);
 
             ImGui.Indent();
             if (ImGui.CollapsingHeader("Occult Crescent Job Icons"))

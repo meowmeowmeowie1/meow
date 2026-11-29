@@ -9,6 +9,8 @@ using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using WrathCombo.Core;
 using WrathCombo.Data;
 using WrathCombo.Data.BattleData;
 using WrathCombo.Extensions;
@@ -56,10 +58,10 @@ internal static class AutoMitigation
     private const float CollectiveUnconsciousWindow = 4f;
 
     /// <summary>Divine Veil's barrier status (PLD has no constant for it).</summary>
-    private const ushort DivineVeilBarrier = 1362;
+    internal const ushort DivineVeilBarrier = 1362;
 
     /// <summary>The game's "no object" id (ground-targeted casts).</summary>
-    private const ulong InvalidObjectId = 0xE0000000;
+    internal const ulong InvalidObjectId = 0xE0000000;
 
     /// <summary>
     ///     Extra reach granted to a self-centred circle before it is ruled out as
@@ -229,6 +231,7 @@ internal static class AutoMitigation
         {
             Raidwide.Update(float.PositiveInfinity, "none", false, false, false, now);
             Tankbuster.Update(float.PositiveInfinity, "none", false, false, false, now);
+            MitigationPlans.Due.Clear();
             return;
         }
 
@@ -249,6 +252,8 @@ internal static class AutoMitigation
         //    or a far-away pack never spends cooldowns.
         var inDuty = InDuty() && !ContentCheck.IsInFieldOperations;
         var bossTargetingMe = false;
+        var job = Player.Job.GetUpgradedJob();
+        MitigationPlans.BeginScan(now, (uint)Svc.ClientState.TerritoryType, job);
         foreach (var obj in Svc.Objects)
         {
             if (obj is not IBattleChara caster || !caster.IsHostile())
@@ -268,6 +273,9 @@ internal static class AutoMitigation
             var relevant = inDuty || targetingMe || IsEngagedWithParty(caster);
             var remaining = MathF.Max(0f, caster.TotalCastTime - caster.CurrentCastTime);
             var hasSheet = ActionSheet.TryGetValue(castId, out var sheet);
+
+            // Fight plans key on specific casts, whoever casts them.
+            MitigationPlans.ObserveCast(caster, castId, remaining);
 
             // Where the cast is aimed: 0 / the "no object" id / the caster itself
             // mean a self or ground cast; anything else is a specific object.
@@ -310,6 +318,9 @@ internal static class AutoMitigation
                 tbHeuristic = !knownBuster;
             }
         }
+
+        BossTargetingMe = bossTargetingMe;
+        MitigationPlans.EndScan(now, playerId, job, bossTargetingMe);
 
         // Whether a castbar backed each reading: the only countdown that is
         // authoritative about when the hit lands.
@@ -378,6 +389,9 @@ internal static class AutoMitigation
     /// </summary>
     private static bool TankbusterIsHeuristic;
 
+    /// <summary>Whether a boss currently has me as its target (I am its main tank).</summary>
+    internal static bool BossTargetingMe { get; private set; }
+
     /// <summary>Whether this enemy is fighting me or my party (engaged nameplate).</summary>
     private static bool IsEngagedWithParty(IBattleChara enemy) =>
         enemy.GetNameplateKind() is NameplateKind.HostileEngagedSelfDamaged
@@ -430,6 +444,20 @@ internal static class AutoMitigation
 
         Refresh();
 
+        // Base classes (GLA, PGL, ...) use their job's kit
+        var job = Player.Job.GetUpgradedJob();
+
+        // 0. A fight plan for this duty (ultimates): the sheet decides which
+        //    cooldown goes on which hit; the generic reaction only fills in when
+        //    the plan does not cover this job (or "plan only" is off).
+        if (All.Config.AllAutoMitPlans && MitigationPlans.ActivePlan is { } plan && MitigationPlans.CoversJob(plan, job))
+        {
+            if (TryGetPlanned(job, action, ref action))
+                return true;
+            if (All.Config.AllAutoMitPlanOnly)
+                return false;
+        }
+
         var raidwideDue = All.Config.AllAutoMitRaidwide &&
                           Raidwide.Eta <= All.Config.AllAutoMitRaidwideLead;
         var busterDue = All.Config.AllAutoMitTankbuster &&
@@ -442,9 +470,6 @@ internal static class AutoMitigation
 
         if (!CanWeave())
             return false;
-
-        // Base classes (GLA, PGL, ...) use their job's kit
-        var job = Player.Job.GetUpgradedJob();
 
         // Personal mitigation for a buster aimed at me comes first (tanks only).
         if (busterDue && job.IsTank())
@@ -477,6 +502,50 @@ internal static class AutoMitigation
                 if (TrySelect(Heals, HealBudget, Candidates, out action))
                     return true;
             }
+        }
+
+        return false;
+    }
+
+    /// <summary>Hand-outs per plan row occurrence (see <see cref="MitigationPlans.PlanDue.Key" />).</summary>
+    private static readonly Dictionary<string, Channel> PlanChannels = [];
+
+    /// <summary>
+    ///     Hands out the active plan's rows that are due, soonest first, each
+    ///     row's actions in the order the sheet lists them.
+    /// </summary>
+    /// <param name="pressed">The combo action that was pressed (for retargeting).</param>
+    private static bool TryGetPlanned(Job job, uint pressed, ref uint action)
+    {
+        // Drop the records of hits that are over.
+        if (PlanChannels.Count > 0)
+            foreach (var key in PlanChannels.Keys.ToArray())
+                if (!MitigationPlans.LiveKeys.Contains(key))
+                    PlanChannels.Remove(key);
+
+        var lead = All.Config.AllAutoMitPlanLead;
+        foreach (var due in MitigationPlans.Due)
+        {
+            if (due.Eta > (due.Entry.Lead ?? lead))
+                continue;
+
+            // Only in weave windows, so GCDs are never delayed.
+            if (!CanWeave())
+                return false;
+
+            Candidates.Clear();
+            MitigationPlans.AddReadyActions(due.Entry, job, due.Target, Candidates);
+            if (Candidates.Count == 0 && !PlanChannels.ContainsKey(due.Key))
+                continue;
+
+            if (!PlanChannels.TryGetValue(due.Key, out var channel))
+                PlanChannels[due.Key] = channel = new Channel();
+            if (!TrySelect(channel, MitigationPlans.Budget(due.Entry, job), Candidates, out var planned))
+                continue;
+
+            // Co-tank rows (Intervention, The Blackest Night, ...) go on the other tank.
+            action = due.Target is not null ? planned.Retarget([pressed], due.Target) : planned;
+            return true;
         }
 
         return false;
@@ -736,6 +805,9 @@ internal static class AutoMitigation
               $"raidwide {BossModTimelineIPC.RaidwideEta():0.0}s, " +
               $"tankbuster {BossModTimelineIPC.TankbusterEta():0.0}s" +
               (BossModTimelineIPC.LastError is { } err ? $" (IPC error: {err})" : "");
+
+    /// <summary>Debug: the active fight plan and its next due row.</summary>
+    internal static string DebugPlan => MitigationPlans.Describe();
 
     #endregion
 }

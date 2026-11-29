@@ -36,6 +36,10 @@
       <EmbeddedResource Remove="Native\Icons\**" />
       <None Remove="Native\Icons\**" />
     </ItemGroup>
+    <!-- Fight mitigation plans (Auto-Mitigation), loaded by MitigationPlans -->
+    <ItemGroup>
+      <EmbeddedResource Include="Resources\MitPlans\*.json" />
+    </ItemGroup>
     <!-- Styling Rules -->
     <ItemGroup>
         <None Include="..\.editorconfig" Link=".editorconfig" />

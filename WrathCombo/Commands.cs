@@ -13,6 +13,7 @@ using System.Linq;
 using WrathCombo.API.Enum;
 using WrathCombo.Attributes;
 using WrathCombo.AutoRotation;
+using WrathCombo.Combos.PvE.Content;
 using WrathCombo.Core;
 using WrathCombo.CustomComboNS;
 using WrathCombo.Data;
@@ -115,6 +116,7 @@ public partial class WrathCombo
             $"{Command} gapexclude on | off → Exclude ALL gap closers from the rotation (every job).\n" +
             $"{Command} potion on | off → Toggle automatic potions in openers (default off).\n" +
             $"{Command} mit on | off → Toggle castbar / timeline auto-mitigation (every job).\n" +
+            $"{Command} mit plan list | use <name> | skip <id> | unskip <id> | reset | reload → Fight mitigation plans (ultimates).\n" +
             $"{Command} tracker show | hide → Toggle the next-action tracker window.\n" +
             $"{Command} tracker reset → Un-hide and re-center it if you lost it.\n" +
             $"{Command} auto → Toggle Auto-rotation on/off.\n" +
@@ -1070,6 +1072,12 @@ public partial class WrathCombo
     /// </summary>
     private void HandleAutoMitigationControl(string[] argument)
     {
+        if (argument.Length > 1 && argument[1].Equals("plan", StringComparison.OrdinalIgnoreCase))
+        {
+            HandleMitPlanControl(argument);
+            return;
+        }
+
         var sub = argument.Length > 1 ? argument[1] : "";
         var enable = sub switch
         {
@@ -1080,5 +1088,70 @@ public partial class WrathCombo
 
         ActionResolution.SetAutoMitigation(enable, out var state);
         Svc.Log.Information($"[AutoMit] Auto-mitigation: {state}");
+    }
+
+    /// <summary>
+    ///     <c>/mytweak mit plan list | use &lt;name&gt; | skip &lt;id&gt; | unskip &lt;id&gt; | reset | reload</c>:
+    ///     fight mitigation plans and their per-hit toggles.
+    /// </summary>
+    private void HandleMitPlanControl(string[] argument)
+    {
+        var territory = (uint)Svc.ClientState.TerritoryType;
+        var sub = argument.Length > 2 ? argument[2].ToLowerInvariant() : "list";
+        var rest = argument.Length > 3 ? string.Join(' ', argument.Skip(3)).Trim() : "";
+        var plan = MitigationPlans.ActivePlan ?? MitigationPlans.PlansFor(territory).FirstOrDefault();
+
+        switch (sub)
+        {
+            case "list":
+                var here = MitigationPlans.PlansFor(territory).ToList();
+                DuoLog.Information(here.Count == 0
+                    ? $"[MitPlans] No plan for this duty ({MitigationPlans.Plans.Count} plan(s) loaded)."
+                    : $"[MitPlans] Plans for this duty: {string.Join(" | ", here.Select(p => p.Name))}");
+                if (plan is not null)
+                    foreach (var entry in plan.Entries)
+                        DuoLog.Information($"  {(MitigationPlans.IsEntryEnabled(plan, entry) ? "[x]" : "[ ]")} {entry.Id}: {entry.Phase} {entry.Name}");
+                break;
+
+            case "use":
+                MitigationPlans.SelectPlan(territory, rest);
+                DuoLog.Information($"[MitPlans] Plan for this duty: {(rest.Length == 0 ? "automatic" : rest)}");
+                break;
+
+            case "skip":
+            case "unskip":
+                if (plan is null)
+                {
+                    DuoLog.Error("[MitPlans] No plan for this duty.");
+                    break;
+                }
+
+                var row = plan.Entries.FirstOrDefault(e => e.Id.Equals(rest, StringComparison.OrdinalIgnoreCase));
+                if (row is null)
+                {
+                    DuoLog.Error($"[MitPlans] No row '{rest}' in {plan.Name}. Use '/mytweak mit plan list'.");
+                    break;
+                }
+
+                MitigationPlans.SetEntryEnabled(plan, row, sub == "unskip");
+                DuoLog.Information($"[MitPlans] {row.Phase} {row.Name}: {(sub == "unskip" ? "on" : "skipped")}");
+                break;
+
+            case "reset":
+                if (plan is not null)
+                    MitigationPlans.SetAllEntries(plan, true);
+                DuoLog.Information("[MitPlans] All rows enabled.");
+                break;
+
+            case "reload":
+                MitigationPlans.Reload();
+                DuoLog.Information($"[MitPlans] Reloaded {MitigationPlans.Plans.Count} plan(s)." +
+                                   (MitigationPlans.LoadError.Length > 0 ? $" Problems: {MitigationPlans.LoadError}" : ""));
+                break;
+
+            default:
+                DuoLog.Error("[MitPlans] Usage: /mytweak mit plan list | use <name> | skip <id> | unskip <id> | reset | reload");
+                break;
+        }
     }
 }
