@@ -36,6 +36,24 @@ internal static class AutoMitigation
     /// <summary>Actions allowed per tankbuster (short mit + one big mit).</summary>
     private const int TankbusterBudget = 2;
 
+    /// <summary>Self-heals allowed per raidwide (Second Wind + Bloodbath).</summary>
+    private const int HealBudget = 2;
+
+    /// <summary>
+    ///     How long after a tankbuster marker appears the hit is assumed to land
+    ///     when no castbar gives a better answer (lock-on markers resolve ~5-8s in).
+    /// </summary>
+    private const float MarkerAssumedLead = 5f;
+
+    /// <summary>Stack markers further away than this are somebody else's stack.</summary>
+    private const float StackMarkerRange = 6f;
+
+    /// <summary>
+    ///     Collective Unconscious' ring (and its 10% mitigation) lasts 5s, so it
+    ///     is only handed out once the hit is this close.
+    /// </summary>
+    private const float CollectiveUnconsciousWindow = 4f;
+
     /// <summary>Divine Veil's barrier status (PLD has no constant for it).</summary>
     private const ushort DivineVeilBarrier = 1362;
 
@@ -45,13 +63,19 @@ internal static class AutoMitigation
     ///     One kind of incoming damage. Remembers which actions were already
     ///     handed out for the current event so a single raidwide does not burn
     ///     every cooldown; the event is considered over when the ETA jumps up
-    ///     (a new cast / timeline entry) or nothing was seen for a second.
+    ///     (a new cast / timeline entry) or the ETA disappeared in between.
     /// </summary>
     private sealed class Channel
     {
         public float Eta = float.PositiveInfinity;
         public string Source = "none";
-        public readonly HashSet<uint> Fired = [];
+
+        /// <summary>Actions handed out this event → charges they had at hand-out.</summary>
+        public readonly Dictionary<uint, uint> Fired = [];
+
+        /// <summary>Bumped every time a new event starts.</summary>
+        public int Generation;
+
         private float _lastFinite = float.PositiveInfinity;
         private long _lastSeen = -1;
         private bool _ended;
@@ -68,11 +92,17 @@ internal static class AutoMitigation
                 return;
             }
 
-            var newEvent = _ended ||
-                           eta > _lastFinite + 1.5f ||
-                           _lastSeen < 0 || now - _lastSeen > 1000;
+            // Compare against where the previous countdown would be by now, so a
+            // gap in evaluation (Performance Mode, button not on a hotbar) does
+            // not look like a new event while a genuinely later cast still does.
+            var elapsed = _lastSeen < 0 ? 0f : (now - _lastSeen) / 1000f;
+            var newEvent = _ended || _lastSeen < 0 ||
+                           eta > _lastFinite - elapsed + 1.5f;
             if (newEvent)
+            {
                 Fired.Clear();
+                Generation++;
+            }
 
             _ended = false;
             _lastFinite = eta;
@@ -82,6 +112,10 @@ internal static class AutoMitigation
 
     private static readonly Channel Raidwide = new();
     private static readonly Channel Tankbuster = new();
+
+    /// <summary>Self-heal hand-outs; follows the raidwide channel's events.</summary>
+    private static readonly Channel Heals = new();
+    private static int _healGeneration = -1;
 
     /// <summary>Seconds until the next detected raidwide (∞ if none).</summary>
     internal static float RaidwideEta => Raidwide.Eta;
@@ -114,18 +148,20 @@ internal static class AutoMitigation
         var tbSource = "none";
         var tbHeuristic = false;
 
-        // 1. Castbars (only from enemies engaged with me / my party, so another
-        //    group's mob in Bozja, a FATE or a far-away pack never spends cooldowns)
+        // 1. Castbars. Known ids count from any hostile (raidwides are often cast
+        //    by invisible helper actors that never hold enmity). The shape-based
+        //    heuristics are limited to enemies fighting me / my party, or to any
+        //    enemy inside a duty, so another group's mob in Bozja, a FATE or a
+        //    far-away pack never spends cooldowns.
+        var inDuty = InDuty();
         var bossTargetingMe = false;
         foreach (var obj in Svc.Objects)
         {
             if (obj is not IBattleChara caster || !caster.IsHostile())
                 continue;
 
-            if (!IsEngagedWithParty(caster, playerId))
-                continue;
-
-            if (!bossTargetingMe && caster.TargetObjectId == playerId && TargetIsBoss(caster))
+            var targetingMe = caster.TargetObjectId == playerId;
+            if (!bossTargetingMe && targetingMe && TargetIsBoss(caster))
                 bossTargetingMe = true;
 
             if (!caster.IsCasting)
@@ -135,6 +171,7 @@ internal static class AutoMitigation
             if (castId == 0)
                 continue;
 
+            var relevant = inDuty || targetingMe || IsEngagedWithParty(caster);
             var remaining = MathF.Max(0f, caster.TotalCastTime - caster.CurrentCastTime);
             var hasSheet = ActionSheet.TryGetValue(castId, out var sheet);
 
@@ -142,7 +179,7 @@ internal static class AutoMitigation
             if (!BattleData.IgnoreRaidwide(castId))
             {
                 var isRaidwide = BattleData.IsRaidwide(castId) ||
-                                 (hasSheet && sheet.CastType is 2 or 5 && sheet.EffectRange >= 30);
+                                 (relevant && hasSheet && sheet.CastType is 2 or 5 && sheet.EffectRange >= 30);
                 if (isRaidwide && remaining < rw)
                 {
                     rw = remaining;
@@ -150,31 +187,37 @@ internal static class AutoMitigation
                 }
             }
 
-            // Tankbuster: known id, or a boss casting a single-target action at me
-            if (caster.CastTargetObjectId == playerId)
+            // Tankbuster: a known id while the caster's target is me (cones, lines
+            // and point-blank busters are not "cast at" the tank but still hit
+            // its target), or a boss casting a single-target action at me.
+            var knownBuster = targetingMe && BattleData.IsTankbuster(castId);
+            var isBuster = knownBuster ||
+                           (caster.CastTargetObjectId == playerId &&
+                            hasSheet && sheet.CastType == 1 && TargetIsBoss(caster));
+            if (isBuster && remaining < tb)
             {
-                var knownBuster = BattleData.IsTankbuster(castId);
-                var isBuster = knownBuster ||
-                               (hasSheet && sheet.CastType == 1 && TargetIsBoss(caster));
-                if (isBuster && remaining < tb)
-                {
-                    tb = remaining;
-                    tbSource = knownBuster ? "castbar" : "castbar (heuristic)";
-                    tbHeuristic = !knownBuster;
-                }
+                tb = remaining;
+                tbSource = knownBuster ? "castbar" : "castbar (heuristic)";
+                tbHeuristic = !knownBuster;
             }
         }
 
-        // 2. VFX markers (stack markers on the party, tankbuster markers on me)
-        if (rw > 0f && CheckForSharedDamageEffect(out _, out _, 6f))
+        // 2. VFX markers, only when no castbar already gave a precise ETA (a
+        //    marker is up for the whole cast, so it must not pull the ETA to 0
+        //    and bypass the lead time).
+        if (float.IsPositiveInfinity(rw) &&
+            CheckForSharedDamageEffect(out _, out var stackTarget, StackMarkerRange) &&
+            IsMyStack(stackTarget, playerId))
         {
             rw = 0f;
             rwSource = "stack marker";
         }
 
-        if (tb > 0f && HasIncomingTankBusterEffect())
+        if (float.IsPositiveInfinity(tb) && HasIncomingTankBusterEffect(out var markerAge))
         {
-            tb = 0f;
+            // No castbar to go by: estimate the hit from how long the marker has
+            // been up, so the (short) mitigation is not popped the moment it shows.
+            tb = float.IsNaN(markerAge) ? 0f : MathF.Max(0f, MarkerAssumedLead - markerAge);
             tbSource = "marker";
             tbHeuristic = false;
         }
@@ -212,18 +255,20 @@ internal static class AutoMitigation
     /// </summary>
     private static bool TankbusterIsHeuristic;
 
-    /// <summary>
-    ///     Whether this enemy is fighting me or my party (engaged nameplate), or is
-    ///     at least targeting me.
-    /// </summary>
-    private static bool IsEngagedWithParty(IBattleChara enemy, ulong playerId)
-    {
-        if (enemy.TargetObjectId == playerId)
-            return true;
-
-        return enemy.GetNameplateKind() is NameplateKind.HostileEngagedSelfDamaged
+    /// <summary>Whether this enemy is fighting me or my party (engaged nameplate).</summary>
+    private static bool IsEngagedWithParty(IBattleChara enemy) =>
+        enemy.GetNameplateKind() is NameplateKind.HostileEngagedSelfDamaged
             or NameplateKind.HostileEngagedSelfUndamaged;
-    }
+
+    /// <summary>
+    ///     Whether a stack marker is one I am part of: on me, on a party member
+    ///     or a marker object within <see cref="StackMarkerRange" /> (the shared
+    ///     helper skips the party / distance filter when only one marker exists).
+    /// </summary>
+    private static bool IsMyStack(IGameObject? target, ulong playerId) =>
+        target is not null &&
+        (target.GameObjectId == playerId ||
+         (target.IsWithinRange(StackMarkerRange) && (target.IsInParty() || target is IBattleNpc)));
 
     #endregion
 
@@ -261,7 +306,8 @@ internal static class AutoMitigation
         if (!CanWeave())
             return false;
 
-        var job = Player.Job;
+        // Base classes (GLA, PGL, ...) use their job's kit
+        var job = Player.Job.GetUpgradedJob();
 
         // Personal mitigation for a buster aimed at me comes first (tanks only).
         if (busterDue && job.IsTank())
@@ -278,6 +324,22 @@ internal static class AutoMitigation
             AddRaidwideCandidates(job, Candidates);
             if (TrySelect(Raidwide, All.Config.AllAutoMitRaidwideBudget, Candidates, out action))
                 return true;
+
+            // Self-heals have their own slot, so they are not crowded out by the
+            // role mitigation at the default budget of one.
+            if (All.Config.AllAutoMitHeals && (job.IsMeleeDps() || job.IsPhysicalRangedDps()))
+            {
+                if (_healGeneration != Raidwide.Generation)
+                {
+                    Heals.Fired.Clear();
+                    _healGeneration = Raidwide.Generation;
+                }
+
+                Candidates.Clear();
+                AddSelfHeals(Candidates, melee: job.IsMeleeDps());
+                if (TrySelect(Heals, HealBudget, Candidates, out action))
+                    return true;
+            }
         }
 
         return false;
@@ -285,24 +347,39 @@ internal static class AutoMitigation
 
     /// <summary>
     ///     Picks the action to press for an event: keep returning an action that
-    ///     was already handed out but is still usable (not pressed yet), otherwise
-    ///     hand out the highest-priority candidate while the event budget allows.
+    ///     was already handed out but not pressed yet while it still qualifies,
+    ///     give its budget back if it stopped qualifying before being pressed,
+    ///     otherwise hand out the highest-priority candidate while the event
+    ///     budget allows.
     /// </summary>
     private static bool TrySelect(Channel channel, int budget, List<uint> candidates, out uint action)
     {
-        foreach (var candidate in candidates)
+        uint refund = 0;
+        foreach (var (handedOut, chargesThen) in channel.Fired)
         {
-            if (!channel.Fired.Contains(candidate))
+            // Pressed: a charge (or the single use) is gone. Multi-charge actions
+            // like Radiant Aegis stay "ready" after one press, hence the compare.
+            if (GetRemainingCharges(handedOut) < chargesThen)
                 continue;
 
-            action = candidate;
-            return true;
+            if (candidates.Contains(handedOut))
+            {
+                action = handedOut;
+                return true;
+            }
+
+            // Still ready but no longer a candidate (target lost, gauge dropped,
+            // somebody else applied it): it was never used, so do not count it.
+            refund = handedOut;
         }
+
+        if (refund != 0)
+            channel.Fired.Remove(refund);
 
         if (candidates.Count > 0 && channel.Fired.Count < Math.Max(1, budget))
         {
             action = candidates[0];
-            channel.Fired.Add(action);
+            channel.Fired[action] = GetRemainingCharges(action);
             return true;
         }
 
@@ -319,6 +396,10 @@ internal static class AutoMitigation
     /// <summary>Tank reaction to a tankbuster: short mit, then one big mit.</summary>
     private static void AddTankbusterCandidates(Job job, List<uint> list)
     {
+        // Nothing is worth spending on a hit an invulnerability already covers.
+        if (InvulnActive(job))
+            return;
+
         var player = LocalPlayer!;
         // A single-target boss cast aimed at me is usually a buster, but can be a
         // debuff / tether; optionally keep the big cooldowns for confirmed ones.
@@ -340,17 +421,25 @@ internal static class AutoMitigation
                 break;
         }
 
-        if (shortOnly || BigMitigationActive(job))
+        if (shortOnly)
             return;
 
-        AddReady(list, job switch
+        var bigMit = job switch
         {
             Job.PLD => OriginalHook(PLD.Sentinel), // Guardian
             Job.WAR => OriginalHook(WAR.Vengeance), // Damnation
             Job.DRK => OriginalHook(DRK.ShadowWall), // Shadowed Vigil
             Job.GNB => OriginalHook(GNB.Nebula), // Great Nebula
             _ => 0u,
-        });
+        };
+
+        // One big mitigation per hit: the status check covers its duration, the
+        // JustUsed check covers the gap between the press and the status packet
+        // (ActionReady is already false, but the buff is not on me yet).
+        if (BigMitigationActive(job) || JustUsed(bigMit) || JustUsed(RoleActions.Tank.Rampart))
+            return;
+
+        AddReady(list, bigMit);
         AddReady(list, RoleActions.Tank.Rampart);
     }
 
@@ -364,10 +453,27 @@ internal static class AutoMitigation
         _ => false,
     };
 
+    /// <summary>Whether the tank's invulnerability is running.</summary>
+    private static bool InvulnActive(Job job) => job switch
+    {
+        Job.PLD => LocalPlayer!.HasStatus(PLD.Buffs.HallowedGround),
+        Job.WAR => LocalPlayer!.HasStatus(WAR.Buffs.Holmgang),
+        Job.DRK => LocalPlayer!.HasStatusEffects([DRK.Buffs.LivingDead, DRK.Buffs.WalkingDead, DRK.Buffs.UndeadRebirth]),
+        Job.GNB => LocalPlayer!.HasStatus(GNB.Buffs.Superbolide),
+        _ => false,
+    };
+
     /// <summary>Whether any tank's party-wide mitigation is already on me.</summary>
     private static bool PartyMitigationActive() =>
         LocalPlayer!.HasStatusEffects([DivineVeilBarrier, WAR.Buffs.ShakeItOff, DRK.Buffs.DarkMissionary, GNB.Buffs.HeartOfLight],
             anyOwner: true);
+
+    /// <summary>
+    ///     Shake It Off removes Thrill of Battle, Vengeance / Damnation and
+    ///     Bloodwhetting for a 2% barrier each; never trade those away.
+    /// </summary>
+    private static bool SafeToShakeItOff() =>
+        !LocalPlayer!.HasStatusEffects([WAR.Buffs.ThrillOfBattle, WAR.Buffs.Vengeance, WAR.Buffs.Damnation, WAR.Buffs.BloodwhettingDefenseLong]);
 
     /// <summary>Role reaction to a raidwide, highest priority first.</summary>
     private static void AddRaidwideCandidates(Job job, List<uint> list)
@@ -381,7 +487,7 @@ internal static class AutoMitigation
                     AddReady(list, job switch
                     {
                         Job.PLD => PLD.DivineVeil,
-                        Job.WAR => WAR.ShakeItOff,
+                        Job.WAR when SafeToShakeItOff() => WAR.ShakeItOff,
                         Job.DRK => DRK.DarkMissionary,
                         Job.GNB => GNB.HeartOfLight,
                         _ => 0u,
@@ -391,7 +497,6 @@ internal static class AutoMitigation
             case Job.MNK or Job.DRG or Job.NIN or Job.SAM or Job.RPR or Job.VPR:
                 if (HasBattleTarget() && RoleActions.Melee.CanFeint())
                     list.Add(RoleActions.Melee.Feint);
-                AddSelfHeals(list, melee: true);
                 break;
 
             case Job.BRD or Job.MCH or Job.DNC:
@@ -404,7 +509,6 @@ internal static class AutoMitigation
                 };
                 if (!LocalPlayer!.HasStatusEffects([BRD.Buffs.Troubadour, MCH.Buffs.Tactician, DNC.Buffs.ShieldSamba], anyOwner: true))
                     AddReady(list, rangedMit);
-                AddSelfHeals(list, melee: false);
                 break;
 
             case Job.BLM or Job.SMN or Job.RDM or Job.PCT:
@@ -437,7 +541,7 @@ internal static class AutoMitigation
                 AddReady(list, SGE.Kerachole);
                 AddReady(list, SGE.Holos);
                 break;
-            case Job.AST:
+            case Job.AST when Raidwide.Eta <= CollectiveUnconsciousWindow:
                 AddReady(list, AST.CollectiveUnconscious);
                 break;
         }
@@ -446,9 +550,6 @@ internal static class AutoMitigation
     /// <summary>Second Wind / Bloodbath when low and damage is on the way.</summary>
     private static void AddSelfHeals(List<uint> list, bool melee)
     {
-        if (!All.Config.AllAutoMitHeals)
-            return;
-
         int threshold = All.Config.AllAutoMitHealHP;
         if (RoleActions.Physical.CanSecondWind(threshold))
             list.Add(RoleActions.Physical.SecondWind);

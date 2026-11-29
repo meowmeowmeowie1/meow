@@ -121,9 +121,12 @@ internal static class StreamDeckBridge
         {
             if (!Player.Available)
             {
+                // The auto-mitigation switch is a preset, valid with nobody logged in.
+                var mitOffline = ActionResolution.IsAutoMitigationEnabled() ? "ON" : "OFF";
                 lock (_lock)
                 {
                     _job = "—";
+                    _mit = mitOffline;
                     _stHas = _aoeHas = false;
                     _stName = _aoeName = "—";
                     _stId = _aoeId = 0;

@@ -51,13 +51,13 @@ internal static class BossModTimelineIPC
     }
 
 #pragma warning disable CS0649, CS8618 // Assigned by EzIPC.Init via reflection
-    [EzIPC("Timeline.NextRaidwideIn")] private static readonly Func<float> _nextRaidwideIn;
-    [EzIPC("Timeline.NextTankbusterIn")] private static readonly Func<float> _nextTankbusterIn;
-    [EzIPC("Hints.NextRaidwideDamageIn")] private static readonly Func<float> _nextRaidwideDamageIn;
-    [EzIPC("Hints.NextTankbusterDamageIn")] private static readonly Func<float> _nextTankbusterDamageIn;
-    [EzIPC("Hints.NextDamageIn")] private static readonly Func<float> _nextDamageIn;
-    [EzIPC("Hints.NextDamageType")] private static readonly Func<int> _nextDamageType;
-    [EzIPC("HasActiveModule")] private static readonly Func<bool> _hasActiveModule;
+    [EzIPC("Timeline.NextRaidwideIn")] private static Func<float> _nextRaidwideIn;
+    [EzIPC("Timeline.NextTankbusterIn")] private static Func<float> _nextTankbusterIn;
+    [EzIPC("Hints.NextRaidwideDamageIn")] private static Func<float> _nextRaidwideDamageIn;
+    [EzIPC("Hints.NextTankbusterDamageIn")] private static Func<float> _nextTankbusterDamageIn;
+    [EzIPC("Hints.NextDamageIn")] private static Func<float> _nextDamageIn;
+    [EzIPC("Hints.NextDamageType")] private static Func<int> _nextDamageType;
+    [EzIPC("HasActiveModule")] private static Func<bool> _hasActiveModule;
 #pragma warning restore CS8618, CS0649
 
     private const int DamageTypeTankbuster = 1;
