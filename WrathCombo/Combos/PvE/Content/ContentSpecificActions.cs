@@ -36,6 +36,10 @@ public static class ContentSpecificActions
         // Skip checking for Combat Actions if this is a Healing Combo
         if (healing) return false;
 
+        // Castbar / timeline driven mitigation (ALL_AutoMitigation)
+        if (AutoMitigation.TryGet(ref contentAction))
+            return true;
+
         if (EncounterSafety.TryGetTEADollBlock(ref contentAction))
             return true;
 

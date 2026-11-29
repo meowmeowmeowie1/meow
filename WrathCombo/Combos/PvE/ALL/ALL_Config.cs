@@ -37,6 +37,28 @@ internal partial class All
                         ));
                     break;
 
+                case Preset.ALL_AutoMitigation:
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitRaidwide, "Raidwides",
+                        "Mitigate detected raidwides: Reprisal + party mitigation (tanks), Feint (melee), Troubadour / Tactician / Shield Samba (ranged), Addle + Magick Barrier / Manaward / Tempera Coat / Radiant Aegis (casters), Temperance / Expedient / Kerachole / Holos / Collective Unconscious (healers).");
+                    UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitRaidwideLead,
+                        "Raidwide lead time: start mitigating this many seconds before the hit", decimals: 1);
+                    UserConfig.DrawSliderInt(1, 3, AllAutoMitRaidwideBudget,
+                        "Mitigation actions per raidwide");
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbuster, "Tankbusters (tanks)",
+                        "When a tankbuster is aimed at you: a short mitigation (Holy Sheltron / Bloodwhetting / The Blackest Night / Heart of Corundum) then one big mitigation (Guardian / Damnation / Shadowed Vigil / Great Nebula, else Rampart). Never stacks two big mitigations.");
+                    UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitTankbusterLead,
+                        "Tankbuster lead time: start mitigating this many seconds before the hit", decimals: 1);
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbusterShortOnly, "Short mitigation only for unconfirmed busters",
+                        "Any single-target boss cast aimed at you counts as a tankbuster. With this on, only the short mitigation is used for those; the big mitigation is kept for busters confirmed by a tankbuster marker, the known-buster list or the BossModReborn timeline.");
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitHeals, "Self-heals (DPS)",
+                        "Also use Second Wind / Bloodbath when damage is incoming and your HP is at or below the threshold.");
+                    UserConfig.DrawSliderInt(1, 100, AllAutoMitHealHP, "Self-heal HP% threshold");
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitBossOnly, "Boss encounters only",
+                        "Only mitigate while fighting a boss, so cooldowns are not spent on trash packs.");
+                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTimeline, "Use BossModReborn's timeline",
+                        "If BossModReborn is installed and has a module for the current fight, its timeline (next raidwide / tankbuster) is read too, so mitigation is queued even for instant or untelegraphed hits. Ignored when BossModReborn is not loaded.");
+                    break;
+
                 case Preset.ALL_Healer_RescueRetargeting:
                     ImGui.Indent();
                     ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, Generics.AllHealerRetargetting);
@@ -57,6 +79,23 @@ internal partial class All
             AllRangedMitigationThreshold = new("AllRangedMitigationThreshold");
 
         public static readonly UserBoolArray AllHealerRescueRetargetingOptions = new("ALL_Healer_RescueRetargetingOptions");
+
+        // Auto-Mitigation (ALL_AutoMitigation)
+        public static readonly UserBool
+            AllAutoMitRaidwide = new("AllAutoMitRaidwide", true),
+            AllAutoMitTankbuster = new("AllAutoMitTankbuster", true),
+            AllAutoMitTankbusterShortOnly = new("AllAutoMitTankbusterShortOnly"),
+            AllAutoMitHeals = new("AllAutoMitHeals"),
+            AllAutoMitBossOnly = new("AllAutoMitBossOnly"),
+            AllAutoMitTimeline = new("AllAutoMitTimeline", true);
+
+        public static readonly UserFloat
+            AllAutoMitRaidwideLead = new("AllAutoMitRaidwideLead", 5f),
+            AllAutoMitTankbusterLead = new("AllAutoMitTankbusterLead", 3f);
+
+        public static readonly UserInt
+            AllAutoMitRaidwideBudget = new("AllAutoMitRaidwideBudget", 1),
+            AllAutoMitHealHP = new("AllAutoMitHealHP", 60);
 
         #endregion
     }

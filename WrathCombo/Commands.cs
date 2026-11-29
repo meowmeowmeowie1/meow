@@ -114,6 +114,7 @@ public partial class WrathCombo
             $"{Command} gapcloser hold | resume → Hold/resume auto gap-closers for current job.\n" +
             $"{Command} gapexclude on | off → Exclude ALL gap closers from the rotation (every job).\n" +
             $"{Command} potion on | off → Toggle automatic potions in openers (default off).\n" +
+            $"{Command} mit on | off → Toggle castbar / timeline auto-mitigation (every job).\n" +
             $"{Command} tracker show | hide → Toggle the next-action tracker window.\n" +
             $"{Command} tracker reset → Un-hide and re-center it if you lost it.\n" +
             $"{Command} auto → Toggle Auto-rotation on/off.\n" +
@@ -165,6 +166,11 @@ public partial class WrathCombo
             case "gapexclude":
             case "excludegap":
                 HandleGapExcludeControl(argumentParts); break;
+
+            case "mit":
+            case "mitigation":
+            case "automit":
+                HandleAutoMitigationControl(argumentParts); break;
 
             case "disable":
             case "enable":
@@ -1055,5 +1061,24 @@ public partial class WrathCombo
         Service.Configuration.ExcludeGapClosers = enable;
         Service.Configuration.Save();
         Svc.Log.Information($"[GapExclude] Exclude gap closers from rotation: {(enable ? "ON" : "OFF")}");
+    }
+
+    /// <summary>
+    ///     Toggles (or explicitly sets) castbar / timeline auto-mitigation,
+    ///     the <see cref="Preset.ALL_AutoMitigation" /> preset behind the
+    ///     Stream Deck mitigation key.
+    /// </summary>
+    private void HandleAutoMitigationControl(string[] argument)
+    {
+        var sub = argument.Length > 1 ? argument[1] : "";
+        var enable = sub switch
+        {
+            "off" or "disable" => false,
+            "on" or "enable" => true,
+            _ => !ActionResolution.IsAutoMitigationEnabled(),
+        };
+
+        ActionResolution.SetAutoMitigation(enable, out var state);
+        Svc.Log.Information($"[AutoMit] Auto-mitigation: {state}");
     }
 }

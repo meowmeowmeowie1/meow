@@ -204,6 +204,12 @@
   <data name="ALL_Ranged_Mitigation_Desc" xml:space="preserve">
     <value>Prevents the use of Tactician/Troubadour/Shield Samba when target already has one of those three effects.</value>
   </data>
+  <data name="ALL_AutoMitigation_Name" xml:space="preserve">
+    <value>Auto-Mitigation (Castbar / Timeline)</value>
+  </data>
+  <data name="ALL_AutoMitigation_Desc" xml:space="preserve">
+    <value>Queues your mitigation for you, on every job. Watches enemy castbars (raidwide-shaped casts, single-target boss casts aimed at you, the known tankbuster / raidwide lists), stack and tankbuster markers, and - when BossModReborn is installed - its fight timeline, then uses the next weave slot of your rotation for the right mitigation shortly before the hit: Reprisal and party mitigation (tanks), Feint (melee), Troubadour / Tactician / Shield Samba (ranged), Addle and personal shields (casters), Temperance / Expedient / Kerachole / Collective Unconscious (healers); tanks also get a short mitigation plus one big mitigation for tankbusters aimed at them. Never delays a GCD and never stacks a second big mitigation. Toggle in-game with /mytweak mit or the Stream Deck key.</value>
+  </data>
   <data name="ALL_Ranged_Mitigation_Name" xml:space="preserve">
     <value>Physical Ranged DPS: Double Mitigation Protection</value>
   </data>

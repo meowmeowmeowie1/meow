@@ -49,7 +49,7 @@ internal static class StreamDeckBridge
     public static int Port { get; private set; }
 
     private static readonly object _lock = new();
-    private static string _job = "—", _burst = "—", _burst1 = "—", _posZone = "—", _potion = "—", _gap = "—", _gapExclude = "—";
+    private static string _job = "—", _burst = "—", _burst1 = "—", _posZone = "—", _potion = "—", _gap = "—", _gapExclude = "—", _mit = "—";
     private static bool _posTn;
     private static bool _stHas, _aoeHas;
     private static uint _stId, _aoeId;
@@ -170,6 +170,7 @@ internal static class StreamDeckBridge
             };
             var potion = ActionResolution.ArePotionsEnabled() ? "ON" : "OFF";
             var gapExclude = ActionResolution.AreGapClosersExcluded() ? "ON" : "OFF";
+            var mit = ActionResolution.IsAutoMitigationEnabled() ? "ON" : "OFF";
 
             lock (_lock)
             {
@@ -189,6 +190,7 @@ internal static class StreamDeckBridge
                 _potion = potion;
                 _gap = gap;
                 _gapExclude = gapExclude;
+                _mit = mit;
             }
         }
         catch
@@ -295,6 +297,8 @@ internal static class StreamDeckBridge
             bytes = Encoding.UTF8.GetBytes(ToggleGapCloserJson());
         else if (path.StartsWith("/potion/toggle", StringComparison.Ordinal))
             bytes = Encoding.UTF8.GetBytes(TogglePotionJson());
+        else if (path.StartsWith("/mit/toggle", StringComparison.Ordinal))
+            bytes = Encoding.UTF8.GetBytes(ToggleAutoMitigationJson());
         else
             bytes = Encoding.UTF8.GetBytes(StateJson());
 
@@ -526,6 +530,27 @@ internal static class StreamDeckBridge
         return $"{{\"gapexclude\":\"{Esc(state)}\"}}";
     }
 
+    private static string ToggleAutoMitigationJson()
+    {
+        var state = "—";
+        try
+        {
+            var t = Svc.Framework.RunOnFrameworkThread(() =>
+            {
+                ActionResolution.ToggleAutoMitigation(out var s);
+                return s;
+            });
+            if (t.Wait(2000))
+                state = t.Result;
+        }
+        catch
+        {
+            // Fall through with the placeholder state.
+        }
+
+        return $"{{\"mit\":\"{Esc(state)}\"}}";
+    }
+
     private static string StateJson()
     {
         lock (_lock)
@@ -540,7 +565,8 @@ internal static class StreamDeckBridge
                    $"\"pos\":{{\"zone\":\"{Esc(_posZone)}\",\"tn\":{Bool(_posTn)}}}," +
                    $"\"potion\":\"{Esc(_potion)}\"," +
                    $"\"gapcloser\":\"{Esc(_gap)}\"," +
-                   $"\"gapexclude\":\"{Esc(_gapExclude)}\"" +
+                   $"\"gapexclude\":\"{Esc(_gapExclude)}\"," +
+                   $"\"mit\":\"{Esc(_mit)}\"" +
                    "}";
     }
 

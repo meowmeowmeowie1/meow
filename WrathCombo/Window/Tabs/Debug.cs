@@ -29,6 +29,7 @@ using WrathCombo.API.Enum;
 using WrathCombo.AutoRotation;
 using WrathCombo.Combos.PvE;
 using WrathCombo.Combos.PvE.ALL;
+using WrathCombo.Combos.PvE.Content;
 using WrathCombo.Core;
 using WrathCombo.CustomComboNS;
 using WrathCombo.Data;
@@ -1347,6 +1348,10 @@ internal class Debug : ConfigWindow, IDisposable
             CustomStyleText("Countdown Active:", $"{CountdownActive}");
             CustomStyleText("Countdown Remaining:", $"{CountdownRemaining}");
             CustomStyleText("Raidwide Incoming:", $"{GroupDamageIncoming()} {(GroupDamageIncoming(out var multi) ? $"Multi: {multi}" : "")}");
+            AutoMitigation.Refresh();
+            CustomStyleText("Auto-Mit Raidwide:", AutoMitigation.DebugRaidwide);
+            CustomStyleText("Auto-Mit Tankbuster:", AutoMitigation.DebugTankbuster);
+            CustomStyleText("Auto-Mit Timeline:", AutoMitigation.DebugTimeline);
 
             ImGui.Indent();
             if (ImGui.CollapsingHeader("Occult Crescent Job Icons"))

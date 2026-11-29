@@ -301,4 +301,30 @@ internal static class ActionResolution
         state = enable ? "ON" : "OFF";
         return true;
     }
+
+    /// <summary>
+    ///     Whether castbar / timeline auto-mitigation
+    ///     (<see cref="Preset.ALL_AutoMitigation" />) is enabled. Plugin-wide,
+    ///     valid with no player logged in.
+    /// </summary>
+    internal static bool IsAutoMitigationEnabled() =>
+        CustomComboFunctions.IsEnabled(Preset.ALL_AutoMitigation); // lease-aware, same as the runtime
+
+    /// <summary>
+    ///     Enable or disable auto-mitigation (command path or Stream Deck
+    ///     bridge); persists. <paramref name="state" /> is "ON" / "OFF".
+    /// </summary>
+    internal static bool SetAutoMitigation(bool enable, out string state)
+    {
+        if (enable)
+            PresetStorage.EnablePreset(Preset.ALL_AutoMitigation, Configuration.ConfigChangeSource.Command);
+        else
+            PresetStorage.DisablePreset(Preset.ALL_AutoMitigation, Configuration.ConfigChangeSource.Command);
+        state = enable ? "ON" : "OFF";
+        return true;
+    }
+
+    /// <summary>Toggle auto-mitigation; see <see cref="SetAutoMitigation" />.</summary>
+    internal static bool ToggleAutoMitigation(out string state) =>
+        SetAutoMitigation(!IsAutoMitigationEnabled(), out state);
 }

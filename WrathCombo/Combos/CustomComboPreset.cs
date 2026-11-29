@@ -151,11 +151,18 @@ public enum Preset
 
     #endregion
 
+    #region Global Auto-Mitigation
+
+    [JobInfo(Job.ADV)]
+    ALL_AutoMitigation = 100900,
+
+    #endregion
+
     //Non-gameplay Features
     //[CustomComboInfo("Output Combat Log", "Outputs your performed actions to the chat.", Job.ADV)]
     //AllOutputCombatLog = 100094,
 
-    // Last value = 100094
+    // Last value = 100094 (100900 is used by ALL_AutoMitigation above)
 
     #endregion
 

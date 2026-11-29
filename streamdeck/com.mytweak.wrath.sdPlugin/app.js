@@ -11,6 +11,7 @@ const POS = "com.mytweak.wrath.pos";
 const GAPCLOSER = "com.mytweak.wrath.gapcloser";
 const GAPEXCLUDE = "com.mytweak.wrath.gapexclude";
 const POTION = "com.mytweak.wrath.potion";
+const MIT = "com.mytweak.wrath.mit";
 
 let ws = null;
 let apiBase = null;                 // discovered MyTweak base URL, or null
@@ -47,6 +48,8 @@ function onKeyDown(msg) {
     fetch(apiBase + "/gapexclude/toggle", { cache: "no-store" }).catch(() => {});
   } else if (msg.action === POTION) {
     fetch(apiBase + "/potion/toggle", { cache: "no-store" }).catch(() => {});
+  } else if (msg.action === MIT) {
+    fetch(apiBase + "/mit/toggle", { cache: "no-store" }).catch(() => {});
   }
 }
 
@@ -138,6 +141,7 @@ async function loop() {
           show(ctx, d.pos && d.pos.tn ? z + "\nTN" : z, "");
         }
         else if (action === POTION) show(ctx, "Pot\n" + (d.potion || "—"), "");
+        else if (action === MIT) show(ctx, "Mit\n" + (d.mit || "—"), "");
       }
     } else {
       for (const ctx in contexts) show(ctx, "FFXIV\noffline", "");

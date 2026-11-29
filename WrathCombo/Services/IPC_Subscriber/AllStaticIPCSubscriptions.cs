@@ -6,5 +6,6 @@ public static class AllStaticIPCSubscriptions
     {
         OrbwalkerIPC.Dispose();
         PingPluginIPC.Dispose();
+        BossModTimelineIPC.Dispose();
     }
 }
