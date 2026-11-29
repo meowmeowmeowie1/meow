@@ -77,9 +77,9 @@ internal static class AutoMitigation
     private const float MaxRefineEta = 10f;
 
     /// <summary>
-    ///     How far past zero a castbar / timeline countdown may project before it
-    ///     counts as having landed (so anything seen after it is the next hit).
-    ///     Covers the few frames a finishing castbar can read 0.
+    ///     How far past zero a castbar countdown may project before it counts as
+    ///     having landed (so any positive time seen after it is the next hit).
+    ///     Absorbs the jitter between the bar filling and the cast being gone.
     /// </summary>
     private const float ExpiredSlack = 0.5f;
 
@@ -125,6 +125,7 @@ internal static class AutoMitigation
         private long _lastSeen = -1;
         private long _eventStart = -1;
         private bool _lastWeak;
+        private bool _lastCastbar;
         private bool _ended;
 
         /// <param name="eta">Seconds until the hit, +∞ for none.</param>
@@ -141,8 +142,13 @@ internal static class AutoMitigation
         ///     castbar seen after it went away is the next hit, however sparsely
         ///     the evaluation ran in between.
         /// </param>
+        /// <param name="castbarUp">
+        ///     A castbar backed this reading. Only a castbar is authoritative
+        ///     about when the hit lands, so only a castbar countdown that ran out
+        ///     closes its event; a timeline prediction can simply be early.
+        /// </param>
         /// <param name="now">Current tick.</param>
-        public void Update(float eta, string source, bool weakTiming, bool markerUp, long now)
+        public void Update(float eta, string source, bool weakTiming, bool markerUp, bool castbarUp, long now)
         {
             Eta = eta;
             Source = source;
@@ -160,11 +166,13 @@ internal static class AutoMitigation
             var elapsed = _lastSeen < 0 ? 0f : (now - _lastSeen) / 1000f;
             var projected = _lastFinite - elapsed;
 
-            // A precise countdown that ran out during the gap has landed: any
+            // A castbar that ran out during the gap has landed: any positive
             // time seen after it is the next hit, even one that is almost over
-            // when first seen. A marker's "now" is not a countdown (it keeps
-            // reading 0 for as long as the marker is shown), so it never expires.
-            var expired = !_lastWeak && projected < -ExpiredSlack;
+            // when first seen. A timeline prediction that ran out may just have
+            // been early, and a marker's "now" is no countdown at all, so neither
+            // expires; nor does a reading of exactly 0 start a new hit (a
+            // finished castbar can still read 0 for a moment).
+            var expired = _lastCastbar && eta > 0f && projected < -ExpiredSlack;
 
             // Otherwise a time well past the projection is a new hit. The
             // projection is clamped at 0 here: a marker that keeps saying "now"
@@ -189,6 +197,7 @@ internal static class AutoMitigation
             _lastFinite = eta;
             _lastSeen = now;
             _lastWeak = weakTiming;
+            _lastCastbar = castbarUp;
         }
     }
 
@@ -218,8 +227,8 @@ internal static class AutoMitigation
         var player = LocalPlayer;
         if (player is null)
         {
-            Raidwide.Update(float.PositiveInfinity, "none", false, false, now);
-            Tankbuster.Update(float.PositiveInfinity, "none", false, false, now);
+            Raidwide.Update(float.PositiveInfinity, "none", false, false, false, now);
+            Tankbuster.Update(float.PositiveInfinity, "none", false, false, false, now);
             return;
         }
 
@@ -302,6 +311,11 @@ internal static class AutoMitigation
             }
         }
 
+        // Whether a castbar backed each reading: the only countdown that is
+        // authoritative about when the hit lands.
+        var rwCastbar = !float.IsPositiveInfinity(rw);
+        var tbCastbar = !float.IsPositiveInfinity(tb);
+
         // 2. VFX markers. A marker is up for the whole cast, so it only sets the
         //    ETA when no castbar already gave a precise one (it must not pull the
         //    ETA to 0 and bypass the lead time). Whether it is up at all is
@@ -353,8 +367,8 @@ internal static class AutoMitigation
             }
         }
 
-        Raidwide.Update(rw, rwSource, rwWeak, stackUp, now);
-        Tankbuster.Update(tb, tbSource, tbWeak, busterMarkerUp, now);
+        Raidwide.Update(rw, rwSource, rwWeak, stackUp, rwCastbar, now);
+        Tankbuster.Update(tb, tbSource, tbWeak, busterMarkerUp, tbCastbar, now);
         TankbusterIsHeuristic = tbHeuristic;
     }
 
