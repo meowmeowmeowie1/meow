@@ -789,6 +789,11 @@ public static class ActionWatching
 
     private static void ResetActions(ConditionFlag flag, bool value)
     {
+        // Fight plans pick their plan as the pull starts, whatever triggers the
+        // combos (Performance Mode only evaluates them on a press).
+        if (flag == ConditionFlag.InCombat && value)
+            Combos.PvE.Content.MitigationPlans.OnCombatStart();
+
         if (flag == ConditionFlag.InCombat && !value)
         {
             Combos.PvE.Content.MitigationPlans.OnCombatEnd();

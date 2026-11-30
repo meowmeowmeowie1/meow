@@ -810,7 +810,11 @@ internal static class AutoMitigation
             {
                 // Already pressed this event: a multi-charge action (Radiant
                 // Aegis) is still "ready", but its shield would only refresh.
-                if (channel.Fired.ContainsKey(candidate))
+                // Eukrasia is the exception: each Eukrasian shield of a plan row
+                // needs its own press (the plan only offers it again while one
+                // of the row's shields is still not out).
+                if (channel.Fired.TryGetValue(candidate, out var prior) &&
+                    !(candidate == SGE.Eukrasia && prior.Spent))
                     continue;
 
                 action = candidate;

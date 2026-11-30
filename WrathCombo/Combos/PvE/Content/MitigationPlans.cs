@@ -643,7 +643,15 @@ internal static class MitigationPlans
 
         ActivePlan = _pendingPlan;
         IndexPlan();
+
+        // Picked up after the pull started (plugin or plans loaded mid-pull, the
+        // feature turned on): the earlier occurrences were not counted, so rows
+        // for a specific occurrence would land on the wrong hits. Until combat
+        // ends, only rows for every occurrence (0) are used.
+        _joinedMidPull = ActivePlan is not null && InCombat() && CombatEngageDuration().TotalSeconds > 3;
     }
+
+    private static bool _joinedMidPull;
 
     /// <summary>Trigger groups of the active plan, by their id set.</summary>
     private static readonly Dictionary<string, TriggerGroup> Groups = [];
@@ -790,6 +798,26 @@ internal static class MitigationPlans
         }
     }
 
+    /// <summary>Called as combat starts: the plan for the pull is picked (and indexed) right away.</summary>
+    internal static void OnCombatStart()
+    {
+        try
+        {
+            if (!IsEnabled(Preset.ALL_AutoMitigation) || !All.Config.AllAutoMitPlans ||
+                !Player.Available || Player.Object is not { } me)
+                return;
+            var territory = (uint)Svc.ClientState.TerritoryType;
+            if (!TerritoryHasPlans(territory))
+                return;
+            RefreshParty(me.GameObjectId);
+            ResolveActivePlan(territory, Player.Job.GetUpgradedJob());
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Error(ex, "[MitPlans] Could not pick the plan at the pull");
+        }
+    }
+
     /// <summary>Called when combat ends (wipe / kill): occurrences restart next pull.</summary>
     internal static void OnCombatEnd()
     {
@@ -797,6 +825,7 @@ internal static class MitigationPlans
             group.Reset();
         ResetState();
         _stickyMainTank = 0;
+        _joinedMidPull = false;
         _planTerritory = 0; // a plan change waiting for the pull to end applies from the next scan
     }
 
@@ -1067,6 +1096,8 @@ internal static class MitigationPlans
             if (disabled is not null && disabled.Contains(entry.Id))
                 continue;
             if (!ConditionsMet(entry))
+                continue;
+            if (_joinedMidPull && entry.Trigger.Occurrence > 0)
                 continue;
             if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, out var hitTick,
                     out var aimedAt))
