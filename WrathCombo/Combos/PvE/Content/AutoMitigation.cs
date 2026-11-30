@@ -608,22 +608,24 @@ internal static class AutoMitigation
     {
         if (RemainingGCD > 0f)
             return false;
-        // No enemy to hit (boss untargetable, nothing targeted): nothing to delay.
-        if (!HasBattleTarget())
-            return true;
+        // The GCD has been ready and unused for a while: an oGCD delays nothing.
+        var idle = _gcdIdleSince != 0 && Environment.TickCount64 - _gcdIdleSince > 1500;
         // Wrath's one-button custom actions (Single Target / AoE DPS) and any
-        // button the game data does not know run a GCD rotation.
+        // button the game data does not know: their GCD is unknown here.
         if (pressed >= All.SingleTargetDPS)
-            return false;
+            return idle;
         var gcd = OriginalHook(pressed);
         if (!ActionSheet.TryGetValue(gcd, out var sheet))
-            return false;
+            return idle;
         if (GetAttackType(gcd) is not (ActionAttackType.Weaponskill or ActionAttackType.Spell))
             return true; // this button has no GCD
-        // Out of reach of this button's GCD (combos may still have a ranged
-        // GCD): only once the GCD has gone unused for a while.
-        return sheet.CanTargetHostile && !sheet.CanTargetSelf && !InActionRange(gcd) &&
-               _gcdIdleSince != 0 && Environment.TickCount64 - _gcdIdleSince > 1500;
+        // An attack needs an enemy: none targeted (boss untargetable) means no
+        // GCD to delay; out of reach only counts once it has gone unused (combos
+        // may still have a ranged GCD).
+        if (sheet.CanTargetHostile && !sheet.CanTargetSelf)
+            return !HasBattleTarget() || (!InActionRange(gcd) && idle);
+        // Self-centred / heal GCDs can always be pressed.
+        return idle;
     }
 
     /// <summary>

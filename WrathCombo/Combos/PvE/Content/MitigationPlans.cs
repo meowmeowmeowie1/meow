@@ -510,7 +510,9 @@ internal static class MitigationPlans
             entry.AnchorIds = entry.Trigger.After is { } after
                 ? new SortedSet<uint>(after.Cast).ToArray()
                 : [];
+            // Later-hit rows become due from the first hit's effect, castbar or not.
             entry.CanFire = entry.AnchorIds.Length > 0 ||
+                            (entry.Trigger.Hit > 1 && entry.CastIds.Length > 0) ||
                             entry.CastIds.Any(id => ActionSheet.TryGetValue(id, out var sheet) && sheet.Cast100ms > 0);
             entry.AnchorKey = string.Join(",", entry.AnchorIds);
         }
