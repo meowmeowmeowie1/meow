@@ -10,6 +10,7 @@ using ECommons.Throttlers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using WrathCombo.Core;
 using WrathCombo.Data;
 using WrathCombo.Data.BattleData;
@@ -549,15 +550,49 @@ internal static class AutoMitigation
 
             // Co-tank / MT / OT rows go on that tank; ground-targeted actions
             // (Sacred Soil, Asylum, Earthly Star, ...) are placed on the row's
-            // target, else on me.
+            // target, else on me or on the boss as configured (Wrath clamps the
+            // spot to the action's range).
             var target = due.Target;
             if (target is null && ActionSheet.TryGetValue(planned, out var sheet) && sheet.TargetArea)
-                target = LocalPlayer;
+                target = (All.Config.AllAutoMitGroundTarget == GroundOnBoss ? GroundBoss() : null) ?? LocalPlayer;
             action = target is not null ? planned.Retarget([pressed], target) : planned;
             return true;
         }
 
         return false;
+    }
+
+    /// <summary><see cref="All.Config.AllAutoMitGroundTarget" /> value: place ground-targeted actions on the boss.</summary>
+    internal const int GroundOnBoss = 1;
+
+    /// <summary>
+    ///     The boss to place ground-targeted actions on: my target if it is a
+    ///     boss, else the nearest targetable boss, else my hostile target.
+    /// </summary>
+    private static IGameObject? GroundBoss()
+    {
+        var current = CurrentTarget;
+        if (current is { IsDead: false } && current.IsHostile() && TargetIsBoss(current))
+            return current;
+
+        var me = LocalPlayer;
+        IGameObject? nearest = null;
+        var best = float.MaxValue;
+        if (me is not null)
+            foreach (var obj in Svc.Objects)
+            {
+                if (obj is not IBattleChara { IsDead: false, IsTargetable: true } enemy || !enemy.IsHostile() ||
+                    !TargetIsBoss(enemy))
+                    continue;
+                var distance = Vector3.Distance(me.Position, enemy.Position);
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = enemy;
+                }
+            }
+
+        return nearest ?? (current is { IsDead: false } && current.IsHostile() ? current : null);
     }
 
     /// <summary>

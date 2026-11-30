@@ -66,6 +66,11 @@ internal partial class All
                             "Plan lead time: start a row's actions this many seconds before its hit", decimals: 1);
                         UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Plan only",
                             "While a plan covers your job, do not also react generically to castbars, markers or the timeline, so cooldowns are not spent on hits the plan assigns elsewhere.");
+                        ImGui.TextUnformatted("Ground-targeted actions (Sacred Soil, Asylum, Liturgy of the Bell, Earthly Star):");
+                        UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On me",
+                            "Placed where you stand.", 0);
+                        UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On the boss",
+                            "Placed on your target if it is a boss, else the nearest boss; stepped toward it if it is out of range. Falls back to you when no boss is in view.", Content.AutoMitigation.GroundOnBoss);
                         Content.MitigationPlans.DrawConfig();
                         ImGui.Unindent();
                     }
@@ -110,7 +115,8 @@ internal partial class All
 
         public static readonly UserInt
             AllAutoMitRaidwideBudget = new("AllAutoMitRaidwideBudget", 1),
-            AllAutoMitHealHP = new("AllAutoMitHealHP", 60);
+            AllAutoMitHealHP = new("AllAutoMitHealHP", 60),
+            AllAutoMitGroundTarget = new("AllAutoMitGroundTarget", 0);
 
         #endregion
     }

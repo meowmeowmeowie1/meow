@@ -117,6 +117,7 @@ public partial class WrathCombo
             $"{Command} potion on | off → Toggle automatic potions in openers (default off).\n" +
             $"{Command} mit on | off → Toggle castbar / timeline auto-mitigation (every job).\n" +
             $"{Command} mit plan list | use <name> | skip <id> | unskip <id> | reset | reload → Fight mitigation plans (ultimates).\n" +
+            $"{Command} mit ground me | boss → Place plan ground-targeted actions (Soil, Asylum, Star) on you or on the boss.\n" +
             $"{Command} tracker show | hide → Toggle the next-action tracker window.\n" +
             $"{Command} tracker reset → Un-hide and re-center it if you lost it.\n" +
             $"{Command} auto → Toggle Auto-rotation on/off.\n" +
@@ -1075,6 +1076,17 @@ public partial class WrathCombo
         if (argument.Length > 1 && argument[1].Equals("plan", StringComparison.OrdinalIgnoreCase))
         {
             HandleMitPlanControl(argument);
+            return;
+        }
+
+        if (argument.Length > 1 && argument[1].Equals("ground", StringComparison.OrdinalIgnoreCase))
+        {
+            var onBoss = argument.Length > 2
+                ? argument[2].Equals("boss", StringComparison.OrdinalIgnoreCase)
+                : Combos.PvE.All.Config.AllAutoMitGroundTarget.Value != AutoMitigation.GroundOnBoss; // no argument: toggle
+            Combos.PvE.All.Config.AllAutoMitGroundTarget.Value = onBoss ? AutoMitigation.GroundOnBoss : 0;
+            Service.Configuration.Save();
+            DuoLog.Information($"[AutoMit] Ground-targeted actions: on {(onBoss ? "the boss" : "me")}");
             return;
         }
 
