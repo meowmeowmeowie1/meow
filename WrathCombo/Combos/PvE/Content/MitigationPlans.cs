@@ -63,7 +63,13 @@ internal sealed class MitPlanEntry
     /// <summary>noWAR / hasWAR / noPLD / hasPLD / noDRK / hasDRK / noGNB / hasGNB.</summary>
     public string[] Conditions = [];
 
-    /// <summary>self, or cotank for Intervention / The Blackest Night / Heart of Stone / Nascent Flash on the other tank.</summary>
+    /// <summary>
+    ///     self; cotank (the other tank, for a tank's Intervention / The Blackest
+    ///     Night / Heart of Stone / Nascent Flash); mt (the tank the boss is
+    ///     attacking) or ot (the other tank), for healers' single-target cooldowns.
+    ///     Ground-targeted actions (Sacred Soil, Asylum, Earthly Star, ...) are
+    ///     placed on this target, or on me for self.
+    /// </summary>
     public string Target = "self";
 
     /// <summary>Per job (PLD, WAR, ...), the action names in the order to use them.</summary>
@@ -253,6 +259,8 @@ internal static class MitigationPlans
             if (entry.Role is not ("MT" or "OT" or "ANY"))
                 entry.Role = "ANY";
             entry.Target = (entry.Target ?? "self").Trim().ToLowerInvariant();
+            if (entry.Target is not ("self" or "cotank" or "mt" or "ot"))
+                entry.Target = "self";
             entry.Trigger ??= new MitTrigger();
             entry.Conditions ??= [];
             entry.Actions ??= new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
@@ -433,6 +441,8 @@ internal static class MitigationPlans
 
     private static readonly HashSet<Job> PartyJobs = [];
     private static IGameObject? _coTank;
+    private static IGameObject? _mainTank;
+    private static IGameObject? _offTank;
 
     private static void ResetState()
     {
@@ -444,7 +454,8 @@ internal static class MitigationPlans
     }
 
     /// <summary>Called at the end of every scan: turns the casts seen into due rows.</summary>
-    internal static void EndScan(long now, ulong playerId, Job job, bool bossTargetingMe)
+    /// <param name="bossTargetId">Who a boss is attacking (0 if no boss was seen).</param>
+    internal static void EndScan(long now, ulong playerId, Job job, bool bossTargetingMe, ulong bossTargetId)
     {
         Due.Clear();
         LiveKeys.Clear();
@@ -457,7 +468,7 @@ internal static class MitigationPlans
                 if (now - end > AnchorMemory * 1000)
                     AnchorEnds.Remove(castId);
 
-        RefreshParty(playerId);
+        RefreshParty(playerId, bossTargetId);
         var jobName = job.ToString();
         var isTank = job.IsTank();
         var disabled = Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(ActivePlan.Name);
@@ -501,13 +512,15 @@ internal static class MitigationPlans
             if (entry.Role == "OT" && (aimedAtMe || !isTank))
                 continue;
 
-            IGameObject? target = null;
-            if (entry.Target == "cotank")
+            IGameObject? target = entry.Target switch
             {
-                target = _coTank;
-                if (target is null)
-                    continue;
-            }
+                "cotank" => _coTank,
+                "mt" => _mainTank,
+                "ot" => _offTank,
+                _ => null,
+            };
+            if (entry.Target != "self" && target is null)
+                continue;
 
             // Same hit as before, or a new occurrence of this row?
             if (!Live.TryGetValue(entry.Id, out var live) ||
@@ -555,10 +568,13 @@ internal static class MitigationPlans
         return anchorEnd != long.MinValue;
     }
 
-    private static void RefreshParty(ulong playerId)
+    private static readonly List<IGameObject> Tanks = new(2);
+
+    private static void RefreshParty(ulong playerId, ulong bossTargetId)
     {
         PartyJobs.Clear();
-        _coTank = null;
+        Tanks.Clear();
+        _coTank = _mainTank = _offTank = null;
         foreach (var member in GetPartyMembers())
         {
             var row = member.RealJob?.RowId ?? 0;
@@ -566,9 +582,17 @@ internal static class MitigationPlans
                 continue;
             var job = ((Job)row).GetUpgradedJob();
             PartyJobs.Add(job);
-            if (member.GameObjectId != playerId && job.IsTank())
-                _coTank ??= member.GameObject;
+            if (!job.IsTank() || member.GameObject is not { } tank)
+                continue;
+            Tanks.Add(tank);
+            if (member.GameObjectId != playerId)
+                _coTank ??= tank;
         }
+
+        // Main tank = the tank a boss is attacking; without one in view, the
+        // first tank in the party list.
+        _mainTank = Tanks.FirstOrDefault(t => t.GameObjectId == bossTargetId) ?? Tanks.FirstOrDefault();
+        _offTank = Tanks.FirstOrDefault(t => !ReferenceEquals(t, _mainTank));
     }
 
     private static bool ConditionsMet(MitPlanEntry entry)
@@ -703,7 +727,82 @@ internal static class MitigationPlans
         ["ThirdEye"] = SAM.ThirdEye,
         ["Tengentsu"] = SAM.ThirdEye,
         ["ArcaneCrest"] = RPR.ArcaneCrest,
+        ["NaturesMinne"] = BRD.NaturesMinne,
+        ["CuringWaltz"] = DNC.CuringWaltz,
+        ["ShadeShift"] = NIN.ShadeShift,
+        ["LuxSolaris"] = SMN.LuxSolaris,
+        ["Vercure"] = RDM.Vercure,
+        // WHM (GCD heals included: they are handed out in the GCD slot)
+        ["Tetragrammaton"] = WHM.Tetragrammaton,
+        ["Benediction"] = WHM.Benediction,
+        ["Assize"] = WHM.Assize,
+        ["DivineCaress"] = WHM.DivineCaress,
+        ["Medica"] = WHM.Medica1,
+        ["MedicaII"] = WHM.Medica2,
+        ["MedicaIII"] = WHM.Medica3,
+        ["Cure"] = WHM.Cure,
+        ["CureII"] = WHM.Cure2,
+        ["CureIII"] = WHM.Cure3,
+        ["Regen"] = WHM.Regen,
+        ["AfflatusSolace"] = WHM.AfflatusSolace,
+        ["AfflatusRapture"] = WHM.AfflatusRapture,
+        // SCH
+        ["Physick"] = SCH.Physick,
+        ["Adloquium"] = SCH.Adloquium,
+        ["Succor"] = SCH.Succor,
+        ["Concitation"] = SCH.Succor,
+        ["Lustrate"] = SCH.Lustrate,
+        ["Indomitability"] = SCH.Indomitability,
+        ["Excogitation"] = SCH.Excogitation,
+        ["Manifestation"] = SCH.Manifestation,
+        ["Accession"] = SCH.Accession,
+        ["SummonSeraph"] = SCH.SummonSeraph,
+        ["WhisperingDawn"] = SCH.WhisperingDawn,
+        ["FeyBlessing"] = SCH.FeyBlessing,
+        ["Dissipation"] = SCH.Dissipation,
+        ["Aetherpact"] = SCH.Aetherpact,
+        ["Recitation"] = SCH.Recitation,
+        ["DeploymentTactics"] = SCH.DeploymentTactics,
+        ["EmergencyTactics"] = SCH.EmergencyTactics,
+        // SGE (Eukrasian shields resolve to Eukrasia first, see Resolve)
+        ["Diagnosis"] = SGE.Diagnosis,
+        ["Prognosis"] = SGE.Prognosis,
+        ["EukrasianDiagnosis"] = SGE.Diagnosis,
+        ["EukrasianPrognosis"] = SGE.Prognosis,
+        ["EukrasianPrognosisII"] = SGE.Prognosis,
+        ["Eukrasia"] = SGE.Eukrasia,
+        ["Physis"] = SGE.Physis,
+        ["PhysisII"] = SGE.Physis,
+        ["Druochole"] = SGE.Druochole,
+        ["Ixochole"] = SGE.Ixochole,
+        ["Pepsis"] = SGE.Pepsis,
+        ["Pneuma"] = SGE.Pneuma,
+        ["Soteria"] = SGE.Soteria,
+        ["Philosophia"] = SGE.Philosophia,
+        ["Rhizomata"] = SGE.Rhizomata,
+        // AST
+        ["Benefic"] = AST.Benefic,
+        ["AspectedBenefic"] = AST.AspectedBenefic,
+        ["Helios"] = AST.Helios,
+        ["AspectedHelios"] = AST.AspectedHelios,
+        ["HeliosConjunction"] = AST.AspectedHelios,
+        ["EssentialDignity"] = AST.EssentialDignity,
+        ["EarthlyStar"] = AST.EarthlyStar,
+        ["StellarDetonation"] = AST.StellarDetonation,
+        ["Horoscope"] = AST.Horoscope,
+        ["Synastry"] = AST.Synastry,
+        ["SunSign"] = AST.SunSign,
+        ["LadyOfCrowns"] = AST.LadyOfCrown,
+        ["MinorArcana"] = AST.MinorArcana,
     };
+
+    /// <summary>Eukrasian shields: Eukrasia first, then the shield (two presses).</summary>
+    private static readonly HashSet<string> EukrasianNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "EukrasianDiagnosis", "EukrasianPrognosis", "EukrasianPrognosisII",
+    };
+
+    private static string Key(string name) => name.Replace(" ", "").Replace("'", "").Replace("-", "");
 
     /// <summary>Self-buffs an action applies: it is not handed out while one is already running.</summary>
     private static readonly Dictionary<uint, uint[]> ActiveStatuses = new()
@@ -738,8 +837,14 @@ internal static class MitigationPlans
     /// <summary>Resolves a plan action name to the action to press now (upgraded form), 0 if unknown.</summary>
     internal static uint Resolve(string name)
     {
-        if (!Vocabulary.TryGetValue(name.Replace(" ", "").Replace("'", ""), out var baseId))
+        var key = Key(name);
+        if (!Vocabulary.TryGetValue(key, out var baseId))
             return 0;
+
+        // E. Prognosis / E. Diagnosis: press Eukrasia, then the (upgraded) spell.
+        if (EukrasianNames.Contains(key) && LocalPlayer is { } me && !me.HasStatus(SGE.Buffs.Eukrasia))
+            return SGE.Eukrasia;
+
         return OriginalHook(baseId);
     }
 
@@ -748,7 +853,12 @@ internal static class MitigationPlans
     ///     order: known, learned, off cooldown, and not already running (on me,
     ///     or on the co-tank for co-tank rows).
     /// </summary>
-    internal static void AddReadyActions(MitPlanEntry entry, Job job, IGameObject? target, List<uint> list)
+    /// <param name="weaveWindow">
+    ///     True in a weave window (only oGCDs are offered), false when the GCD is
+    ///     coming up (only GCD heals / shields are offered), so GCDs are never
+    ///     delayed and a GCD is never clipped.
+    /// </param>
+    internal static void AddReadyActions(MitPlanEntry entry, Job job, IGameObject? target, List<uint> list, bool weaveWindow)
     {
         if (!entry.Actions.TryGetValue(job.ToString(), out var names))
             return;
@@ -761,8 +871,13 @@ internal static class MitigationPlans
             if (action == 0 || !action.LevelChecked() || !ActionReady(action))
                 continue;
 
+            var isGcd = GetAttackType(action) is ActionAttackType.Spell or ActionAttackType.Weaponskill &&
+                        action != SGE.Eukrasia;
+            if (isGcd == weaveWindow)
+                continue;
+
             if (statusHolder is not null &&
-                Vocabulary.TryGetValue(name.Replace(" ", "").Replace("'", ""), out var baseId) &&
+                Vocabulary.TryGetValue(Key(name), out var baseId) &&
                 ActiveStatuses.TryGetValue(baseId, out var statuses) &&
                 statusHolder.HasStatusEffects(statuses, anyOwner: true))
                 continue;
@@ -774,12 +889,14 @@ internal static class MitigationPlans
 
     /// <summary>Number of actions the row lists for this job (the hand-out budget).</summary>
     internal static int Budget(MitPlanEntry entry, Job job) =>
-        entry.Actions.TryGetValue(job.ToString(), out var names) ? names.Length : 0;
+        entry.Actions.TryGetValue(job.ToString(), out var names)
+            ? names.Length + names.Count(n => EukrasianNames.Contains(Key(n))) // Eukrasia is its own press
+            : 0;
 
     /// <summary>Names that no vocabulary entry matches, for the UI.</summary>
     internal static IEnumerable<string> UnknownActionNames(MitPlan plan) =>
         plan.Entries.SelectMany(e => e.Actions.Values).SelectMany(a => a)
-            .Where(n => !Vocabulary.ContainsKey(n.Replace(" ", "").Replace("'", "")))
+            .Where(n => !Vocabulary.ContainsKey(Key(n)))
             .Distinct(StringComparer.OrdinalIgnoreCase);
 
     #endregion
@@ -936,7 +1053,7 @@ internal static class MitigationPlans
                 var text = (entry.Time.Length > 0 ? $"{entry.Time}  " : "") + entry.Name +
                            (entry.Role != "ANY" ? $" ({entry.Role})" : "") +
                            (mine ? $"  →  {string.Join(" + ", actions!)}" : "") +
-                           (entry.Target == "cotank" ? "  [on co-tank]" : "");
+                           (entry.Target switch { "cotank" => "  [on co-tank]", "mt" => "  [on MT]", "ot" => "  [on OT]", _ => "" });
                 if (!mine)
                     ImGui.BeginDisabled();
                 if (ImGui.Checkbox($"{text}##{plan.Name}/{entry.Id}", ref enabled))

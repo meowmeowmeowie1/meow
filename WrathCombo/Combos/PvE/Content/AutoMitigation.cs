@@ -252,6 +252,7 @@ internal static class AutoMitigation
         //    or a far-away pack never spends cooldowns.
         var inDuty = InDuty() && !ContentCheck.IsInFieldOperations;
         var bossTargetingMe = false;
+        ulong bossTargetId = 0;
         var job = Player.Job.GetUpgradedJob();
         MitigationPlans.BeginScan(now, (uint)Svc.ClientState.TerritoryType, job);
         foreach (var obj in Svc.Objects)
@@ -262,6 +263,8 @@ internal static class AutoMitigation
             var targetingMe = caster.TargetObjectId == playerId;
             if (!bossTargetingMe && targetingMe && TargetIsBoss(caster))
                 bossTargetingMe = true;
+            if (bossTargetId == 0 && caster.TargetObjectId is not (0 or InvalidObjectId) && TargetIsBoss(caster))
+                bossTargetId = caster.TargetObjectId;
 
             if (!caster.IsCasting)
                 continue;
@@ -320,7 +323,7 @@ internal static class AutoMitigation
         }
 
         BossTargetingMe = bossTargetingMe;
-        MitigationPlans.EndScan(now, playerId, job, bossTargetingMe);
+        MitigationPlans.EndScan(now, playerId, job, bossTargetingMe, bossTargetId);
 
         // Whether a castbar backed each reading: the only countdown that is
         // authoritative about when the hit lands.
@@ -524,17 +527,18 @@ internal static class AutoMitigation
                     PlanChannels.Remove(key);
 
         var lead = All.Config.AllAutoMitPlanLead;
+        bool? weaveWindow = null;
         foreach (var due in MitigationPlans.Due)
         {
             if (due.Eta > (due.Entry.Lead ?? lead))
                 continue;
 
-            // Only in weave windows, so GCDs are never delayed.
-            if (!CanWeave())
-                return false;
+            // oGCDs only in weave windows, GCD heals / shields only in the GCD
+            // slot: GCDs are never delayed and never clipped.
+            weaveWindow ??= CanWeave();
 
             Candidates.Clear();
-            MitigationPlans.AddReadyActions(due.Entry, job, due.Target, Candidates);
+            MitigationPlans.AddReadyActions(due.Entry, job, due.Target, Candidates, weaveWindow.Value);
             if (Candidates.Count == 0 && !PlanChannels.ContainsKey(due.Key))
                 continue;
 
@@ -543,8 +547,13 @@ internal static class AutoMitigation
             if (!TrySelect(channel, MitigationPlans.Budget(due.Entry, job), Candidates, out var planned))
                 continue;
 
-            // Co-tank rows (Intervention, The Blackest Night, ...) go on the other tank.
-            action = due.Target is not null ? planned.Retarget([pressed], due.Target) : planned;
+            // Co-tank / MT / OT rows go on that tank; ground-targeted actions
+            // (Sacred Soil, Asylum, Earthly Star, ...) are placed on the row's
+            // target, else on me.
+            var target = due.Target;
+            if (target is null && ActionSheet.TryGetValue(planned, out var sheet) && sheet.TargetArea)
+                target = LocalPlayer;
+            action = target is not null ? planned.Retarget([pressed], target) : planned;
             return true;
         }
 
