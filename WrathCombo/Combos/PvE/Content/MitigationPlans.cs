@@ -110,6 +110,9 @@ internal sealed class MitPlanEntry
     internal uint[] AnchorIds = [];
     internal string AnchorKey = "";
 
+    /// <summary>False when nothing can make the row due (no castbar among its ids and no anchor): it is pressed by hand.</summary>
+    internal bool CanFire = true;
+
     // Bound to the active plan's trigger groups
     internal MitigationPlans.TriggerGroup? CastGroup;
     internal MitigationPlans.TriggerGroup? AnchorGroup;
@@ -493,6 +496,8 @@ internal static class MitigationPlans
             entry.AnchorIds = entry.Trigger.After is { } after
                 ? new SortedSet<uint>(after.Cast).ToArray()
                 : [];
+            entry.CanFire = entry.AnchorIds.Length > 0 ||
+                            entry.CastIds.Any(id => ActionSheet.TryGetValue(id, out var sheet) && sheet.Cast100ms > 0);
             entry.AnchorKey = string.Join(",", entry.AnchorIds);
         }
 
@@ -1952,7 +1957,8 @@ internal static class MitigationPlans
                            (entry.Role != "ANY" ? $" ({entry.Role})" : "") +
                            (mine ? $"  →  {string.Join(" + ", actions!)}" : "") +
                            (entry.Target switch { "cotank" => "  [on co-tank]", "mt" => "  [on MT]", "ot" => "  [on OT]", _ => "" }) +
-                           (entry.Enabled ? "" : "  (off by default)");
+                           (entry.Enabled ? "" : "  (off by default)") +
+                           (entry.CanFire ? "" : "  (no castbar: press it yourself)");
                 if (!mine)
                     ImGui.BeginDisabled();
                 if (ImGui.Checkbox($"{text}##{plan.Name}/{entry.Id}", ref enabled))
