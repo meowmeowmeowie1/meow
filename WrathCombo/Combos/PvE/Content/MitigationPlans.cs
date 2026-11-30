@@ -777,10 +777,17 @@ internal static class MitigationPlans
         {
             // A new occurrence: read the group's castbars now, so helpers cast
             // together with this one count with it even if no scan saw them
-            // (Performance Mode, dead).
+            // (Performance Mode, dead). The castbar that just ended is only in
+            // the last scan's list, so its end is taken first.
             if (!group.InLatestOccurrence(now))
+            {
+                var seenEnd = group.SeenEndNear(now); // the effect time if no castbar was seen
                 RescanGroup(group, now);
-            group.OnResolved(now, now - castMs);
+                group.OnResolved(now, now - castMs);
+                group.AnchorTick = seenEnd;
+            }
+            else
+                group.OnResolved(now, now - castMs);
         }
     }
 
@@ -870,6 +877,13 @@ internal static class MitigationPlans
         /// <summary>When the last castbar cast together with the latest occurrence's first one ends.</summary>
         public long WaveEnd = long.MinValue;
 
+        /// <summary>
+        ///     When the latest occurrence's castbar ended (plans count "after" delays
+        ///     from the castbar end; the effect can land a moment later), or its
+        ///     first effect if no castbar was seen.
+        /// </summary>
+        public long AnchorTick = long.MinValue;
+
         /// <summary>Castbars of this group seen in the latest scan (reused, never reallocated).</summary>
         public readonly List<SeenCast> Visible = new(4);
 
@@ -897,10 +911,29 @@ internal static class MitigationPlans
             {
                 Completed++;
                 FirstEffect = now;
+                AnchorTick = SeenEndNear(now);
                 WaveEnd = WaveEndAt(now, resolvedStart);
             }
 
             LastEffect = now;
+        }
+
+        /// <summary>The end of a castbar seen ending around now (up to 3 s before the effect), else now.</summary>
+        public long SeenEndNear(long now)
+        {
+            var best = now;
+            var bestGap = long.MaxValue;
+            foreach (var cast in Visible)
+            {
+                var gap = now - cast.End;
+                if (gap is >= -500 and <= 3000 && Math.Abs(gap) < bestGap)
+                {
+                    best = Math.Min(cast.End, now);
+                    bestGap = Math.Abs(gap);
+                }
+            }
+
+            return best;
         }
 
         public void OnResolved(long now) => OnResolved(now, now);
@@ -946,7 +979,7 @@ internal static class MitigationPlans
         public void Reset()
         {
             Completed = 0;
-            FirstEffect = LastEffect = WaveEnd = long.MinValue;
+            FirstEffect = LastEffect = WaveEnd = AnchorTick = long.MinValue;
             Visible.Clear();
         }
     }
@@ -1014,7 +1047,7 @@ internal static class MitigationPlans
         if (anchor.TryGetPendingCast(out var next) && (want == 0 || anchor.Completed + 1 == want))
             anchorEnd = next.End;
         else if (anchor.Completed > 0 && (want == 0 || anchor.Completed == want))
-            anchorEnd = anchor.FirstEffect;
+            anchorEnd = anchor.AnchorTick;
         else
             return false;
 
