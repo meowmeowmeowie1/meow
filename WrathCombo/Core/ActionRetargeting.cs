@@ -83,7 +83,8 @@ public class ActionRetargeting : IDisposable
     internal uint Register
     (uint action,
         uint[] replacedActions,
-        Func<IGameObject?> resolver)
+        Func<IGameObject?> resolver,
+        bool keyAction = true)
     {
         // Make sure the action is not in replaced actions,
         // and there are no duplicates
@@ -140,7 +141,7 @@ public class ActionRetargeting : IDisposable
             log("registering", showAction: true,
                 messageAfterAction: "for Retargeting",
                 showResolver: true, retarget: retarget);
-        AddRetarget(retarget);
+        AddRetarget(retarget, keyAction);
         return action;
     }
 
@@ -331,10 +332,14 @@ public class ActionRetargeting : IDisposable
     ///     Adds a new Retarget to both lists of Retargets.
     /// </summary>
     /// <param name="retarget">The Retarget to add.</param>
-    private void AddRetarget(Retargeting retarget)
+    /// <param name="keyAction">
+    ///     False: only the replaced (pressed) actions carry the retarget, never a
+    ///     press of the action from its own slot.
+    /// </param>
+    private void AddRetarget(Retargeting retarget, bool keyAction = true)
     {
         // Only retarget the action as well as the replaced actions if excepted
-        if (_actionsAllowedToBeReplacedAction.Contains(retarget.Action))
+        if (keyAction && _actionsAllowedToBeReplacedAction.Contains(retarget.Action))
             Retargets[retarget.Action] = retarget;
 
         foreach (var replacedAction in retarget.ReplacedActions)

@@ -498,7 +498,7 @@ internal static class AutoMitigation
             if (TryGetPlanned(job, action, ref action))
                 return true;
             if (All.Config.AllAutoMitPlanOnly)
-                _reserved = plan.ActionIds.GetValueOrDefault(job);
+                _reserved = MitigationPlans.ReservedFor(job);
         }
 
         var raidwideDue = All.Config.AllAutoMitRaidwide &&
@@ -594,6 +594,9 @@ internal static class AutoMitigation
     /// <summary>A planned Improvisation: hold until, and finish from (just before its hit).</summary>
     private static long _improvHoldUntil, _improvFinishAt;
 
+    /// <summary>Since when the GCD has been ready and unused (0 = it is rolling).</summary>
+    private static long _gcdIdleSince;
+
     private const uint ImprovisedFinish = 25789;
 
     /// <summary>
@@ -605,13 +608,22 @@ internal static class AutoMitigation
     {
         if (RemainingGCD > 0f)
             return false;
+        // No enemy to hit (boss untargetable, nothing targeted): nothing to delay.
+        if (!HasBattleTarget())
+            return true;
+        // Wrath's one-button custom actions (Single Target / AoE DPS) and any
+        // button the game data does not know run a GCD rotation.
+        if (pressed >= All.SingleTargetDPS)
+            return false;
         var gcd = OriginalHook(pressed);
+        if (!ActionSheet.TryGetValue(gcd, out var sheet))
+            return false;
         if (GetAttackType(gcd) is not (ActionAttackType.Weaponskill or ActionAttackType.Spell))
             return true; // this button has no GCD
-        // An attack needs an enemy in reach; a heal / self GCD can always be pressed.
-        if (ActionSheet.TryGetValue(gcd, out var sheet) && sheet.CanTargetHostile && !sheet.CanTargetSelf)
-            return !HasBattleTarget() || !InActionRange(gcd);
-        return false;
+        // Out of reach of this button's GCD (combos may still have a ranged
+        // GCD): only once the GCD has gone unused for a while.
+        return sheet.CanTargetHostile && !sheet.CanTargetSelf && !InActionRange(gcd) &&
+               _gcdIdleSince != 0 && Environment.TickCount64 - _gcdIdleSince > 1500;
     }
 
     /// <summary>
@@ -665,6 +677,11 @@ internal static class AutoMitigation
 
         }
 
+        if (RemainingGCD > 0f)
+            _gcdIdleSince = 0;
+        else if (_gcdIdleSince == 0)
+            _gcdIdleSince = now;
+
         if (MitigationPlans.Due.Count == 0)
             return false;
 
@@ -712,12 +729,18 @@ internal static class AutoMitigation
                     target = null;
                 if (target is null && sheet.TargetArea)
                     target = (All.Config.AllAutoMitGroundTarget == GroundOnBoss ? GroundBoss() : null) ?? LocalPlayer;
+                // Usable on myself or on an enemy (Holmgang): the plan means me;
+                // the game would put it on the targeted enemy (and fail out of range).
+                else if (target is null && sheet.CanTargetSelf && sheet.CanTargetHostile)
+                    target = LocalPlayer;
             }
 
             if (target is not null)
             {
                 PlanRetargets[planned] = (target.GameObjectId, now + RetargetLiveMs);
-                action = planned.Retarget([pressed], PlanResolver(planned));
+                // Keyed by the button that shows it only: pressing the action from
+                // its own slot keeps the player's own target.
+                action = P.ActionRetargeting.Register(planned, [pressed], PlanResolver(planned), keyAction: false);
             }
             else
             {
@@ -728,7 +751,12 @@ internal static class AutoMitigation
 
             // Hold the buttons while a planned Passage of Arms channels (until just after its hit).
             if (planned == PLD.PassageOfArms)
-                _wingsHoldUntil = now + (long)((MathF.Max(0f, due.Eta) + 1f) * 1000);
+            {
+                // Through the mechanic's last hit (Hits / Interval describe the whole mechanic).
+                var trig = due.Entry.Trigger;
+                var tail = trig.Hits > 1 ? Math.Max(0, trig.Hits - Math.Max(1, trig.Hit)) * trig.Interval : 0f;
+                _wingsHoldUntil = now + (long)((MathF.Max(0f, due.Eta) + MathF.Min(tail, 20f) + 1f) * 1000);
+            }
             if (planned == DNC.Improvisation)
             {
                 _improvFinishAt = now + (long)((due.Eta - 1.5f) * 1000);

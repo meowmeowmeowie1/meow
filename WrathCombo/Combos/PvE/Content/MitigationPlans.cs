@@ -283,7 +283,21 @@ internal static class MitigationPlans
             var dir = UserPlanDirectory;
             if (Directory.Exists(dir))
                 foreach (var file in Directory.EnumerateFiles(dir, "*.json"))
-                    TryAdd(list, File.ReadAllText(file), Path.GetFileName(file), true, errors);
+                {
+                    // One unreadable file (locked by an editor / sync tool) only skips itself.
+                    string json;
+                    try
+                    {
+                        json = File.ReadAllText(file);
+                    }
+                    catch (Exception ex)
+                    {
+                        errors.AppendLine($"{Path.GetFileName(file)}: {ex.Message}");
+                        continue;
+                    }
+
+                    TryAdd(list, json, Path.GetFileName(file), true, errors);
+                }
         }
         catch (Exception ex)
         {
@@ -673,10 +687,14 @@ internal static class MitigationPlans
         // feature turned on): the earlier occurrences were not counted, so rows
         // for a specific occurrence would land on the wrong hits. Until combat
         // ends, only rows for every occurrence (0) are used.
-        _joinedMidPull = ActivePlan is not null && InCombat() && CombatEngageDuration().TotalSeconds > 3;
+        _joinedMidPull = ActivePlan is not null && InCombat() &&
+                         (_pullStartTick == 0 || Environment.TickCount64 - _pullStartTick > 3000);
     }
 
     private static bool _joinedMidPull;
+
+    /// <summary>When this combat started, as seen by the plan code (0 = not seen: loaded mid-pull).</summary>
+    private static long _pullStartTick;
 
     /// <summary>Trigger groups of the active plan, by their id set.</summary>
     private static readonly Dictionary<string, TriggerGroup> Groups = [];
@@ -855,6 +873,10 @@ internal static class MitigationPlans
     /// <summary>Called as combat starts: the plan for the pull is picked (and indexed) right away.</summary>
     internal static void OnCombatStart()
     {
+        // This plan code's own pull start (Wrath's combat timer is reset by a
+        // handler that runs after this one).
+        _pullStartTick = Environment.TickCount64;
+        _joinedMidPull = false;
         try
         {
             if (!IsEnabled(Preset.ALL_AutoMitigation) || !All.Config.AllAutoMitPlans ||
@@ -881,6 +903,7 @@ internal static class MitigationPlans
         MarkerTicks.Clear();
         _stickyMainTank = 0;
         _joinedMidPull = false;
+        _pullStartTick = 0;
         _planTerritory = 0; // a plan change waiting for the pull to end applies from the next scan
     }
 
@@ -1781,8 +1804,40 @@ internal static class MitigationPlans
 
     private static string OnKey(MitPlanEntry entry) => "+" + entry.Id;
 
+    private static int _toggleVersion;
+    private static readonly HashSet<uint> ReservedIds = [];
+    private static (MitPlan? Plan, Job Job, ulong Party, int Toggles, bool MidPull) _reservedKey;
+
+    /// <summary>
+    ///     Actions the active plan can still hand out to this job (rows that are
+    ///     on, whose conditions hold): the generic reaction keeps them for the
+    ///     plan. Rebuilt only when the plan, job, party or toggles change.
+    /// </summary>
+    internal static HashSet<uint> ReservedFor(Job job)
+    {
+        var key = (ActivePlan, job, _partyMask, _toggleVersion, _joinedMidPull);
+        if (key == _reservedKey)
+            return ReservedIds;
+        _reservedKey = key;
+        ReservedIds.Clear();
+        if (ActivePlan is not { } plan)
+            return ReservedIds;
+        var stored = Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(plan.Name);
+        foreach (var entry in plan.Entries)
+        {
+            if (!entry.ByJob.TryGetValue(job, out var actions) || !IsEntryEnabled(stored, entry) ||
+                !ConditionsMet(entry) || (_joinedMidPull && entry.Trigger.Occurrence > 0))
+                continue;
+            foreach (var action in actions)
+                ReservedIds.Add(action.BaseId);
+        }
+
+        return ReservedIds;
+    }
+
     internal static void SetEntryEnabled(MitPlan plan, MitPlanEntry entry, bool enabled)
     {
+        _toggleVersion++;
         var all = Service.Configuration.AutoMitPlanDisabledEntries;
         if (!all.TryGetValue(plan.Name, out var set))
             all[plan.Name] = set = [];
@@ -1805,6 +1860,7 @@ internal static class MitigationPlans
 
     internal static void SetAllEntries(MitPlan plan, bool enabled)
     {
+        _toggleVersion++;
         var all = Service.Configuration.AutoMitPlanDisabledEntries;
         var set = enabled
             ? plan.Entries.Where(e => !e.Enabled).Select(OnKey).ToHashSet()
@@ -1819,6 +1875,7 @@ internal static class MitigationPlans
     /// <summary>Back to the plan's defaults (rows that are off by default stay off).</summary>
     internal static void ResetEntries(MitPlan plan)
     {
+        _toggleVersion++;
         Service.Configuration.AutoMitPlanDisabledEntries.Remove(plan.Name);
         Service.Configuration.Save();
     }
