@@ -1,0 +1,1176 @@
+{
+ "schema": 1,
+ "name": "UCoB SCH (pastebin)",
+ "source": "https://pastebin.com/PRTHwJC1",
+ "fight": "UCOB",
+ "territory": [
+  733
+ ],
+ "jobs": [
+  "SCH"
+ ],
+ "entries": [
+  {
+   "id": "p1a-fireball-1",
+   "phase": "P1a",
+   "name": "Fireball #1 - Soil",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'put down Soil roughly after 3 GCDs to cover Fireball #1'. Catalogue ucob-p1a-fireball-1 (3.1s after the 1st Twister cast end); occurrence 1 = first Twister of the pull. The plugin first sees the Twister castbar (~0:10), so the Soil goes out ~0:10-0:15 instead of ~0:07; it still covers the stack (0:15.4). The pre-pull crit-fished Spreadlo is not entered (the plugin cannot act before the pull)."
+  },
+  {
+   "id": "p1a-fireball-1-after",
+   "phase": "P1a",
+   "name": "Fireball #1 - Whispering Dawn, then Dissipation",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 5.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn",
+     "Dissipation"
+    ]
+   },
+   "note": "Source: 'Whispering Dawn to heal up the party afterwards; your first Dissipation can be used purely for damage, just after Whispering Dawn' (the Energy Drains are not entered). Catalogue ucob-p1a-fireball-1: hit set 2.5s after the stack with lead 2, so this goes out 0.5-3.5s after Fireball #1. Occurrence 1."
+  },
+  {
+   "id": "p1a-death-sentence-2",
+   "phase": "P1a",
+   "name": "Death Sentence #2 - Excog on the active tank",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: 'put Excog on Active Tank during 2nd and 3rd (or) 4th Death Sentence'. Catalogue ucob-p1a-death-sentence-2 (4.0s castbar); occurrence 2 = the 2nd Death Sentence of the pull."
+  },
+  {
+   "id": "p1b-death-sentence-3",
+   "phase": "P1b",
+   "name": "Death Sentence #3 - Excog on the active tank (3rd or 4th)",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: 'Excog on Active Tank during ... 3rd (or) 4th Death Sentence'. Catalogue ucob-p1b-death-sentence-1 (the first P1b Death Sentence when P1a ends after its 2nd); occurrence 3 = the 3rd Death Sentence of the pull, whichever sub-phase it falls in. Excogitation has a 45s recast: if it is not back from the 2nd one the plugin skips it here and the 4th Death Sentence row gives it."
+  },
+  {
+   "id": "p1b-death-sentence-4",
+   "phase": "P1b",
+   "name": "Death Sentence #4 - Excog on the active tank (if not used on the 3rd)",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: '3rd (or) 4th Death Sentence'. Catalogue ucob-p1b-death-sentence-2; occurrence 4. Alternative to the 3rd Death Sentence row: when Excog went out on the 3rd and is back (~46s later) the plugin gives it here too, so untick one of the two rows if you want it on one of them only. PHASE MARKER: phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and Thermionic Burst cones). A typical pull has only three Death Sentences in P1 (one each in P1a, P1b and P1c), so the 4th of the pull is the one Twintania casts with Ravensbeak 1 in P4 (P3-4 +418.8). The row now stops once P2 starts, so it fires only when P1 itself has a 4th Death Sentence (a slow push), as the source means."
+  },
+  {
+   "id": "p1c-fireball-1",
+   "phase": "P1c",
+   "name": "Fireball #2 (2nd Liquid Hell) - Soil, Fey Illumination + Indom",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "enabled": false,
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'put Soil during 2nd Liquid Hell down, pop Fey-Illumination + Indom if needed to heal up the party for Fireball #2'. The sheet's Fireball #2 is the stack that comes with the 2nd Liquid Hell set after neurolink 2 (P1b has no Fireball): catalogue ucob-p1c-fireball-1, 10.3s after the Generate (Hatch) cast end; with the default lead it goes out during the 2nd Liquid Hell set. Fey Illumination + Indom are 'if needed'. OFF BY DEFAULT (tick it to use it): nothing marks the start of P1c (the 44% push spawns a neurolink, not an action), and the Generate (9902) count before it depends on how long P1b lasts (two Generates per ~46s cycle). The row was occurrence 0, so it came up 10.3s after EVERY Generate (P1b x2, P1c x2, P3 Tenstrike x2, P4 x2); it is now occurrence 3 = P1c's first hatch when P1b has exactly two Generates (P1b lasting ~38-61s, as in a normal pull, P1b +18.3/+40.8 in the BossMod States). A longer or shorter P1b puts it 10.3s after a Generate with no Fireball. PHASE MARKER (review): phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones), so even when ticked it never comes up after the P3 Tenstrike or P4 Generates: with a single Generate in both P1b (under ~38s) and P1c (under ~45s), occurrence 3 would be Tenstrike hatch 1 (P3 +251.8) and the row would come up in the Tenstrike Trio, before Gigaflare 4."
+  },
+  {
+   "id": "p1c-fireball-1-after",
+   "phase": "P1c",
+   "name": "Fireball #2 - Whispering Dawn afterwards",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 12.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "enabled": false,
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: 'Whispering Dawn to heal up the party afterwards'. Catalogue ucob-p1c-fireball-1: hit set 2.5s after the stack with lead 2 (out 0.5-3.5s after it). OFF BY DEFAULT (tick it to use it), like the row above: same Generate (9902) anchor, which was occurrence 0 and came up 12.8s after EVERY Generate (P1b, P1c, Tenstrike, adds phase); it is now occurrence 3 = P1c's first hatch when P1b has exactly two Generates (a normal pull). PHASE MARKER (review): phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones), so even when ticked it never comes up after the P3 Tenstrike or P4 Generates: with a single Generate in both P1b (under ~38s) and P1c (under ~45s), occurrence 3 would be Tenstrike hatch 1 (P3 +251.8) and the row would come up in the Tenstrike Trio, before Gigaflare 4."
+  },
+  {
+   "id": "p2-heavensfall",
+   "phase": "P2",
+   "name": "Heavensfall (Twintania disappears) - Crit Spreadlo + Soil",
+   "trigger": {
+    "cast": [
+     9911
+    ],
+    "castName": [
+     "Heavensfall"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'fish for Crit Spreadlo if possible and put down Soil once Twintania disappears to cover the Heavensfall-impact and Meteor Stream'. Spreadlo = Recitation + Adloquium + Deployment Tactics (crit fishing is manual). UNMATCHED: catalogue ucob-p2-heavensfall has no castbar or anchor (no-cast knockback 9912 at P2 0:08.4; Meteor Stream spreads at 0:14.0 / 0:17.2). Triggered on Nael's 3.0s Heavensfall visual cast (9911, BossMod UCOBEnums; not in the States timeline, assumed to end with the knockback) plus the cast name; if that cast shows no castbar, this row cannot fire. Occurrence 1 (Heavensfall returns in the Heavensfall Trio)."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-1",
+   "phase": "P2",
+   "name": "Quote 1 (In > Out or Stack) - Soil + Dissipation",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9922
+     ],
+     "delay": 16.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Dissipation"
+    ]
+   },
+   "note": "Source: 'cycle through possible Thermionic Beams (Stack Quotes) with Soil/Indom' and 'Dissipation will be ready around 1st Quote, use it on cooldown' (the free Energy Drains / Lustrates are not entered). Catalogue ucob-p2-thermionic-beam-quote-1 (16.3s after the Bahamut's Favor cast end, occurrence 1). CONDITIONAL: the stack only happens on the Lunar Dynamo > Thermionic Beam quote; the plugin cannot tell the variants apart, so the Soil goes out either way. Soil and Indom alternate over the possible stacks so each is back for the next one: Soil here, Indom on quote 2."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2",
+   "phase": "P2",
+   "name": "Quote 2 (Stack > In/Out) - Indom + Fey Illumination",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability",
+     "FeyIllumination"
+    ]
+   },
+   "note": "Source: 'cycle through possible Thermionic Beams with Soil/Indom' and 'Fey Illumination will be ready around 2nd Quote, if 2nd Quote stack use here, else hold it'. Catalogue ucob-p2-thermionic-beam-quote-2: the 2nd quote always starts with the stack, 17.4s after the 2nd Wings of Salvation cast end (occurrence 2). Indom here because the quote-1 Soil is still on its 30s recast."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-4",
+   "phase": "P2",
+   "name": "Divebombs quote (Dalamud Dive > Stack) - Soil",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9910
+     ],
+     "delay": 22.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'you can keep 1 Aether for Soil if Quote is Stack after Dives'. Catalogue ucob-p2-thermionic-beam-quote-4 (22.2s after the 1st Ravensbeak cast end; occurrence 1 = first Ravensbeak of the pull). CONDITIONAL: the stack only comes on the Dalamud Dive > Thermionic Beam quote (not on Meteor Stream > Dalamud Dive); the plugin hands the Soil out either way."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-5",
+   "phase": "P2",
+   "name": "Quote 5 (possible stack) - Indom",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 19.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'cycle through possible Thermionic Beams (Stack Quotes) with Soil/Indom'. Catalogue ucob-p2-thermionic-beam-quote-5: 19.8s after the last Cauterize cast end (stack-first quotes; the stack-second quote lands 3.1s later). Occurrence 3: the five Cauterizes resolve in three groups (2 / 1 / 2, 4s apart). CONDITIONAL: 3 of the 6 possible quotes have no stack. Indom here because the divebombs-quote Soil is still on cooldown."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-6",
+   "phase": "P2",
+   "name": "Quote 6 (possible stack) - Soil",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 31.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'cycle through possible Thermionic Beams (Stack Quotes) with Soil/Indom'. Catalogue ucob-p2-thermionic-beam-quote-6: 31.0s after the last Cauterize cast end (+3.1s for the stack-second quote); occurrence 3 (see quote 5). CONDITIONAL: 3 of the 6 possible quotes have no stack. Soil here (back from the divebombs quote; Indom went on quote 5)."
+  },
+  {
+   "id": "p3-seventh-umbral-era",
+   "phase": "P3",
+   "name": "Transition - Succor once Nael disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Seventh Umbral Era"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'Succor once Nael disappears'. UNMATCHED: catalogue ucob-p3-seventh-umbral-era has no castbar or anchor (no-cast knockback 9937, 5.3s after P2 ends on Nael's HP) and no castbar comes before it, so this row cannot fire before the knockback: press the Succor yourself (kept as a reminder). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-seventh-umbral-era-after",
+   "phase": "P3",
+   "name": "Transition - Emergency Tactics + Succor after the knockback (if raw healing is needed)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "EmergencyTactics",
+     "Succor"
+    ]
+   },
+   "note": "Source: 'you can utilize Emergency Tactics after knockback here if raw healing is needed -> ET, Succor, Succor'. Optional: untick if not needed. UNMATCHED: the transition has no castbar; scheduled from the resolution of the Seventh Umbral Era knockback (9937, BossMod UCOBEnums), out 0.5-3.5s after it (1st Calamitous Flame +3.0s). A row hands each action out once; the 2nd Succor is the 'GCD shields during pulses' row."
+  },
+  {
+   "id": "p3-calamitous-flame",
+   "phase": "P3",
+   "name": "Transition (no tank LB3) - GCD shield during the pulses",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 7.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'If you cannot Tank-LB3 the transition, spam GCD shields during pulses and use Kerachole (if available)'. Only without a tank LB3: untick when your tank LB3s it. Kerachole is a Sage action (not entered). UNMATCHED: Calamitous Flame x3 (+3.0/+4.0/+5.0s) and Calamitous Blaze (+7.9s) have no castbar; scheduled from the Seventh Umbral Era knockback (9937) with the hit on the Blaze, so the Succor goes out during the pulses (one Succor per row)."
+  },
+  {
+   "id": "p3-calamitous-flame-after",
+   "phase": "P3",
+   "name": "Transition - Indom after the 3rd pulse (if needed)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'you can Indom after 3rd Pulse if needed'. Optional. UNMATCHED: the 3rd Calamitous Flame lands 5.0s after the Seventh Umbral Era knockback (9937, no castbar), the Blaze at +7.9s; out 5.5-8.5s after the knockback (lead 2)."
+  },
+  {
+   "id": "p3-quickmarch-trio",
+   "phase": "P3",
+   "name": "Quickmarch Trio - Fey Illumination + (Crit) Spreadlo as Bahamut becomes untargetable",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9954
+     ],
+     "delay": 2.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: 'use Fey-Illumination (if available) as Bahamut becomes untargetable and (Crit) Spreadlo the Party'. Spreadlo = Recitation + Adloquium + Deployment Tactics. UNMATCHED: the Megaflare spreads (P3 0:50.2) and the DPS flare stack (0:54.2) are not in the catalogue; anchored on the Quickmarch Trio castbar (9954, 4.0s, BossMod UCOBEnums): Bahamut disappears 2.1s after its end."
+  },
+  {
+   "id": "p3-quickmarch-megaflare-stack",
+   "phase": "P3",
+   "name": "Quickmarch Trio - Soil in the middle for the DPS Flare-Stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9953
+     ],
+     "delay": 1.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'put down Soil in the middle of the arena just as you run to the edge to drop your Twister, this will cover the DPS Flare-Stack'. UNMATCHED: the Megaflare stack (8.1s after the dives) is not in the catalogue; anchored on Bahamut's Megaflare Dive castbar (9953, 4.0s, BossMod UCOBEnums) with the hit on the twisters 1.3s after the dives, so the Soil goes out while you are still in the middle. Occurrence 1 (Megaflare Dive returns in Blackfire, Heavensfall and Grand Octet)."
+  },
+  {
+   "id": "p3-quickmarch-megaflare-spread-after",
+   "phase": "P3",
+   "name": "Quickmarch Trio - Indom after the Megaflare spread",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 0.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'Indom after Megaflare Spread to quickly heal up DPS Flare-Stack'. UNMATCHED: the spread (1.0s after the Megaflare Puddle casts start, 2.0s before they end) is not in the catalogue; anchored on the Megaflare Puddle castbar (9949, the catalogue's Quickmarch anchor, occurrence 1): out 0.5-3.5s after the spread, before the stack (+4.0s)."
+  },
+  {
+   "id": "p3-flare-breath-2",
+   "phase": "P3",
+   "name": "Flare Breath after Quickmarch - Excog on the active tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 10.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: 'keep an eye on active Tank, they need to be healthy for Flare Breath (1 auto-attack will happen before); Excog here if active Tank is not using Invuln'. Untick when your MT invulns it. Catalogue ucob-p3-flare-breath-2 (10.4s after the Megaflare Puddle cast end; occurrence 1)."
+  },
+  {
+   "id": "p3-blackfire-liquid-hell",
+   "phase": "P3",
+   "name": "Blackfire Trio - Dissipation after the 1st/2nd Liquid Hell bait",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 6.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "Source: 'while placing Firepuddles, use Dissipation after the 1st/2nd Puddle-bait'. UNMATCHED: the Liquid Hell baits are not in the catalogue; from the BossMod States the 1st puddle drops ~4.4s after the Blackfire Trio cast end (9955, the catalogue's Blackfire anchor), then one every 1.2s; out 4.8-7.8s after the cast end (lead 2)."
+  },
+  {
+   "id": "p3-thermionic-beam-bft-after",
+   "phase": "P3",
+   "name": "Blackfire Trio - Succor right after Thermionic Beam",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 9.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'hold your Swiftcast for a Succor right after Thermionic Beam'. Catalogue ucob-p3-thermionic-beam-bft (7.4s after the Blackfire Trio cast end): hit set 2.5s later with lead 2, so the Succor goes out 0.5-3.5s after the stack. Swiftcast is not in the plugin vocabulary: Swiftcast it yourself (a hard-cast Succor is not handed out while you move)."
+  },
+  {
+   "id": "p3-blackfire-megaflare-stack",
+   "phase": "P3",
+   "name": "Blackfire Trio - Soil just before the 1st Hypernova (Flare-stack)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 16.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'put down Soil middle-ish just before 1st Hypernova to cover the Flare-stack'. UNMATCHED: the Megaflare stack (Enumeration) is not in the catalogue; from the BossMod States it lands 16.4s after the Blackfire Trio cast end (9955) and the 1st Hypernova 1.9s before it, so with the default 5s lead the Soil goes out before the 1st Hypernova."
+  },
+  {
+   "id": "p3-gigaflare-1",
+   "phase": "P3",
+   "name": "Gigaflare (Blackfire) - Indom + shields",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability",
+     "Succor"
+    ]
+   },
+   "note": "Source: '... and Indom + Shields before Gigaflare' (shields = Succor). Catalogue ucob-p3-gigaflare-1 (6.0s castbar); occurrence 1 of the 4 Gigaflares."
+  },
+  {
+   "id": "p3-aetheric-profusion",
+   "phase": "P3",
+   "name": "Fellruin Trio - Soil for Aetheric Profusion + Gigaflare",
+   "trigger": {
+    "cast": [
+     9905
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'Soil timing can be a bit tricky, put it down just as the Tank-Tethers disappear or you resolve the 2nd part of the Quote, this will ensure that it will cover Aetheric Profusion and Gigaflare'. Catalogue ucob-p3-aetheric-profusion (5.0s castbar, starts 1.5s before the 2nd part of the quote resolves); a Soil put down during it still runs at the Gigaflare (8.7s after Aetheric Profusion)."
+  },
+  {
+   "id": "p3-aetheric-profusion-after",
+   "phase": "P3",
+   "name": "Fellruin Trio - Succor + Indom after Aetheric Profusion (Meteor Stream spreads + Gigaflare)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9905
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'Swiftcast ready again for quick shields if necessary to cover Meteor Stream spread-hits and Aetheric Profusion. GCD-Shield the spread-hits, Succor + Soil + Indom after Aetheric Profusion' (the Soil is the row above; Swiftcast is not in the vocabulary). Catalogue ucob-p3-aetheric-profusion: out 0.5-3.5s after it (lead 2); the Meteor Stream spreads land 3.9s and the Gigaflare (ucob-p3-gigaflare-2) 8.7s after Aetheric Profusion."
+  },
+  {
+   "id": "p3-heavensfall-trio",
+   "phase": "P3",
+   "name": "Heavensfall Trio - Crit Spreadlo before Bahamut is untargetable",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9957
+     ],
+     "delay": 2.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: 'fish for Crit Spreadlo before Bahamut is untargetable ... to cover Heavensfall-Impact and Towersoaks'. Spreadlo = Recitation + Adloquium + Deployment Tactics. UNMATCHED: anchored on the Heavensfall Trio castbar (9957, 4.0s, BossMod UCOBEnums; not a catalogue mechanic): Bahamut disappears 2.1s after it, the knockback (ucob-p3-heavensfall) lands 16.1s and the towers 18.5s after the cast end."
+  },
+  {
+   "id": "p3-heavensfall-trio-dives",
+   "phase": "P3",
+   "name": "Heavensfall Trio - Fey Illumination before everyone runs out of fairy range",
+   "trigger": {
+    "cast": [
+     9953
+    ],
+    "castName": [
+     "Megaflare Dive"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ]
+   },
+   "note": "Source: 'use Fey-Illumination before everyone runs out of range of your Fairy to cover Heavensfall-Impact and Towersoaks'. UNMATCHED: handed out during Bahamut's Megaflare Dive castbar (9953, 4.0s, BossMod UCOBEnums), occurrence 3 (Quickmarch, Blackfire, Heavensfall); the knockback lands 7.6s and the towers 10.0s after the dives, inside the 20s Fey Illumination."
+  },
+  {
+   "id": "p3-fireball-hft",
+   "phase": "P3",
+   "name": "Heavensfall Trio Fireball - Soil + shield",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 12.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "Source: 'put down Soil and shield both Fireball and Gigaflare'. Catalogue ucob-p3-fireball-hft; the stack lands 1.2s into the Gigaflare cast. ANCHOR: the Heavensfall Trio Megaflare towers (9951, 8.0s helper casts) + 12.5s = the stack (BossMod States: towers end P3 +201.5, stack +214.0), as in the tank plan; occurrence 2 (the Blackfire towers are the 1st). Not the catalogue's Thermionic Burst anchor (9913 occurrence 3, +2.7s from the last cone): the plugin times an anchor from the first pizza pair, 5.2s before the last cone, and the 2nd pair lands only 2.0s after the 1st, so the pizza can split into two occurrences and drop an occurrence-3 row before the stack. Lead 3 instead of the default: the 15s Soil then runs from about 3s before the stack through the Gigaflare (4.8s after the stack)."
+  },
+  {
+   "id": "p3-gigaflare-3",
+   "phase": "P3",
+   "name": "Gigaflare (Heavensfall) - shield again",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'shield both Fireball and Gigaflare'. Catalogue ucob-p3-gigaflare-3 (6.0s castbar; the Fireball stack lands 1.2s into it and eats the first shields): a second Succor for the Gigaflare. Occurrence 3."
+  },
+  {
+   "id": "p3-tenstrike-trio",
+   "phase": "P3",
+   "name": "Tenstrike Trio - Whispering Dawn before Bahamut disappears",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 2.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: 'use Whispering Dawn before Bahamut disappears because the pet AI might delay the regen'. UNMATCHED: the Tenstrike Meteor Streams / Hatches are not in the catalogue; anchored on the Tenstrike Trio castbar (9958, 4.0s, BossMod UCOBEnums): Bahamut disappears 2.1s after it, the Meteor Streams run 8.3-15.3s after the cast end."
+  },
+  {
+   "id": "p3-tenstrike-trio-after",
+   "phase": "P3",
+   "name": "Tenstrike Trio - Succor after Bahamut disappears",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 4.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: '..., Succor after Bahamut disappears'. UNMATCHED: anchored on the Tenstrike Trio castbar (9958, BossMod UCOBEnums): out 0.5-3.5s after Bahamut disappears (cast end + 2.1s), before the first Meteor Stream (cast end + 8.3s)."
+  },
+  {
+   "id": "p3-tenstrike-earth-shaker-1-after",
+   "phase": "P3",
+   "name": "Tenstrike - Soil ~1 GCD after the 1st Earthshaker/Puddle combo",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 24.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'Put down Soil roughly 1 GCD after the 1st Earthshaker/Puddle Combo, this will cover 2nd Earthshaker/Puddle Combo and Gigaflare' (or 'just before Gigaflare cast' if not comfy). UNMATCHED: the Earth Shaker cones are not in the catalogue; from the BossMod States the 1st baited cones land 21.5s and the 2nd 26.5s after the Tenstrike Trio cast end (9958), the Gigaflare (ucob-p3-gigaflare-4) 34.6s after; hit = 1st cones + 2.5s with lead 2 (out 0.5-3.5s after the 1st cones)."
+  },
+  {
+   "id": "p3-tenstrike-earth-shaker-2",
+   "phase": "P3",
+   "name": "Tenstrike - Dissipation + Succor + Indom around the 2nd Earthshaker/Puddle combo",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 26.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation",
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: 'Dissipation will be ready around 2nd Earthshaker/Puddle Combo, combine it with (Swiftcast) Succor + Indom to heal up' (Swiftcast is not in the vocabulary). UNMATCHED: the 2nd baited cones land 26.5s after the Tenstrike Trio cast end (9958, BossMod UCOBEnums); handed out in the default lead before them."
+  },
+  {
+   "id": "p3-gigaflare-4",
+   "phase": "P3",
+   "name": "Gigaflare (Tenstrike) - re-apply Succor",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'always re-apply Succor before Gigaflare'. Catalogue ucob-p3-gigaflare-4 (6.0s castbar); occurrence 4."
+  },
+  {
+   "id": "p3-grand-octet-bahamut-dive-after",
+   "phase": "P3",
+   "name": "Grand Octet (no LB3) - Succor after Bahamut is done diving",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9953
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "Source: 'if you don't have LB3 to cheese it, Hardcast/Swiftcast Succor after finishing the Mario Kart Lap (when Bahamut is done diving)'. Only without LB3: untick when your party LB3s Grand Octet. UNMATCHED: Grand Octet is not in the catalogue; anchored on Bahamut's Megaflare Dive (9953, BossMod UCOBEnums), occurrence 4 (Quickmarch, Blackfire, Heavensfall, Grand Octet): out 0.5-3.5s after his dive (lead 2)."
+  },
+  {
+   "id": "p3-grand-octet-megaflare-stack",
+   "phase": "P3",
+   "name": "Grand Octet (no LB3) - Soil for the Megaflare-Stack when the towers appear",
+   "trigger": {
+    "cast": [
+     9951
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: '... and place a Soil in front of Twintania for the Megaflare-Stack ASAP when the Towers visually appear in the Arena'. Only without LB3. UNMATCHED: the Grand Octet stack is not in the catalogue; it lands 6.0s into the 8.0s Megaflare Tower castbar (9951, the catalogue's adds-phase anchor), occurrence 3 (Blackfire, Heavensfall and Grand Octet towers); lead 8 = from the moment the towers appear. The plugin places the Soil on you (or the boss, per your setting), not in front of Twintania."
+  },
+  {
+   "id": "p4-plummet-bahamuts-claw-1",
+   "phase": "P4",
+   "name": "Adds - Soil covering both tanks for the 1st set of tankbusters",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 24.6
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'put down Soil to cover both Tanks for 1st Set of Tankbusters'. Catalogue ucob-p4-plummet-1 / ucob-p4-bahamuts-claw-1 (same moment, 24.6s after the Grand Octet Megaflare Tower cast end; occurrence 3 of that castbar; the Claw is 5 hits 0.8s apart). The plugin places the Soil on you: stand between both tanks."
+  },
+  {
+   "id": "p4-megaflare-1",
+   "phase": "P4",
+   "name": "Megaflare #1 - Soil",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'Soil Megaflare #1'. Catalogue ucob-p4-megaflare-1 (5.0s castbar); occurrence 1 of 2."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-2",
+   "phase": "P4",
+   "name": "Soil after the 4th set of Twisters (3rd set of tankbusters + Megaflare #2)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 52.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: 'put down Soul after the 4TH SET OF TWISTERS (just right after resolving the 2nd Triple-Quote) for the 3rd Set of Tankbusters and Megaflare #2' (Soul = Soil). UNMATCHED: the sheet's timing point (the 4th set of Twisters) is not a catalogue mechanic, and the row is not timed from the matched mechanic's own castbar. The 3rd set is catalogue ucob-p4-death-sentence-ravensbeak-2, a castbar (9897/9910) that starts ~9s after those twisters, and Death Sentence / Ravensbeak resolve an unknown number of times before P4 (P1 loops, P2 length), so this row is timed from the BossMod States instead: the 4th Twisters drop 52.2s after the Megaflare #1 cast end (9914, occurrence 1); out 2s before to 1s after them. NB: a 15s Soil then covers the 3rd set of tankbusters (+12.8s) but runs out before Megaflare #2 (+24.9s)."
+  },
+  {
+   "id": "p5-morn-afah-1",
+   "phase": "P5",
+   "name": "Morn Afah #1 - Soil + pre-shield",
+   "time": "0:06",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "Source: '0:06 Morn Afah #1: Soil' and 'be nice, pre-shield each Morn Afah' (the pre-shield = Succor). Catalogue ucob-p5-morn-afah-1 (6.0s castbar); occurrence 1 of 5."
+  },
+  {
+   "id": "p5-morn-afah-2",
+   "phase": "P5",
+   "name": "Morn Afah #2 - Fey Illumination + Critlo + Soil",
+   "time": "1:01",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: '1:01 Morn Afah #2: Fey-Illumination + Critlo + Soil'. Critlo read as a deployed critical Adloquium (Recitation + Adloquium + Deployment Tactics): it is the party pre-shield here, and the 90s Deployment Tactics is back for #2 and #5 only, which is where the sheet puts it. Catalogue ucob-p5-morn-afah-2; occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-3",
+   "phase": "P5",
+   "name": "Morn Afah #3 - (Tank LB3 +) Soil + pre-shield",
+   "time": "1:35",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "Source: '1:35 Morn Afah #3: Tank LB3 (+ Soil)' and 'pre-shield each Morn Afah' (Succor). The tank LB3 is not handled by the plugin. Catalogue ucob-p5-morn-afah-3; occurrence 3."
+  },
+  {
+   "id": "p5-morn-afah-4",
+   "phase": "P5",
+   "name": "Morn Afah #4 - Dissipation + early Soil + pre-shield",
+   "time": "2:25",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation",
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "Source: '2:25 Morn Afah #4: Dissipation + early Soil' and 'pre-shield each Morn Afah' (Succor). 'early' = lead 6, the castbar length (from the cast start). Catalogue ucob-p5-morn-afah-4; occurrence 4."
+  },
+  {
+   "id": "p5-morn-afah-5",
+   "phase": "P5",
+   "name": "Morn Afah #5 - Fey Illumination + Critlo + Soil",
+   "time": "3:17",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: '3:17 Morn Afah #5: Fey-Illumination + Critlo + Soil'. Critlo = Recitation + Adloquium + Deployment Tactics (see Morn Afah #2). Catalogue ucob-p5-morn-afah-5; occurrence 5."
+  }
+ ]
+}

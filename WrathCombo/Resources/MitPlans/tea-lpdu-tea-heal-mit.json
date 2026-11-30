@@ -1,0 +1,2140 @@
+{
+ "schema": 1,
+ "name": "LPDU TEA Heal/Mit",
+ "source": "https://docs.google.com/spreadsheets/d/1D2AriiqGwEMWV-u_wGPRdeDCOKVO2xYQ_ms70RrJlwM/edit",
+ "fight": "TEA",
+ "territory": [
+  887
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB",
+  "WHM",
+  "SCH",
+  "AST",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-cascade-1",
+   "phase": "P1",
+   "name": "Cascade",
+   "trigger": {
+    "cast": [
+     18470
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Dissipation"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "1st Cascade (~0:18; catalogue tea-p1-cascade-1, occurrence 1 of 2). SCH: Soil/Dissipation. SGE: EukProg/Kerachole/Physis. AST: CU. Melee 1: Feint. Extras: PLD Wings. Tank 1: Reprisal (separate entry)."
+  },
+  {
+   "id": "p1-cascade-1-reprisal",
+   "phase": "P1",
+   "name": "Cascade - Reprisal",
+   "trigger": {
+    "cast": [
+     18470
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (1st Cascade). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-doll-feeds",
+   "phase": "P1",
+   "name": "Doll Feeds",
+   "trigger": {
+    "cast": [
+     18477
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "WhisperingDawn"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ],
+    "MCH": [
+     "Tactician"
+    ]
+   },
+   "note": "UNMATCHED (approximate trigger): Doll Feeds = the Jagd Doll Reducible Complexity raidwide (18464, no cast) when the dolls are fed, not in the catalogue; triggered on the 1st Hand of Pain castbar (18477, occurrence 1 of 5, ends ~0:42), shortly before the feeds. Tank 1: Party Mit. SCH: Soil/Reci/Deploy (spreadlo: Recitation, Adloquium, Deployment Tactics)/Whisper. SGE: Zoe EukProg/Holos/Kerachole. WHM: Temperance/Plenary (+Benison on a ranged DPS: no ranged-DPS target in the plugin, not entered). AST: Neutral Sect (+defensive cards on a ranged, not supported). Phys Range: (Party Mit) '^ if MCH' -> Tactician only."
+  },
+  {
+   "id": "p1-fluid-swing-3-reprisal",
+   "phase": "P1",
+   "name": "Fluid Swing 3 - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal; warning: 'the one after MT invuln'. Reprisal assignment: discuss with your co-tank; untick if it is theirs. Catalogue tea-p1-fluid-swing-3: Fluid Swing + Fluid Strike cleaves 13.9s after Hand of Pain 1 (18477, occurrence 1) ends (~0:56)."
+  },
+  {
+   "id": "p1-protean-1",
+   "phase": "P1",
+   "name": "Protean 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 1.9
+    },
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue has no Protean Wave row. 1st boss protean set (BossMod P1ProteansBoss): boss Protean Wave castbar (18466) ends ~1:09, Hand of Pain 2 (18477) 0.2s later, waves 1.9s and 4.9s after Hand of Pain 2 -> anchored to Hand of Pain occurrence 2. SCH: Succor. SGE: EukProg. Haima / Benison / Intersection on a tank: separate entry."
+  },
+  {
+   "id": "p1-protean-1-on-tank",
+   "phase": "P1",
+   "name": "Protean 1 (on tank)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 1.9
+    },
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Sheet '(Tank)' single-target cooldowns for Protean 1 (the sheet does not say which tank; given to the tank the boss is attacking): WHM Benison, AST Intersection, SGE Haima. UNMATCHED timing: see Protean 1."
+  },
+  {
+   "id": "p1-splashes",
+   "phase": "P1",
+   "name": "Splashes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 11.0
+    },
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Catalogue tea-p1-splash-1: Splash x6 from 11.0s after Hand of Pain 2 (18477, occurrence 2) ends (~1:20, 1.1s apart; the Drainage tether lands with the 6th). Tank 2: Party Mit. SCH: Soil/Illum/Seraph1 (Summon Seraph + 1st Consolation). SGE: Panhaima/Kerachole/Physis. WHM: Asylum. AST: defensive cards on a tank (not supported). Melee 2: Feint. Phys Range: Party Mit. Caster: Addle (on Living Liquid). Extras: Dismantle (on Living Liquid). Tank 1: Reprisal (separate entry)."
+  },
+  {
+   "id": "p1-splashes-reprisal",
+   "phase": "P1",
+   "name": "Splashes - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 11.0
+    },
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (Splash x6, ~1:20). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-cascade-2",
+   "phase": "P1",
+   "name": "Cascade",
+   "trigger": {
+    "cast": [
+     18470
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Consolation",
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "2nd Cascade (~1:31; catalogue tea-p1-cascade-2, occurrence 2). SCH: Seraph2 (2nd Consolation)/Succor. SGE: EukProg. AST: CU. Caster/Extras '(^on LL)': the Splashes Addle/Dismantle go on Living Liquid."
+  },
+  {
+   "id": "p1-protean-2",
+   "phase": "P1",
+   "name": "Protean 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 0.1
+    },
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "FeyBlessing",
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue has no Protean Wave row. 2nd protean set (BossMod P1ProteansBoth): boss Protean Wave castbar (18466) ends ~1:46, Hand of Pain 4 (18477) 2.0s later, waves 0.1s and 3.1s after Hand of Pain 4 -> anchored to Hand of Pain occurrence 4. SCH: Soil/Bless/Succor (Excog on the OT: separate entry). SGE: EukProg/Kerachole. WHM: Plenary (Benison on a tank: separate entry). AST: Intersection on a tank (separate entry). Melee 1: Feint."
+  },
+  {
+   "id": "p1-protean-2-on-tank",
+   "phase": "P1",
+   "name": "Protean 2 (on tank)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 0.1
+    },
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "Sheet '(Tank)' single-target cooldowns for Protean 2 (the sheet does not say which tank; given to the tank the boss is attacking): WHM Benison, AST Intersection. UNMATCHED timing: see Protean 2."
+  },
+  {
+   "id": "p1-protean-2-on-ot",
+   "phase": "P1",
+   "name": "Protean 2 (on OT)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 0.1
+    },
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Sheet: SCH Excog(OT) for Protean 2. UNMATCHED timing: see Protean 2."
+  },
+  {
+   "id": "p2-j-kick",
+   "phase": "P2",
+   "name": "JKick",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "J Kick"
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED (no observable trigger): catalogue tea-p2-j-kick (J Kick 18516) has no castbar and no anchor cast; it lands 31.0s after Living Liquid dies (4.6s after Limit Cut hit 7), so this row cannot fire automatically. Tank 1 + Tank 2: Party Mit (DM/HoL). SCH: Soil/Succor. SGE: EukProg/Kerachole. AST: CU. Extras: PLD Wings. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p2-whirlwind-1",
+   "phase": "P2",
+   "name": "Whirlwind",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn",
+     "Succor"
+    ]
+   },
+   "note": "1st Whirlwind (~0:43 after P2 start; catalogue tea-p2-whirlwind-1, occurrence 1 of 4). SCH: Bless/Whisper/Succor. WHM Benison / AST Intersection on a tank: separate entry (AST defensive cards not supported). Tank 2: Reprisal (separate entry)."
+  },
+  {
+   "id": "p2-whirlwind-1-on-tank",
+   "phase": "P2",
+   "name": "Whirlwind (on tank)",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "Sheet '(Tank)' single-target cooldowns for the 1st Whirlwind (the sheet does not say which tank; given to the tank a boss is attacking): WHM Benison, AST Intersection."
+  },
+  {
+   "id": "p2-whirlwind-1-reprisal",
+   "phase": "P2",
+   "name": "Whirlwind - Reprisal",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (1st Whirlwind). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-photon",
+   "phase": "P2",
+   "name": "Photon",
+   "trigger": {
+    "cast": [
+     18486
+    ],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 0.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "WHM": [
+     "Asylum",
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Indomitability",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Dissipation"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Physis",
+     "Kerachole",
+     "Holos"
+    ],
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "NaturesMinne"
+    ]
+   },
+   "note": "Catalogue tea-p2-photon-1 (occurrence 1 of 2): Photon sets everyone to 1 HP (~1:08); these are for the heal-up into Water 1 (~15s later). Tank 1: (Shake), Tank 2: (Veil) - optional. SCH: Indom/Reci/Deploy (spreadlo: Recitation, Adloquium, Deployment Tactics)/Dissipation. SGE: Zoe EukProg/Physis/Kerachole/Holos. WHM: Asylum/Plenary. Extras: (Minne/Mantra) - optional."
+  },
+  {
+   "id": "p2-water-1",
+   "phase": "P2",
+   "name": "Water 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 14.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "UNMATCHED: the Compressed Water stack (Crashing Wave 18496, no castbar) is not in the catalogue; timed from BossMod TEAStates: 'Water/lightning 1' resolves 14.8s after the Photon 1 castbar (18486, occurrence 1) ends (~1:22). Sheet tip: once the first Water debuff timer hits 14s press Soil/Kera, then on cooldown to cover all (right after Photon). SCH: Soil/Succor. Melee 1: Feint (on BJ). Tank 1: Reprisal on BJ (separate entry)."
+  },
+  {
+   "id": "p2-water-1-reprisal",
+   "phase": "P2",
+   "name": "Water 1 - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 14.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (On BJ). Reprisal assignment: discuss with your co-tank; untick if it is theirs. UNMATCHED timing: see Water 1."
+  },
+  {
+   "id": "p2-mines",
+   "phase": "P2",
+   "name": "Mines",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 28.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: the mine soak (Hidden Mine 18514, no cast) is not in the catalogue; timed from BossMod TEAStates: the Hidden Minefield castbars end and the mines appear 28.3s after the Photon 1 castbar (18486, occurrence 1) ends (~1:36; unsoaked mines explode ~9s later). Tank 2 soaks: All CD's -> kitchen sink (role OT)."
+  },
+  {
+   "id": "p2-mines-healers",
+   "phase": "P2",
+   "name": "Mines",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 28.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "WHM: Temperance (one press also covers Water 2). Single-target heals on the mine-soaking OT: separate entry. UNMATCHED timing: see Mines."
+  },
+  {
+   "id": "p2-mines-on-ot",
+   "phase": "P2",
+   "name": "Mines (on OT)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 28.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "SCH": [
+     "Excogitation"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Healing for Tank 2's mine soak, on the OT: SCH Excog, SGE Haima, WHM Benison, AST Intersection (defensive cards not supported). UNMATCHED timing: see Mines."
+  },
+  {
+   "id": "p2-water-2",
+   "phase": "P2",
+   "name": "Water 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18486
+     ],
+     "delay": 44.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: the Compressed Water stack is not in the catalogue; timed from BossMod TEAStates: 'Water/lightning 2' resolves 44.6s after the Photon 1 castbar (18486, occurrence 1) ends (~1:52, 2.2s into the Verdict cast). SCH: Soil. SGE: EukProg/Kerachole. WHM: Temperance (one press covers Mines + Water 2). AST: CU. Phys Range: Party Mit. Caster: Addle (on BJ). Press: WHM back to Temperance, the base the sheet names: TEA is synced to level 80, where Temperance has no follow-up (Divine Caress is level 100 and is never learned here). The sheet repeats 'Temperance' because the Mines press (20s) still covers Water 2, 16.3s later; at Water 2 Temperance is on cooldown and is skipped, unless it was not used at Mines."
+  },
+  {
+   "id": "p2-whirlwind-2",
+   "phase": "P2",
+   "name": "Whirlwind",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "FeyIllumination",
+     "WhisperingDawn",
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Physis",
+     "Kerachole"
+    ]
+   },
+   "note": "2nd Whirlwind (~2:13, Plasma Shield; catalogue tea-p2-whirlwind-2, occurrence 2). Tank 1 + Tank 2: Party Mit (DM/HoL). SCH: Illum/Whisper/Seraph1 (Summon Seraph + 1st Consolation)/Soil. SGE: Panhaima/Physis/Kerachole. WHM: Plenary (Benison on the MT: separate entry). AST: Neutral Sect (Intersection on the MT: separate entry). Caster '(^on BJ)': the Water 2 Addle goes on BJ."
+  },
+  {
+   "id": "p2-whirlwind-2-on-mt",
+   "phase": "P2",
+   "name": "Whirlwind (on MT)",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "Sheet: WHM Benison (MT), AST Intersection (MT) for the 2nd Whirlwind."
+  },
+  {
+   "id": "p2-water-3",
+   "phase": "P2",
+   "name": "Water 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18882
+     ],
+     "delay": 8.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "SCH": [
+     "Succor",
+     "Consolation"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ]
+   },
+   "note": "UNMATCHED: the Compressed Water stack is not in the catalogue; timed from BossMod TEAStates: 'Water/lightning 3' resolves 8.7s after the 2nd Whirlwind castbar (18882, occurrence 2) ends (~2:22). Tank 1: (Shake), Tank 2: (Veil) - optional. SCH: Succor/Seraph2 (2nd Consolation). SGE: EukProg. AST: Neutral Sect (+defensive cards on the MT, not supported). Melee 2: Feint (on BJ). Extras: Dismantle (on BJ). Press: AST back to NeutralSect, the base the sheet names ('Neutral'): TEA is synced to level 80, where Neutral Sect has no follow-up (Sun Sign is level 100 and is never learned here). The sheet repeats 'Neutral' because the Whirlwind 2 press (20s) still covers Water 3, 8.7s later; at Water 3 Neutral Sect is on cooldown and is skipped, unless it was not used at Whirlwind 2."
+  },
+  {
+   "id": "p2-gavel-lineup",
+   "phase": "P2",
+   "name": "Gavel Lineup",
+   "trigger": {
+    "cast": [
+     18492
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Catalogue tea-p2-gavel (~2:43, Propeller Wind line-up + Gavel / Nisi resolve; damage uncertain per catalogue). WHM: Asylum. Extras '(^on BJ)': the Water 3 Dismantle goes on BJ."
+  },
+  {
+   "id": "p2-double-rocket-punch",
+   "phase": "P2",
+   "name": "Double Rocket Punch",
+   "trigger": {
+    "cast": [
+     18503
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Catalogue tea-p2-double-rocket-punch: shared tankbuster (~3:01), both tanks stack; everyone is at 1 HP from Photon 2. SCH: Soil. SGE: Kerachole. AST: CU. Single-target heals on the tank (SCH Excog, SGE EukDiag, WHM Benison/Benediction, AST Intersection): separate entry. Melee 1: Feint (on BJ). Extras: PLD Wings. Tank 1: Reprisal (separate entry)."
+  },
+  {
+   "id": "p2-double-rocket-punch-on-tank",
+   "phase": "P2",
+   "name": "Double Rocket Punch (on tank)",
+   "trigger": {
+    "cast": [
+     18503
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Benediction"
+    ],
+    "SCH": [
+     "Excogitation"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "Sheet '(Tank)' cooldowns for Double Rocket Punch, on the tank Brute Justice targets: SCH Excog, SGE EukDiag, WHM Benison/Benediction, AST Intersection."
+  },
+  {
+   "id": "p2-double-rocket-punch-reprisal",
+   "phase": "P2",
+   "name": "Double Rocket Punch - Reprisal",
+   "trigger": {
+    "cast": [
+     18503
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-whirlwind-3",
+   "phase": "P2",
+   "name": "Whirlwind",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "3rd Whirlwind (~3:21, after Apocalyptic Ray; catalogue tea-p2-whirlwind-3, occurrence 3; Whirlwind 4 follows 8s later). SCH: Soil/Succor. SGE: EukProg/Kerachole. Tank 2: Reprisal (separate entry)."
+  },
+  {
+   "id": "p2-whirlwind-3-reprisal",
+   "phase": "P2",
+   "name": "Whirlwind - Reprisal",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (3rd Whirlwind). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-inception",
+   "phase": "P3",
+   "name": "Inception (Crystals Boom)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18523
+     ],
+     "delay": 5.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence",
+     "LiturgyOfTheBell",
+     "Asylum"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect",
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "UNMATCHED (approximate timing): catalogue tea-p3-tetrashatter (crystal shatter, 19080, no cast) has no castbar, anchor or time. Anchored to the crystals landing (BossMod 'Crystals': Judgment Crystal castbar 18523 end + 5.8s, ~1:14); the shatter follows once the orbs are popped, a few seconds later - verify before relying on it. Tank 1 + Tank 2: Party Mit. Healers: Everything (read as every party-mitigation cooldown). Phys Range: Party Mit. Extras: (Minne/Mantra)."
+  },
+  {
+   "id": "p3-post-wormhole-stack",
+   "phase": "P3",
+   "name": "Post-Wormhole Stack",
+   "trigger": {
+    "cast": [
+     19025
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Catalogue tea-p3-incinerating-heat (stack, ~3:06). SCH: Succor. SGE: EukProg. WHM: Plenary. AST: CU. Tank 1: Party Mit only '(if 7 people)' -> separate entry."
+  },
+  {
+   "id": "p3-post-wormhole-stack-tanks",
+   "phase": "P3",
+   "name": "Post-Wormhole Stack (Tank 1 Party Mit, if 7 people)",
+   "trigger": {
+    "cast": [
+     19025
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: Tank 1 Party Mit '(if 7 people)' - only when someone is dead; untick for a full party."
+  },
+  {
+   "id": "p3-mega-holy",
+   "phase": "P3",
+   "name": "Mega Holy",
+   "trigger": {
+    "cast": [
+     19075
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Catalogue tea-p3-mega-holy-1 (~3:19, occurrence 1 of 2): one sheet row for both casts (Mega Holy 2 lands 7.2s later). '(Late)': use late in the 1st cast so it also covers the 2nd. SCH: Succor/Soil. SGE: EukProg/Kerachole. Melee 1: Feint (Late). Caster: Addle (Late). Extras: Dismantle. Tank 1: Reprisal (Late, separate entry)."
+  },
+  {
+   "id": "p3-mega-holy-reprisal",
+   "phase": "P3",
+   "name": "Mega Holy - Reprisal",
+   "trigger": {
+    "cast": [
+     19075
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (Late). Reprisal assignment: discuss with your co-tank; untick if it is theirs. Use late in the 1st Mega Holy cast so it covers both casts (7.2s apart)."
+  },
+  {
+   "id": "p3-j-kick",
+   "phase": "P3",
+   "name": "JKick",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 6.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Sheet 'JKick' = Brute Justice's raidwide after Summon Alexander; catalogue tea-p3-j-storm: J Storm (18550) 6.4s after the Summon Alexander castbar (19029) ends (~3:42). SCH: Spread-Lo (Recitation, Adloquium, Deployment Tactics)/Soil. SGE: Zoe EukProg."
+  },
+  {
+   "id": "p3-j-waves-0-3",
+   "phase": "P3",
+   "name": "Jwaves (0-3)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Physis"
+    ]
+   },
+   "note": "Catalogue tea-p3-j-wave: J Waves every 3.0s from 11.6s after the Summon Alexander castbar (19029) ends (~3:47) until BJ dies (open-ended; the sheet numbers waves from 0, so waves 0-3 = the 1st-4th). SCH: Succor. SGE: EukProg/Physis. WHM: Asylum."
+  },
+  {
+   "id": "p3-j-waves-4",
+   "phase": "P3",
+   "name": "Jwaves (4)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Sheet wave 4 (0-based) = 5th J Wave (~3:59). Tank 1: Party Mit. SCH: Succor/Soil/Seraph (Summon Seraph + 1st Consolation). SGE: EukProg/Panhaima/Kerachole. WHM: Temperance. AST: Neutral Sect. Phys Range: Party Mit. Extras: (Minne/Mantra). Tank 2: Reprisal (separate entry)."
+  },
+  {
+   "id": "p3-j-waves-4-reprisal",
+   "phase": "P3",
+   "name": "Jwaves (4) - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (sheet wave 4 = 5th J Wave). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-j-waves-6",
+   "phase": "P3",
+   "name": "Jwaves (6)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil",
+     "PassageOfArms"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Consolation",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Sheet wave 6 (0-based) = 7th J Wave (~4:05). Tank 2: Party Mit. SCH: Seraph (2nd Consolation when Seraph is already out)/Fey Illum. SGE: EukProg/Holos. WHM: Plenary. Melee 2: Feint. Extras: PLD Wings. Press: SCH SummonSeraph dropped: Seraph is summoned at Jwaves (4) 6s earlier (with the 1st Consolation), so the sheet's 'Seraph' here is only the 2nd Consolation."
+  },
+  {
+   "id": "p3-j-waves-8",
+   "phase": "P3",
+   "name": "Jwaves (8)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 9,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Sheet wave 8 (0-based) = 9th J Wave (~4:11). SCH: Succor. SGE: EukProg. AST: CU. Tank 1: Reprisal (separate entry)."
+  },
+  {
+   "id": "p3-j-waves-8-reprisal",
+   "phase": "P3",
+   "name": "Jwaves (8) - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19029
+     ],
+     "delay": 11.6
+    },
+    "hits": 9,
+    "interval": 3.0,
+    "hit": 9,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (sheet wave 8 = 9th J Wave). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-transition-raidwide",
+   "phase": "P3",
+   "name": "Transition Raidwide",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18552
+     ],
+     "delay": 15.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 0
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Catalogue tea-p4-divine-judgment-raidwide: Divine Judgment raidwide (18554) 15.6s after the P3 kill. The anchor (Divine Judgment cast 18552) is cut off by the kill and never completes, so this row cannot fire automatically - press it manually after the transition. Tank 1 + Tank 2: LB3 (tank LB, not supported). SCH: Soil/Succor. SGE: EukProg/Kerachole. CHECK TRIGGER: the anchor set (Divine Judgment 18552, Alexander Prime's 75s enrage cast) is interrupted by the P3 kill and resolves 0 times in a kill pull, so this row can never fire. Possible anchor: 18553 (the 'Divine Judgment' visual, no cast, shown when the enrage is interrupted by the kill) with ~15.6s to the Tank LB raidwide 18554 (P4 +15.6s), but the 18553 timing is not in the BossMod States: verify it in a log first. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-optical-sight",
+   "phase": "P4",
+   "name": "Optical Sight (Stack/Spread)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Optical Sight"
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence",
+     "LiturgyOfTheBell",
+     "Asylum"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect",
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Optical Sight (Perfect Alexander, stack or spread, cast twice ~6s apart) is not in the catalogue. castName 'Optical Sight' also matches Cruise Chaser's P2 Optical Sight (~1:00 into P2), so occurrence 2 = the 1st P4 cast; the sheet's assignments are on the first of its two merged lines. Tank 1 + Tank 2: Reprisal/Party Mit (Reprisal: separate entry). Healers: Everything (read as every party-mitigation cooldown). Melee 1: Feint. Phys Range: Party Mit. Caster: Addle. Extras: Dismantle."
+  },
+  {
+   "id": "p4-optical-sight-reprisal",
+   "phase": "P4",
+   "name": "Optical Sight (Stack/Spread) - Reprisal",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Optical Sight"
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 + Tank 2 Reprisal. Reprisal assignment: discuss with your co-tank; untick if it is theirs. UNMATCHED: see Optical Sight (occurrence 2 = the 1st P4 cast)."
+  },
+  {
+   "id": "p4-fate-calibration-beta",
+   "phase": "P4",
+   "name": "Fate Calibration Beta",
+   "trigger": {
+    "cast": [
+     19220
+    ],
+    "castName": [],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "PlenaryIndulgence",
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "RiddleOfEarth"
+    ],
+    "NIN": [
+     "ShadeShift"
+    ],
+    "SAM": [
+     "ThirdEye"
+    ],
+    "RPR": [
+     "ArcaneCrest"
+    ],
+    "BLM": [
+     "Manaward"
+    ],
+    "SMN": [
+     "RadiantAegis"
+    ],
+    "PCT": [
+     "TemperaCoat"
+    ]
+   },
+   "note": "UNMATCHED: the Fate Calibration β resolution is not in the catalogue; castbar 'Fate Calibration β' (Perfect Alexander, 35s, cast once); the sheet says use at the end of the cast. Tank 2: Party Mit (End of cast). SCH: Succor. SGE: Kerachole/EukProg. WHM: Plenary/Asylum. AST: CU. Extras: Use Personals (DPS personal mitigation: MNK Riddle of Earth, NIN Shade Shift, SAM Third Eye, RPR Arcane Crest, BLM Manaward, SMN Radiant Aegis, PCT Tempera Coat; DRG, VPR, BRD, MCH, DNC and RDM have none). Trigger: the Fate Calibration β castbar itself (19220, 35s, cast once, occurrence 1); the alias 'Fate Calibration Beta' matched no game action and was dropped. The row comes due as the cast ends, as the sheet says."
+  },
+  {
+   "id": "p4-irresistible-grace-1",
+   "phase": "P4",
+   "name": "Irresistable Grace 1",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "1st Irresistible Grace stack (~5:23; catalogue tea-p4-irresistible-grace-1, occurrence 1 of 2). Tank 1: Party Mit (Reprisal: separate entry). SCH: Reci/Deploy (spreadlo: Recitation, Adloquium, Deployment Tactics)/Soil/Fey Illum. SGE: Panhaima/Kerachole/Zoe EukProg. AST: CU (if up). Melee 1: Feint. Caster: Addle. Extras: Dismantle."
+  },
+  {
+   "id": "p4-irresistible-grace-1-reprisal",
+   "phase": "P4",
+   "name": "Irresistable Grace 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (1st Irresistible Grace). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-irresistible-grace-2",
+   "phase": "P4",
+   "name": "Irresistable Grace 2",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil",
+     "PassageOfArms"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Succor",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "AST": [
+     "NeutralSect",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "2nd Irresistible Grace stack (~6:09; catalogue tea-p4-irresistible-grace-2, occurrence 2). Tank 2: Party Mit (Reprisal: separate entry). SCH: Soil/Succor/Seraph (Summon Seraph + 1st Consolation). SGE: Holos/Kerachole/Physis. WHM: Temperance. AST: Neutral Sect/CU. Melee 2: Feint. Phys Range: Party Mit. Extras: PLD Wings."
+  },
+  {
+   "id": "p4-irresistible-grace-2-reprisal",
+   "phase": "P4",
+   "name": "Irresistable Grace 2 - Reprisal",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (2nd Irresistible Grace). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  }
+ ]
+}

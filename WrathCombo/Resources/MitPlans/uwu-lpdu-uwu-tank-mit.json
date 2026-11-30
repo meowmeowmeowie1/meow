@@ -1,0 +1,2209 @@
+{
+ "schema": 1,
+ "name": "LPDU UWU Tank Mit",
+ "source": "https://docs.google.com/spreadsheets/d/1DYusQzBo9zkZfYVRdSA0Xawoi4f9vYTsRgbiKbpN6ys/edit",
+ "fight": "UWU",
+ "territory": [
+  777
+ ],
+ "jobs": [
+  "WAR",
+  "PLD",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1-pull-ot",
+   "phase": "P1 Garuda",
+   "name": "Pull (Mistral Song 1 intercept)",
+   "time": "0:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 2.7
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: Rampart at the pull (sheet: this sheet does not include targeted mit such as Reprisal). No pull trigger exists: keyed to Mistral Song 1, which the off-tank intercepts in front of Garuda (catalogue uwu-p1-mistral-song-1: Slipstream 1 castbar 11091 end + 2.7s, ~0:10); handed out once the Slipstream castbar shows, ~5s before the hit."
+  },
+  {
+   "id": "p1-slipstream-1-ot",
+   "phase": "P1 Garuda",
+   "name": "Slipstream (Mistral Song 1 intercept)",
+   "time": "0:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 2.7
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "PLD": [
+     "Bulwark"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "OT: filler cd (sheet FILLERS legend: WAR Thrill of Battle, DRK Dark Mind, PLD Bulwark, GNB Camouflage) for the Mistral Song 1 intercept right after Slipstream 1 (catalogue uwu-p1-mistral-song-1). Sheet: if DRK OT, you can use Dark Mind on the plumes instead (untick)."
+  },
+  {
+   "id": "p1-spiny-plume-ot",
+   "phase": "P1 Garuda",
+   "name": "Satin Plumes + Spiny (Spiny Plume Cyclones)",
+   "time": "0:18",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.6
+    },
+    "hits": 2,
+    "interval": 9.2,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 120s + 25s for the Spiny Plume it holds: Cyclone 1 (mini-tankbuster + Thermal Low) lands with Downburst ~0:27, Cyclone 2 ~9.2s later (catalogue uwu-p1-cyclone-1 / -2: Slipstream 2 castbar 11091 end + 3.6s / + 12.8s). Handed out before Cyclone 1; the 120s covers both."
+  },
+  {
+   "id": "p1-downburst-1-mt",
+   "phase": "P1 Garuda",
+   "name": "Downburst",
+   "time": "0:27",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: filler + 25s; sheet: if PLD MT, KITCHEN SINK! (PLD gets Rampart, Sentinel, Bulwark, Holy Sheltron). Catalogue uwu-p1-downburst-1 (cleave on Garuda's target, Slipstream 2 castbar 11091 end + 3.5s)."
+  },
+  {
+   "id": "p1-friction-1-mt",
+   "phase": "P1 Garuda",
+   "name": "Friction 1",
+   "time": "0:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11080
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 90s party mit. Sheet: you want Shake it Off / Divine Veil for Vulcan Burst in Ifrit (back by then). Catalogue uwu-p1-friction-1 (castbar 11080), used as an 'after' anchor with delay 0: the Friction castbar is aimed at the stack target, so the castbar route would hand this row to whoever is marked instead of the tank Garuda is attacking."
+  },
+  {
+   "id": "p1-friction-2-ot",
+   "phase": "P1 Garuda",
+   "name": "Friction 2",
+   "time": "0:55",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11080
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 90s party mit / PLD Wings (Passage of Arms; Divine Veil is kept for Ifrit). Sheet: try to use Shake / Veil before the melee cleanses (Super Cyclone raidwides). Catalogue uwu-p1-friction-2 (castbar 11080, 2nd cast), 'after' anchor with delay 0 so the role follows Garuda's target (see Friction 1)."
+  },
+  {
+   "id": "p1-mistral-song-2-mt-self",
+   "phase": "P1 Garuda",
+   "name": "2x Mistral Song (sisters)",
+   "time": "1:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Rampart + 25s; sheet: if PLD MT use Hallowed Ground. Both tanks intercept one of the sisters' line stacks (catalogue uwu-p1-mistral-song-2: Aerial Blast castbar 11093 end + 23.1s)."
+  },
+  {
+   "id": "p1-mistral-song-2-mt-cotank",
+   "phase": "P1 Garuda",
+   "name": "2x Mistral Song (sisters) - Intervention to OT",
+   "time": "1:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "Sheet: Intervention to cotank if PLD (a PLD MT can still give it under Hallowed Ground). Both tanks intercept one of the sisters' line stacks (catalogue uwu-p1-mistral-song-2: Aerial Blast castbar 11093 end + 23.1s)."
+  },
+  {
+   "id": "p1-mistral-song-2-ot-self",
+   "phase": "P1 Garuda",
+   "name": "2x Mistral Song (sisters)",
+   "time": "1:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Rampart + filler + 25s; sheet: if DRK OT, TBN on MT (the -cotank row), so a DRK keeps Rampart + Dark Mind here. Both tanks intercept one of the sisters' line stacks (catalogue uwu-p1-mistral-song-2: Aerial Blast castbar 11093 end + 23.1s)."
+  },
+  {
+   "id": "p1-mistral-song-2-ot-cotank",
+   "phase": "P1 Garuda",
+   "name": "2x Mistral Song (sisters) - to MT",
+   "time": "1:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ]
+   },
+   "note": "Sheet: if DRK OT, TBN on MT; Intervention to cotank if PLD. Both tanks intercept one of the sisters' line stacks (catalogue uwu-p1-mistral-song-2: Aerial Blast castbar 11093 end + 23.1s)."
+  },
+  {
+   "id": "p1-downburst-2-mt",
+   "phase": "P1 Garuda",
+   "name": "2x Mesohigh Tether + Downburst",
+   "time": "2:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 120s + filler + 25s; sheet: if PLD MT, Rampart + Bulwark is up (Sentinel went at 0:27). Sheet: GNB can invuln here but needs heals afterwards (not automated: untick and Superbolide by hand if you do). Catalogue uwu-p1-downburst-2 (Slipstream 3 castbar 11091 end + 3.5s; Mesohigh resolves with it)."
+  },
+  {
+   "id": "p1-downburst-2-ot-cotank",
+   "phase": "P1 Garuda",
+   "name": "2x Mesohigh Tether + Downburst - 25s to MT",
+   "time": "2:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to MT. Catalogue uwu-p1-downburst-2 (Slipstream 3 castbar 11091 end + 3.5s)."
+  },
+  {
+   "id": "p2-vulcan-burst",
+   "phase": "P2 Ifrit",
+   "name": "Vulcan Burst",
+   "time": "0:18 (2:56)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "Sheet MT column: Shake it Off / Divine Veil (Hellfire note: if WAR/PLD, Shake / Veil helps your shield healer, but only one of them uses it here; the other uses it on the nails, see Infernal Fetters). Plugin role OT: the sheet's OT holds Ifrit for the three Incinerates right after (it invulns them), so at the knockback the sheet's MT is the tank Ifrit is not attacking. If your OT only provokes after the knockback, this lands on the wrong tank: keep it ticked only on the sheet MT's client then. Catalogue uwu-p2-vulcan-burst-1 (Hellfire 1 castbar 11102 end + 8.2s)."
+  },
+  {
+   "id": "p2-incinerate-1",
+   "phase": "P2 Ifrit",
+   "name": "Incinerate 1",
+   "time": "0:20 (2:58)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 11.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column: INVULN. The 3-hit cone hits the tank Ifrit attacks (the sheet's OT here), so plugin role MT. Catalogue uwu-p2-incinerate-1 (Hellfire 1 castbar 11102 end + 11.0s; hits at +0, +3.1, +7.2). One invuln covers all three; the hit 2/3 rows only matter if hit 1 is unticked."
+  },
+  {
+   "id": "p2-incinerate-2",
+   "phase": "P2 Ifrit",
+   "name": "Incinerate 2",
+   "time": "0:23 (3:01)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 11.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column: INVULN. The 3-hit cone hits the tank Ifrit attacks (the sheet's OT here), so plugin role MT. Catalogue uwu-p2-incinerate-1 (Hellfire 1 castbar 11102 end + 11.0s; hits at +0, +3.1, +7.2). One invuln covers all three; the hit 2/3 rows only matter if hit 1 is unticked."
+  },
+  {
+   "id": "p2-incinerate-3",
+   "phase": "P2 Ifrit",
+   "name": "Incinerate 3",
+   "time": "0:27 (3:05)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 11.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column: INVULN. The 3-hit cone hits the tank Ifrit attacks (the sheet's OT here), so plugin role MT. Catalogue uwu-p2-incinerate-1 (Hellfire 1 castbar 11102 end + 11.0s; hits at +0, +3.1, +7.2). One invuln covers all three; the hit 2/3 rows only matter if hit 1 is unticked (hit 3 uses the 3.1s spacing, ~1s early)."
+  },
+  {
+   "id": "p2-infernal-nails-mt",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Nails (autos)",
+   "time": "0:34 (3:12)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 25.4
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s for Ifrit's autos as the nails spawn. UNMATCHED: no catalogue mechanic for the nail spawn (no cast); timed at BossMod 'Nails spawn' = Hellfire 1 castbar 11102 end + 25.4s (7.2s after Incinerate 3)."
+  },
+  {
+   "id": "p2-infernal-howl-1-ot-cotank",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Howl - 25s on MT",
+   "time": "0:40 (3:17)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s on MT (Ifrit's autos). UNMATCHED: the catalogue has no Inferno Howl row (single-target Searing Wind cast on a non-tank); keyed to the Inferno Howl castbar 11099 (1st of the pull, a catalogue anchor id) as an 'after' row with delay 0, so MT/OT follows Ifrit's target, not the Howl's."
+  },
+  {
+   "id": "p2-infernal-fetters-mt",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Fetters (nails)",
+   "time": "0:41 (3:18)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: Heart of Light (fetters + nail-death raidwides). UNMATCHED: no catalogue row for the fetters, and catalogue uwu-p2-infernal-surge (nail-death raidwides) is player-timed with no anchor; keyed to the Inferno Howl castbar 11099 end (1st of the pull), ~2s after the fetters apply."
+  },
+  {
+   "id": "p2-infernal-fetters-ot",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Fetters (nails)",
+   "time": "0:41 (3:18)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Divine Veil / Heart of Light. WAR Shake it Off added from the Hellfire note (only one of WAR/PLD uses it on Hellfire / Vulcan Burst, the other on the nails). UNMATCHED: no catalogue row for the fetters, and catalogue uwu-p2-infernal-surge (nail-death raidwides) is player-timed with no anchor; keyed to the Inferno Howl castbar 11099 end (1st of the pull), ~2s after the fetters apply."
+  },
+  {
+   "id": "p2-hellfire-2-mt",
+   "phase": "P2 Ifrit",
+   "name": "Hellfire",
+   "time": "1:08 (3:46)",
+   "trigger": {
+    "cast": [
+     11102
+    ],
+    "castName": [
+     "Hellfire"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s (Ifrit's autos after the raidwide). Catalogue uwu-p2-hellfire-2 (castbar 11102, 2nd of the pull)."
+  },
+  {
+   "id": "p2-infernal-howl-2-ot-cotank",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Howl - 25s on MT",
+   "time": "1:18 (3:56)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s on MT; sheet: autos hurt, so we want to keep the MT healthy. UNMATCHED: as the first Infernal Howl row (Inferno Howl castbar 11099, 2nd of the pull, 'after' row with delay 0)."
+  },
+  {
+   "id": "p2-land-mt",
+   "phase": "P2 Ifrit",
+   "name": "Land (awakened Incinerates)",
+   "time": "2:07 (4:45)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 34.3
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: USE EVERYTHING and take Incinerate 1 (GET HIT); the OT provokes for Incinerate 2, the MT provokes back for Incinerate 3 (provokes by hand). Sheet: tank swap ONLY if GNB or PLD MT; if WAR/DRK, can INVULN this - so a WAR/DRK MT gets Holmgang / Living Dead and keeps Ifrit for all three. Catalogue uwu-p2-incinerate-2 (3rd Inferno Howl castbar 11099 end + 34.3s, hits 3.1s apart). This only happens if Ifrit is still alive after the awakened charges ('if you haven't skipped this by now'); if Ifrit dies after the 3rd Howl the row still comes due ~25s into Titan (by then the Rock Buster kitchen sink is already on cooldown, so at most a WAR/DRK invuln is spent, back before the Ultima Homing Lasers), and if Ifrit dies before it, the 3rd Howl of the pull is the P4 Annihilation one and it comes due just before Homing Lasers 3 (a PLD/GNB 120s then misses Aetheric Boom by ~15s). Untick it if your group always kills Ifrit before the jump."
+  },
+  {
+   "id": "p2-land-ot-war",
+   "phase": "P2 Ifrit",
+   "name": "Land - OT for awakened Incinerate 2",
+   "time": "2:07 (4:45)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11094
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "conditions": [
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ]
+   },
+   "note": "OT: 120s + 25s at Land, then PROVOKE after Incinerate 1 and take Incinerate 2 (GET HIT; provoke by hand). Only when the MT is GNB or PLD (sheet: tank swap ONLY if GNB or PLD MT): for a WAR OT that means no DRK in the party. Catalogue uwu-p2-incinerate-2: keyed to the awakened Incinerate 1 hit itself (Incinerate 11094, a catalogue damage id with no cast; the opener's three hits are occurrences 1-3, so occurrence 4 exists only when the awakened Incinerates really happen) + 3.1s = Incinerate 2. So it can never fire in a later phase, but it is handed out the moment Incinerate 1 lands (the sheet uses them at Land, ~4s earlier): you have ~3s for these two and the provoke."
+  },
+  {
+   "id": "p2-land-ot-drk",
+   "phase": "P2 Ifrit",
+   "name": "Land - OT for awakened Incinerate 2",
+   "time": "2:07 (4:45)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11094
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ]
+   },
+   "note": "OT: 120s + 25s at Land, then PROVOKE after Incinerate 1 and take Incinerate 2 (GET HIT; provoke by hand). Only when the MT is GNB or PLD (sheet: tank swap ONLY if GNB or PLD MT): for a DRK OT that means no WAR in the party. Catalogue uwu-p2-incinerate-2: keyed to the awakened Incinerate 1 hit itself (Incinerate 11094, a catalogue damage id with no cast; the opener's three hits are occurrences 1-3, so occurrence 4 exists only when the awakened Incinerates really happen) + 3.1s = Incinerate 2. So it can never fire in a later phase, but it is handed out the moment Incinerate 1 lands (the sheet uses them at Land, ~4s earlier): you have ~3s for these two and the provoke."
+  },
+  {
+   "id": "p2-land-ot-pld-gnb",
+   "phase": "P2 Ifrit",
+   "name": "Land - OT for awakened Incinerate 2",
+   "time": "2:07 (4:45)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11094
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "conditions": [
+    "hasPLD",
+    "hasGNB"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 120s + 25s at Land, then PROVOKE after Incinerate 1 and take Incinerate 2 (GET HIT; provoke by hand). Only when the MT is GNB or PLD (sheet: tank swap ONLY if GNB or PLD MT): a PLD OT needs a GNB MT and a GNB OT a PLD MT (both conditions). Catalogue uwu-p2-incinerate-2: keyed to the awakened Incinerate 1 hit itself (Incinerate 11094, a catalogue damage id with no cast; the opener's three hits are occurrences 1-3, so occurrence 4 exists only when the awakened Incinerates really happen) + 3.1s = Incinerate 2. So it can never fire in a later phase, but it is handed out the moment Incinerate 1 lands (the sheet uses them at Land, ~4s earlier): you have ~3s for these two and the provoke."
+  },
+  {
+   "id": "p3-geocrush-1-mt",
+   "phase": "P3 Titan",
+   "name": "Geocrush (Center)",
+   "time": "0:00 (5:12)",
+   "trigger": {
+    "cast": [
+     11517
+    ],
+    "castName": [
+     "Geocrush"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 90s party mit (also covers Earthen Fury 5.5s later). Catalogue uwu-p3-geocrush-1 (castbar 11517). Titan is still untargetable during this cast: the row only reaches the MT if a boss (Titan, or the dying Ifrit) is targeting you; if it does not come up, press it by hand."
+  },
+  {
+   "id": "p3-rock-buster-1-mt",
+   "phase": "P3 Titan",
+   "name": "Rock Buster",
+   "time": "0:14 (5:26)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: KITCHEN SINK! Sheet: if WAR, can invuln this (Holmgang, if not spent on Ifrit; untick and press by hand). Ifrit sheet: if Ifrit's awakened Incinerate 3 happened, the OT takes this buster with Rampart + filler + 25s (this row follows Titan's target, so it then fires for that tank). Catalogue uwu-p3-rock-buster-1 (Earthen Fury castbar 11152 end + 8.2s)."
+  },
+  {
+   "id": "p3-rock-buster-1-ot-cotank",
+   "phase": "P3 Titan",
+   "name": "Rock Buster - 25s to MT",
+   "time": "0:14 (5:26)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to MT. Catalogue uwu-p3-rock-buster-1 (Earthen Fury castbar 11152 end + 8.2s)."
+  },
+  {
+   "id": "p3-mountain-buster-1-mt",
+   "phase": "P3 Titan",
+   "name": "Mountain Buster",
+   "time": "0:17 (5:29)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 11.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: KITCHEN SINK! (same cooldowns as Rock Buster 3.1s earlier; only what is still unused is pressed). Catalogue uwu-p3-mountain-buster-1 (Earthen Fury castbar 11152 end + 11.3s)."
+  },
+  {
+   "id": "p3-mountain-buster-1-ot-cotank",
+   "phase": "P3 Titan",
+   "name": "Mountain Buster - 25s to MT",
+   "time": "0:17 (5:29)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 11.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to MT (usually still recasting from Rock Buster). Catalogue uwu-p3-mountain-buster-1."
+  },
+  {
+   "id": "p3-tumult-1-ot",
+   "phase": "P3 Titan",
+   "name": "8x Tumult",
+   "time": "0:51 (6:03)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119
+     ],
+     "delay": 2.1
+    },
+    "hits": 8,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 90s party mit. Catalogue uwu-p3-tumult-1 (2nd Landslide castbar 11119 end + 2.1s, 8 hits 1.1s apart)."
+  },
+  {
+   "id": "p3-land-self",
+   "phase": "P3 Titan",
+   "name": "Land (after Geocrush 3)",
+   "time": "1:26 (6:38)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11110
+     ],
+     "delay": 2.4
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column: 25s. The OT provoked Titan at 1:04 (Weight of the Land; not needed if WAR MT), so the tank Titan attacks uses its own 25s here: plugin role MT. UNMATCHED: no catalogue row for Titan landing (autos while a healer is in the Granite Gaol); timed at Titan's 'Reappear' = Geocrush castbar 11110 (2nd of the pull, catalogue uwu-p3-geocrush-3) end + 2.4s."
+  },
+  {
+   "id": "p3-land-cotank",
+   "phase": "P3 Titan",
+   "name": "Land (after Geocrush 3) - 25s to co-tank",
+   "time": "1:26 (6:38)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11110
+     ],
+     "delay": 2.4
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column: 25s to co-tank (the tank holding Titan since the 1:04 provoke). UNMATCHED: no catalogue row for Titan landing (autos while a healer is in the Granite Gaol); timed at Titan's 'Reappear' = Geocrush castbar 11110 (2nd of the pull, catalogue uwu-p3-geocrush-3) end + 2.4s."
+  },
+  {
+   "id": "p3-tumult-2-party",
+   "phase": "P3 Titan",
+   "name": "6x Tumult",
+   "time": "1:46 (6:58)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 5.2
+    },
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet MT column: 90s party mit. The OT holds Titan since the 1:04 provoke, so the sheet's MT is the tank Titan is not attacking: plugin role OT (if your WAR MT kept Titan, press it by hand). Catalogue uwu-p3-tumult-2 (4th Titan Landslide castbar 11119/11121 end + 5.2s, 6 hits 1.1s apart)."
+  },
+  {
+   "id": "p3-rock-buster-2-mt",
+   "phase": "P3 Titan",
+   "name": "Rock Buster",
+   "time": "1:55 (7:07)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 13.0
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column: KITCHEN SINK! (the OT holds Titan since 1:04, so plugin role MT = the tank Titan attacks); sheet: if WAR MT (no swap), the WAR kitchen sinks - same row. Mountain Buster 4.1s later has no cell (the kitchen sink covers it). Catalogue uwu-p3-rock-buster-2 (4th Titan Landslide castbar end + 13.0s)."
+  },
+  {
+   "id": "p3-rock-buster-3-mt",
+   "phase": "P3 Titan",
+   "name": "Rock Buster",
+   "time": "2:19 (7:31)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11107
+     ],
+     "delay": 21.0
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column: KITCHEN SINK (the MT provoked back at 2:02); sheet: if WAR MT, the OT kitchen sinks (it holds Titan then) - plugin role MT covers both. Mountain Buster 4.1s later has no cell. Catalogue uwu-p3-rock-buster-3 (5th Titan Landslide castbar 11119/11121 end + 8.3s). Occurrence 5 of the Titan Landslide castbars 11119/11121 (Landslides 1-4 always come first in P3) is the P3 triple-Weight-of-the-Land Landslide (~7:21) only if Titan is still alive then; if Titan dies between ~6:50 and ~7:21, occurrence 5 is the P4 Ultimate Predation Titan Landslide (~10:11) and this Rock Buster 3 row would fire at ~10:19 (8 or 9 Landslide occurrences per pull). Safer P3-only anchor: Mountain Buster 11107 occurrence 2 + 21.0s. Anchored on Mountain Buster (11107, P3 only) #2 +21.0s, the same moment as the 5th Titan Landslide +8.3s; a Landslide anchor would also fire in P4 if Titan dies early."
+  },
+  {
+   "id": "p3-tumult-3-party",
+   "phase": "P3 Titan",
+   "name": "8x Tumult",
+   "time": "2:36 (7:48)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11107
+     ],
+     "delay": 12.7
+    },
+    "hits": 8,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column: 90s party mit. The OT provoked Titan at 2:25, so plugin role MT = the tank Titan attacks. Catalogue uwu-p3-tumult-3 anchors on the Weight of the Land boss cast 11108, whose count in the pull is unknown (BossMod does not model Titan's cast for the triple sets); anchored instead on the 5th Titan Landslide castbar 11119/11121 end + 25.1s (busters +8.3/+4.1, WotL +2.1/+2.5/+0.5, Tumult +7.6), 8 hits 1.1s apart. Occurrence 5 of the Titan Landslide castbars 11119/11121 (Landslides 1-4 always come first in P3) is the P3 triple-Weight-of-the-Land Landslide (~7:21) only if Titan is still alive then; if Titan dies between ~6:50 and ~7:21, occurrence 5 is the P4 Ultimate Predation Titan Landslide (~10:11) and this Tumult 3 row would fire at ~10:36 (8 or 9 Landslide occurrences per pull). Safer P3-only anchor: Mountain Buster 11107 occurrence 3 + 12.7s (as 1bQufe p3-tumult-3 does). Anchored on Mountain Buster (11107, P3 only) #3 +12.7s, the same moment as the 5th Titan Landslide +25.1s; a Landslide anchor would also fire in P4 if Titan dies early."
+  },
+  {
+   "id": "p4-pred-tank-purge-1",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Tank Purge",
+   "time": "0:00 (9:33)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "castName": [
+     "Tank Purge"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Both tanks: 90s party mit. Sheet: ask your healers for LB cheese; use the party mit when you get flashbanged after Garuda is eaten. Catalogue uwu-p4-tank-purge-1 (castbar 11143, 1st of the pull)."
+  },
+  {
+   "id": "p4-pred-homing-lasers-1-self",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Homing Lasers",
+   "time": "0:09 (9:43)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "castName": [
+     "Homing Lasers"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column: Rampart + filler + 25s (can use 120s if your party does LB cheese). Homing Lasers is aimed at the tank Ultima is not attacking; the castbar target gets this row (plugin role MT). Catalogue uwu-p4-homing-lasers-1 (castbar 11131, 1st of the pull)."
+  },
+  {
+   "id": "p4-pred-homing-lasers-1-cotank",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Homing Lasers - 25s to OT",
+   "time": "0:09 (9:43)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "castName": [
+     "Homing Lasers"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column: 25s to OT (the laser target). Catalogue uwu-p4-homing-lasers-1."
+  },
+  {
+   "id": "p4-pred-predation-1-self",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Predation #1 Telegraphs (dashes)",
+   "time": "0:35 (10:09)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11131
+     ],
+     "delay": 25.8
+    },
+    "hits": 2,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks: 120s + 25s to take both dashes for LB. Sheet: if you don't need LB, no need for the 120s (you live one dash on the 25s; two need the 120s). UNMATCHED: no catalogue row for the Ultimate Predation dashes; timed at BossMod 'Predation 1' = Homing Lasers 1 castbar 11131 end + 25.8s (second set 2.1s later)."
+  },
+  {
+   "id": "p4-pred-predation-1-cotank",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Predation #1 Telegraphs - Intervention",
+   "time": "0:35 (10:09)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11131
+     ],
+     "delay": 25.8
+    },
+    "hits": 2,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "Sheet: if PLD, can use Intervention (on the co-tank). UNMATCHED: no catalogue row for the Ultimate Predation dashes; timed at BossMod 'Predation 1' = Homing Lasers 1 castbar 11131 end + 25.8s (second set 2.1s later)."
+  },
+  {
+   "id": "p4-pred-tumult-mt",
+   "phase": "P4 Ultima (Predation)",
+   "name": "7x Tumults",
+   "time": "1:20 (10:54)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11134
+     ],
+     "delay": 4.5
+    },
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s (Viscous Aetheroplasm is applied to the MT right after). Catalogue uwu-p4-tumult (Ultima Landslide castbar 11134 end + 4.5s; 7 hits, 1.1s spacing assumed by the catalogue)."
+  },
+  {
+   "id": "p4-pred-tumult-cotank",
+   "phase": "P4 Ultima (Predation)",
+   "name": "7x Tumults - 25s to MT",
+   "time": "1:20 (10:54)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11134
+     ],
+     "delay": 4.5
+    },
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to MT; then provoke once the MT shows the Aetheroplasm debuff (by hand). Catalogue uwu-p4-tumult."
+  },
+  {
+   "id": "p4-pred-homing-lasers-2",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Homing Lasers",
+   "time": "1:33 (11:06)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "castName": [
+     "Homing Lasers"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet MT column: INVULN. The OT provoked at 1:24 and keeps aggro until the Homing Lasers castbar shows, so the lasers target the sheet's MT (castbar target = plugin role MT); the Aetheroplasm stack on the same tank resolves 0.9s before the cast ends. Provoke back after getting hit (by hand). Catalogue uwu-p4-homing-lasers-2 (castbar 11131, 2nd of the pull)."
+  },
+  {
+   "id": "p4-anni-landslide-1-solo-orbs",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Landslide 1 (Titan) - solo orbs",
+   "time": "2:07 (11:41)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11596
+     ],
+     "delay": 27.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both columns: 25s, for the tank taking the solo orbs (the other tank can untick; sheet: that tank uses its 25s on the melee sharing orbs with it, not automated). Catalogue uwu-p4-aetheroplasm-orbs has no timing (player-driven soaks); timed at the sheet's Landslide 1 (Titan) = Ultimate Annihilation castbar 11596 end + 27.0s (States)."
+  },
+  {
+   "id": "p4-anni-tank-purge-2",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Tank Purge",
+   "time": "2:16 (11:50)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "castName": [
+     "Tank Purge"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 90s party mit (the MT holds Ultima from 1:36 on). Catalogue uwu-p4-tank-purge-2 (castbar 11143, 2nd)."
+  },
+  {
+   "id": "p4-anni-homing-lasers-3",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Homing Lasers",
+   "time": "2:32 (12:06)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "castName": [
+     "Homing Lasers"
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column: INVULN. The lasers target the tank Ultima is not attacking (the sheet's OT); castbar target = plugin role MT. Catalogue uwu-p4-homing-lasers-3 (castbar 11131, 3rd)."
+  },
+  {
+   "id": "p4-anni-homing-lasers-4",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Homing Lasers",
+   "time": "2:58 (12:32)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "castName": [
+     "Homing Lasers"
+    ],
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column: Rampart + filler + 25s; normally skipped (Suppression is pushed first), needs healer help. Castbar target = plugin role MT. Catalogue uwu-p4-homing-lasers-4 (castbar 11131, 4th)."
+  },
+  {
+   "id": "p4-supp-eruption-self",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "4x Eruption (3 random targets) / 2x Mistral Song",
+   "time": "3:15 (12:49)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11597
+     ],
+     "delay": 14.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks: 25s, for the eruption baits and the 2x Mistral Song line stacks 1s later, which both tanks intercept. Catalogue uwu-p5-mistral-song anchors on the Ifrit Eruption castbar 11097, whose count before this point depends on how long P2 ran, so keyed to Ultimate Suppression (11597, cast once; named in the catalogue notes) end + 14.9s (disappear +4.4, Eruption +4.4/+2.5, Mistral Song +3.6)."
+  },
+  {
+   "id": "p4-supp-eruption-cotank",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "4x Eruption / 2x Mistral Song - Intervention",
+   "time": "3:15 (12:49)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11597
+     ],
+     "delay": 14.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "Sheet: Intervention co tank if PLD. Catalogue uwu-p5-mistral-song anchors on the Ifrit Eruption castbar 11097, whose count before this point depends on how long P2 ran, so keyed to Ultimate Suppression (11597, cast once; named in the catalogue notes) end + 14.9s (disappear +4.4, Eruption +4.4/+2.5, Mistral Song +3.6)."
+  },
+  {
+   "id": "p4-supp-tank-purge-3",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Tank Purge",
+   "time": "3:41 (13:15)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "castName": [
+     "Tank Purge"
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 90s party mit. Catalogue uwu-p5-tank-purge-3 (castbar 11143, 3rd of the pull)."
+  },
+  {
+   "id": "p4-supp-aetheric-boom",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Aetheric Boom",
+   "time": "4:03 (13:36)",
+   "trigger": {
+    "cast": [
+     11144
+    ],
+    "castName": [
+     "Aetheric Boom"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks: KITCHEN SINK + LB1 (the LB is not automated; sheet: go get the clear boys). Catalogue uwu-p5-aetheric-boom (castbar 11144)."
+  },
+  {
+   "id": "p4-supp-viscous-aetheroplasm-self",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "3x Viscous Aetheroplasm",
+   "time": "4:28 (14:02)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 23.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s as the three Aetheroplasm debuffs go out on the tank Ultima attacks. UNMATCHED: no catalogue row for the triple Aetheroplasm application (11151, no cast); timed at the Primal Roulette start = Aetheric Boom castbar 11144 end + 23.3s (States fork)."
+  },
+  {
+   "id": "p4-supp-viscous-aetheroplasm-cotank",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "3x Viscous Aetheroplasm - 25s to co tank",
+   "time": "4:28 (14:02)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 23.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to co tank; sheet: spam short cooldowns on your co-tank! UNMATCHED: no catalogue row for the triple Aetheroplasm application (11151, no cast); timed at the Primal Roulette start = Aetheric Boom castbar 11144 end + 23.3s (States fork)."
+  },
+  {
+   "id": "p4-supp-aerial-blast",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Aerial Blast",
+   "time": "4:47 (14:21)",
+   "trigger": {
+    "cast": [
+     11093
+    ],
+    "castName": [
+     "Aerial Blast"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "Both columns: PLD Wings (Passage of Arms). Catalogue uwu-p5-roulette-aerial-blast (castbar 11093, 2nd of the pull after P1's). Primal order is random (the sheet assumes Garuda > Ifrit > Titan); this row follows Garuda's segment."
+  },
+  {
+   "id": "p4-supp-eruption-va-2-self",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "1x Eruption (Aetheroplasm 2)",
+   "time": "4:56 (14:30)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11476
+     ],
+     "delay": 8.8
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s for the Ifrit segment's Aetheroplasm stack on the MT (detonates with the cross charges). Catalogue uwu-p5-roulette-va-resolve-ifrit anchors on the Ifrit Eruption castbar 11097 (count unknown: depends on P2 length), so keyed to Prepare Ifrit (11476, 2nd of the pull: P4 + roulette; named in the catalogue notes) end + 8.8s (Eruption +4.3/+2.5, charges +0.5, resolve +1.5). Follows Ifrit's segment whatever the primal order."
+  },
+  {
+   "id": "p4-supp-eruption-va-2-cotank",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "1x Eruption (Aetheroplasm 2) - 25s to co tank",
+   "time": "4:56 (14:30)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11476
+     ],
+     "delay": 8.8
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to co tank. Catalogue uwu-p5-roulette-va-resolve-ifrit anchors on the Ifrit Eruption castbar 11097 (count unknown: depends on P2 length), so keyed to Prepare Ifrit (11476, 2nd of the pull: P4 + roulette; named in the catalogue notes) end + 8.8s (Eruption +4.3/+2.5, charges +0.5, resolve +1.5). Follows Ifrit's segment whatever the primal order."
+  },
+  {
+   "id": "p4-supp-hellfire",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Hellfire",
+   "time": "5:11 (14:44)",
+   "trigger": {
+    "cast": [
+     11102
+    ],
+    "castName": [
+     "Hellfire"
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 90s party mit. Catalogue uwu-p5-roulette-hellfire (castbar 11102, 3rd of the pull after P2's two; P2's enrage Hellfire would be a wipe)."
+  },
+  {
+   "id": "p4-supp-va-3-cotank",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Weight of the Land + Aetheroplasm 3 - 25s to co tank",
+   "time": "5:20 (14:54)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11477
+     ],
+     "delay": 8.8
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: 25s to co tank (the MT carries the last Aetheroplasm stack). Catalogue uwu-p5-roulette-va-resolve-titan has no anchor (States give no timing); timed at Prepare Titan (11477, 2nd of the pull: P4 + roulette; named in the catalogue notes) end + 8.8s: the Garuda and Ifrit segments both resolve their Aetheroplasm 8.8s after their Prepare cast ends, and the sheet puts it at the 3rd Weight of the Land."
+  },
+  {
+   "id": "p4-supp-earthen-fury-self",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Earthen Fury",
+   "time": "5:29 (15:03)",
+   "trigger": {
+    "cast": [
+     11152
+    ],
+    "castName": [
+     "Earthen Fury"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 25s. Catalogue uwu-p5-roulette-earthen-fury (castbar 11152, 2nd of the pull after P3's; P3's enrage would be a wipe)."
+  },
+  {
+   "id": "p4-supp-earthen-fury-party",
+   "phase": "P4 Ultima (Suppression)",
+   "name": "Earthen Fury",
+   "time": "5:29 (15:03)",
+   "trigger": {
+    "cast": [
+     11152
+    ],
+    "castName": [
+     "Earthen Fury"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 90s party mit. Catalogue uwu-p5-roulette-earthen-fury (castbar 11152, 2nd of the pull after P3's; P3's enrage would be a wipe)."
+  }
+ ]
+}

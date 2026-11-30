@@ -1,0 +1,1522 @@
+{
+ "schema": 1,
+ "name": "DSR DPS Mit (Pijou)",
+ "source": "https://pastebin.com/vMrQsfpS",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p2-dragons-rage",
+   "phase": "P2",
+   "name": "Strength of the Ward (after dodging cleaves)",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "'p2 strength after dodging cleaves' (1st and 2nd phys ranged; the 2nd asks the 1st to take Ancient Quaga instead). Magick Barrier 'p1 strength': P1 has no Strength, read as P2 Strength of the Ward. Trigger: Dragon's Rage castbar (4.7s); stack, leaps and charges land at its end, ~10s after the cones."
+  },
+  {
+   "id": "p2-ancient-quaga",
+   "phase": "P2",
+   "name": "Ancient Quaga",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Dismantle and Feint/Addle 1 'p2 ancient quaga'. Troubadour/Tactician/Shield Samba only for the 1st ranged when the 2nd ranged takes Strength ('ask other person to troub ancient quaga instead'); otherwise still on cooldown from Strength. Occurrence 1 of the Quaga castbar (the P5 Quagas are 2 and 3)."
+  },
+  {
+   "id": "p2-heavenly-heel",
+   "phase": "P2",
+   "name": "Heavenly Heel (if not invulned)",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint/Addle 2 'p2 heel if its not invulned': untick when the tank invulns the Heel. Occurrence 1 of the Heel castbar (the P5 Heels are 2 and 3)."
+  },
+  {
+   "id": "p2-ascalons-might-2",
+   "phase": "P2",
+   "name": "After Heel (Ascalon's Might x3)",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ]
+   },
+   "note": "Nature's Minne 'p2 after Heel'. No castbar: anchored on the Heavenly Heel cast end (catalogue delay 6.5s is to the 3rd cleave); occurrence 1 of the Heel anchor."
+  },
+  {
+   "id": "p2-ultimate-end",
+   "phase": "P2",
+   "name": "Ultimate End",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "2nd phys ranged and Feint/Addle 1 'p2 ultimate end'. No castbar: anchored on the Conviction tower cast (28651) end + 18.0s."
+  },
+  {
+   "id": "p3-final-chorus",
+   "phase": "P3",
+   "name": "P3 transition (Final Chorus)",
+   "trigger": {
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "1st ranged and Improvisation 'p3 transition'; Magick Barrier 'p1 transition' read as the P2 -> P3 transition. UNMATCHED: Final Chorus (dsr-p3-final-chorus, 9.2s into P3) has no castbar and no anchor - press manually. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1",
+   "phase": "P3",
+   "name": "Stack 1 (Eye of the Tyrant)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MCH": [
+     "Dismantle"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Dismantle 'p3 stack 1 or 2' (first option; stack 2 has it as the second); Feint/Addle 2 'p3 first stack'. Occurrence 1 of the Gnash/Lash castbar."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2",
+   "phase": "P3",
+   "name": "Stack 2 (Eye of the Tyrant)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "2nd phys ranged 'p3 second stack (if killtime is not too fast)', else the P4 bleed; Feint/Addle 1 'p3 second stack (if kill time allows)', else the autos after the tank buster; Dismantle 'p3 stack 1 or 2' second option (only goes out if stack 1 is unticked: Dismantle is on cooldown otherwise). Occurrence 2 of the Gnash/Lash castbar."
+  },
+  {
+   "id": "p3-soul-tether",
+   "phase": "P3",
+   "name": "Autos after the tank buster (Soul Tether)",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint/Addle 1 'otherwise autos after tank buster' (when the second stack is not possible). No castbar: anchored on the Darkdragon Dive tower cast end + 7.1s; only goes out if Feint/Addle is still ready."
+  },
+  {
+   "id": "p4-resentment",
+   "phase": "P4",
+   "name": "P4 bleed (Resentment)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "2nd phys ranged 'p4 bleed (if you couldnt get second stack)'; Nature's Minne 'p3 after nidhog dies for bleed'; Improvisation 'p4 transition'. UNMATCHED: Resentment (dsr-p4-resentment, 24.6s into P4) has no castbar and no anchor - press manually. Occurrence 1 (the P7 Resentment is 2). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-hatebound",
+   "phase": "P4",
+   "name": "End of Hatebound cast (orbs)",
+   "trigger": {
+    "castName": [
+     "Hatebound"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "1st ranged 'p4 end of hatebound cast' (lead 2s = end of the 3.0s castbar); Magick Barrier 'somewhere p3 or p4 orbs'. UNMATCHED: Hatebound is not in the catalogue; castName fallback (BossMod DSW2 AID 26814, both eyes, 3.0s). Yellow orbs pop ~6.9s and blue ~12.9s after the cast end."
+  },
+  {
+   "id": "p4-intermission-brightwing",
+   "phase": "P4 Intermission",
+   "name": "Rewind: healer + melee cleaves (with tank LB)",
+   "trigger": {
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -20.2
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "2nd phys ranged 'rewind with tank lb to cover healer and melee cleaves' (cones 1-2). The Brightwing cones (25369) have no castbar: anchored on the Pure of Heart castbar (dsr-p4i-pure-of-heart, 25316, 35.5s); catalogue/BossMod put the 4 cones 15.3/20.3/25.3/30.3s into the cast = 20.2s before its end, then every 5s. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind castbar."
+  },
+  {
+   "id": "p4-intermission-brightwing-hit-2",
+   "phase": "P4 Intermission",
+   "name": "Rewind: after healer cleaves",
+   "trigger": {
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -20.2
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "hit": 2,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint/Addle 2 'rewind after healer cleaves' (source order healer > melee > range cleaves; healers bait cone 1), so hit 2 (cone 2). Brightwing cones have no castbar: anchored on the Pure of Heart castbar (25316), cone 1 20.2s before its end, cones 5s apart. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind castbar."
+  },
+  {
+   "id": "p4-intermission-brightwing-hit-3",
+   "phase": "P4 Intermission",
+   "name": "Rewind: after melee cleaves",
+   "trigger": {
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -20.2
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "hit": 3,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "1st ranged 'rewind after melee cleaves' (melee bait cone 2), so hit 3 (cone 3); covers the last cones and the Pure of Heart raidwide. Brightwing cones have no castbar: anchored on the Pure of Heart castbar (25316), cone 1 20.2s before its end, cones 5s apart. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind castbar."
+  },
+  {
+   "id": "p4-intermission-brightwing-hit-4",
+   "phase": "P4 Intermission",
+   "name": "Rewind: after range cleaves (last cone + Pure of Heart)",
+   "trigger": {
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -20.2
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "hit": 4,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MCH": [
+     "Dismantle"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Dismantle and Feint/Addle 1 'rewind after range cleaves' (range bait cone 3), so hit 4 (cone 4, 5.2s before the Pure of Heart raidwide at the end of the 35.5s castbar, which it also covers). Anchored on the Pure of Heart castbar (25316), cone 1 20.2s before its end, cones 5s apart. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind castbar."
+  },
+  {
+   "id": "p5-wrath-of-the-heavens",
+   "phase": "P5",
+   "name": "Before Wrath of the Heavens",
+   "trigger": {
+    "castName": [
+     "Wrath of the Heavens"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ]
+   },
+   "note": "Nature's Minne 'p5 before wrath or before doth' (first option; untick to move it to p5-death-of-the-heavens, which Minne's cooldown otherwise skips). UNMATCHED: the catalogue has no Wrath of the Heavens cast; castName fallback (BossMod DSW2 AID 27529, BossP5, 4.0s)."
+  },
+  {
+   "id": "p5-ascalons-mercy-revealed",
+   "phase": "P5",
+   "name": "During Wrath of the Heavens (proteans)",
+   "trigger": {
+    "cast": [
+     25546
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "1st ranged 'p5 during wrath while walking to warrior'; 2nd ranged 'p5 wrath of the heavens/off cd'. Trigger: Ascalon's Mercy Revealed (Wrath proteans, the catalogue's only Wrath hit); two ranged mits on the same hit do not stack - coordinate."
+  },
+  {
+   "id": "p5-ancient-quaga-1",
+   "phase": "P5",
+   "name": "Ancient Quaga 1 (first raidwide)",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "MagickBarrier",
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Magick Barrier 'p5 first raidwide'; Feint/Addle 1 'p5 ancient quaga 1'. Occurrence 2 of the Quaga castbar (the P2 Quaga is 1)."
+  },
+  {
+   "id": "p5-death-of-the-heavens",
+   "phase": "P5",
+   "name": "Before Death of the Heavens",
+   "trigger": {
+    "castName": [
+     "Death of the Heavens"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ]
+   },
+   "note": "Nature's Minne 'p5 before wrath or before doth' (second option: only goes out if p5-wrath-of-the-heavens is unticked, Minne is on cooldown otherwise). UNMATCHED: the catalogue has no Death of the Heavens cast; castName fallback (BossMod DSW2 AID 27538, BossP5, 4.0s, trio 2 start)."
+  },
+  {
+   "id": "p5-heavensflame",
+   "phase": "P5",
+   "name": "Playstation (Heavensflame)",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "DNC": [
+     "Improvisation"
+    ]
+   },
+   "note": "Improvisation 'p5 at playstation or when running out at wrath (not needed, weave)'. PHASE: Heavensflame (25310) is also the P1 playstation, which pulls from the P2 checkpoint skip, so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = the Death of the Heavens playstation."
+  },
+  {
+   "id": "p5-ancient-quaga-2",
+   "phase": "P5",
+   "name": "Ancient Quaga 2 (after meteors)",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "1st ranged 'p5 ancient quaga 2 after meteors'; Dismantle 'p5 second quaga/heel' (first option; Heel 2 has it as the second); Feint/Addle 2 'p5 ancient quaga 2'. Occurrence 3 of the Quaga castbar."
+  },
+  {
+   "id": "p5-heavenly-heel-2",
+   "phase": "P5",
+   "name": "Heavenly Heel 2",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MCH": [
+     "Dismantle"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint/Addle 1 'p5 heel 2'; Dismantle 'p5 second quaga/heel' second option (only goes out if p5-ancient-quaga-2 is unticked: Dismantle is on cooldown 10s after Quaga 2). Occurrence 3 of the Heel castbar (P2 Heel 1, P5 Heel 1 2)."
+  },
+  {
+   "id": "p6-wyrmsbreath-1",
+   "phase": "P6",
+   "name": "Wyrmsbreath 1",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "2nd phys ranged 'p6 WB1&WB2'. Occurrence 1 of the Wyrmsbreath castbar."
+  },
+  {
+   "id": "p6-akh-morn",
+   "phase": "P6",
+   "name": "Wroth Flames (Akh Morn)",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "MagickBarrier",
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "'p6 wroth': 1st ranged, Nature's Minne, Magick Barrier, Improvisation (weave), Feint/Addle 1. 4 Akh Morn stacks 1.6s apart."
+  },
+  {
+   "id": "p6-hallowed-plume-2",
+   "phase": "P6",
+   "name": "Hallowed Plume 2 (on Hraesvelgr)",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MCH": [
+     "Dismantle"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Dismantle and Feint/Addle 2 'p6 hallowed plume 2 on hrae': target Hraesvelgr (the plugin uses your current target). Occurrence 2 of the Hallowed Wings castbar."
+  },
+  {
+   "id": "p6-wyrmsbreath-2",
+   "phase": "P6",
+   "name": "Wyrmsbreath 2",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "2nd phys ranged 'p6 WB1&WB2'. Occurrence 2 of the Wyrmsbreath castbar."
+  },
+  {
+   "id": "p7-resentment",
+   "phase": "P7",
+   "name": "P7 transition (Resentment)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "1st ranged and Nature's Minne 'p7 transition'; Improvisation 'p7 transition (Start shortly before second Bleed)'. Put on the first transition raidwide (Resentment, the second bleed). UNMATCHED: the P7 transition raidwides (Resentment 10.3s, Shockwave 27.3s, Alternative End 43.0s) have no castbar and no anchor - press manually. Occurrence 2 (the P4 Resentment is 1). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-resentment-sch",
+   "phase": "P7",
+   "name": "P7 transition (Magick Barrier, with SCH)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasSCH"
+   ],
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "Magick Barrier Option A (Scholar co-healer) 'p7 transition'. UNMATCHED: no castbar and no anchor - press manually. Occurrence 2 (the P4 Resentment is 1). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-akh-morns-edge-1",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 (AM1)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AM1 & Giga2: 2nd phys ranged ('p7 AM1&Giga2 or Giga1&AM3', ask the healers), Feint/Addle 1 ('AM1&Giga2', with SCH). Occurrence 1 of the Akh Morn's Edge castbar."
+  },
+  {
+   "id": "p7-gigaflares-edge-1",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 1 (Giga1)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Giga1 & AM3: 2nd phys ranged (alternative pair), Feint/Addle 2 'p7 Giga1&AM3', Feint/Addle 1 'if solo & with sge'. Occurrence 1 of the Gigaflare's Edge castbar."
+  },
+  {
+   "id": "p7-gigaflares-edge-1-sge",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 1 (Magick Barrier, with SGE)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasSGE"
+   ],
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "Magick Barrier Option B (SGE co-healer) 'p7 giga 1'. Occurrence 1 of the Gigaflare's Edge castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 (AM2)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "1st ranged 'AM2 (use after second melee trinity after exaflares)'; Dismantle AM2 ('the safest use unless healers ask for help on gigas'); Nature's Minne 'AM2'. Occurrence 2 of the Akh Morn's Edge castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-sch",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 (Magick Barrier, with SCH)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasSCH"
+   ],
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "Magick Barrier Option A (Scholar co-healer) 'p7 am2'. Occurrence 2 of the Akh Morn's Edge castbar."
+  },
+  {
+   "id": "p7-gigaflares-edge-2",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 2 (Giga2)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AM1 & Giga2: 2nd phys ranged, Feint/Addle 1 (with SCH); Improvisation 'giga 2 (weave)'. Occurrence 2 of the Gigaflare's Edge castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-3",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (AM3)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Giga1 & AM3: 2nd phys ranged (alternative pair), Feint/Addle 2, Feint/Addle 1 'if solo & with sge'. Occurrence 3 of the Akh Morn's Edge castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-sge",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (Magick Barrier, with SGE)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasSGE"
+   ],
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "Magick Barrier Option B (SGE co-healer) 'p7 AM3'. Occurrence 3 of the Akh Morn's Edge castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-hit-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (after the first hit)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "1st ranged 'AM3 after first hit/off cd'. Hit 2 lands 2.2s after hit 1 (the plugin offsets by the 1.1s interval). Occurrence 3 of the Akh Morn's Edge castbar."
+  }
+ ]
+}

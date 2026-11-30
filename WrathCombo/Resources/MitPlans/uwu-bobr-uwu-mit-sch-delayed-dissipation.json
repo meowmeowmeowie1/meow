@@ -1,0 +1,1547 @@
+{
+ "schema": 1,
+ "name": "Bobr UWU Mit (SCH delayed Dissipation)",
+ "source": "https://docs.google.com/spreadsheets/u/0/d/1bQufe7eIogQiR4S9Ut_ZzYRE_P2Gra-kIlPqUoAixVc/htmlview",
+ "fight": "UWU",
+ "territory": [
+  777
+ ],
+ "jobs": [
+  "SCH"
+ ],
+ "entries": [
+  {
+   "id": "p1-pull",
+   "phase": "P1 Garuda",
+   "name": "Pull (prepull)",
+   "time": "0:00",
+   "trigger": {
+    "cast": [
+     11091
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "AST 'Star right after you dot' (star on cd is fine), WHM 'prepull medica 2', SGE 'Prepull shield -5', SCH 'Prepull shield -5/eat the fairy' (eat the fairy = Dissipation; delay-dissip column: shield only). The plugin cannot act before the pull: handed out on the first Slipstream castbar (~5s in, occurrence 1)."
+  },
+  {
+   "id": "p1-mistral-song-1",
+   "phase": "P1 Garuda",
+   "name": "Mistral Song",
+   "time": "0:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 2.7
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SGE 'Ixochole'. SCH delay-dissip column: 'Whispering dawn' (main SCH column: nothing). Catalogue: Mistral Song 1 = Slipstream 1 cast end + 2.7s."
+  },
+  {
+   "id": "p1-satin-plumes-ot",
+   "phase": "P1 Garuda",
+   "name": "Satin Plumes + Spiny (Spiny Plume tank)",
+   "time": "0:18",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.6
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "SGE 'Haima the OT', SCH 'Excog the OT' (both SCH columns), AST 'ED tank that didn't mit' (the OT holding the Spiny Plume is assumed)."
+  },
+  {
+   "id": "p1-jump-1",
+   "phase": "P1 Garuda",
+   "name": "Jump (before Mistral Shriek)",
+   "time": "0:35",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 18.2
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 7.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "FeyIllumination"
+    ]
+   },
+   "note": "AST/WHM 'Group regen', SGE 'eprog', SCH 'succour/fey illum' (both). Timed to the Mistral Shriek 1 hit (Slipstream 2 cast end + 18.2s, catalogue phase times) with lead 7 so it goes out during the jump, not only on the 3s Shriek castbar."
+  },
+  {
+   "id": "p1-mistral-shriek",
+   "phase": "P1 Garuda",
+   "name": "Mistral Shriek",
+   "time": "0:40",
+   "trigger": {
+    "cast": [
+     11092
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "AST 'opposition after', WHM 'Asylum + benison some1' (Benison in the next row), SGE 'Physis', SCH delay-dissip column 'dissipation'. 'after' = right after the hit; the plugin hands it out on the castbar. Occurrence 1 (P4's Garuda Mistral Shriek is occurrence 2)."
+  },
+  {
+   "id": "p1-friction-1",
+   "phase": "P1 Garuda",
+   "name": "Friction (on castbar)",
+   "time": "0:50",
+   "trigger": {
+    "cast": [
+     11080
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "AST 'Collective/refresh regen', WHM 'Plenary/refresh regen', SGE 'Kera on castbar', SCH 'Soil on castbar' (both SCH columns). The regen refresh and the 'after' parts are the next row."
+  },
+  {
+   "id": "p1-friction-1-after",
+   "phase": "P1 Garuda",
+   "name": "Friction (after)",
+   "time": "0:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11080
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Refresh regen (AST Aspected Helios, WHM Medica II), SGE 'zoe eprog after', SCH 'Spreadlo after' (Adloquium on yourself + Deployment Tactics; Recitation is level 74 and UWU is synced to 70). Offered from the Friction 1 cast end to 3s after it, before the thermal-low cleanses."
+  },
+  {
+   "id": "p1-friction-2",
+   "phase": "P1 Garuda",
+   "name": "Friction 2 (and the cleanses)",
+   "time": "0:55",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11080
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "AST 'helios lol', WHM 'Please use cure 3', SGE 'Ixo/eprog where comfy', SCH 'Succor/indom when comfy'. Offered from the Friction 2 castbar until 3s after it (the thermal-low cleanse raidwides follow)."
+  },
+  {
+   "id": "p1-feather-rain-2",
+   "phase": "P1 Garuda",
+   "name": "Feather Rain + Jump (before Aerial Blast)",
+   "time": "1:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11080
+     ],
+     "delay": 19.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 7.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE/SCH 'Shield party' (AST/WHM 'Top party up' = GCD heals, not entered). The Feather Rain (1:08) and Jump (1:09) rows carry the same text: one entry. Timed to the Aerial Blast 1 hit (Friction 2 cast end + 19.5s, BossMod) with lead 7 so the shields go out during the jump."
+  },
+  {
+   "id": "p1-feather-rain-3",
+   "phase": "P1 Garuda",
+   "name": "Feather Rain (before the Mistral Songs)",
+   "time": "1:28",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability"
+    ]
+   },
+   "note": "AST/WHM 'regen the party', SGE 'Ixo before mistrals go off', SCH 'Indom before mistrals (go off)'. Timed to the sisters' Mistral Song (catalogue: Aerial Blast 1 cast end + 23.1s) with lead 8."
+  },
+  {
+   "id": "p1-mistral-song-2-mt",
+   "phase": "P1 Garuda",
+   "name": "2x Mistral Song (MT)",
+   "time": "1:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093
+     ],
+     "delay": 23.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "AST 'ED MT', WHM 'tetra MT', SCH 'Excog optional on MT' (both SCH columns)."
+  },
+  {
+   "id": "p1-feather-rain-4",
+   "phase": "P1 Garuda",
+   "name": "Feather Rain",
+   "time": "1:39",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11086
+     ],
+     "delay": 4.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SGE 'physis when up', SCH 'Whispering dawn' (both SCH columns). Feather Rain is not in the catalogue: timed to the sisters' feathers, Wicked Wheel cast end + 4.1s (BossMod)."
+  },
+  {
+   "id": "p1-mesohigh",
+   "phase": "P1 Garuda",
+   "name": "2x Mesohigh Tether",
+   "time": "2:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "AST 'Collective/star detonation before', SGE 'Kera or eprog or both Before', SCH 'Soil or succor or both' (both listed; the plugin offers whichever is ready). Both tethers resolve with Downburst 2."
+  },
+  {
+   "id": "p1-wicked-tornado",
+   "phase": "P1 Garuda",
+   "name": "Wicked Tornado (Downburst stack, Garuda still alive)",
+   "time": "2:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11091
+     ],
+     "delay": 13.4
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "'If by whatever reason you haven't killed by now, top the party up & use soil or kera, DOWNBURST IS A STACK'. Matched to Downburst 3 (catalogue anchor: Wicked Wheel 11086 + 4.9s). Anchored on Slipstream 4 + 13.4s (catalogue phase times) instead, because when Garuda dies on time the 2nd Wicked Wheel castbar is in P4. If Garuda dies between Slipstream 4 and this stack, it goes out in the P2 opener (before Hellfire 1)."
+  },
+  {
+   "id": "p2-hellfire-1",
+   "phase": "P2 Ifrit",
+   "name": "Hellfire",
+   "time": "2:45 (0:07)",
+   "trigger": {
+    "cast": [
+     11102
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE/SCH 'Shield here otherwise' (the Radiant Plume row's 'Shield party/heal' is the same shield; 'if you have weakness you might wanna zoe if sge': Zoe not entered). AST/WHM: 'Make sure party members are above 90% hp otherwise top them up'. Occurrence 1 (Hellfire 2 and the roulette Hellfire share the castbar)."
+  },
+  {
+   "id": "p2-incinerate-3",
+   "phase": "P2 Ifrit",
+   "name": "Incinerate 3",
+   "time": "3:05 (0:27)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 11.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SCH 'Fey Ilum + whispering dawn' (both SCH columns). The 3rd hit is +7.2s after the first (hit 3 with the 3.1s interval = +6.2s)."
+  },
+  {
+   "id": "p2-infernal-nails",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Nails",
+   "time": "3:12 (0:34)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11102
+     ],
+     "delay": 25.4
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "WHM 'Asylum + assize', SGE 'Kera + physis', SCH 'Dissipation + soil' (delay-dissip column: 'Sacred soil'). The nail deaths (Infernal Surge raidwides) are player-driven with no castbar: timed to the nails spawn, Hellfire 1 cast end + 25.4s (catalogue/BossMod)."
+  },
+  {
+   "id": "p2-infernal-fetters",
+   "phase": "P2 Ifrit",
+   "name": "Infernal Fetters",
+   "time": "3:18 (0:41)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "AST 'Opposition between nails', SGE 'Zoe eprog + ixo where needed', SCH 'Either adlo yourself or the searing healer and deploy' (spreadlo from yourself), delay-dissip column 'Succor + indom where needed'. Not entered: WHM 'Benison either ranged or healer'; SCH delay-dissip column 'Excog searing healer' on the Infernal Howl row (no target type for the Searing Wind healer). The fetters land at about the Howl cast start (BossMod: nails spawn + 5.0s) and the cell spans the Fetters and Eruption x4 rows, so it is handed out 3s after the Infernal Howl cast end (searing wind ticking, eruption baits starting)."
+  },
+  {
+   "id": "p2-jump-1",
+   "phase": "P2 Ifrit",
+   "name": "Jump (spreadlo before Hellfire 2)",
+   "time": "3:42 (1:04)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11097
+     ],
+     "delay": 24.8
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH delay-dissip column: 'If you delay you can spreadlo this' (Hellfire 2; 'Or you can spreadlo the stack (but that's kinda bad)' is the alternative, not entered). Timed to the Hellfire 2 hit (nails-phase Eruption cast end + 24.8s, BossMod) with lead 8 so it goes out in the downtime."
+  },
+  {
+   "id": "p2-flaming-crush",
+   "phase": "P2 Ifrit",
+   "name": "Flaming Crush",
+   "time": "4:20 (1:43)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11099
+     ],
+     "delay": 10.2
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SGE 'Kera + physis', SCH 'Soil + whispering dawn' (both SCH columns); the Infernal Howl row before it says the same ('if no skip stack, top party before, put soil on party or use kera'). Catalogue: 3rd Infernal Howl cast end + 10.2s. If Ifrit dies before that Howl, occurrence 3 is the P4 Annihilation Inferno Howl and this goes out ~10s after it (near the sheet's P4 'Kera/Soil before purge')."
+  },
+  {
+   "id": "p2-flaming-crush-2",
+   "phase": "P2 Ifrit",
+   "name": "Flaming Crush 2 (Ifrit still alive after the awakened dashes)",
+   "time": "5:06 (2:29)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Flaming Crush"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "All columns: 'Soil or kera and top the party up' (only seen if Ifrit survives the awakened dashes, before the Hellfire enrage). UNMATCHED: the catalogue only has the first P2 Flaming Crush (BossMod States stop P2 at 'TODO: eruptions > flaming crush > enrage' after the second Incinerate set) and Flaming Crush has no castbar, so this row has no reliable trigger; anchoring on the 3rd Ifrit Eruption castbar would fire in P4 (the Predation Eruption) when Ifrit dies on time. Occurrence 2 (the first P2 stack always comes first; the row has no castbar to fire on anyway): this second P2 stack is Flaming Crush (11101) occurrence 2 only if Ifrit survives to ~5:06; if Ifrit dies earlier, occurrence 2 is the P4 Ultimate Annihilation stack (~11:25) and the later stacks shift down (3 or 4 per pull). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-geocrush-1",
+   "phase": "P3 Titan",
+   "name": "Geocrush (Center)",
+   "time": "5:12 (0:00)",
+   "trigger": {
+    "cast": [
+     11517
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "AST/WHM 'Regen, top anyone up' (party regen), SGE 'Kera + shields', SCH 'Soil + shields'."
+  },
+  {
+   "id": "p3-rock-buster-1-mt",
+   "phase": "P3 Titan",
+   "name": "Rock Buster (no WAR)",
+   "time": "5:26 (0:14)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "SCH 'excog if no war'. AST/WHM 'Nothing if war invul, top otherwise' (GCD heals)."
+  },
+  {
+   "id": "p3-mountain-buster-1-mt",
+   "phase": "P3 Titan",
+   "name": "Mountain Buster",
+   "time": "5:29 (0:17)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11152
+     ],
+     "delay": 11.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact"
+    ]
+   },
+   "note": "SGE 'Tauro regardless cuz it's free', SCH 'Tether after regardless to top' (Aetherpact = Fey Union)."
+  },
+  {
+   "id": "p3-landslide-1",
+   "phase": "P3 Titan",
+   "name": "Landslide (gaols)",
+   "time": "5:54 (0:42)",
+   "trigger": {
+    "cast": [
+     11119
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "SCH 'Dissipation here, or when it's off cd' (tab note: the last point to use it for the transition is the tumults after the gaols)."
+  },
+  {
+   "id": "p3-tumult-1",
+   "phase": "P3 Titan",
+   "name": "8x Tumult",
+   "time": "6:03 (0:51)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119
+     ],
+     "delay": 2.1
+    },
+    "hits": 8,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Indomitability"
+    ]
+   },
+   "note": "WHM 'Plenary + Assize (kt specific)', SGE 'Kera + Ixo', SCH 'Soil + indom'. AST 'If you use star for 1st' continues on the Last Tumult row. Catalogue: 2nd gaol Landslide cast end + 2.1s, 8 hits."
+  },
+  {
+   "id": "p3-tumult-1-last",
+   "phase": "P3 Titan",
+   "name": "Last Tumult",
+   "time": "6:11 (0:59)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119
+     ],
+     "delay": 2.1
+    },
+    "hits": 8,
+    "interval": 1.1,
+    "hit": 8,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "AST '(If you use star for 1st) Use opposition here', SGE 'Physis (if it's up)', SCH 'Whispering dawn if it's up'. Hit 8."
+  },
+  {
+   "id": "p3-healer-gaol-mt",
+   "phase": "P3 Titan",
+   "name": "Healer Gaol (aggro tank)",
+   "time": "6:39 (1:27)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11110
+     ],
+     "delay": 7.4
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact"
+    ]
+   },
+   "note": "AST 'Regen aggro tank' (Aspected Benefic), WHM 'Benison aggro tank', SGE 'Haima tank with aggro', SCH 'Tether tank with aggro'. Timed to the single gaol's fetters (Geocrush 3 cast end + 7.4s, BossMod)."
+  },
+  {
+   "id": "p3-tumult-2-3",
+   "phase": "P3 Titan",
+   "name": "6x Tumult (after 2 tumults)",
+   "time": "6:58 (1:46)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 5.2
+    },
+    "hits": 6,
+    "interval": 1.1,
+    "hit": 3,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Indomitability"
+    ]
+   },
+   "note": "SCH 'Soil + indom after 2 tumults', SGE 'Ixo after 2 tumults' (Last Tumult row): hit 3."
+  },
+  {
+   "id": "p3-tumult-2-last",
+   "phase": "P3 Titan",
+   "name": "Last Tumult (6x)",
+   "time": "7:04 (1:52)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 5.2
+    },
+    "hits": 6,
+    "interval": 1.1,
+    "hit": 6,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ]
+   },
+   "note": "SCH 'Fey Illum'. AST/WHM 'Top if low hp' (GCD heals)."
+  },
+  {
+   "id": "p3-rock-buster-2-mt",
+   "phase": "P3 Titan",
+   "name": "Rock Buster 2",
+   "time": "7:07 (1:55)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 13.0
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "WHM 'Benison', SGE 'Tauro', SCH 'Excog' on the buster tank."
+  },
+  {
+   "id": "p3-weight-of-the-land-bombs-mt",
+   "phase": "P3 Titan",
+   "name": "Weight of the Land + Bombs (after Mountain Buster 2)",
+   "time": "7:14 (2:02)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11119,
+      11121
+     ],
+     "delay": 21.3
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact"
+    ]
+   },
+   "note": "AST 'ED after if not used', WHM 'Tetra after if not used', SGE 'Druo if tank is really low', SCH 'Tether regardless' (after the Mountain Buster). Timed to the triple Weight of the Land start (4.2s after Mountain Buster 2, BossMod) with lead 3: offered from ~1s after the buster."
+  },
+  {
+   "id": "p3-tumult-3",
+   "phase": "P3 Titan",
+   "name": "8x Tumult (if you are seeing this)",
+   "time": "7:48 (2:36)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11107
+     ],
+     "delay": 12.7
+    },
+    "hits": 8,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "'Kera/Soil & GCD heals for the party if you are seeing this and kill boss'. The catalogue anchor (last Weight of the Land boss cast 11108 + 8.1s) has no certain occurrence count, so this uses the awakened Landslide before Rock Buster 3 (occurrence 5 of 11119/11121) + 25.1s (catalogue phase times). If Titan dies before that Landslide, occurrence 5 is a P4 Titan Landslide. Occurrence 5 of the Titan Landslide castbars 11119/11121 (Landslides 1-4 always come first in P3) is the P3 triple-Weight-of-the-Land Landslide (~7:21) only if Titan is still alive then; if Titan dies between ~6:50 and ~7:21, occurrence 5 is the P4 Ultimate Predation Titan Landslide (~10:11) and this Tumult 3 row would fire at ~10:36 (8 or 9 Landslide occurrences per pull). Safer P3-only anchor: Mountain Buster 11107 occurrence 3 + 12.7s (as 1bQufe p3-tumult-3 does). Anchored on Mountain Buster (11107, P3 only) #3 +12.7s, the same moment as the 5th Titan Landslide +25.1s; a Landslide anchor would also fire in P4 if Titan dies early."
+  },
+  {
+   "id": "p4-ultima-1",
+   "phase": "P4 Lahabrea",
+   "name": "Ultima (Tank LB3)",
+   "time": "8:57 (0:57)",
+   "trigger": {
+    "cast": [
+     11147
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "SGE 'If you are cheesing, eprog + kera', SCH 'If you are cheesing, soil + kera' (SCH: Soil). Only when LB cheesing (see the LB cheese tab): untick otherwise. Occurrence 1 (P5 Ultima = 2)."
+  },
+  {
+   "id": "p4-tank-purge-1",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Tank Purge",
+   "time": "9:33 (0:00)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "after": {
+     "cast": [
+      11147
+     ],
+     "delay": 43.8
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 10.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Dissipation",
+     "SacredSoil",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SGE 'Zoe eprog + kera', 'Physis 1st gcd'; SCH 'Fey illum, dissip after and soil', 'Try to get a crit addlo to deploy' / 'Otherwise just deploy before purge'. AST/WHM: 'If shield healer is lb cheesing DO NOT HEAL BEFORE TANK PURGE' (ask beforehand), otherwise heal the party. Besides the 4s castbar, timed from the intermission Ultima cast end + 43.8s (Ultima appears 39.7s later, BossMod) with lead 10."
+  },
+  {
+   "id": "p4-homing-lasers-1",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Homing Lasers",
+   "time": "9:43 (0:09)",
+   "trigger": {
+    "cast": [
+     11131
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SGE 'Ixo before homing', SCH 'indom or whispering' (either; Whispering Dawn is unavailable while the fairy is dissipated). Occurrence 1 of 4 Homing Lasers castbars."
+  },
+  {
+   "id": "p4-infernal-fetters-mt",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Infernal Fetters (MT)",
+   "time": "10:39 (1:05)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11131
+     ],
+     "delay": 52.6
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact",
+     "Excogitation"
+    ]
+   },
+   "note": "WHM 'Benison MT and tetra if too low', SGE 'Tauro (+ soteria) if MT is that low', SCH 'Tether, excog safety'. AST 'Top the tank with somth' (no action named). Fetters land ~1s after the Prepare Titan cast, Homing Lasers 1 cast end + 52.6s (BossMod)."
+  },
+  {
+   "id": "p4-tumults",
+   "phase": "P4 Ultima (Predation)",
+   "name": "7x Tumults",
+   "time": "10:54 (1:20)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11134
+     ],
+     "delay": 4.5
+    },
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "WhisperingDawn",
+     "Indomitability"
+    ]
+   },
+   "note": "AST 'Collective slightly early & opposition' (lead 6), WHM 'Asylum + Plenary', SGE 'Kera + physis and ixo where comfy', SCH 'Soil + whispering and indom'. Catalogue: Ultima's Landslide cast end + 4.5s, 7 hits (1.1s interval assumed)."
+  },
+  {
+   "id": "p4-mistral-shriek",
+   "phase": "P4 Ultima (Predation)",
+   "name": "Mistral Shriek + Feather Rain",
+   "time": "11:05 (1:32)",
+   "trigger": {
+    "cast": [
+     11092
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE/SCH 'Shield, it generates lb'. Occurrence 2 of the Mistral Shriek castbar (1 = P1)."
+  },
+  {
+   "id": "p4-ultimate-annihilation",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Ultimate Annihilation",
+   "time": "11:13 (1:39)",
+   "trigger": {
+    "cast": [
+     11596
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "SGE 'Kera on cast', SCH 'Soil on cast'."
+  },
+  {
+   "id": "p4-anni-flaming-crush",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Weight of the Land + Flaming Crush",
+   "time": "11:25 (1:51)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11596
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Dissipation"
+    ]
+   },
+   "note": "SCH 'Fey Illum, Dissip after'. Catalogue: Flaming Crush (Annihilation) = Ultimate Annihilation cast end + 13.9s. Not entered (no target type): the next two rows, SCH 'Excog the orbs dps or tether them' (11:28) and 'Tether searing healer or Excog' (11:31)."
+  },
+  {
+   "id": "p4-anni-mesohigh-2",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Landslide 2 (Titan) + Mesohigh 2 Tether",
+   "time": "11:46 (2:12)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11596
+     ],
+     "delay": 34.5
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SGE 'Shield party or yourself if searing', SCH 'Shield yourself and deploy from there'. AST/WHM 'Top party or yourself if searing' (GCD heals). The catalogue anchor (Titan Landslide 11121 + 7.5s) has no stable occurrence, so this is timed from the Ultimate Annihilation cast end + 34.5s (catalogue phase times)."
+  },
+  {
+   "id": "p4-tank-purge-2",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Tank Purge 2",
+   "time": "11:50 (2:16)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "AST 'Collective if used on tumults', SGE 'Kera off cd before purge', SCH 'Soil off cd before purge'. Not entered: WHM 'Benison searing eeler' (no target type)."
+  },
+  {
+   "id": "p4-diffractive-laser-1-mt",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Diffractive Laser (re-shield the main tank)",
+   "time": "12:23 (2:49)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11133
+     ],
+     "delay": 7.3
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.5,
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Adloquium"
+    ]
+   },
+   "note": "'Main threat has to be above 70% before diffractive laser... THIS TANK WILL NEED A SHIELD RE-APPLIED BEFORE KB' (a full shield stops the Vulcan Burst knockback). Timed to Vulcan Burst 1 (Radiant Plume cast end + 7.3s, occurrence 2) with lead 3.5: offered from ~0.5s after the laser. WHM shield = Divine Benison; AST has none at 70."
+  },
+  {
+   "id": "p4-vulcan-burst-2",
+   "phase": "P4 Ultima (Annihilation)",
+   "name": "Vulcan Burst 2 (re-apply shields)",
+   "time": "12:36 (3:02)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11131
+     ],
+     "delay": 4.1
+    },
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Re-apply shields for this' (party shields; AST/WHM have none at level 70). Catalogue: Homing Lasers 4 cast end + 4.1s."
+  },
+  {
+   "id": "p5-suppression",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Ultima Weapon Untargetable (before moving out)",
+   "time": "12:45 (3:11)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Ultimate Suppression"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "AST 'Star', WHM 'Apply regen before moving out' (Medica II), SGE/SCH 'Shield before moving'. UNMATCHED: the suppression has no catalogued castbar; the Ultimate Suppression castbar (pushed at 50% HP, ~8s before this row) is used by name."
+  },
+  {
+   "id": "p5-primals-appear",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Primals Appear",
+   "time": "12:47 (3:13)",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      11597
+     ],
+     "delay": 8.8
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "SCH 'Whispering here'. UNMATCHED: no catalogued castbar; the Ultimate Suppression castbar itself is ~10s early, and Ifrit's Eruption castbar (the primals appearing) has no stable occurrence, so the row is timed from Ultimate Suppression (11597, cast once) end + 8.8s (disappear +4.4, Ifrit's Eruption cast start +4.4; BossMod States). Anchored on Ultimate Suppression #1 +8.8s (no castbar of its own)."
+  },
+  {
+   "id": "p5-eruption",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "4x Eruption (3 random targets)",
+   "time": "12:49 (3:15)",
+   "trigger": {
+    "cast": [
+     11140,
+     11141,
+     11142
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "AST 'Collective as you move mid', SGE 'Kera as you move mid', SCH 'Place soil in the center'. The party gathers mid as the eruptions end: timed to the first Aetherochemical Laser castbar (starts 1.2s after the last eruption, BossMod). The Ifrit Eruption castbar has no stable occurrence."
+  },
+  {
+   "id": "p5-tank-purge-3",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Tank Purge (Suppression)",
+   "time": "13:15 (3:41)",
+   "trigger": {
+    "cast": [
+     11143
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Have party full HP and give them shields before and after, mind the feather rain' (the 'after' shields are the Ultima row)."
+  },
+  {
+   "id": "p5-ultima-2",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Ultima (Tank LB3)",
+   "time": "13:25 (3:51)",
+   "trigger": {
+    "cast": [
+     11147
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Tank LB3 + shields and full HP, apply regen beforehand'."
+  },
+  {
+   "id": "p5-aetheric-boom",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Aetheric Boom (orbs)",
+   "time": "13:36 (4:03)",
+   "trigger": {
+    "cast": [
+     11144
+    ],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "WhisperingDawn",
+     "Indomitability"
+    ]
+   },
+   "note": "AST 'Pop star after 1st orb pop' (Earthly Star), WHM 'Asylum + plenary and gcd', SGE 'Kera + physis + gcd + ixo', SCH 'Soil + whispering + indom + gcd'. The orb pops are player-driven: offered from the 4s castbar until 3s after it."
+  },
+  {
+   "id": "p5-ultimaplasms-mt",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Ultimaplasms Spawn (MT)",
+   "time": "13:43 (4:09)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact"
+    ]
+   },
+   "note": "SGE 'Tauro squishiest or dumbest tank' (MT assumed), SCH 'Tether MT'."
+  },
+  {
+   "id": "p5-ultimaplasms-ot",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Ultimaplasms Spawn (OT)",
+   "time": "13:43 (4:09)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "SCH 'excog OT'."
+  },
+  {
+   "id": "p5-roulette-1-plasm",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 1 (sheet: Garuda) - Wicked Tornado + Viscous Aetheroplasm 1",
+   "time": "14:15 (4:42)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11144
+     ],
+     "delay": 34.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "SGE 'Kera for plasm + raidwide 1', SCH 'Soil for plasm + raidwide 1'. AST/WHM 'Heal party before plasm' (GCD heals). Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: plasm 1 (see the previous row)."
+  },
+  {
+   "id": "p5-roulette-1-raidwide",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 1 (sheet: Garuda) - Aerial Blast",
+   "time": "14:21 (4:47)",
+   "trigger": {
+    "cast": [
+     11093,
+     11102,
+     11152
+    ],
+    "hits": 1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE/SCH 'Shield + top off'. AST/WHM 'Top off before raidwide'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: raidwide 1 = occurrence 5 of the Aerial Blast / Hellfire / Earthen Fury castbars (P1 Aerial Blast, P2 Hellfire 1-2, P3 Earthen Fury come first)."
+  },
+  {
+   "id": "p5-roulette-2-plasm",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 2 (sheet: Ifrit) - Crimson Cyclone Cross + Viscous Aetheroplasm 2",
+   "time": "14:33 (5:00)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093,
+      11102,
+      11152
+     ],
+     "delay": 14.2
+    },
+    "hits": 1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE 'Shield + physis', SCH 'Shield makes plasm comfy'. AST/WHM 'Heal party before plasm'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: plasm 2 = raidwide 1 cast end + 14.2s (BossMod transition delays 2.8-4s), lead 6."
+  },
+  {
+   "id": "p5-roulette-2-raidwide",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 2 (sheet: Ifrit) - Hellfire",
+   "time": "14:44 (5:11)",
+   "trigger": {
+    "cast": [
+     11093,
+     11102,
+     11152
+    ],
+    "hits": 1,
+    "occurrence": 6
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ]
+   },
+   "note": "AST 'Collective for 2nd primal raidwide', SGE 'Zoe eprog + top off 2nd raidwide', SCH 'Fey illum + top off 2nd raidwide'. WHM 'Top off before raidwide'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: raidwide 2 = occurrence 6."
+  },
+  {
+   "id": "p5-roulette-2-dissipation",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 2 (sheet: Ifrit Appears) - Dissipation + spreadlo",
+   "time": "14:28 (4:55)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093,
+      11102,
+      11152
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "occurrence": 6
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH 'Dissip + spreadlo somewhere / AFTER fey illum' (Ifrit Appears + 1x Eruption rows): offered right after raidwide 2 (where Fey Illumination goes). Not entered: SGE 'Ixo is nice for quick top off, use it where comfy' (no fixed timing)."
+  },
+  {
+   "id": "p5-roulette-3-weights",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 3 (sheet: Titan) - Weight of the Land",
+   "time": "14:51 (5:17)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093,
+      11102,
+      11152
+     ],
+     "delay": 14.2
+    },
+    "hits": 1,
+    "occurrence": 6
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "WHM 'Plenary to top off when up', SCH 'Whispering where comfy'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: raidwide 2 cast end + 14.2s, lead 6."
+  },
+  {
+   "id": "p5-roulette-3-plasm",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 3 (sheet: Titan) - Weight of the Land + Viscous Aetheroplasm 3",
+   "time": "14:54 (5:20)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      11093,
+      11102,
+      11152
+     ],
+     "delay": 14.2
+    },
+    "hits": 1,
+    "occurrence": 6
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "SGE 'Kera for plasm + raidwide 3', SCH 'Soil for plasm + raidwide 3'. AST/WHM 'Heal party before plasm'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: plasm 3 = raidwide 2 cast end + 14.2s, lead 6."
+  },
+  {
+   "id": "p5-roulette-3-raidwide",
+   "phase": "P5 Ultima (Suppression)",
+   "name": "Roulette primal 3 (sheet: Titan) - Earthen Fury",
+   "time": "15:03 (5:29)",
+   "trigger": {
+    "cast": [
+     11093,
+     11102,
+     11152
+    ],
+    "hits": 1,
+    "occurrence": 7
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "SGE/SCH 'Shield + top off'. AST/WHM 'Top off before raidwide'. Primal roulette order is random and the sheet numbers the plasms/raidwides 1-2-3, so rows are keyed by position: raidwide 3 = occurrence 7."
+  }
+ ],
+ "alternative": true
+}

@@ -1,0 +1,2851 @@
+{
+ "schema": 1,
+ "name": "LPDU FRU Mit (old sheet)",
+ "source": "https://docs.google.com/spreadsheets/d/1aA_qF_UsoS51MCDZ4PwQHhprpK7eGO8TXOdZ7pQlkV0/edit",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB",
+  "WHM",
+  "SCH",
+  "AST",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Party Mit. SCH: Soil. SGE: Kerachole. AST: CU. Melee 1: Feint. Caster: Addle. Tank 1: Reprisal (separate entry). 4 protean sets ~0:14-0:21 P1. Sheet: all mechanics require shields."
+  },
+  {
+   "id": "p1-cyclonic-break-1-reprisal",
+   "phase": "P1",
+   "name": "Cyclonic Break 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~0:14 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Cyclonic Break 2 (Fatebreaker's Image)",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Tank 1: Party Mit. SCH: Soil + Spreadlo (Recitation + Adloquium + Deployment Tactics). SGE: Kerachole. 4 protean sets from ~0:56 P1 (boss untargetable)."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH: Soil/Seraphism (Expedient** on the Sinsmoke entry). SGE: Kerachole/Philosophia (Panhaima** on the Sinsmoke entry). WHM: Temperance. AST: Neutral Sect. Melee 2: Feint. Phys Range: Party Mit. Extras: Magick Barrier/Dismantle/Tempera Grassa. Tank 2: Reprisal (separate entry). Raidwide ~1:26 P1 (1st of the two Burnished Glory castbars). Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p1-burnished-glory-1-reprisal",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~1:26 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-burnished-glory-1-sinsmoke",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Expedient/Panhaima before Sinsmoke",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40152,
+      40153
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Sheet **: use before Sinsmoke (the Bound of Faith light-party stacks, ~1:19 P1) so they carry into Burnished Glory 1 (~1:26). Trigger: Bound of Faith stacks, 4.0s after the Brightfire castbars end."
+  },
+  {
+   "id": "p1-fall-of-faith-1-2",
+   "phase": "P1",
+   "name": "Fall of Faith (Tether 1+2)",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH: Seraph/Fey Illumination*. SGE: Holos*. WHM: Divine Caress. AST: Macrocosmos. *Use Fey Illumination/Holos before the first tether resolves to catch Burnished Glory 2. Tethers resolve ~1:46-1:54 P1 (4 hits ~2.5s apart)."
+  },
+  {
+   "id": "p1-fall-of-faith-3-4",
+   "phase": "P1",
+   "name": "Fall of Faith (Tether 3+4)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2: Party Mit if DRK/GNB, for tethers 3+4 (3rd tether ~5s after the 1st, ~1:51 P1). Timed from the Fall of Faith castbar end (+4.1s to the 1st tether, then 2.5s per tether)."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Party Mit if PLD/WAR. SCH: Soil. SGE: Kerachole. WHM: Liturgy of the Bell. AST: CU. Melee 1: Feint. Caster: Addle. Tank 1: Reprisal (separate entry). Raidwide ~2:02 P1 (2nd Burnished Glory castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-2-reprisal",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Reprisal",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~2:02 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-quadruple-slap",
+   "phase": "P2",
+   "name": "Quadruple Slap",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "SCH": [
+     "Adloquium",
+     "Excogitation"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis",
+     "Haima"
+    ]
+   },
+   "note": "Single-target mitigation on the tank taking the slap (the boss's target during the castbar). SCH: Adloquium/Excogitation. SGE: Eukrasian Diagnosis/Haima. WHM: Aquaveil/Divine Benison. AST: Exaltation/Celestial Intersection (cards not automated). Tank 2: Reprisal (separate entry). 1st slap ~0:15 P2 on the MT; 2nd slap (id 40192) 4.2s later on the tank after the swap.",
+   "target": "mt"
+  },
+  {
+   "id": "p2-quadruple-slap-reprisal",
+   "phase": "P2",
+   "name": "Quadruple Slap - Reprisal",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~0:15 P2; one Reprisal covers both slaps). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Tank 1: Reprisal + Party Mit (Reprisal is a separate entry). SCH: Soil. SGE: Kerachole. AST: CU. Melee 2: Feint. Raidwide ~0:36 P2. Sheet: all mechanics require shields."
+  },
+  {
+   "id": "p2-diamond-dust-reprisal",
+   "phase": "P2",
+   "name": "Diamond Dust - Reprisal",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~0:36 P2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-light-party-stacks",
+   "phase": "P2",
+   "name": "Light Party Stacks (Sinbound Holy)",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "SCH: Spreadlo/Expedient. SGE: Panhaima. WHM: Temperance**** + Divine Caress. AST: Neutral Sect**** + Sun Sign. Phys Range: Party Mit. ****Alternatively use Temperance/Neutral Sect at Mirror, Mirror if Diamond Dust is comfortable (120s CDs: keep one of the two entries). Multi-hit stacks on the healers from ~0:56 P2."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Soil. SGE: Kerachole. Melee 1: Feint. Caster: Addle. Tank 2: Reprisal (separate entry). Line stack ~1:24 P2."
+  },
+  {
+   "id": "p2-hallowed-ray-reprisal",
+   "phase": "P2",
+   "name": "Hallowed Ray - Reprisal",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~1:24 P2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-mirror-mirror",
+   "phase": "P2",
+   "name": "Mirror, Mirror",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH: Seraph/Fey Illumination*. SGE: Zoe EukProg/Holos*. WHM: Temperance. AST: Neutral Sect. Extras: Magick Barrier/Dismantle/Tempera Grassa. *Use before the second Scythe Kick to catch Banish III and Light Rampant. Triggered on the red mirrors' Reflected Scythe Kick (the 2nd Scythe Kick, ~1:58 P2). Temperance/Neutral Sect here are the **** alternative to the Light Party Stacks entry. Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Banish III",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Tank 2: Party Mit. SCH: Soil/Seraphism. SGE: Kerachole/Philosophia. Melee 2: Feint. Tank 1: Reprisal (separate entry). Pairs/spread ~2:04 P2 after Mirror, Mirror (1st Banish III castbar)."
+  },
+  {
+   "id": "p2-banish-1-reprisal",
+   "phase": "P2",
+   "name": "Banish III - Reprisal",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~2:04 P2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-light-rampant",
+   "phase": "P2",
+   "name": "Light Rampant",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "AST: CU (Macrocosmos** is on the stacks entry). Raidwide ~2:13 P2; the row's party mits are on the stacks entry. Sheet: for Light Rampant, tanks and healers focus short CDs and single-target shields on the puddle players (not automated)."
+  },
+  {
+   "id": "p2-light-rampant-stacks",
+   "phase": "P2",
+   "name": "Light Rampant - Light Party Stacks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Tank 1: Party Mit**. Phys Range: Party Mit**. AST: Macrocosmos**. WHM: Liturgy of the Bell (late). **Sheet: use shortly after the Light Rampant castbar, when ~15s are left on the light-party stack debuffs. Stacks resolve 16.9s after the castbar (~2:30 P2)."
+  },
+  {
+   "id": "p2-banish-2-house-of-light",
+   "phase": "P2",
+   "name": "Banish III + The House of Light",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Soil (sheet: Soil OR Spreadlo). SGE: Kerachole. WHM: Temperance. AST: Neutral Sect. Tank 2: Reprisal (separate entry). Banish ~2:42 P2 (2nd Banish III castbar, after Light Rampant), House of Light proteans 9s later (same CDs cover both)."
+  },
+  {
+   "id": "p2-banish-2-reprisal",
+   "phase": "P2",
+   "name": "Banish III + The House of Light - Reprisal",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~2:42 P2, covers the House of Light proteans too). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Soil/Expedient. SGE: Kerachole/Panhaima. WHM: Divine Caress. AST: Sun Sign/CU. Melee 1: Feint. Caster: Addle. Tank 1: Reprisal (separate entry). Raidwide 0.9s after the 10s castbar (~3:10 P2), intermission start."
+  },
+  {
+   "id": "p2-absolute-zero-reprisal",
+   "phase": "P2",
+   "name": "Absolute Zero - Reprisal",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~3:10 P2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-junction",
+   "phase": "P2",
+   "name": "Junction",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "UNMATCHED: Junction (40226) has no castbar; it lands 13.3s after the Ice Veil is destroyed and the Endless Ice Age castbar is interrupted by the kill, so there is no anchor. Sheet ***: use after the Endless Ice Age castbar disappears. SCH: Soil***. SGE: Kerachole***. Phys Range: Party Mit***. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-ultimate-relativity",
+   "phase": "P3",
+   "name": "Ultimate Relativity",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Party Mit*. SCH: Soil*. SGE: Kerachole*. AST: CU. Melee 1: Feint*. Caster: Addle*. Tank 1: Reprisal* (separate entry). *15s mitigation at the end of the 10s castbar (~0:46 P3); use all timed mitigation before each stack resolves. Sheet: all mechanics require shields."
+  },
+  {
+   "id": "p3-ultimate-relativity-reprisal",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Reprisal",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal* at the end of the castbar (~0:46 P3). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-ur-set-1",
+   "phase": "P3",
+   "name": "Dark Fire III + Stack (1st Set)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "SCH: Spreadlo** (**immediately after the Ultimate Relativity cast finishes). WHM: Temperance. AST: Neutral Sect. 1st spread/stack ~0:58 P3, 2.3s after the hourglass Speed castbar (40293; cast again in P4 Crystallize Time, hence occurrence 1); sets 10s apart."
+  },
+  {
+   "id": "p3-ur-set-2",
+   "phase": "P3",
+   "name": "Dark Fire III + Stack (2nd Set)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Seraphism",
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "Holos",
+     "Philosophia"
+    ]
+   },
+   "note": "Tank 1: Party Mit if DRK/GNB. SCH: Seraphism/Seraph/Fey Illumination. SGE: Holos/Philosophia. WHM: Divine Caress. AST: Sun Sign. 2nd set ~1:08 P3 (hit 2 of the series anchored on the P3 Speed castbar)."
+  },
+  {
+   "id": "p3-ur-set-3",
+   "phase": "P3",
+   "name": "Dark Fire III + Stack (3rd Set)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "Tank 1: Party Mit if WAR/PLD. WHM: Liturgy of the Bell. Extras: Magick Barrier/Dismantle/Tempera Grassa. 3rd set ~1:18 P3 (hit 3 of the series anchored on the P3 Speed castbar). Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p3-shell-crusher-pulsar",
+   "phase": "P3",
+   "name": "Shell Crusher + Shockwave Pulsar",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "SCH: Soil. SGE: Kerachole. AST: Macrocosmos. Melee 2: Feint. Phys Range: Party Mit. Tank 2: Reprisal (separate entry). Shell Crusher 8-man stack ~1:34 P3; Shockwave Pulsar 1 raidwide 8.5s later (same CDs cover both)."
+  },
+  {
+   "id": "p3-shell-crusher-pulsar-reprisal",
+   "phase": "P3",
+   "name": "Shell Crusher + Shockwave Pulsar - Reprisal",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~1:34 P3, covers Shockwave Pulsar 1 too). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-apocalypse",
+   "phase": "P3",
+   "name": "Apocalypse",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "SCH: Spreadlo/Expedient. SGE: Kerachole/Panhaima. Tank 1: Reprisal (separate entry). Trigger: Dark Water stack 1, 3.5s after the Apocalypse castbar (~2:19 P3); Dark Eruption spreads, stacks 2/3 and Darkest Dance follow over the next 28s."
+  },
+  {
+   "id": "p3-apocalypse-reprisal",
+   "phase": "P3",
+   "name": "Apocalypse - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~2:19 P3, Dark Water stack 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar + Memory's End",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Reprisal* + Party Mit* (Reprisal is a separate entry). SCH: Soil*. SGE: Kerachole*. Melee 1: Feint*. Caster: Addle*. AST: CU on Memory's End (separate entry). *15s mitigation at the end of the Shockwave Pulsar castbar (2nd Pulsar, ~2:52 P3) to carry into Memory's End 13.7s later."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-reprisal",
+   "phase": "P3",
+   "name": "Shockwave Pulsar + Memory's End - Reprisal",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal* at the end of the 2nd Shockwave Pulsar castbar (~2:52 P3). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-memorys-end",
+   "phase": "P3",
+   "name": "Memory's End",
+   "trigger": {
+    "cast": [
+     40300
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "AST: CU (Memory's End). Raidwide at the end of the 10s castbar when the boss is below 20% (~3:06 P3); the other mitigation of this row is on the Shockwave Pulsar 2 entry."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong (Shiva)",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Tank 1: Reprisal + Party Mit*** (Reprisal is a separate entry; ***if PLD/WAR, use the party mit right after the crystal pulse, before Darklit Dragonsong). SCH: Soil. SGE: Kerachole. Melee 2: Feint. Phys Range: Party Mit. Raidwide ~34s into P4. Sheet: all single-target mitigation on Shiva (Usurper) except Crystallize Time."
+  },
+  {
+   "id": "p4-darklit-dragonsong-reprisal",
+   "phase": "P4",
+   "name": "Darklit Dragonsong (Shiva) - Reprisal",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~34s into P4). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Ahk Morn + Morn Afah (Shiva)",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Reprisal + Party Mit*** (Reprisal is a separate entry; ***if PLD/WAR, use the party mit right after the crystal pulse). SCH: Soil/Seraph. SGE: Kerachole. WHM: Temperance. AST: Neutral Sect. Melee 1: Feint. Caster: Addle. Akh Morn 4 hits ~71s into P4 (1st P4 Akh Morn castbar), Morn Afah HP-check stack 10s later (same CDs cover both)."
+  },
+  {
+   "id": "p4-akh-morn-1-reprisal",
+   "phase": "P4",
+   "name": "Ahk Morn + Morn Afah (Shiva) - Reprisal",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~71s into P4, covers Morn Afah too). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time (Gaia)",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination",
+     "Expedient"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH: Soil/Fey Illumination/Expedient*. SGE: Kerachole/Holos*. AST: Sun Sign*/CU. Extras: Magick Barrier/Dismantle/Tempera Grassa. *Use late into the castbar. Mitigation on Gaia (Oracle). Tank 1: Reprisal (separate entry). Raidwide at the end of the 10s castbar, ~96s into P4. Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p4-crystallize-time-reprisal",
+   "phase": "P4",
+   "name": "Crystallize Time (Gaia) - Reprisal",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal on Gaia (~96s into P4). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-crystallize-time-stacks",
+   "phase": "P4",
+   "name": "Crystallize Time (During Mechanic)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 3.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "SCH: Spreadlo** (**prepare it after the first pulse so the shields are not eaten). SGE: Panhaima. AST: Macrocosmos (stack debuff < 15s)**** (****or at the end of the Crystallize Time castbar to top up after the Water and before the stack). Trigger: Dark Water stacks 3.2s after the Crystallize Time hourglass Speed castbar (40293, its 2nd cast after P3 Ultimate Relativity), ~109s into P4; the Unholy Darkness stacks follow 5s later."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Ahk Morn (Shiva + Gaia)",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Tank 1: Party Mit if DRK/GNB. Tank 2: Reprisal (separate entry). SCH: Soil/Seraphism. SGE: Kerachole/Philosophia. WHM: Liturgy of the Bell. Melee 2: Feint. Phys Range: Party Mit. 4 hits from ~154s into P4 (2nd P4 Akh Morn castbar)."
+  },
+  {
+   "id": "p4-akh-morn-2-reprisal",
+   "phase": "P4",
+   "name": "Ahk Morn (Shiva + Gaia) - Reprisal",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~154s into P4). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-morn-afah-2",
+   "phase": "P4",
+   "name": "Morn Afah (Shiva)",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 1: Party Mit if PLD/WAR*** (***use right after the crystal pulse, before Morn Afah). AST: CU. Caster: Addle. HP-check stack ~164s into P4 (2nd Morn Afah castbar)."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Tank 2: Party Mit. SCH: Soil/Expedient. SGE: Kerachole/Holos. AST: CU. Melee 1: Feint. Tank 1: Reprisal (separate entry). Raidwide ~0:11 P5 (1st of three Fulgent Blade castbars). Sheet: all mechanics require shields."
+  },
+  {
+   "id": "p5-fulgent-blade-1-reprisal",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~0:11 P5). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Ahk Morn 1",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 1: Party Mit. SCH: Spreadlo/Soil. SGE: Zoe EukProg/Kerachole. Melee 2: Feint. Caster: Addle. Tank 2: Reprisal (separate entry). Left/right 4-man stacks ~0:38 P5 (1st of three Akh Morn castbars)."
+  },
+  {
+   "id": "p5-akh-morn-1-reprisal",
+   "phase": "P5",
+   "name": "Ahk Morn 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~0:38 P5). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Paths/Strikes 1",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH: Soil/Seraph/Fey Illumination. SGE: Kerachole/Panhaima. WHM: Temperance. AST: Neutral Sect. Phys Range: Party Mit. Extras: Magick Barrier/Dismantle/Tempera Grassa. Sheet: if running double caster, D2 Addles this (not automated). 8 line hits over 16s from ~1:19 P5 (1st Polarizing Strikes castbar). Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Tank LB3 (not automated) + Tank 1: Reprisal* (separate entry) + Tank 2: Party Mit if DRK/GNB*. SCH: Soil*. SGE: Kerachole*. Melee 1: Feint*. *Use 15s mitigation late in the 12s castbar (after the 'B') to carry into Fulgent Blade 2 (12.2s later). Tank LB priority: WAR > DRK > PLD >>> GNB; LB3 in the first weave window after 'Transcend your limits to survive!'; discuss beforehand with your co-tank. ~1:52 P5."
+  },
+  {
+   "id": "p5-pandoras-box-reprisal",
+   "phase": "P5",
+   "name": "Pandora's Box - Reprisal",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal* late in the castbar (~1:52 P5) to carry into Fulgent Blade 2. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Tank 2: Party Mit if WAR/PLD. AST: CU. Raidwide ~2:04 P5 (2nd Fulgent Blade castbar)."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Ahk Morn 2",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 1: Party Mit. SCH: Spreadlo/Soil. SGE: Zoe EukProg/Kerachole. Melee 2: Feint. Caster: Addle. Tank 2: Reprisal (separate entry). Left/right stacks ~2:31 P5 (2nd Akh Morn castbar)."
+  },
+  {
+   "id": "p5-akh-morn-2-reprisal",
+   "phase": "P5",
+   "name": "Ahk Morn 2 - Reprisal",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~2:31 P5). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Paths/Strikes 2",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell",
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Seraphism",
+     "Expedient"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia",
+     "Holos"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "SCH: Soil/Seraphism/Expedient. SGE: Kerachole/Philosophia/Holos. WHM: Liturgy of the Bell/Temperance. AST: Macrocosmos/Neutral Sect. Phys Range: Party Mit. Sheet: healer 120s CDs come back during the mechanic, use them immediately; D2 Addles if double caster (not automated). 8 line hits over 16s from ~3:11 P5 (2nd Polarizing Strikes castbar)."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "Tank 2: Party Mit. SCH: Seraph/Fey Illumination. SGE: Panhaima. AST: CU. Melee 1: Feint. Extras: Magick Barrier/Dismantle/Tempera Grassa. Tank 1: Reprisal (separate entry). Raidwide ~3:35 P5 (3rd Fulgent Blade castbar). Press: PCT TemperaCoat added before TemperaGrassa (sheet Extras 'Tempera Grassa' = the Coat converted to the party shield; Grassa only exists while Tempera Coat is up and no earlier row places a Coat)."
+  },
+  {
+   "id": "p5-fulgent-blade-3-reprisal",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - Reprisal",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~3:35 P5). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-akh-morn-3",
+   "phase": "P5",
+   "name": "Ahk Morn 3",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 1: Party Mit. SCH: Spreadlo/Soil. SGE: Zoe EukProg/Kerachole. Caster: Addle (no Feint on this row). Tank 2: Reprisal (separate entry). Left/right stacks ~4:02 P5 (3rd Akh Morn castbar); enrage follows."
+  },
+  {
+   "id": "p5-akh-morn-3-reprisal",
+   "phase": "P5",
+   "name": "Ahk Morn 3 - Reprisal",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~4:02 P5). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  }
+ ]
+}

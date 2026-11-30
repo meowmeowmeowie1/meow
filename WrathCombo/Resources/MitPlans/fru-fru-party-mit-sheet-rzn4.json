@@ -1,0 +1,5110 @@
+{
+ "schema": 1,
+ "name": "FRU Party Mit (sheet RzN4)",
+ "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzN4l8TnjS-8hzS0L85jn3deOz2ukdE0fhxNbcn_kd_IcHYY_IMZBDcr9cRhQB-or1IdMM5IrWkTMm/pubhtml",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB",
+  "WHM",
+  "SCH",
+  "AST",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1",
+   "time": "0:14",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera, Caster 'Fake melee Addle'. Proteans x4 (2.1s apart)."
+  },
+  {
+   "id": "p1-cyclonic-break-1-t1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1 - Tank 1",
+   "time": "0:14",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ],
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep party mit'."
+  },
+  {
+   "id": "p1-cyclonic-break-1-m1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1 - Melee 1",
+   "time": "0:14",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column. A solo melee does the Melee 2 feints in P1: untick there."
+  },
+  {
+   "id": "p1-powder-mark-trail-1-t2",
+   "phase": "P1",
+   "name": "Powder Mark Trail 1 - Tank 2",
+   "trigger": {
+    "cast": [
+     40168
+    ],
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Cyclonic Break 1 row, Tank 2 (OT) column: 'Rep tb'. Read as Reprisal for the Powder Mark Trail tankbuster that follows the proteans. Occurrence 1 of 2."
+  },
+  {
+   "id": "p1-utopian-sky",
+   "phase": "P1",
+   "name": "Utopian Sky",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40154,
+      40155
+     ],
+     "delay": 15.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Utopian Sky row: Soil / Kera / Plenary / CU on the stack-or-spread resolution (15.1s after the Utopian Sky cast). The sheet prints 0:50 on the next row (LPs), but 0:50 is this resolution."
+  },
+  {
+   "id": "p1-bound-of-faith",
+   "phase": "P1",
+   "name": "LPs (Bound of Faith stacks)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40152,
+      40153
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "'LPs' row (sheet time 0:50): SCH Soil, SGE Kera Panhaima, AST Neutral, Extras Mantra. Mapped to the Turn of the Heavens light-party stacks (1:19): this row's Soil / Kera / Panhaima carry over (italic) into Burnished Glory 1 at 1:26 and its Neutral is the one used there, which only fits 1:19."
+  },
+  {
+   "id": "p1-bound-of-faith-t2",
+   "phase": "P1",
+   "name": "LPs (Bound of Faith stacks) - Tank 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40152,
+      40153
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'HoL/Missionary'. GNB / DRK only (WAR / PLD use Shake / Veil on Burnished Glory 1)."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "time": "1:26",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SummonSeraph",
+     "Seraphism"
+    ],
+    "AST": [
+     "NeutralSect",
+     "HeliosConjunction"
+    ],
+    "SGE": [
+     "Philosophia"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH '(Soil) Spreadlo (or crit indo) Seraph Seraphism' (italic Soil carries over; the crit Indomitability alternative is skipped); SGE '(Kera Panhaima) Philosophia' (italic carry over); WHM Bell; AST 'Neutral Helios Conjunction'; Caster Addle; Extras 'Wings / Dismantle / Grassa'. Phys Range 'Party mit (if kt too fast)' skipped: conditional, their default is Fall of Faith after the 1st hit. Occurrence 1 of 2."
+  },
+  {
+   "id": "p1-burnished-glory-1-t1",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Tank 1",
+   "time": "1:26",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p1-burnished-glory-1-t2",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Tank 2",
+   "time": "1:26",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Shake/Veil'. WAR / PLD only ('Shake/Veil can be used prepull')."
+  },
+  {
+   "id": "p1-burnished-glory-1-m2",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Melee 2",
+   "time": "1:26",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column (a solo melee does these in P1)."
+  },
+  {
+   "id": "p1-fall-of-faith",
+   "phase": "P1",
+   "name": "Fall of Faith (1/2)",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "FeyIllumination",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH 'Fey Expedient Soil' (Fey read as Fey Illumination), SGE 'Holos Kera', WHM 'Wings' (Temperance), Extras Grassa. They carry over (italic) into Fall of Faith 3/4 and Burnished Glory 2."
+  },
+  {
+   "id": "p1-fall-of-faith-hit2",
+   "phase": "P1",
+   "name": "Fall of Faith (1/2) - after the 1st hit",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "SunSign"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "AST 'Macro/SunSign after 1st hit'; Phys Range 'Party mit after 1st hit'. AST 'Pop Macro before third hit' (Fall of Faith 3/4 row) is Microcosmos, not automated. Press: the Macrocosmos pop is now its own row p1-fall-of-faith-hit2-pop (Microcosmos on hit 3), since Macrocosmos here only casts it."
+  },
+  {
+   "id": "p1-fall-of-faith-t1",
+   "phase": "P1",
+   "name": "Fall of Faith (1/2) - Tank 1",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'HoL/Missionary after 1st tether hit'. GNB / DRK only."
+  },
+  {
+   "id": "p1-fall-of-faith-hit2-pop",
+   "phase": "P1",
+   "name": "Fall of Faith (3/4) - before the 3rd hit",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Microcosmos"
+    ]
+   },
+   "note": "AST 'Pop Macro before third hit' (Fall of Faith 3/4 row; its SunSign is italic = carry over from the 1st-hit row). Press: new row for the pop: Microcosmos resolves the Macrocosmos cast after the 1st hit (p1-fall-of-faith-hit2); same Fall of Faith trigger, hit 3. Press: lead 1.5 so the pop is offered after the 2nd hit and before the 3rd (plan hit 3 = cast end + 9.1; BossMod Baits 2 / 3 land at + 7.2 / + 9.7). With the default 5s lead this row would be due as soon as the 1st hit lands, together with the hit-2 Macrocosmos row, so Microcosmos would be offered right after the cast and pop the Macro before it records the 2nd hit."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2",
+   "time": "2:01",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "DivineCaress"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM '(Wings) Plenary Caress', AST '(SunSign) CU' (italic carry over), Caster 'Fake melee Addle'; SCH / SGE italic (carry over from Fall of Faith). Occurrence 2 of 2."
+  },
+  {
+   "id": "p1-burnished-glory-2-t1",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Tank 1",
+   "time": "2:01",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Shake/Veil'. WAR / PLD only."
+  },
+  {
+   "id": "p1-burnished-glory-2-t2",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Tank 2",
+   "time": "2:01",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep'."
+  },
+  {
+   "id": "p1-burnished-glory-2-m1",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Melee 1",
+   "time": "2:01",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column. A solo melee does the Melee 2 feints in P1: untick there."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust",
+   "time": "3:10",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH Soil, WHM Plenary, AST CU, Caster Addle (SGE Kera: separate row)."
+  },
+  {
+   "id": "p2-diamond-dust-kera",
+   "phase": "P2",
+   "name": "Diamond Dust - Sage Kera 1 GCD after Quadruple Slap 2",
+   "time": "3:10",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "after": {
+     "cast": [
+      40192
+     ],
+     "delay": 16.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 14.1,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE 'Kera a bit after second Tank buster hit (1GCD)': Quadruple Slap 2 cast end + 16.6 = Diamond Dust; lead 14.1 = pressed 2.5s after the 2nd slap, so Kera is back for Sinbound Holy."
+  },
+  {
+   "id": "p2-diamond-dust-t1",
+   "phase": "P2",
+   "name": "Diamond Dust - Tank 1",
+   "time": "3:10",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p2-diamond-dust-m2",
+   "phase": "P2",
+   "name": "Diamond Dust - Melee 2",
+   "time": "3:10",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column (a solo melee does these in P2)."
+  },
+  {
+   "id": "p2-sinbound-holy",
+   "phase": "P2",
+   "name": "Sinbound Holy",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "SCH Spreadlo, SGE 'Kera Panhaima', WHM 'Plenary (always with SCH)', AST 'Neutral SunSign', Phys Range party mit, Extras 'Barrier Mantra'. Multi-hit stacks."
+  },
+  {
+   "id": "p2-sinbound-holy-t2",
+   "phase": "P2",
+   "name": "Sinbound Holy - Tank 2",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party mit'."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH Soil, SGE 'Kera Zoe shield', Caster 'Fake melee Addle', Extras 'Wings / Dismantle / Grassa'. AST 'Sun Sign (if fast kill time)' skipped: conditional."
+  },
+  {
+   "id": "p2-hallowed-ray-t2",
+   "phase": "P2",
+   "name": "Hallowed Ray - Tank 2",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep'."
+  },
+  {
+   "id": "p2-hallowed-ray-m1",
+   "phase": "P2",
+   "name": "Hallowed Ray - Melee 1",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column. A solo melee does the Melee 2 feints in P2: untick there."
+  },
+  {
+   "id": "p2-mirror-mirror-1",
+   "phase": "P2",
+   "name": "Mirror Mirror - 1st hit",
+   "trigger": {
+    "cast": [
+     40203
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 24.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "WHM 'Temperance 1st hit'. Timed from the Hallowed Ray cast end + 24.6 (= the first mirror's House of Light): the Scythe Kick castbar (40203) may also be cast in Diamond Dust (random Axe / Scythe Kick), so it cannot pick this occurrence."
+  },
+  {
+   "id": "p2-mirror-mirror-2",
+   "phase": "P2",
+   "name": "Mirror Mirror - 2nd hit",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Seraphism",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Philosophia"
+    ]
+   },
+   "note": "SCH 'Seraphism off cooldown' + Fey, SGE 'Philo off cooldown' (both are back from Burnished Glory 1 just before the 2nd mirror; the Double Shield tab puts them there), WHM 'Caress 2nd'."
+  },
+  {
+   "id": "p2-mirror-mirror-2-late",
+   "phase": "P2",
+   "name": "Mirror Mirror - late before the 2nd hit",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Fey Late Expedient', SGE 'Late Holos before second hit': lead 2."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Banish III (Mirror Mirror)",
+   "time": "4:38",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil (Expedient)', SGE 'Kera (Holos)' (italic carry over), Caster Addle. Occurrence 1 of 2."
+  },
+  {
+   "id": "p2-banish-1-t1",
+   "phase": "P2",
+   "name": "Banish III (Mirror Mirror) - Tank 1",
+   "time": "4:38",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep / HoL/Missionary'. HoL / Missionary for GNB / DRK only."
+  },
+  {
+   "id": "p2-banish-1-m2",
+   "phase": "P2",
+   "name": "Banish III (Mirror Mirror) - Melee 2",
+   "time": "4:38",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column (a solo melee does these in P2)."
+  },
+  {
+   "id": "p2-light-rampant",
+   "phase": "P2",
+   "name": "Light Rampant",
+   "time": "4:47",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "Macrocosmos"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM 'Bell/Plenary', AST 'CU Macro', Caster Addle; SCH 'Soil Expedient' / SGE 'Kera Holos' italic (carry over from Banish III)."
+  },
+  {
+   "id": "p2-light-rampant-t1",
+   "phase": "P2",
+   "name": "Light Rampant - Tank 1",
+   "time": "4:47",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "Tank 1 (MT) column: '(Rep) / Shake/Veil'. Rep is italic (carries over from Banish III); Shake / Veil for WAR / PLD."
+  },
+  {
+   "id": "p2-light-rampant-m2",
+   "phase": "P2",
+   "name": "Light Rampant - Melee 2",
+   "time": "4:47",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column (a solo melee does these in P2)."
+  },
+  {
+   "id": "p2-powerful-light",
+   "phase": "P2",
+   "name": "Powerful Light",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Light Rampant stacks: Phys Range party mit, Extras Mantra."
+  },
+  {
+   "id": "p2-powerful-light-t2",
+   "phase": "P2",
+   "name": "Powerful Light - Tank 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party mit'."
+  },
+  {
+   "id": "p2-banish-2",
+   "phase": "P2",
+   "name": "Banish III (Light Rampant)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera. Occurrence 2 of 2."
+  },
+  {
+   "id": "p2-house-of-light",
+   "phase": "P2",
+   "name": "House of Light",
+   "time": "5:22",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "SCH Seraph."
+  },
+  {
+   "id": "p2-house-of-light-t2",
+   "phase": "P2",
+   "name": "House of Light - Tank 2",
+   "time": "5:22",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep'."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero",
+   "time": "5:44",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Consolation"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle",
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH 'Soil Seraph' (Seraph is still out from House of Light: its Consolation), SGE 'Kera Panhaima', WHM Plenary, AST 'Sunsign/CU', Caster 'Fake melee Addle', Extras 'Barrier / Grassa'."
+  },
+  {
+   "id": "p2-absolute-zero-t1",
+   "phase": "P2",
+   "name": "Absolute Zero - Tank 1",
+   "time": "5:44",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p2-absolute-zero-m1",
+   "phase": "P2",
+   "name": "Absolute Zero - Melee 1",
+   "time": "5:44",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column. A solo melee does the Melee 2 feints in P2: untick there."
+  },
+  {
+   "id": "p3-junction",
+   "phase": "P3",
+   "name": "Junction (Transition)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Shiva tab 'Junction (Transition)': SCH Soil, SGE Kera, WHM Plenary, AST CU, Extras Wings. UNMATCHED: Junction has no castbar and no anchor (it lands 13.3s after the Ice Veil dies), so the plugin cannot time this row: press it by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-junction-t2",
+   "phase": "P3",
+   "name": "Junction (Transition) - Tank 2",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party mit'. UNMATCHED: Junction has no castbar and no anchor (it lands 13.3s after the Ice Veil dies), so the plugin cannot time this row: press it by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-ultimate-relativity-uptime",
+   "phase": "P3",
+   "name": "Ultimate Relativity - 2nd GCD of uptime",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 14.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 13.4,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE 'Kera second gcd uptime'; SCH Soil (no timing on this tab; the Double Shield tab says 'Soil (late after 2nd gcd)'). Hell's Judgment cast end + 14.3 = the Ultimate Relativity raidwide; lead 13.4 = pressed about 2 GCDs after the boss appears."
+  },
+  {
+   "id": "p3-ultimate-relativity-uptime-t1",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Tank 1",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 14.3
+    },
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 13.4,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep 2 gcd of uptime'. Hell's Judgment cast end + 14.3 = the Ultimate Relativity raidwide; lead 13.4 = pressed about 2 GCDs after the boss appears."
+  },
+  {
+   "id": "p3-ultimate-relativity",
+   "phase": "P3",
+   "name": "Ultimate Relativity",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Caster Addle, Extras Dismantle."
+  },
+  {
+   "id": "p3-ultimate-relativity-late",
+   "phase": "P3",
+   "name": "Ultimate Relativity - end of castbar",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Expedient end of castbar', SGE 'Holos end of castbar': lead 2."
+  },
+  {
+   "id": "p3-ultimate-relativity-m1",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Melee 1",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p3-ultimate-relativity-after",
+   "phase": "P3",
+   "name": "Ultimate Relativity - after the cast",
+   "time": "0:18",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "after": {
+     "cast": [
+      40266
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "AST 'Neutral after cast': handed out from the Ultimate Relativity cast end (anchor + 3.0, lead 3.0)."
+  },
+  {
+   "id": "p3-ur-set-1",
+   "phase": "P3",
+   "name": "Fire/Dark Set 1/2",
+   "time": "0:32",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil",
+     "SummonSeraph"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Mantra"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "On the 1st spread/stack set: SCH 'Spreadlo Soil Seraph', SGE 'Kera Panhaima Philo', WHM 'Temp/Caress', AST Sunsign, Phys Range party mit, Extras Mantra. Occurrence 1 (40293 is cast again in Crystallize Time)."
+  },
+  {
+   "id": "p3-ur-set-1-t2",
+   "phase": "P3",
+   "name": "Fire/Dark Set 1/2 - Tank 2",
+   "time": "0:32",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep'."
+  },
+  {
+   "id": "p3-ur-set-3",
+   "phase": "P3",
+   "name": "Set 3 and Rewind",
+   "time": "0:52",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Seraphism",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Philosophia"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "On the 3rd spread/stack set: SCH 'Seraphism Fey', SGE 'Panhaima Philo' (already used on set 1: the plugin skips them while they recharge), WHM Bell, AST Macro, Extras 'Barrier / Grassa'. Occurrence 1."
+  },
+  {
+   "id": "p3-ur-set-3-t1",
+   "phase": "P3",
+   "name": "Set 3 and Rewind - Tank 1",
+   "time": "0:52",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Party mit'."
+  },
+  {
+   "id": "p3-shell-crusher",
+   "phase": "P3",
+   "name": "Shell Crusher",
+   "time": "1:05",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera, Caster 'Fake melee Addle'."
+  },
+  {
+   "id": "p3-shell-crusher-late",
+   "phase": "P3",
+   "name": "Shell Crusher - late weave",
+   "time": "1:05",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "WHM 'Plenary (after 1 GCD late weave)', AST 'CU (after 1 GCD late weave)': lead 1.0 (one GCD into the 3s castbar), so they carry over (italic) into Shockwave Pulsar 1."
+  },
+  {
+   "id": "p3-shell-crusher-t1",
+   "phase": "P3",
+   "name": "Shell Crusher - Tank 1",
+   "time": "1:05",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p3-shell-crusher-t2",
+   "phase": "P3",
+   "name": "Shell Crusher - Tank 2",
+   "time": "1:05",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party Mit'."
+  },
+  {
+   "id": "p3-shell-crusher-m2",
+   "phase": "P3",
+   "name": "Shell Crusher - Melee 2",
+   "time": "1:05",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p3-dark-water-1",
+   "phase": "P3",
+   "name": "Dark Water 1",
+   "time": "1:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera."
+  },
+  {
+   "id": "p3-dark-eruption",
+   "phase": "P3",
+   "name": "Dark Eruption",
+   "time": "2:05",
+   "trigger": {
+    "cast": [
+     40273
+    ],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 1.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH Spreadlo."
+  },
+  {
+   "id": "p3-dark-eruption-t1",
+   "phase": "P3",
+   "name": "Dark Eruption - Tank 1",
+   "time": "2:05",
+   "trigger": {
+    "cast": [
+     40273
+    ],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 1.1
+    },
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p3-dark-water-3",
+   "phase": "P3",
+   "name": "Dark Water 3 (last water)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 7.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Expedient"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Dark Eruption row: WHM 'Plenary for 3rd water', AST 'CU for 3rd water'; Shockwave Pulsar row: SCH 'Expedient last water', SGE 'Holos last water'."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2",
+   "time": "2:26",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Caster Addle; WHM Plenary / AST CU italic (carry over from the 3rd water). Occurrence 2 of 2."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-late",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2 - end of castbar",
+   "time": "2:26",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Soil end of castbar', SGE 'Kera end of castbar': lead 2. Occurrence 2 of 2."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-t1",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2 - Tank 1",
+   "time": "2:26",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Party mit'."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-t2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2 - Tank 2",
+   "time": "2:26",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep'."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-m1",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2 - Melee 1",
+   "time": "2:26",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p3-memorys-end",
+   "phase": "P3",
+   "name": "Memory's End",
+   "time": "2:39",
+   "trigger": {
+    "cast": [
+     40300
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "Extras 'Wings / Grassa'; SCH 'Soil Expedient' / SGE 'Holos Kera' italic (carry over). Raidwide only if the boss is under 20%."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong",
+   "time": "3:22",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil Seraph Fey', SGE 'Kera Panhaima', WHM 'Temperance after puddle baits', AST Neutral, Phys Range party mit, Caster 'Fake melee Addle', Extras Dismantle."
+  },
+  {
+   "id": "p4-darklit-dragonsong-t1",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Tank 1",
+   "time": "3:22",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p4-darklit-dragonsong-t2",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Tank 2",
+   "time": "3:22",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party mit'."
+  },
+  {
+   "id": "p4-darklit-dragonsong-m2",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Melee 2",
+   "time": "3:22",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "'Feint on Ryne'. Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p4-path-of-light",
+   "phase": "P4",
+   "name": "The Path of Light",
+   "time": "3:33",
+   "trigger": {
+    "cast": [
+     40187
+    ],
+    "after": {
+     "cast": [
+      40187
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Consolation"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "Zoe",
+     "Pneuma"
+    ]
+   },
+   "note": "SCH '(Soil) Seraph' (Seraph is out from Darklit: its Consolation), SGE 'Zoe Pneuma', WHM Caress, AST '(Neutral) SunSign'; italic = carry over."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morn Afah 1",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "SCH 'Soil Seraphism', SGE 'Kera Philosophia', WHM 'Plenary (GCD heal)', AST 'CU (GCD heal)', Extras Mantra. On the first Akh Morn hit; lasts into Morn Afah. Occurrence 1 of 2."
+  },
+  {
+   "id": "p4-akh-morn-1-t1",
+   "phase": "P4",
+   "name": "Akh Morn Afah 1 - Tank 1",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Party mit / 7-1 or'. 7-1: separate rows."
+  },
+  {
+   "id": "p4-akh-morn-1-t2",
+   "phase": "P4",
+   "name": "Akh Morn Afah 1 - Tank 2",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Rep / 7-1'. 7-1: separate rows."
+  },
+  {
+   "id": "p4-akh-morn-1-7-1-rampart",
+   "phase": "P4",
+   "name": "Akh Morn 1 - 7-1 tank: Rampart at the 1st Somber Dance jump",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 14.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 13.9,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart"
+    ],
+    "WAR": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). 'Use rampart as soon as Gaia is doing the 1st somber dance jump': Somber Dance cast end + 14.3 = Akh Morn 1, lead 13.9 = at the first jump."
+  },
+  {
+   "id": "p4-akh-morn-1-7-1-short",
+   "phase": "P4",
+   "name": "Akh Morn 1 - 7-1 tank: short mit",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). 'use short mitigation right before Akh Morn starts to hit': lead 2."
+  },
+  {
+   "id": "p4-akh-morn-1-7-1-cotank",
+   "phase": "P4",
+   "name": "Akh Morn 1 - 7-1: short mit on the co-tank",
+   "time": "3:58",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). '(co-tank should short mitigate the tank doing 7-1)': for the tank NOT doing 7-1; lead 2."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time",
+   "time": "4:24",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination",
+     "Succor"
+    ],
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil Fey / GCD Shield' (Succor / Concitation; Fey read as Fey Illumination, which is still recharging from Darklit 62s earlier: Fey Blessing may be meant), SGE 'Holos GCD Shield' (E. Prognosis), Caster 'Addle (Gaia)'."
+  },
+  {
+   "id": "p4-crystallize-time-t1",
+   "phase": "P4",
+   "name": "Crystallize Time - Tank 1",
+   "time": "4:24",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep'."
+  },
+  {
+   "id": "p4-crystallize-time-m1",
+   "phase": "P4",
+   "name": "Crystallize Time - Melee 1",
+   "time": "4:24",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "'Feint on Gaia'. Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p4-ct-dark-water",
+   "phase": "P4",
+   "name": "Crystallize Mech - Dark Water stacks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 3.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Crystallize Mech row: WHM Bell, AST Macro, put on the first stacks (SGE 'Kera after Ryne disappears': separate row). Occurrence 2 of 40293 (1 = Ultimate Relativity)."
+  },
+  {
+   "id": "p4-ct-dark-water-kera",
+   "phase": "P4",
+   "name": "Crystallize Mech - Kera after Ryne disappears",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40298,
+      40240
+     ],
+     "delay": 13.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 9.9,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE 'Kera after Ryne disappears': the Usurper leaves 3.1s after the Crystallize Time cast end (BossMod States); Crystallize Time cast end + 13.0 = the Dark Water stacks (303.9), lead 9.9 = at 294.0. Kera then covers both stack sets and is back for the rewind Kera (324.8)."
+  },
+  {
+   "id": "p4-quietus",
+   "phase": "P4",
+   "name": "Crystallize Mech - Quietus",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40251
+     ],
+     "delay": 4.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Crystallize Mech row: SCH 'Spreadlo AFTER memory / crystal explosion', SGE 'reshield after crystal explosion': put on the Quietus raidwide, the next damage after the hourglass / crystal explosions. Anchor = the 2nd Tidal Light cast: occurrence 2."
+  },
+  {
+   "id": "p4-hallowed-wings-1",
+   "phase": "P4",
+   "name": "Hallowed Wing",
+   "time": "5:06",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH Expedient, Phys Range party mit, Extras Grassa. First Crystallize Time knockback cleave. Occurrence 1."
+  },
+  {
+   "id": "p4-hallowed-wings-1-kera",
+   "phase": "P4",
+   "name": "Hallowed Wing - Kera as soon as rewinds are placed",
+   "time": "5:06",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40298,
+      40240
+     ],
+     "delay": 43.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 9.2,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE 'Kera as soon as rewinds are placed': Crystallize Time cast end + 43.1 = Hallowed Wings 1; lead 9.2 = at the rewind placement (324.8)."
+  },
+  {
+   "id": "p4-hallowed-wings-1-t2",
+   "phase": "P4",
+   "name": "Hallowed Wing - Tank 2",
+   "time": "5:06",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 2 (OT) column: 'Party Mit'."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Akh Morn Afah 2",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil Seraph', SGE 'Panhaima Kera', WHM 'Temperance / Plenary', AST 'Neutral SunSign CU', Caster 'Fake melee Addle', Extras 'Wings / Dismantle on Ryne'. Occurrence 2 of 2."
+  },
+  {
+   "id": "p4-akh-morn-2-t1",
+   "phase": "P4",
+   "name": "Akh Morn Afah 2 - Tank 1",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ],
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "Tank 1 (MT) column: 'Rep party mit / 7-1 or'. 7-1: separate rows."
+  },
+  {
+   "id": "p4-akh-morn-2-m2",
+   "phase": "P4",
+   "name": "Akh Morn Afah 2 - Melee 2",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "'Feint on Ryne'. Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p4-akh-morn-2-7-1-rampart",
+   "phase": "P4",
+   "name": "Akh Morn 2 - 7-1 tank: Rampart",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart"
+    ],
+    "WAR": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). Tank 2 column '7-1'. 'Rampart will be back up for second Akh Morn.'"
+  },
+  {
+   "id": "p4-akh-morn-2-7-1-short",
+   "phase": "P4",
+   "name": "Akh Morn 2 - 7-1 tank: short mit",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). Short mitigation right before Akh Morn starts to hit: lead 2."
+  },
+  {
+   "id": "p4-akh-morn-2-7-1-cotank",
+   "phase": "P4",
+   "name": "Akh Morn 2 - 7-1: short mit on the co-tank",
+   "time": "5:20",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "7-1 (optional: one tank solos an Akh Morn stack; 'TALK IT OUT WITH YOUR CO-TANK WHO DOES IT', both or one each; untick if you do not do it). For the tank NOT doing 7-1; lead 2."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1",
+   "time": "7:02",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil Shield', SGE 'Kera Shield', WHM Plenary, AST CU, Phys Range party mit, Caster 'Fake melee Addle'. Occurrence 1 of 3."
+  },
+  {
+   "id": "p5-fulgent-blade-1-m1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - Melee 1",
+   "time": "7:02",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p5-fulgent-blade-1-lb-war",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - LB tank (WAR)",
+   "time": "7:02",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-1-lb-drk",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - LB tank (DRK, no WAR)",
+   "time": "7:02",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-1-lb-pld",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - LB tank (PLD, no WAR/DRK)",
+   "time": "7:02",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR",
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH 'Soil Spreadlo', SGE Kera, Caster Addle, Extras 'Dismantle / Grassa'. Occurrence 1 of 3."
+  },
+  {
+   "id": "p5-akh-morn-1-early",
+   "phase": "P5",
+   "name": "Akh Morn 1 - early Holos",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SGE 'Early Holos': lead 8.0 (the castbar)."
+  },
+  {
+   "id": "p5-akh-morn-1-m2",
+   "phase": "P5",
+   "name": "Akh Morn 1 - Melee 2",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p5-akh-morn-1-lb-war",
+   "phase": "P5",
+   "name": "Akh Morn 1 - LB tank (WAR)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1-lb-drk",
+   "phase": "P5",
+   "name": "Akh Morn 1 - LB tank (DRK, no WAR)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ]
+   },
+   "note": "LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1-lb-pld",
+   "phase": "P5",
+   "name": "Akh Morn 1 - LB tank (PLD, no WAR/DRK)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR",
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1-nonlb-gnb",
+   "phase": "P5",
+   "name": "Akh Morn 1 - non-LB tank (GNB)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1-nonlb-war",
+   "phase": "P5",
+   "name": "Akh Morn 1 - non-LB tank (DRK/PLD with a WAR)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-1-nonlb-drk",
+   "phase": "P5",
+   "name": "Akh Morn 1 - non-LB tank (PLD with a DRK)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign",
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE 'Panhaima after 2nd auto / Kera' (auto-attacks are not tracked: on the first strike), AST 'Neutral SunSign Macro'. Occurrence 1 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-early",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - early Seraph",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.5,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination"
+    ]
+   },
+   "note": "SCH 'Early Seraph Fey illum': lead 6.5 (the castbar)."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-hit2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - after the 1st hit",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ]
+   },
+   "note": "WHM 'Temp/Caress after 1st hit'."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-lb-war",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - LB tank (WAR)",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep late'. Late: lead 2. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-lb-drk",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - LB tank (DRK, no WAR)",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep late'. Late: lead 2. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-lb-pld",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - LB tank (PLD, no WAR/DRK)",
+   "time": "8:09",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "conditions": [
+    "noWAR",
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep late'. Late: lead 2. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil on Box', SGE 'Kera on Box', Caster 'Fake melee Addle on B' (italic: the same Addle covers Fulgent Blade 2). LB Tank 'TANK LB' is a Limit Break: not automated."
+  },
+  {
+   "id": "p5-pandoras-box-m1",
+   "phase": "P5",
+   "name": "Pandora's Box - Melee 1",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "'Feint on B' (italic: the same Feint covers Fulgent Blade 2). Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p5-pandoras-box-after",
+   "phase": "P5",
+   "name": "Pandora's Box - after",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "after": {
+     "cast": [
+      40326
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "Pneuma"
+    ]
+   },
+   "note": "SGE 'Zoe Pneuma after': from the Pandora's Box cast end (anchor + 3.0, lead 3.0)."
+  },
+  {
+   "id": "p5-pandoras-box-nonlb-gnb",
+   "phase": "P5",
+   "name": "Pandora's Box - non-LB tank (GNB)",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep on B'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-pandoras-box-nonlb-war",
+   "phase": "P5",
+   "name": "Pandora's Box - non-LB tank (DRK/PLD with a WAR)",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep on B'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-pandoras-box-nonlb-drk",
+   "phase": "P5",
+   "name": "Pandora's Box - non-LB tank (PLD with a DRK)",
+   "time": "8:43",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep on B'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2",
+   "time": "8:55",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "WHM Plenary, AST CU, Phys Range party mit, Caster 'Fake melee Addle' (still up from the Box), Extras Grassa; SCH 'Soil Shield' / SGE 'Kera Shield' italic (carry over from the Box). Occurrence 2 of 3."
+  },
+  {
+   "id": "p5-fulgent-blade-2-m1",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - Melee 1",
+   "time": "8:55",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Feint (the 'Feint on B' at the Box is meant to cover this). Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Soil Spreadlo', SGE 'Holos Kera', Caster Addle. Occurrence 2 of 3."
+  },
+  {
+   "id": "p5-akh-morn-2-m2",
+   "phase": "P5",
+   "name": "Akh Morn 2 - Melee 2",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p5-akh-morn-2-lb-war",
+   "phase": "P5",
+   "name": "Akh Morn 2 - LB tank (WAR)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff"
+    ]
+   },
+   "note": "LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-2-lb-drk",
+   "phase": "P5",
+   "name": "Akh Morn 2 - LB tank (DRK, no WAR)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ]
+   },
+   "note": "LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-2-lb-pld",
+   "phase": "P5",
+   "name": "Akh Morn 2 - LB tank (PLD, no WAR/DRK)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR",
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ]
+   },
+   "note": "LB Tank column: 'Rep / Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-2-nonlb-gnb",
+   "phase": "P5",
+   "name": "Akh Morn 2 - non-LB tank (GNB)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Non LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-2-nonlb-war",
+   "phase": "P5",
+   "name": "Akh Morn 2 - non-LB tank (DRK/PLD with a WAR)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ]
+   },
+   "note": "Non LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-2-nonlb-drk",
+   "phase": "P5",
+   "name": "Akh Morn 2 - non-LB tank (PLD with a DRK)",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "Non LB Tank column: 'Party mit'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2",
+   "time": "10:01",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell",
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia",
+     "Panhaima"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "SGE 'Kera Philo Panhaima', WHM 'Bell/Temp (hold caress)', AST 'Neutral SunSign (or Macro, here you do you)' (the Macro alternative skipped), Extras Barrier. SCH 'Everything' skipped: no specific action. Occurrence 2 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-expedient",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Expedient before the 3rd strike",
+   "time": "10:01",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 9.8
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "SCH 'Expedient before third polarizing': the 3rd strike lands 9.8s after the Polarizing Strikes cast end. Occurrence 2 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-nonlb-gnb",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - non-LB tank (GNB)",
+   "time": "10:01",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-nonlb-war",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - non-LB tank (DRK/PLD with a WAR)",
+   "time": "10:01",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-nonlb-drk",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - non-LB tank (PLD with a DRK)",
+   "time": "10:01",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ]
+   },
+   "note": "Non LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3",
+   "time": "10:25",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ],
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "SummonSeraph"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH 'Shield Seraph', SGE Shield, WHM '(Temp) / Caress' (Temp italic: carry over), AST Neutral, Phys Range party mit, Caster 'Fake melee Addle', Extras Wings. Occurrence 3 of 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-m1",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - Melee 1",
+   "time": "10:25",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 1 column (a solo melee does these in P3-P5)."
+  },
+  {
+   "id": "p5-fulgent-blade-3-lb-war",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - LB tank (WAR)",
+   "time": "10:25",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-3-lb-drk",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - LB tank (DRK, no WAR)",
+   "time": "10:25",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-fulgent-blade-3-lb-pld",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - LB tank (PLD, no WAR/DRK)",
+   "time": "10:25",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR",
+    "noDRK"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ]
+   },
+   "note": "LB Tank column: 'Rep'. Pandora tab, LB tank = the Pandora's Box LB tank, priority WAR > DRK > PLD > GNB (the conditions pick it)."
+  },
+  {
+   "id": "p5-akh-morn-3",
+   "phase": "P5",
+   "name": "Akh Morn 3",
+   "time": "10:52",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH 'Soil Spreadlo', SGE 'Kera Zoe Shield', WHM Plenary, AST CU, Caster Addle, Extras 'Dismantle / Grassa'. Occurrence 3 of 3."
+  },
+  {
+   "id": "p5-akh-morn-3-m2",
+   "phase": "P5",
+   "name": "Akh Morn 3 - Melee 2",
+   "time": "10:52",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Melee 2 column. A solo melee does the Melee 1 feints in P3-P5: untick there."
+  },
+  {
+   "id": "p5-akh-morn-3-tanks",
+   "phase": "P5",
+   "name": "Akh Morn 3 - both tanks",
+   "time": "10:52",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "LB Tank and Non LB Tank columns: 'Party mit' (each tank its own)."
+  }
+ ]
+}

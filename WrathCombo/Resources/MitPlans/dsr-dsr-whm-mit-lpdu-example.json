@@ -1,0 +1,801 @@
+{
+ "schema": 1,
+ "name": "DSR WHM Mit (LPDU example)",
+ "source": "https://docs.google.com/document/d/1BUb6dhK9kLbuKvGh8zzmhMHxav_9f3wjzLS4ZARSPbw/edit",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "WHM"
+ ],
+ "entries": [
+  {
+   "id": "p2-ascalons-might-1-benison",
+   "phase": "P2",
+   "name": "First 3 swings (Ascalon's Might x3, opener) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: give Benison/Aquaveil to a tank that is not invulning in P2: 'depending on comp either the first 3 swings or both tankbusters after the 1st major mechanic' - untick whichever does not apply to your tanks. Goes on the tank the boss is attacking. Catalogue delay 6.5s is to the 3rd cleave (delayToHit 3), cleave spacing unknown."
+  },
+  {
+   "id": "p2-holy-shield-bash-benison",
+   "phase": "P2",
+   "name": "Tether Shielddance (Holy Shield Bash charges) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25548
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: Benison/Aquaveil for the tether shield dance (Strength of the Ward charges) on a tank without an invuln. Anchor: Strength Lightning Storm cast end + 16.9s (catalogue). Both tanks take a tether: it goes on the main tank."
+  },
+  {
+   "id": "p2-lightning-storm-temperance",
+   "phase": "P2",
+   "name": "Strength of the Ward - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     25548
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at P2 Strength. Triggered on the Strength Lightning Storm cast (occurrence 1; occurrence 2 is P5 Death of the Heavens); the 20s cover the spreads, the baited cones, the Dragon's Rage stack and the charges."
+  },
+  {
+   "id": "p2-dragons-rage-bell",
+   "phase": "P2",
+   "name": "Strength of the Ward - Liturgy of the Bell",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Doc: Bell at P2 Strength, 1s after the red puddles. Triggered on the Dragon's Rage cast (stack + charges land together, Ancient Quaga 11s later)."
+  },
+  {
+   "id": "p2-ancient-quaga-asylum",
+   "phase": "P2",
+   "name": "After Strength (Ancient Quaga) - Asylum",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum P2 after Strength; covers the Quaga raidwide, Heavenly Heel and the cleaves. Occurrence 1 of the Quaga castbar (2 and 3 are the P5 Quagas)."
+  },
+  {
+   "id": "p2-heavenly-heel-benison",
+   "phase": "P2",
+   "name": "Heavenly Heel - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: 'both tankbusters after the 1st major mechanic' (Heel + cleaves) for a tank without an invuln; alternative to the first 3 swings depending on comp. Goes on the Heel target (the tank the boss is attacking). Occurrence 1 of the Heel castbar (2 and 3 are the P5 Heels)."
+  },
+  {
+   "id": "p2-ascalons-might-2-benison",
+   "phase": "P2",
+   "name": "Ascalon's Might x3 (after Heel) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: second of 'both tankbusters after the 1st major mechanic'. Goes on the tank the boss is attacking after the Heel swap. Catalogue delay 6.5s is to the 3rd cleave (delayToHit 3)."
+  },
+  {
+   "id": "p2-broad-swing-asylum",
+   "phase": "P2",
+   "name": "Broad Swings (after Ultimate End) - Asylum",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Broad Swing"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum P2 during the Broad Swings (after the Ultimate End raidwide, before the P2 enrage). UNMATCHED: the catalogue has no Broad Swing mechanic (BossMod: BroadSwingRL 25536 / BroadSwingLR 25537, BossP2, 3.0s cast, two sets right after Ultimate End); matched by cast name, either set."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1-temperance",
+   "phase": "P3",
+   "name": "Gnash and Lash / Lash and Gnash stack 1 - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings right before the first stack, it covers both stacks (occurrence 1 = stack 1)."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-bell",
+   "phase": "P3",
+   "name": "Gnash and Lash / Lash and Gnash stacks - Liturgy of the Bell (when ready)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 0
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Doc: Bell in P3 when ready. No occurrence on purpose: it goes out at whichever stack it is up for (after the P2 use that is usually stack 2)."
+  },
+  {
+   "id": "p3-soul-tether-benison",
+   "phase": "P3",
+   "name": "Soul Tether - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: Benison/Aquaveil also help in P3 if a tank is not invulning the tethers. Anchor: Darkdragon Dive tower cast end + 7.1s (catalogue). Goes on the main tank; untick if both tanks invuln."
+  },
+  {
+   "id": "p4-resentment-asylum",
+   "phase": "P4",
+   "name": "P4 1st GCD (Resentment) - Asylum",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum on the 1st GCD of P4 (or just before the eyes are targetable). UNMATCHED: the catalogue lists Resentment but it has no castbar and no anchor (P4 starts after a downtime), so the plugin cannot time this row - place it manually. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-rewind-pure-of-heart-temperance",
+   "phase": "P4 Rewind",
+   "name": "Rewind (Pure of Heart) - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at P4 rewind. Pure of Heart is a 35.5s cast; the default lead puts Temperance before the raidwide at the cast end. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p4-rewind-pure-of-heart-bell",
+   "phase": "P4 Rewind",
+   "name": "Rewind (Pure of Heart) - Liturgy of the Bell",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Doc: Bell at P4 rewind. Lead 10s on the 35.5s Pure of Heart cast (occurrence 1) so it is up for the late intermission damage and the raidwide at the cast end. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p4-rewind-pure-of-heart-asylum",
+   "phase": "P4 Rewind",
+   "name": "Rewind (Pure of Heart) - Asylum",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum at P4 rewind. Lead 10s on the 35.5s Pure of Heart cast (occurrence 1). PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p5-ancient-quaga-1-asylum",
+   "phase": "P5",
+   "name": "Post Wrath (Ancient Quaga 1) - Asylum",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum P5 post Wrath; covers the Quaga raidwide, Heel 1 and the cleaves. Occurrence 2 of the Quaga castbar (1 = P2, 3 = P5 Quaga 2)."
+  },
+  {
+   "id": "p5-heavenly-heel-1-benison",
+   "phase": "P5",
+   "name": "Heavenly Heel 1 - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: P5 'both tankbusters after the 1st major mechanic' (Heel 1 + cleaves) for a tank without an invuln. Goes on the Heel target. Occurrence 2 of the Heel castbar (1 = P2, 3 = P5 Heel 2)."
+  },
+  {
+   "id": "p5-ascalons-might-1-benison",
+   "phase": "P5",
+   "name": "Ascalon's Might x3 (after Heel 1) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: second of 'both tankbusters after the 1st major mechanic' in P5. Goes on the tank the boss is attacking after the Heel swap. Catalogue delay 6.5s is to the 3rd cleave (delayToHit 3)."
+  },
+  {
+   "id": "p5-lightning-storm-temperance",
+   "phase": "P5",
+   "name": "Death of the Heavens - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     25548
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at P5 DOTH. Triggered on the Death of the Heavens Lightning Storm cast (occurrence 2; 1 is P2 Strength); covers the spreads and the playstation 15.7s later."
+  },
+  {
+   "id": "p6-wyrmsbreath-1-asylum",
+   "phase": "P6",
+   "name": "Wyrmsbreath 1 / Akh Afah 1 - Asylum",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum P6 WB1/AA1 - placed at Wyrmsbreath 1 (occurrence 1), it covers Akh Afah 1 (18.5s later)."
+  },
+  {
+   "id": "p6-wyrmsbreath-1-benison",
+   "phase": "P6",
+   "name": "Wyrmsbreath 1 - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: in P6 spread Benison/Aquaveil as much as you can across the tanks. Goes on the main tank."
+  },
+  {
+   "id": "p6-hallowed-plume-1-benison",
+   "phase": "P6",
+   "name": "Hallowed Wings 1 (near/far tankbusters) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: in P6 spread Benison/Aquaveil across the tanks. Goes on the main tank. Occurrence 1 = Hallowed Wings 1."
+  },
+  {
+   "id": "p6-akh-morn-temperance",
+   "phase": "P6",
+   "name": "Wroth Flames (Akh Morn) - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at P6 Wroth; covers the 4 Akh Morn hits and the stack/spread after."
+  },
+  {
+   "id": "p6-akh-morn-bell",
+   "phase": "P6",
+   "name": "Wroth Flames (Akh Morn) - Liturgy of the Bell",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Doc: Bell at P6 Wroth; the 4 Akh Morn hits use the Bell stacks."
+  },
+  {
+   "id": "p6-hallowed-plume-2-benison",
+   "phase": "P6",
+   "name": "Hallowed Wings 2 (near/far tankbusters) - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: in P6 spread Benison/Aquaveil across the tanks. Goes on the main tank. Occurrence 2 = Hallowed Wings 2."
+  },
+  {
+   "id": "p6-wyrmsbreath-2-benison",
+   "phase": "P6",
+   "name": "Wyrmsbreath 2 - Divine Benison / Aquaveil on tank",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Doc: especially the GNB in WB2 needs lots of love (the plugin cannot pick the GNB: it goes on the main tank)."
+  },
+  {
+   "id": "p6-wyrmsbreath-2-asylum",
+   "phase": "P6",
+   "name": "Wyrmsbreath 2 / Cauterize - Asylum",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum P6 WB2/Caut - placed at Wyrmsbreath 2 (occurrence 2), it covers the Cauterize wild charges and Touchdown."
+  },
+  {
+   "id": "p7-akh-morns-edge-1-temperance",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at the 1st and 3rd Akh Morn (this row: AM1)."
+  },
+  {
+   "id": "p7-akh-morns-edge-1-asylum",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 - Asylum (with SCH co-healer)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "conditions": [
+    "hasSCH"
+   ],
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: with a SCH co-healer Asylum goes on AM1 and AM3, or AM2 (right after the exaflare dodge) and AM3 - untick this row to use the AM2 row instead."
+  },
+  {
+   "id": "p7-gigaflares-edge-1-asylum",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 1 - Asylum (with SGE co-healer)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "conditions": [
+    "hasSGE"
+   ],
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: with a SGE co-healer Asylum goes on Giga 1 and AM3."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-asylum",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 (after the Exaflare's Edge 2 dodge) - Asylum (with SCH co-healer, alternative to AM1)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      28059
+     ],
+     "delay": 9.2
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "conditions": [
+    "hasSCH"
+   ],
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: SCH alternative 'am2 & am3 (am2 one after exa dodge so it will be rdy for 3)'. Placed right after the Exaflare's Edge 2 dodge: anchored on Trinity 7 (Exaflare's Edge cast end + 9.2s, occurrence 2), lead 3s, so it covers AM2 and is back for AM3. Only goes out if Asylum is ready: untick the AM1 row to use it."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-bell",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 - Liturgy of the Bell",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Doc: Bell at the 2nd Akh Morn (occurrence 2)."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-temperance",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 - Temperance (Wings)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Doc: Wings at the 1st and 3rd Akh Morn (this row: AM3)."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-asylum",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 - Asylum",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Doc: Asylum on AM3 with either co-healer (SGE: Giga 1 + AM3; SCH: AM1 + AM3 or AM2 + AM3)."
+  }
+ ]
+}

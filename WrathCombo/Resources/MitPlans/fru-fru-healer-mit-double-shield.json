@@ -1,0 +1,1176 @@
+{
+ "schema": 1,
+ "name": "FRU Healer Mit (Double Shield)",
+ "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzN4l8TnjS-8hzS0L85jn3deOz2ukdE0fhxNbcn_kd_IcHYY_IMZBDcr9cRhQB-or1IdMM5IrWkTMm/pubhtml",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "SCH",
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH SpreadLo, SGE Kera."
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Cyclonic Break 2",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE Kera."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Seraphism",
+     "SummonSeraph"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "Philosophia"
+    ]
+   },
+   "note": "SCH 'Soil Seraphism Seraph', SGE 'Kera Panhaima Philo'. Occurrence 1 of 2."
+  },
+  {
+   "id": "p1-fall-of-faith",
+   "phase": "P1",
+   "name": "Fall of Faith (1/2)",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Fey Expedient Soil' (Fey read as Fey Illumination), SGE 'Holos Kera'. Fall of Faith 3/4 and Burnished Glory 2: empty. Note: Soil and Kera were pressed for Burnished Glory 1 (about 20s earlier, 30s recast), so they are only back around the 3rd tether."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "SCH Soil."
+  },
+  {
+   "id": "p2-diamond-dust-kera",
+   "phase": "P2",
+   "name": "Diamond Dust - Sage Kera",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40192
+     ],
+     "delay": 16.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 14.1,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE Kera. Timing from the party tabs ('Kera a bit after second Tank buster hit (1GCD)'): Quadruple Slap 2 cast end + 16.6 = Diamond Dust, lead 14.1, so Kera is back for Sinbound Holy."
+  },
+  {
+   "id": "p2-sinbound-holy",
+   "phase": "P2",
+   "name": "Sinbound Holy",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Spreadlo, SGE 'Panhaima Kera (prognosis before KBs)' (the Prognosis heal is GCD advice: not automated)."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera."
+  },
+  {
+   "id": "p2-mirror-mirror-2-late",
+   "phase": "P2",
+   "name": "Mirror Mirror - 2nd mirror (late)",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Seraphism",
+     "Expedient"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Fey+Seraphism+Expedient 2nd mirror (late)', SGE 'Philo+Holos 2nd mirror (late)': lead 2."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Banish III (Mirror Mirror)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera. Occurrence 1 of 2."
+  },
+  {
+   "id": "p2-powerful-light",
+   "phase": "P2",
+   "name": "Powerful Light",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH Spreadlo (Light Rampant: empty)."
+  },
+  {
+   "id": "p2-banish-2",
+   "phase": "P2",
+   "name": "Banish III (Light Rampant)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera. Occurrence 2 of 2."
+  },
+  {
+   "id": "p2-house-of-light",
+   "phase": "P2",
+   "name": "House of Light",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "SCH Seraph."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Consolation"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "SCH 'Soil Seraph' (Seraph still out from House of Light: its Consolation), SGE 'Kera Panhaima'."
+  },
+  {
+   "id": "p3-junction",
+   "phase": "P3",
+   "name": "Junction (Transition)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE Kera. UNMATCHED: Junction has no castbar and no anchor (it lands 13.3s after the Ice Veil dies), so the plugin cannot time this row: press it by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-ultimate-relativity-uptime",
+   "phase": "P3",
+   "name": "Ultimate Relativity - late after the 2nd GCD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 14.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 13.4,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Soil (late after 2nd gcd)', SGE 'Kera (late after 2nd gcd)'. Hell's Judgment cast end + 14.3 = the Ultimate Relativity raidwide; lead 13.4 = pressed about 2 GCDs after the boss appears."
+  },
+  {
+   "id": "p3-ultimate-relativity-late",
+   "phase": "P3",
+   "name": "Ultimate Relativity - end of cast bar",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Expedient (end of cast bar)', SGE 'Holos (end of cast bar)': lead 2."
+  },
+  {
+   "id": "p3-ur-set-1",
+   "phase": "P3",
+   "name": "Fire/Dark Set 1/2",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Philosophia"
+    ]
+   },
+   "note": "On the 1st spread/stack set: SCH Spreadlo, SGE Philo (the Sage's Kera of 'Kera Philo' is on the next row: set 2). Occurrence 1."
+  },
+  {
+   "id": "p3-ur-set-2",
+   "phase": "P3",
+   "name": "Fire/Dark Set 1/2 - Kera (set 2)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE 'Kera Philo' on Fire/Dark Set 1/2: Kera is back from the Ultimate Relativity Kera (pressed about 2 GCDs after the boss appears, 30s recast) only after set 1, so it goes on set 2. Occurrence 1."
+  },
+  {
+   "id": "p3-ur-set-3",
+   "phase": "P3",
+   "name": "Set 3 and Rewind",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SummonSeraph"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "On the 3rd set: SCH 'Seraphism Seraph', SGE Panhaima. Occurrence 1."
+  },
+  {
+   "id": "p3-shell-crusher",
+   "phase": "P3",
+   "name": "Shell Crusher/Pulsar",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera: on Shell Crusher, they last into Shockwave Pulsar 1."
+  },
+  {
+   "id": "p3-dark-water-1",
+   "phase": "P3",
+   "name": "Dark Water 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera."
+  },
+  {
+   "id": "p3-dark-eruption",
+   "phase": "P3",
+   "name": "Dark Eruption",
+   "trigger": {
+    "cast": [
+     40273
+    ],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 1.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH Spreadlo."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Expedient Soil', SGE 'Kera Holos' (Memory's End: empty). Occurrence 2 of 2."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "SCH 'Soil Seraph Fey', SGE 'Kera Panhaima'."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morn Afah 1",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "SCH 'Soil Seraphism', SGE 'Kera Philo'. Occurrence 1 of 2."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH Soil, SGE Holos."
+  },
+  {
+   "id": "p4-ct-dark-water",
+   "phase": "P4",
+   "name": "Crystallize Mech - Dark Water stacks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 3.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Crystallize Mech: SCH Spreadlo, SGE 'Kera (prognosis to heal)' (the Prognosis heal is GCD advice: not automated); on the first Crystallize Time stacks. Occurrence 2 of 40293."
+  },
+  {
+   "id": "p4-hallowed-wings-1",
+   "phase": "P4",
+   "name": "Crystallize Mech - knockbacks (Hallowed Wings)",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Crystallize Mech: SCH 'Expedient for knockbacks', SGE 'Kera for knockbacks': on the first Hallowed Wings knockback. Occurrence 1."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Akh Morn Afah 2",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Soil Seraph', SGE Kera. Occurrence 2 of 2. Note: the Kera for the Hallowed Wings knockbacks (about 20s earlier, 30s recast) is only back around Morn Afah."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera. Occurrence 1 of 3."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ]
+   },
+   "note": "SCH Soil, SGE 'Kera Holos'. Occurrence 1 of 3."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil",
+     "Expedient"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Spreadlo Soil Expedient', SGE Kera (Panhaima: early row). Occurrence 1 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-early",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - early Panhaima",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.5,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "SGE 'Early Panhaima': lead 6.5 (the castbar)."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Soil Fey', SGE Kera."
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "SCH '^^^ Seraph' (^^^ = the Box's Soil / Fey / Kera carry over). Occurrence 2 of 3."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Consolation"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH 'Soil Seraph' (Seraph summoned on Fulgent Blade 2, about 27s earlier: its Consolation if still out), SGE Kera. Occurrence 2 of 3."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "SCH 'Spreadlo Expedient Seraphism', SGE 'Panhaima Kera Philo'; Panhaima and Expedient are on the next rows (later hits). Occurrence 2 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-panhaima",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Panhaima (2nd hit)",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "SGE Panhaima of 'Panhaima Kera Philo': the early Panhaima of Polarizing Strikes 1 (120s recast) is back only about 1.5s after the first hit, so it goes on the 2nd hit. Occurrence 2 of 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-expedient",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Expedient (before 3rd polarizing)",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 5,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "SCH Expedient of 'Spreadlo Expedient Seraphism': 'Expedient before third polarizing' (Pandora party tab); the Polarizing Strikes 1 Expedient (120s recast) is back only then. Hit 5 = 3rd bait. Occurrence 2 of 2."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH Soil, SGE Kera. Occurrence 3 of 3."
+  },
+  {
+   "id": "p5-akh-morn-3",
+   "phase": "P5",
+   "name": "Akh Morn 3",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ]
+   },
+   "note": "SCH 'Soil Seraph', SGE 'Kera Holos'. Occurrence 3 of 3."
+  }
+ ]
+}

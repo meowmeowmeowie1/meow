@@ -1,0 +1,2197 @@
+{
+ "schema": 1,
+ "name": "FRU AST Bible",
+ "source": "https://pastebin.com/EPEdkEDq",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break - CU",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Cyclonic Break > CU'. (The prepull 'Star at -4s' is not entered: the plugin cannot act before the pull.)"
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Utopian Sky - Conj. close to middle + Lady right after the first proteans hit",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Conj. close to middle + Lady right after the first proteans hit'. The proteans of the Utopian Sky downtime are the Fatebreaker's Image Cyclonic Break (the source saves Lady for this downtime). hit 2 = after the first protean hit. 'close to middle' is positioning."
+  },
+  {
+   "id": "p1-cyclonic-break-2-2",
+   "phase": "P1",
+   "name": "Utopian Sky - Star after dodging into the 2nd proteans",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'place Star after dodging into the 2nd proteans (resolves right as Burnished starts casting)'. hit 3 = after the 2nd protean hit; the Star detonates by itself ~20s later, as Burnished Glory 1 starts casting."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - CU mid-cast",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU mid-cast'. lead 2.5 = half of the 5.0s cast. Occurrence 1 (Burnished Glory 2 shares the castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-1-2",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - CO after the cast finishes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40170
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after cast finishes'. After the hit: anchored 3.0s after the Burnished Glory castbar ends with lead 3, so it is handed out from the end of the cast (window ~4s). Occurrence 1."
+  },
+  {
+   "id": "p1-fall-of-faith",
+   "phase": "P1",
+   "name": "Burnished Glory 1 block - Macrocosmos after the 1st tether appears; [N] Horoscope + Conj. 2s before the bleed ends",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "NeutralSect",
+     "Horoscope",
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'Macrocosmos after first tether appears (resolve manually after 2nd tether hits)' + '[N]Horoscope + Conj. on 2s left of bleed' ([N] = Neutral Sect). The Fall of Faith tethers appear during its castbar; the bleed end has no event, so both go out in the window before the first tether resolves (baits 1)."
+  },
+  {
+   "id": "p1-fall-of-faith-2",
+   "phase": "P1",
+   "name": "Burnished Glory 1 block - Sun Sign after the 1st tether resolves",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "'Sun Sign after 1st tether resolves'. hit 2 = after the first Fall of Faith bait."
+  },
+  {
+   "id": "p1-fall-of-faith-3",
+   "phase": "P1",
+   "name": "Burnished Glory 1 block - resolve Macrocosmos after the 2nd tether hits",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Microcosmos"
+    ]
+   },
+   "note": "'(resolve manually after 2nd tether hits)': Macrocosmos here is the Microcosmos pop. hit 3 = after the 2nd bait. If Macrocosmos is not running, the plugin would hand out a fresh one: untick if you skipped the Macrocosmos row. Press: Macrocosmos -> Microcosmos: 'resolve manually after 2nd tether hits' is the pop, and a Macrocosmos row only ever casts a fresh Macrocosmos. Press: with Microcosmos named, nothing is handed out when no Macrocosmos is running (no fresh Macrocosmos), so the 'untick' advice above no longer applies."
+  },
+  {
+   "id": "p1-fall-of-faith-4",
+   "phase": "P1",
+   "name": "Burnished Glory 1 block - [N] Conj. after all tethers have resolved",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 15.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'[N]Conj. after all tethers have resolved': a Conj. under the Neutral Sect from the baits row. The 4th bait lands 12.2s after the Fall of Faith cast ends; anchored 3.0s after it with lead 3, so it is handed out right after the last tether."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Star off CD, Lady of Crowns",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Star off CD' + 'Lady of Crowns'. Occurrence 2 (the 2nd Burnished Glory castbar)."
+  },
+  {
+   "id": "p1-burn-mark-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2 block - pop Star manually as the towers spawn",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40168
+     ],
+     "delay": 16.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 11.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'pop Star manually as towers spawn'. The Explosion towers (10.5s casts) appear 11.0s before the Burn Mark tankbusters, the catalogue hit (Powder Mark Trail 2 cast end + 16.1s), so lead 11 = as the towers spawn. Occurrence 2 (2nd Powder Mark Trail)."
+  },
+  {
+   "id": "p1-burn-mark-2-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2 block - mitigate MT (esp. if WAR)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40168
+     ],
+     "delay": 16.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'mitigate MT (esp if WAR)', listed after the tower Star pop: read as the Explosions Burn Mark tankbuster on the marked MT. The source names no action: AST single-target mitigation = Exaltation + Celestial Intersection (cards are not supported). Occurrence 2."
+  },
+  {
+   "id": "p2-quadruple-slap-1",
+   "phase": "P2",
+   "name": "Quadruple Slap - mitigate MT",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Mitigate MT & Esuna if needed'. The source names no action: Exaltation + Celestial Intersection on the tank taking the 1st slap. Esuna is not supported."
+  },
+  {
+   "id": "p2-quadruple-slap-2",
+   "phase": "P2",
+   "name": "Quadruple Slap 2 - EDs if/after invuln",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40192
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "EssentialDignity"
+    ]
+   },
+   "note": "'EDs if/after invuln': only when the tank taking the 2nd slap invulns (Holmgang / Living Dead / Superbolide need heals): untick otherwise. After the hit: anchored 3.0s after the 2nd slap castbar ends, lead 3. Target = the tank the boss is attacking then (the 2nd-slap tank). One ED press per row; the 2nd ED is yours."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust - Horoscope prep at the beginning of the cast",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope"
+    ]
+   },
+   "note": "'Horoscope prep on beginning of the cast'. lead = cast time (5.0)."
+  },
+  {
+   "id": "p2-diamond-dust-2",
+   "phase": "P2",
+   "name": "Diamond Dust - CU mid-cast",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU mid-cast'. lead 2.5 = half of the 5.0s cast (separate row from the Horoscope because the timing differs)."
+  },
+  {
+   "id": "p2-diamond-dust-3",
+   "phase": "P2",
+   "name": "Diamond Dust - CO after the cast, Conj.",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40197
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'CO after cast' + 'Conj.' (turns the Horoscope into Horoscope Helios). After the hit: anchored 3.0s after the Diamond Dust castbar ends, lead 3."
+  },
+  {
+   "id": "p2-diamond-dust-house-of-light",
+   "phase": "P2",
+   "name": "Diamond Dust - Star while positioning",
+   "trigger": {
+    "cast": [
+     40202,
+     40203
+    ],
+    "after": {
+     "cast": [
+      40202,
+      40203
+     ],
+     "delay": 0.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star while positioning' (for the Axe/Scythe Kick + proteans). Occurrence 1 (the boss's Mirror, Mirror Scythe Kick is occurrence 2 of this set)."
+  },
+  {
+   "id": "p2-sinbound-holy",
+   "phase": "P2",
+   "name": "Diamond Dust - Lightspeed + Conj./Helios spams",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction",
+     "Helios"
+    ]
+   },
+   "note": "'Lightspeed + Conj./Helios spams': read as the moving Sinbound Holy stacks. Lightspeed is not in the plugin vocabulary (press it yourself; without it the plugin skips cast-time GCDs while you move). One Conj. and one Helios are handed out; the rest of the spam is yours."
+  },
+  {
+   "id": "p2-sinbound-holy-2",
+   "phase": "P2",
+   "name": "Diamond Dust - pop Star manually after the 2nd/3rd hit",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'pop Star manually after 2/3 AM hit': the multi-hit Sinbound Holy stack. hit 3 = after the 2nd hit."
+  },
+  {
+   "id": "p2-mirror-mirror-1",
+   "phase": "P2",
+   "name": "Mirrors - [N] Horoscope + Conj. before the bursts, Star in the center off CD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 24.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "HeliosConjunction",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'[N]Horoscope + Conj. before bursts' + 'Star in the center off cd'. The bursts = the first mirror proteans (boss + blue mirror). The catalogue castbar (Scythe Kick 40203) is also cast in Diamond Dust about half the time, so its occurrence is not fixed: anchored instead on the Hallowed Ray cast end + 24.6s (the first proteans). 'Hallowed Ray > CI people that miss shields' is not entered (any player)."
+  },
+  {
+   "id": "p2-mirror-mirror-2",
+   "phase": "P2",
+   "name": "Mirrors - walk in and use Sun Sign before the 2nd mirrors resolve",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "'walk in and use Sun Sign before 2nd mirrors resolve' (red mirrors). Walking in is positioning."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Mirrors - pop Star manually to heal up for the spread/stacks",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'pop Star manually to heal up for the spread/stacks' (Banish). Occurrence 1 (the Light Rampant Banish is 2)."
+  },
+  {
+   "id": "p2-banish-1-2",
+   "phase": "P2",
+   "name": "Mirrors - CO after the spread/stacks have resolved",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after spread/stacks have resolved'. After the hit: anchored 3.0s after the Banish hit, lead 3. 'toss EDs & CIs to lower health targets' is not entered (any player). Occurrence 1."
+  },
+  {
+   "id": "p2-light-rampant",
+   "phase": "P2",
+   "name": "Light Rampant - CU on cast",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU on cast'."
+  },
+  {
+   "id": "p2-light-rampant-2",
+   "phase": "P2",
+   "name": "Light Rampant - Lady after the cast, Conj. in the middle of the arena",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "LadyOfCrowns",
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'Lady of Crowns after cast' + 'Conj. in the middle of the arena'. After the hit: anchored 3.0s after the Light Rampant castbar ends, lead 3. 'Aspected Benefic the 2 puddle targets' is not entered (random players)."
+  },
+  {
+   "id": "p2-powerful-light",
+   "phase": "P2",
+   "name": "Light Rampant - Macrocosmos (optional)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Macrocosmos (OPTIONAL)'. No fixed moment: tied to the Light Rampant stacks (16.9s after the cast ends). Macrocosmos has a 180s recast, so this one and the intermission one cannot both be used; the source uses the intermission one ('I do this one'): untick this row to keep it."
+  },
+  {
+   "id": "p2-house-of-light",
+   "phase": "P2",
+   "name": "House of Light - Horoscope prep and instant resolve before the cast finishes",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "HoroscopeHeal"
+    ]
+   },
+   "note": "'Horoscope prep and instant resolve before the cast finishes': the prep. The instant resolve is the Horoscope activation (the button's follow-up while Horoscope is on cooldown), which the plugin does not hand out: press it yourself. Press: added HoroscopeHeal after Horoscope: 'prep and instant resolve before the cast finishes' puts both presses at this hit, prep first."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero - Conj., CU, CO",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction",
+     "CollectiveUnconscious",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Absolute Zero > Conj., CU, CO'."
+  },
+  {
+   "id": "p2-intermission",
+   "phase": "P2",
+   "name": "Intermission - Star off CD, Macrocosmos (optional)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 22.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Star off cd lol' + 'Macrocosmos (OPTIONAL) - I do this one'. UNMATCHED: the intermission has no catalogue mechanic; timed at 'Crystals appear' from the catalogue's Absolute Zero notes (cast end + 22.1s). 'Mitigate melees' is not entered (the plugin targets only you / MT / OT)."
+  },
+  {
+   "id": "p3-junction",
+   "phase": "P3",
+   "name": "Downtime - Horoscope + Conj. after the hit, Star off CD, CU",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40226
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "HeliosConjunction",
+     "EarthlyStar",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Downtime > Horoscope + Conj. after hit, Star off cd, CU' (after the Junction raidwide that opens P3). Junction has no castbar: anchored on the Junction hit itself (40226, the catalogue's damage aid) with delay 6 / lead 6, so the row is handed out from the moment it lands (window ~7s). 'Hell's Judgement > resolve Horoscope manually after cast finishes' is not entered: the Horoscope activation is the follow-up of a used cooldown, which the plugin does not hand out (a 'Horoscope' row there would prep a fresh one instead): press it yourself. 'Star pops by itself' needs no press. Press: the Hell's Judgement 'resolve Horoscope manually after cast finishes' is now its own HoroscopeHeal row (p3-junction-resolve); the Horoscope here stays the prep."
+  },
+  {
+   "id": "p3-junction-resolve",
+   "phase": "P3",
+   "name": "Hell's Judgement - resolve Horoscope manually after the cast finishes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HoroscopeHeal"
+    ]
+   },
+   "note": "'Hell's Judgement > resolve Horoscope manually after cast finishes': the activation of the Horoscope Helios prepped (and upgraded by the Conj.) on the p3-junction row. After the hit: anchored 3.0s after the Hell's Judgement castbar (40265) ends, lead 3. Press: added this row for the follow-up HoroscopeHeal (the source assigns the resolve to Hell's Judgement, which had no row); trigger as the Hell's Judgement 'pop Horoscope' row of the FRU AST plan sXJcv5Qq."
+  },
+  {
+   "id": "p3-ultimate-relativity",
+   "phase": "P3",
+   "name": "Ultimate Relativity - [N] Conj. after the cast finishes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40266
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'[N]Conj. after cast finishes' ([N] = Neutral Sect). After the hit: anchored 3.0s after the Ultimate Relativity castbar ends, lead 3."
+  },
+  {
+   "id": "p3-ur-lasers-1",
+   "phase": "P3",
+   "name": "UR 1st set - Sun Sign",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 7.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "'1st set: Sun Sign'. Sets read as the UR resolutions lasers 1 / spread-stack 2 / lasers 2 / spread-stack 3 / lasers 3: with the source's 60s Horoscope and Star from the downtime (~P3 0:14) they are only ready by spread-stack 3 (set 4), and a Star placed there detonates just after Shell Crusher ('Star resolves after the hit'). UNMATCHED: the hourglass lasers are not a catalogue mechanic; timed from the catalogue's UR States times (Lasers 1 = Speed cast end + 7.4s). Occurrence 1 (the P4 Crystallize Time Speed cast is 2)."
+  },
+  {
+   "id": "p3-ur-spread-stack-2",
+   "phase": "P3",
+   "name": "UR 2nd set - [N] Conj.",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'2nd set: [N]Conj.': a Conj. under the Neutral Sect from the UR row (spread/stack 2 = hit 2). Occurrence 1."
+  },
+  {
+   "id": "p3-ur-lasers-2",
+   "phase": "P3",
+   "name": "UR 3rd set - CO",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'3rd set: CO'. UNMATCHED: lasers 2 is not a catalogue mechanic; timed from the catalogue's UR States times (Speed cast end + 17.4s). Occurrence 1."
+  },
+  {
+   "id": "p3-ur-spread-stack-3",
+   "phase": "P3",
+   "name": "UR 4th set - Horoscope + (optional) Conj., Star off CD",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "HeliosConjunction",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'4th set: Horoscope + (OPTIONAL) Conj.' + 'Star off cd' (spread/stack 3 = hit 3). The Conj. is optional in the source. This Star detonates by itself after Shell Crusher. Occurrence 1."
+  },
+  {
+   "id": "p3-ur-lasers-3",
+   "phase": "P3",
+   "name": "UR 5th set - Conj. while setting up rewind",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 28.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'5th set: Conj. while setting up rewind'. 'ED & CI lower health targets' is not entered (any player). UNMATCHED: lasers 3 is not a catalogue mechanic; timed from the catalogue's UR States times (Speed cast end + 28.4s). Occurrence 1."
+  },
+  {
+   "id": "p3-shell-crusher",
+   "phase": "P3",
+   "name": "Shell Crusher - CU",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU'. 'Star resolves after the hit' needs no press (the set-4 Star)."
+  },
+  {
+   "id": "p3-shockwave-pulsar-1",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 1 - Lady of Crowns after the cast finishes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40282
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Lady of Crowns after cast finishes'. After the hit: anchored 3.0s after the Pulsar castbar ends, lead 3. Occurrence 1 (Pulsar 2 shares the castbar)."
+  },
+  {
+   "id": "p3-black-halo",
+   "phase": "P3",
+   "name": "Black Halo - Exaltation MT",
+   "trigger": {
+    "cast": [
+     40290
+    ],
+    "after": {
+     "cast": [
+      40290
+     ],
+     "delay": 0.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "'Card mit + Exaltation MT'. Cards are not supported."
+  },
+  {
+   "id": "p3-dark-water-1",
+   "phase": "P3",
+   "name": "Dark Water III - Horoscope prep, Star off CD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Dark Water III > Horoscope prep, Star off cd'. The Dark Water III castbar (40270) is not a catalogue trigger; tied to the first Apocalypse stack (3.5s after the Apocalypse cast ends), so these go out a few seconds after that castbar."
+  },
+  {
+   "id": "p3-dark-water-2",
+   "phase": "P3",
+   "name": "Sex Apoc - Conj. in the middle before the 2nd waters resolve",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 6.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction"
+    ]
+   },
+   "note": "'Conj. in the middle before 2nd waters resolve'. 'toss an ED to the bonked target if you are in range' is not entered (Spirit Taker's random target)."
+  },
+  {
+   "id": "p3-dark-water-2-2",
+   "phase": "P3",
+   "name": "Sex Apoc - Macrocosmos after the 2nd waters resolve",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 9.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Macrocosmos after 2nd waters resolve'. After the hit: anchored 3.0s after the 2nd stack, lead 3."
+  },
+  {
+   "id": "p3-dark-water-3",
+   "phase": "P3",
+   "name": "Sex Apoc - CU before the 3rd waters resolve",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 7.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU before 3rd waters resolve'."
+  },
+  {
+   "id": "p3-dark-water-3-2",
+   "phase": "P3",
+   "name": "Sex Apoc - CO after the 3rd waters resolve",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after 3rd waters resolve'. After the hit: anchored 3.0s after the 3rd stack, lead 3."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2 - resolve Macrocosmos manually",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Microcosmos"
+    ]
+   },
+   "note": "'Resolve Macrocosmos manually' (Macrocosmos here is the Microcosmos pop, during the Pulsar castbar). If Macrocosmos is not running, the plugin would hand out a fresh one: untick if you skipped the Sex Apoc Macrocosmos. Occurrence 2. Press: Macrocosmos -> Microcosmos: 'Resolve Macrocosmos manually' is the pop of the Sex Apoc Macrocosmos, and a Macrocosmos row only ever casts a fresh one. Press: with Microcosmos named, nothing is handed out when no Macrocosmos is running (no fresh Macrocosmos), so the 'untick' advice above no longer applies."
+  },
+  {
+   "id": "p4-hraesvelgr",
+   "phase": "P4",
+   "name": "'Come to me, Hraesvelgr!' speech bubble - Star middle",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40300
+     ],
+     "delay": 23.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star middle' at the speech bubble; the source says the Star resolves at Darklit Dragonsong. UNMATCHED: the speech bubble is not a catalogue event and has no castbar; timed from the Memory's End cast end + 23.0s, 20s before the Darklit raidwide, so the Star detonates there."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Horoscope prep, CU",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Horoscope prep after crystal pulses' (the P4 opener; the crystal pulses have no castbar, so it goes out on the Darklit castbar) + 'CU'. 'Star resolves' needs no press."
+  },
+  {
+   "id": "p4-path-of-light",
+   "phase": "P4",
+   "name": "The Path of Light - Lady of Crowns after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40187
+     ],
+     "delay": 3.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Lady of Crowns after hit'. After the hit: anchored 3.0s after the Path of Light proteans (cast end + 0.9s), lead 3."
+  },
+  {
+   "id": "p4-somber-dance-1",
+   "phase": "P4",
+   "name": "Somber Dance 1 - ED whoever gets bonked",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 3.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "EssentialDignity"
+    ]
+   },
+   "note": "'ED whoever gets bonked': 1st bonk on the farthest player (OT bait by default). After the hit: anchored 3.0s after it, lead 3. With two bosses, check that the plugin's OT is the bonked tank."
+  },
+  {
+   "id": "p4-somber-dance-2",
+   "phase": "P4",
+   "name": "Somber Dance 2 - ED whoever gets bonked",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 6.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "EssentialDignity"
+    ]
+   },
+   "note": "'ED whoever gets bonked': 2nd bonk on the closest player (the other tank). After the hit: anchored 3.0s after it (Somber Dance cast end + 3.6s), lead 3."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 1 - Conj. + Helios spams, CO",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HeliosConjunction",
+     "Helios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Conj. + Helios spams' + 'CO'. One Conj. and one Helios are handed out; the rest of the spam is yours. Occurrence 1 (Akh Morn 2 shares the castbar)."
+  },
+  {
+   "id": "p4-morn-afah-1",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 1 - Star off CD",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star off cd' (the opener Star comes back during the Akh Morns): tied to Morn Afah 1. This Star is the one popped in Crystallize Time. Occurrence 1."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time - [N] Horoscope + Conj. mid-cast, CU mid-cast",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "HeliosConjunction",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'[N]Horoscope + Conj. mid-cast' + 'CU mid-cast' ([N] = Neutral Sect). lead 5.0 = half of the 10.0s cast."
+  },
+  {
+   "id": "p4-crystallize-time-2",
+   "phase": "P4",
+   "name": "Crystallize Time - pop Star, [N] Conj. after the cast, Sun Sign",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40298,
+      40240
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation",
+     "HeliosConjunction",
+     "SunSign"
+    ]
+   },
+   "note": "'pop Star manually before they disappear' (the bosses vanish ~3s after the cast) + '[N]Conj. after cast finishes' (under the Neutral Sect from mid-cast) + 'Sun Sign'. After the hit: anchored 3.0s after the castbar ends, lead 3. 'CI + mitigate out of position rewinds/Gaia bonked players' is not entered (any player)."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 2 - Star prep",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 16.7
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 12.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star prep + pop after 2/3 hit': the prep part. The Akh Morn castbar starts only ~5s before the hits, too late for the Star to mature (10s) before the pop, so this is anchored on the Crystallize Time Hallowed Wings 1 cast (Akh Morn 2's 1st hit = its cast end + 16.7s) with lead 12, so the Star is mature when the pop row comes up at the Akh Morn cast end."
+  },
+  {
+   "id": "p4-akh-morn-2-2",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 2 - Macrocosmos, CU",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Macrocosmos - resolve as seen fit' (the pop is yours) + 'CU'. The source lists Akh Morn 2 and Morn Afah 2 together; Macrocosmos and CU are read as Akh Morn, CO as Morn Afah. Occurrence 2."
+  },
+  {
+   "id": "p4-akh-morn-2-3",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 2 - pop Star after the 2nd/3rd hit",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'pop after 2/3 hit'. hit 3 = after the 2nd hit. Occurrence 2."
+  },
+  {
+   "id": "p4-morn-afah-2",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 2 - CO",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO' (last item of the Akh Morns & Morn Afah 2 block): tied to Morn Afah 2, right after the Akh Morn hits. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "P5 start - Star immediately",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star immediately'. P5 opens with downtime; the first castbar is Fulgent Blade 1, so the Star goes out as it starts (lead = cast time 6.0). Occurrence 1 (all three Fulgent Blades share the castbar)."
+  },
+  {
+   "id": "p5-fulgent-blade-1-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - CU",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU'. Occurrence 1."
+  },
+  {
+   "id": "p5-fulgent-blade-1-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - CI on the MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'CI + card mit tanks': one Celestial Intersection charge on each tank (this row: the boss's target; both tanks take the P5 autos). Cards are not supported. Occurrence 1."
+  },
+  {
+   "id": "p5-fulgent-blade-1-4",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - CI on the OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'CI + card mit tanks': the second CI charge, on the OT. Occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1 - CO after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after hit'. After the hit: anchored 3.0s after the stacks (cast end + 0.1s), lead 3. Occurrence 1."
+  },
+  {
+   "id": "p5-wings-dark-and-light-1",
+   "phase": "P5",
+   "name": "Wings Dark and Light 1 - full mit the non-invulning tank (1st cleave)",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Full mit the non-invulning tank': Exaltation + CI (cards not supported) on the tank taking the 1st cleave (the boss's target). Untick this row if that tank invulns the 1st cleave; the 2nd-cleave row covers the other tank. Occurrence 1."
+  },
+  {
+   "id": "p5-wings-dark-and-light-1-2",
+   "phase": "P5",
+   "name": "Wings Dark and Light 1 - full mit the non-invulning tank (2nd cleave)",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Full mit the non-invulning tank' when the 2nd-cleave tank is the one not invulning: untick this row if that tank invulns. lead 2 so it waits for the tank swap after the 1st cleave and lands on the new boss target. Occurrence 1."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - prep Neutral Sect a bit before the cast begins",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 15.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "'prep Neutral Sect a bit before cast begins (so it comes back comfortably for Polarizing Strikes 2)'. The Polarizing Strikes castbar starts 15.0s after the Wings Dark and Light 1 cast ends; anchored there with lead 3, so NS goes out ~3s before the cast. Occurrence 1."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - [N] Horoscope + Conj. mid-cast, Sun Sign, Star off CD",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.85,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "HeliosConjunction",
+     "SunSign",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'[N]Horoscope + Conj. mid-cast' (under the Neutral Sect from the previous row) + 'Sun Sign' + 'Star off cd'. lead 3.85 = mid-cast: half of the 6.5s cast before the cast end, plus the 0.6s from the cast end to the 1st hit. 'resolve Horoscope after all hits' is not entered: the Horoscope activation is the follow-up of a used cooldown, which the plugin does not hand out: press it yourself. Occurrence 1 (Polarizing Strikes 2 shares the castbar). Press: 'resolve Horoscope after all hits' is now its own HoroscopeHeal row (p5-polarizing-strikes-1-2-resolve); the Horoscope here stays the prep."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-2-resolve",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - resolve Horoscope after all hits",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 19.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HoroscopeHeal"
+    ]
+   },
+   "note": "'resolve Horoscope after all hits': the activation of the Horoscope Helios from the mid-cast row (Horoscope + Conj. ~3s before the cast ends, so it is still up ~20s after). Anchored 3.0s after the 8th hit, lead 3, as the Polarizing Strikes 2 'resolve Macrocosmos after all hits' row. Occurrence 1. Press: added this row for the follow-up HoroscopeHeal (the source assigns the resolve to after all hits, which had no row)."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box - CO after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40326
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after hit'. After the hit: anchored 3.0s after the castbar ends, lead 3. CO (60s) is then not back for the Akh Morn 2 'CO after hit' 39s later."
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - CU",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU'. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-2-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - CI on the MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'CI + card mit tanks': CI on the boss's target. Cards are not supported. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-2-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - CI on the OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'CI + card mit tanks': the second CI charge, on the OT. Occurrence 2."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2 - CO after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after hit'. After the hit: anchored 3.0s after the stacks, lead 3. If CO went out after Pandora's Box it is still on cooldown here and nothing is handed out. Occurrence 2."
+  },
+  {
+   "id": "p5-wings-dark-and-light-2",
+   "phase": "P5",
+   "name": "Wings Dark and Light 2 - full mit the non-invulning tank (1st cleave)",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Full mit non-invulning tank': Exaltation + CI on the tank taking the 1st cleave. Untick if that tank invulns the 1st cleave. Occurrence 2."
+  },
+  {
+   "id": "p5-wings-dark-and-light-2-2",
+   "phase": "P5",
+   "name": "Wings Dark and Light 2 - full mit the non-invulning tank (2nd cleave)",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Full mit non-invulning tank' when the 2nd-cleave tank is the one not invulning: untick if that tank invulns. lead 2 so it lands on the new boss target after the swap. Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Neutral Sect ASAP, Star off CD, Macrocosmos, [N] Conj., Sun Sign",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "EarthlyStar",
+     "Macrocosmos",
+     "HeliosConjunction",
+     "SunSign"
+    ]
+   },
+   "note": "'Neutral Sect ASAP' + 'Star off cd' + 'Macrocosmos' + '[N]Conj.' + 'Sun Sign'. Neutral Sect is back ~2-3s before the castbar ends if it went out before Polarizing Strikes 1. Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - resolve Macrocosmos after all hits",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 19.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Microcosmos"
+    ]
+   },
+   "note": "'resolve Macrocosmos after all hits' (Microcosmos pop). Anchored 3.0s after the 8th hit, lead 3. Macrocosmos ends by itself 15s after use, so this only fires if it was used late enough. Occurrence 2. Press: Macrocosmos -> Microcosmos: 'resolve Macrocosmos after all hits' is the pop, and a Macrocosmos row only ever casts a fresh Macrocosmos."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - CU",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU'. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - CO after the cast",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40306
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO after cast'. After the hit: anchored 3.0s after the castbar ends, lead 3. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - all mits on the MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'All mits on tanks': Exaltation + CI on the boss's target (cards not supported). Exaltation is only ready if it was not used at Wings Dark and Light 2. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-4",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - all mits on the OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'All mits on tanks': the second CI charge, on the OT. Occurrence 3."
+  }
+ ]
+}

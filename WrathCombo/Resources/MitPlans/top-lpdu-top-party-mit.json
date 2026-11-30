@@ -1,0 +1,1659 @@
+{
+ "schema": 1,
+ "name": "LPDU TOP Party Mit",
+ "source": "https://docs.google.com/spreadsheets/d/1Dlnye-i7SZ0ZZ7TY7r8SKMu3nMj_PZI45zy2QqDzuCU/edit",
+ "fight": "TOP",
+ "territory": [
+  1122
+ ],
+ "jobs": [
+  "WHM",
+  "AST",
+  "SCH",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-looper-set-3",
+   "phase": "P1",
+   "name": "Looper Set 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 18.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "H2: Kera/Soil."
+  },
+  {
+   "id": "p1-pantokrator",
+   "phase": "P1",
+   "name": "Pantokrator",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect",
+     "Macrocosmos"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "H1 + H2: 'Everything' (all party mitigation; healer specific guides in the LPDU Discord). R1: Party Mit. R2: Magick Barrier. Tanks: Party Mit. Covers the 4 spread/stack sets."
+  },
+  {
+   "id": "p1-pantokrator-stack-1",
+   "phase": "P1",
+   "name": "1st Stack",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "M1: Feint. (MT: Rep.)"
+  },
+  {
+   "id": "p1-pantokrator-stack-3",
+   "phase": "P1",
+   "name": "3rd Stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 24.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "M2: Feint. R1: Dismantle. R2: Addle. (OT: Rep.)"
+  },
+  {
+   "id": "p2-solar-ray",
+   "phase": "P2",
+   "name": "Solar Ray",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "H2: Soil/Kera."
+  },
+  {
+   "id": "p2-limitless",
+   "phase": "P2",
+   "name": "Limitless",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect",
+     "Macrocosmos"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Holos",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "H1 + H2: 'Everything'. R1: Party Mit. R2: Magick Barrier. 15 sec mit is used as the clone jumps: lead 3.0 = handed out at the Beyond Defense jump (~108.8) so 15s mits cover the flares + stack (111.6/111.9) and Cosmo Memory (122.1). Addle and Feint may be used on Female to cover autos after Party Synergy."
+  },
+  {
+   "id": "p3-hello-world",
+   "phase": "P3",
+   "name": "Hello World",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Soil. SGE: Kera. M1: Feint. R2: Addle. (MT: Rep.)"
+  },
+  {
+   "id": "p3-latent-1",
+   "phase": "P3",
+   "name": "Latent 1",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "SCH: Spreadlo (Recitation + Adloquium + Deployment Tactics). SGE: Kera + Zoe Eprog. M2: Feint. (OT: Rep.)"
+  },
+  {
+   "id": "p3-latent-2",
+   "phase": "P3",
+   "name": "Latent 2",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect"
+    ],
+    "SCH": [
+     "Expedient",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "WHM: Wings (Temperance). AST: CU + Neutralsect. SCH: Expedient + Seraph (Summon Seraph + 1st Consolation charge). SGE: Panhaima. (MT: Party Mit.)"
+  },
+  {
+   "id": "p3-latent-3",
+   "phase": "P3",
+   "name": "Latent 3",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SCH": [
+     "FeyIllumination",
+     "Consolation"
+    ],
+    "SGE": [
+     "Holos"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "WHM: Lilybell. AST: Macrocosmos. SCH: FeyIllum + 2nd Seraph charge (Consolation). SGE: Holos. R1: Party Mit. R2: Magick Barrier. (MT: Rep.)"
+  },
+  {
+   "id": "p3-latent-4",
+   "phase": "P3",
+   "name": "Latent 4",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MCH": [
+     "Dismantle"
+    ]
+   },
+   "note": "SCH: Soil / SGE: Kera when the debuffs are at 13 secs / when rots explode. R1: Dismantle. (OT: Party Mit.)"
+  },
+  {
+   "id": "p3-critical-error",
+   "phase": "P3",
+   "name": "Critical Error",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AST: CU. SCH: Soil + Succor. SGE: Kera + Zoe Eprog. M1: Feint. R2: Addle. (OT: Rep.)"
+  },
+  {
+   "id": "p4-protean-1",
+   "phase": "P4",
+   "name": "Protean 1",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "AST: Neutralsect. SCH: Spreadlo (Recitation + Adloquium + Deployment Tactics). SGE: Kera. (MT: Rep + Short CD to R1, OT: Short CD to R2.)"
+  },
+  {
+   "id": "p4-stack-1",
+   "phase": "P4",
+   "name": "Stack 1",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Physis",
+     "Panhaima"
+    ]
+   },
+   "note": "WHM: Wings. SCH: Expedient + Soil. SGE: Physis + Panhaima."
+  },
+  {
+   "id": "p4-protean-2",
+   "phase": "P4",
+   "name": "Protean 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "SCH: Seraph. (OT: Rep.)"
+  },
+  {
+   "id": "p4-stack-2",
+   "phase": "P4",
+   "name": "Stack 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "AST: CU. R1: Party Mit if MCH. R2: Magick Barrier."
+  },
+  {
+   "id": "p4-stack-3",
+   "phase": "P4",
+   "name": "Stack 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 21.1
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH: FeyIllum. SGE: Holos before the stack hits. (Protean 3: nothing.)"
+  },
+  {
+   "id": "p4-blue-screen",
+   "phase": "P4",
+   "name": "Blue Screen",
+   "trigger": {
+    "cast": [
+     31611
+    ],
+    "after": {
+     "cast": [
+      31611
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "SCH: Soil. SGE: Kera. M2: Feint. Sheet (SCH column): shields before the boss is targetable."
+  },
+  {
+   "id": "p5-solar-ray-1-party-mit-after",
+   "phase": "P5",
+   "name": "Solar Ray 1 - Party Mit after Solar Ray",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "R1: 'Party Mit after Solar Ray' (used right after Solar Ray 1; tied to the Delta raidwide castbar it covers). (MT: Rep + Party Mit after Solar Ray, OT: Party Mit after Solar Ray.)"
+  },
+  {
+   "id": "p5-delta",
+   "phase": "P5",
+   "name": "Delta",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AST: CU. SCH: Soil + Spreadlo. SGE: Kera + Zoe Eprog. M1: Feint. R1: Dismantle. R2: Addle. (OT: Rep + PLD Wings.)"
+  },
+  {
+   "id": "p5-patch",
+   "phase": "P5",
+   "name": "Patch (Delta)",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 21.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "WHM: Lilybell, debuff at ~3 secs. AST: Macrocosmos + Neutralsect if P4 skip. SGE: Kera. UNMATCHED: the Delta regression-tether 'Patch' raidwides (HWTetherBreak 31587) have no castbar and are not a catalogue mechanic; castName 'Patch' only matched another duty's castbar (13174), so the row never fired. The 1st Delta Patch (inner blue tether, broken as soon as the tethers activate) lands 21.1s after the Delta raidwide cast ends (boss disappears +3.1, +0.1, fists spawn +8.2, +7.0, tethers active +2.7: P5 61.3 vs cast end 40.2; BossMod States), which fits 'debuff at ~3 secs' (the code-smell debuffs turn into the tethers as they run out). The other 3 Delta breaks (outer blue during Beyond Defense, inner green during Swivel Cannon, outer green after the boss reappears) are player-timed and not covered; the Patch set itself has no fixed occurrence (4-8 P3 Hello World breaks come first). Anchored on Run: ****mi* (Delta Version) #1 +21.1s (no castbar of its own)."
+  },
+  {
+   "id": "p5-hello-world-delta",
+   "phase": "P5",
+   "name": "Hello World (Delta)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 18.7
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ],
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "AST: Neutralsect (no skip). SCH: Seraph. SGE: Panhaima. UNMATCHED: Delta Hello Near/Distant World jumps are not a catalogue mechanic; timing derived from catalogue notes (jumps at 87.4/88.4/89.4 = 18.7s after the Delta Beyond Defense cast end). Occurrence 2: Beyond Defense (31527) is also cast in P2 Limitless Synergy."
+  },
+  {
+   "id": "p5-solar-ray-2",
+   "phase": "P5",
+   "name": "Solar Ray 2",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SGE: Holos. (MT: Rep.)"
+  },
+  {
+   "id": "p5-sigma",
+   "phase": "P5",
+   "name": "Sigma",
+   "trigger": {
+    "cast": [
+     32788
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Expedient",
+     "FeyIllumination",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "WHM: Wings. AST: CU. SCH: Soil + Expedient + FeyIllum + Seraph (Seraph was summoned for Hello World (Delta) ~35s earlier, so it is only handed out here if ready). SGE: Kera. M2: Feint. R1: Party Mit on CD. R2: Magick Barrier. Party mit on CD through the Sigma trio; every damage instance has a GCD shield (Sigma raidwide can usually be skipped). (MT: Party Mit on CD, OT: Rep + Party Mit on CD.)"
+  },
+  {
+   "id": "p5-omega",
+   "phase": "P5",
+   "name": "Omega",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "SummonSeraph",
+     "Consolation",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AST: CU. SCH: Soil + Seraph + Spreadlo. SGE: Kera + Panhaima + Zoe Eprog. M1: Feint; M2: Feint for autos during Omega uptime. R1: Party Mit on CD + Dismantle. R2: Addle. (MT: Party Mit on CD, OT: Rep + Party Mit on CD.)"
+  },
+  {
+   "id": "p5-hello-world-omega",
+   "phase": "P5",
+   "name": "Hello World (Omega)",
+   "trigger": {
+    "cast": [
+     32374
+    ],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      32374
+     ],
+     "delay": 1.7
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell",
+     "Temperance"
+    ],
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "WHM: Lilybell + Wings. SCH: Expedient. UNMATCHED: Omega Hello Near/Distant World jumps are not a catalogue mechanic; tied to the Omega Blaster castbar (32374, 11.9s, named in the catalogue's Omega notes) with the timing from catalogue notes (jumps 4-6 at 265.2-267.2 = 1.7s after its cast end; jumps 1-3 at 247.2 are not covered: Lilybell from the Delta Patch is only back for the second set)."
+  },
+  {
+   "id": "p5-solar-ray-4",
+   "phase": "P5",
+   "name": "Solar Ray 4",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SGE: Holos. (MT: Rep.)"
+  },
+  {
+   "id": "p5-blind-faith",
+   "phase": "P5",
+   "name": "Blind Faith",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "AST: CU. SCH: Soil. SGE: Kera. R1: Party Mit on CD. (MT + OT: Party Mit on CD.)"
+  },
+  {
+   "id": "p6-cosmo-memory",
+   "phase": "P6",
+   "name": "Cosmo Memory",
+   "trigger": {
+    "cast": [
+     31649
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Dissipation"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Soil + Dissipate. SGE: Kera. (CM LB Tank: Tank LB3, CM Rep Tank: Rep.) Tanks follow LB3 prio WAR > DRK > PLD > GNB; talk about LB3 order during the cutscene."
+  },
+  {
+   "id": "p6-cd1",
+   "phase": "P6",
+   "name": "CD1 (Cosmo Dive 1)",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "SacredSoil",
+     "Succor",
+     "Expedient"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "AST: CU (AST can shift Neutralsect to CD1 and Meteors, mostly done with SCH). SCH: Soil + Succor + Expedient. SGE: Kera + Eprog + Panhaima. M1: Feint. R2: Addle. (CM LB Tank: Rep.)"
+  },
+  {
+   "id": "p6-wc1",
+   "phase": "P6",
+   "name": "WC1 (Wave Cannon 1)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "AST: Neutralsect. SCH: Succor for the proteans + Soil (Spreadlo for the stack: separate entry p6-wc1-stack). SGE: Kera + Eprog. R1: Party Mit after 6th puddle* (*press 10s mit on the side dodge / ~1/5th into the cast to catch both proteans and the stack, never too early). (Tanks: Party Mit after 6th puddle, CM Rep Tank: + Rep.)"
+  },
+  {
+   "id": "p6-wc1-stack",
+   "phase": "P6",
+   "name": "WC1 (Wave Cannon 1 wild charge stack)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH: 'Spreadlo Stack' (after the proteans, for the wild charge line stack)."
+  },
+  {
+   "id": "p6-wc2",
+   "phase": "P6",
+   "name": "WC2 (Wave Cannon 2)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "CollectiveUnconscious",
+     "NeutralSect",
+     "AspectedHelios"
+    ],
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Holos"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ]
+   },
+   "note": "WHM: Wings. AST: CU + Neutralsect shields for proteans (Neutral Sect, then the Aspected Helios / Helios Conjunction shield). SCH: Seraph + FeyIllum + Soil + Succor. SGE: Kera + Eprog + Holos. M2: Feint* (~1/5th into the cast). R2: Magick Barrier. (CM LB Tank: Rep*, CM Rep Tank: PLD Wings.)"
+  },
+  {
+   "id": "p6-cd2",
+   "phase": "P6",
+   "name": "CD2 (Cosmo Dive 2)",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Soil + Succor. SGE: Kera + Eprog. M1: Feint. R2: Addle. (CM Rep Tank: Rep.)"
+  },
+  {
+   "id": "p6-meteors",
+   "phase": "P6",
+   "name": "Meteors",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SCH": [
+     "Expedient",
+     "SacredSoil",
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "WHM: Lilybell, pop after 1st hit. AST: Macrocosmos. SCH: Expedient + Soil + Succor. SGE: Eprog + Panhaima (+ Kera after 1st hit, separate entry). R1: Party Mit + Dismantle. Discuss who goes mid to heal. DPS personals: separate entry p6-meteors-personals. (Tanks: Party Mit + Short CD to R1/2, CM LB Tank: + Rep.)"
+  },
+  {
+   "id": "p6-meteors-2",
+   "phase": "P6",
+   "name": "Meteors (after 1st Hit)",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBellBurst"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE: 'Kera after 1st Hit'. Press: added WHM LiturgyOfTheBellBurst; the sheet's WHM cell for Meteors reads 'Lilybell pop after 1st Hit', so the bell is placed on p6-meteors and its remaining stacks are burst here after the 1st hit."
+  },
+  {
+   "id": "p6-meteors-personals",
+   "phase": "P6",
+   "name": "Meteors - DPS personals",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "MNK": [
+     "RiddleOfEarth",
+     "Bloodbath"
+    ],
+    "DRG": [
+     "Bloodbath"
+    ],
+    "NIN": [
+     "ShadeShift",
+     "Bloodbath"
+    ],
+    "SAM": [
+     "ThirdEye",
+     "Bloodbath"
+    ],
+    "RPR": [
+     "ArcaneCrest",
+     "Bloodbath"
+    ],
+    "VPR": [
+     "Bloodbath"
+    ],
+    "BLM": [
+     "Manaward"
+    ],
+    "SMN": [
+     "RadiantAegis"
+    ],
+    "PCT": [
+     "TemperaCoat"
+    ]
+   },
+   "note": "Sheet note (P6): 'For Tanks and DPS: use personals and self healing all during Meteors!' Personal mitigation (+ Bloodbath) at the first spread; instant self-heals (Second Wind, Curing Waltz, Vercure) are left to press after you are hit."
+  },
+  {
+   "id": "p6-flares",
+   "phase": "P6",
+   "name": "Flares",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 23.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "AST: CU. SCH: Spreadlo. SGE: Eprog."
+  },
+  {
+   "id": "p6-magic-number-1",
+   "phase": "P6",
+   "name": "Magic Number",
+   "trigger": {
+    "cast": [
+     31670
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "SCH: Dissipate. M2: Feint. Magic Number 1: CM LB Tank: Tank LB3 + H1 (WHM/AST): Healer LB3; Magic Number 2: CM Rep Tank: Tank LB3 + H2 (SCH/SGE): Healer LB3 (LB, not automated). Discuss Feints and LB3s during the cutscene. (CM Rep Tank: Rep.)"
+  }
+ ]
+}

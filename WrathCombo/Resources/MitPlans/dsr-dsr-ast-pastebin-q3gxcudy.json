@@ -1,0 +1,1494 @@
+{
+ "schema": 1,
+ "name": "DSR AST (pastebin q3gXCuDy)",
+ "source": "https://pastebin.com/q3gXCuDy",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1-holiest-of-holy-1",
+   "phase": "P1",
+   "name": "Prepull (Holiest of Holy 1) - neutral shield + Horoscope",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 0
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios",
+     "Horoscope"
+    ]
+   },
+   "note": "'neutral shield horoscope prepull' (Neutral Sect + Aspected Helios shield + Horoscope). The plugin cannot act before the pull, so this goes out from the first Holiest of Holy castbar (lead = cast time). HoH 1-4 share the castbar, so the Aspected Helios also goes out at the later HoHs (source: 'you can generally gcd shield through this phase')."
+  },
+  {
+   "id": "p1-heavensblaze",
+   "phase": "P1",
+   "name": "Heavensblaze stack - bubble",
+   "trigger": {
+    "cast": [
+     25309
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'bubble stack'."
+  },
+  {
+   "id": "p1-hyperdimensional-slash-2",
+   "phase": "P1",
+   "name": "Between beams (Hyperdimensional Slash 2) - CO",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25302
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO + gcd heals between beams': CO before the 2nd beam set. The GCD heals are unspecified (heal as needed), so they are not entered."
+  },
+  {
+   "id": "p1-holiest-of-holy-2",
+   "phase": "P1",
+   "name": "Knockback (Faith Unmoving + Holiest of Holy 2) - Macrocosmos",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Macrocosmos knockback (can press as early as you hear the voiceline from the knight)'. Read as the Shining Blade knockback, which ends 1.1s before the HoH 2 raidwide (the source lists it right after the beams). lead = cast time. HoH 1-4 share the castbar: occurrence 2 is HoH 2 (Ser Adelphel's cast during Shining Blade, ending 1.1s after the Faith Unmoving knockback), so Macrocosmos no longer goes out at HoH 1."
+  },
+  {
+   "id": "p1-intermission-pure-of-heart",
+   "phase": "P1",
+   "name": "Proteans (P2 opener Ascalon's Mercy Concealed, after a P1 clear) - Neutral Sect",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     25300
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "'neutral sect proteans': the intermission cones (NS is back from the prepull use by then). Matched to the 35.5s Pure of Heart cast. lead 20 because the first cone lands about 20s before the raidwide at the cast end. The P4 rewind uses the same castbar (source there: 'use neutral when available', which this row does not cover). PHASE: Pure of Heart (25316) comes back in the P4 rewind and pulls from the P2 checkpoint skip P1, so the row stops at King Thordan's first P2 cast (Ascalon's Mercy Concealed 25544): phaseBefore [25544], occurrence 1 = the P1 Pure of Heart, counted within P1. RETARGETED: P1 has no Pure of Heart / Brightwing cones (Haurchefant and the Spear of the Fury exist only in the P4 rewind; BossMod DSW1's 'Pure Heart' phase is that rewind seen from the DSW1 module), so with the P1 Pure of Heart trigger this row never fired in any pull. The source's P1 'proteans' (its last P1 item) are read as the next baited cones, the P2 opener's Ascalon's Mercy Concealed (venaa also calls these cones 'proteans' in P2 Strength): cast [25544, 25545] occurrence 1, phaseAfter [25300] (Holiest of Holy, P1 only), so the row only applies in a pull that started at P1 and stays silent in pulls from the P2 checkpoint (and if combat breaks at the P1 -> P2 transition). lead 20 removed (it timed the Pure of Heart cones; this castbar is 3s)."
+  },
+  {
+   "id": "p2-ascalons-might-1",
+   "phase": "P2",
+   "name": "P2 opener cleaves (no WAR) - CI prepull",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 9.5,
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'if you dont have a warrior, give CI prepull'. The plugin cannot act before the P2 pull. lead 9.5 hands it out from the start of the Ascalon's Mercy Concealed cast. The catalogue delay of 6.5s points at the 3rd cleave."
+  },
+  {
+   "id": "p2-ascalons-might-1-2",
+   "phase": "P2",
+   "name": "P2 opener cleaves (no WAR) - CI or ED after the first slash",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "EssentialDignity"
+    ]
+   },
+   "note": "'CI or ED after first slash' (either one; the plugin hands out both if both are ready). trigger.hit is not set because the catalogue has no cleave spacing. The delay points at the 3rd cleave, so the default lead lands around the 1st."
+  },
+  {
+   "id": "p2-ascalons-mercy-concealed-1",
+   "phase": "P2",
+   "name": "Star -4 (P2 opener)",
+   "time": "-0:04",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star -4': Earthly Star 4s before the P2 pull. The plugin first sees the opener's Ascalon's Mercy Concealed castbar (~8s into P2), so the star goes out about 12s later than planned. Untick this row and place the star by hand if you want the pre-pull timing."
+  },
+  {
+   "id": "p2-dragons-rage",
+   "phase": "P2",
+   "name": "Strength of the Ward: after proteans - NS + Horoscope + Asp Helios + CO",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "AspectedHelios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Neutral sect + horoscope + asp helios + CO after proteans' (the baited Mercy Concealed cones). Matched to the Dragon's Rage stack, charges and leaps, which land about 10s after the cones."
+  },
+  {
+   "id": "p2-ancient-quaga",
+   "phase": "P2",
+   "name": "Strength of the Ward: tower + Ancient Quaga - Asp Helios, pop Horoscope, bubble",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "HoroscopeHeal",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Asp helios after you get to your tower' (the Conviction towers, about 8s before Quaga; they are not in the catalogue) + 'Pop horo + bubble quaga'. Horoscope here pops the Horoscope Helios prepared after proteans. The P5 Quagas share the castbar. PRESS: the pop is named HoroscopeHeal (a 'Horoscope' row only hands out the prep, never its pop)."
+  },
+  {
+   "id": "p2-heavenly-heel",
+   "phase": "P2",
+   "name": "Heavenly Heel - CI on the Heel tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Make sure tanks are topped for heel, CI heel tank'. The P5 Heels share the castbar."
+  },
+  {
+   "id": "p2-ascalons-might-2",
+   "phase": "P2",
+   "name": "Ascalon's Might after Heel - Exaltation/CI/ED on the slashes tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection",
+     "EssentialDignity"
+    ]
+   },
+   "note": "'Exaltation/CI/ED slashes tank' (any of them; the plugin hands out every one that is ready). The target is the tank the boss attacks when the row comes up (~5s before the 3rd cleave, after the Heel swap). The delay is to the 3rd cleave. The P5 Heels use the same anchor."
+  },
+  {
+   "id": "p2-sacred-sever",
+   "phase": "P2",
+   "name": "Sanctity of the Ward - Macrocosmos as the last GCD of uptime",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25569
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.1,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Macrocosmos as last gcd of uptime (after castbar is done) or instantly after', for the 1/2/1/2 Sacred Sever stacks. UNMATCHED: the catalogue's Sacred Sever has no castbar and no anchor, so this row is timed the way the source times it: from the Sanctity of the Ward castbar (25569, 4.0s, in the catalogue's Sacred Sever notes). The 'hit' here is the boss going untargetable 3.1s after that cast ends, and lead 3.1 hands Macrocosmos out from the cast end, during the last GCDs of uptime."
+  },
+  {
+   "id": "p2-sacred-sever-2",
+   "phase": "P2",
+   "name": "Sanctity of the Ward: between stacks - Helios + pop Macrocosmos",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Sacred Sever"
+    ],
+    "hits": 4,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "Microcosmos"
+    ]
+   },
+   "note": "'Helios + pop macrocosmos between stacks' (Macrocosmos here is the Microcosmos pop). 'between stacks' -> hit 2. UNMATCHED: the severs have no castbar and no anchor in the catalogue, and their spacing is unknown (no interval), so the row comes up only in the second after a Sacred Sever lands. Press it by hand if it is missed. MANUAL: no castbar or fixed anchor; press it yourself. PRESS: the pop is named Microcosmos (a 'Macrocosmos' row only casts Macrocosmos, never its pop)."
+  },
+  {
+   "id": "p2-holy-comet",
+   "phase": "P2",
+   "name": "Sanctity of the Ward 2: meteors - Horoscope + Asp Helios + CO",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Holy Comet"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Horoscope + aspected helios + CO to top people up for meteors'. UNMATCHED: the Holy Comet drops are not in the catalogue (Ser Noudenet's 12.0s Holy Comet cast, BossMod AID 25576). castName fallback: 'Holy Comet'."
+  },
+  {
+   "id": "p2-ultimate-end",
+   "phase": "P2",
+   "name": "Ultimate End - star 1-2s after the 2nd tower",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 16.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Put star down 1-2s after you take 2nd tower'. The 2nd towers are the anchor (Conviction 28651 cast end) and Ultimate End lands 18.0s later, so lead 16.5 places the star 1.5s after the towers. The star matures before Ultimate End. This is a separate row from the bubble because the two need different leads."
+  },
+  {
+   "id": "p2-ultimate-end-2",
+   "phase": "P2",
+   "name": "Ultimate End - bubble",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Ultimate end: Bubble'."
+  },
+  {
+   "id": "p3-final-chorus",
+   "phase": "P3",
+   "name": "Transition (Final Chorus) - NS + Asp Helios",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Transition: Neutral sect + asp helios'. UNMATCHED: Final Chorus has no castbar and no anchor (it lands during downtime, as Nidhogg becomes targetable). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1",
+   "phase": "P3",
+   "name": "Stack 1 - neutral Asp Helios",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 7.6,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Stack 1: neutral asp helios (can precast when you see stardiver dive animation)'. lead = cast time (precast). NS is usually still on cooldown from the transition; the source means an Aspected Helios shielded by that NS. Stack 2 shares the castbar."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2",
+   "phase": "P3",
+   "name": "Stack 2 - bubble",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Stack 2: bubble'. Stacks 1 and 2 share the Gnash/Lash castbar: occurrence 2 keeps the bubble for stack 2."
+  },
+  {
+   "id": "p3-soul-tether",
+   "phase": "P3",
+   "name": "Soul Tether tankbusters - ED/CI on MT, Exaltation",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "EssentialDignity",
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'Tankbusters: make sure maintank is alive for autos after (ED/CI), if you have one tank not invulning, give them exaltation'. The plan format cannot say 'only if a tank is not invulning', so Exaltation goes on the MT. Untick this row if both tanks invuln."
+  },
+  {
+   "id": "p4-resentment",
+   "phase": "P4",
+   "name": "Bleed raidwide (Resentment) - neutral shield, bubble, Horoscope",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios",
+     "CollectiveUnconscious",
+     "Horoscope"
+    ]
+   },
+   "note": "'bleed: neutral shield, bubble, horoscope'. UNMATCHED: Resentment has no castbar and no anchor (it lands at the end of the P4 opening downtime). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-hatebound",
+   "phase": "P4",
+   "name": "Orbs - Earthly Star",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hatebound"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'orbs: if your star is on cd, use macrocosmos when swapping middle, use star otherwise'. Only the star branch is entered, because listing both would spend both. If the star is on cooldown, the dives row hands out Macrocosmos. UNMATCHED: the orbs are not in the catalogue (the eyes' 3.0s Hatebound cast, BossMod AID 26814; orbs pop ~7s and ~13s after it). castName fallback: 'Hatebound'."
+  },
+  {
+   "id": "p4-mirage-dive",
+   "phase": "P4",
+   "name": "Dives - CO before the first dive, star/macro",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Mirage Dive"
+    ],
+    "hits": 4,
+    "interval": 5.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "EarthlyStar",
+     "Macrocosmos"
+    ]
+   },
+   "note": "'CO to top people up before first dive' + 'star/macro (what wasnt used on orbs); timing for star: when you take an orb (you have to delay star in this case); timing for macro: during dive castbar'. The one used on the orbs is on cooldown, so the other goes out on the dive castbar. UNMATCHED: the dives are not in the catalogue (the eyes' 3.0s Mirage Dive cast, BossMod AID 26819; 4 dives, 0.8s after the cast end and then every 5.1s). castName fallback: 'Mirage Dive'. hits and interval come from BossMod DSW2States."
+  },
+  {
+   "id": "p4-mirage-dive-2",
+   "phase": "P4",
+   "name": "After the 3rd dive - pop star/macro",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      26819
+     ],
+     "delay": 0.8
+    },
+    "hits": 4,
+    "interval": 5.1,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 4.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation",
+     "Microcosmos"
+    ]
+   },
+   "note": "'pop star/macro after 3rd dive if you did it late and it didnt pop automatically' (Macrocosmos here is the Microcosmos pop). 'after the 3rd dive' -> hit 4, timed 0.8 + 3 x 5.1s after the Mirage Dive castbar ends. UNMATCHED (see the dives row): the drakes' dive hits (26820) also carry the name 'Mirage Dive', so with the castName each dive started a new occurrence and this row came up late. Not entered: 'put star down before cutscene if you want a chance for an extra use' (no mechanic). Anchored on Mirage Dive #1 +0.8s (no castbar of its own). PRESS: the macro pop is named Microcosmos (a 'Macrocosmos' row never hands out the pop). TIMING: lead 4.5 (was the global lead) so the pops start 0.6s after the 3rd dive (P4 +70.8 to +76.3s, dive 3 at +70.2s) whatever the global lead setting."
+  },
+  {
+   "id": "p4-intermission-pure-of-heart",
+   "phase": "P4 Intermission",
+   "name": "Rewind: prep Horoscope + Asp Helios in downtime",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 30.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'prep horoscope + asp helios in downtime'. The plugin first sees the Pure of Heart castbar (35.5s) when Ser Charibert appears, so the lead is the plugin's maximum of 30s (it goes out 5.5s into the cast). Not entered: 'use neutral when available' (the P1 intermission NS row shares this castbar but stops at P2). The P1 intermission also uses this castbar. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p4-intermission-pure-of-heart-2",
+   "phase": "P4 Intermission",
+   "name": "Rewind raidwide - Horoscope, CO, bubble, Asp Helios",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HoroscopeHeal",
+     "CelestialOpposition",
+     "CollectiveUnconscious",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'party healing: horoscope, CO, bubble on raidwide, 1 asp helios if safe' (Horoscope here is the pop). Not entered: 'haurchefant healing: 1-2 aspected benefics (neutral), 1-2 EDs' (the target is the Haurchefant NPC) and 'put star down before cutscene'. The P1 intermission shares the castbar. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast. PRESS: the pop is named HoroscopeHeal (a 'Horoscope' row only hands out the prep, never its pop)."
+  },
+  {
+   "id": "p5-ascalons-mercy-revealed",
+   "phase": "P5",
+   "name": "Wrath of the Heavens: prep Horoscope + Asp Helios, star at proteans",
+   "trigger": {
+    "cast": [
+     25546
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'prep horoscope asp helios in downtime' + 'star when you take proteans or on cd if you got it in rewind'. The proteans (Ascalon's Mercy Revealed) are the only castbar in the Wrath downtime, so the prep goes there too."
+  },
+  {
+   "id": "p5-ancient-quaga-1",
+   "phase": "P5",
+   "name": "Quaga after Wrath - pop Horoscope + bubble",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HoroscopeHeal",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'pop horo + bubble for quaga'. The P2 Quaga and P5 Quaga 2 share the castbar. PRESS: the pop is named HoroscopeHeal (a 'Horoscope' row only hands out the prep, never its pop)."
+  },
+  {
+   "id": "p5-heavenly-heel-1",
+   "phase": "P5",
+   "name": "Heavenly Heel 1 (no WAR) - CI on the Heel tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'If you dont have a warrior make sure tanks are topped up for tankbuster, ci heel tank'. The P2 Heel and P5 Heel 2 share the castbar; their rows have no WAR condition."
+  },
+  {
+   "id": "p5-ascalons-might-1",
+   "phase": "P5",
+   "name": "Ascalon's Might after Heel 1 (no WAR) - CI/ED/Exaltation on the slashes tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "EssentialDignity",
+     "Exaltation"
+    ]
+   },
+   "note": "'ci/ed/exaltation slashes tank' (any of them). The target is the boss's target ~5s before the 3rd cleave (after the swap). The delay is to the 3rd cleave."
+  },
+  {
+   "id": "p5-lightning-storm",
+   "phase": "P5",
+   "name": "Death of the Heavens start - neutral Asp Helios",
+   "trigger": {
+    "cast": [
+     25548
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 5.7,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'neutral asp helios start'. Matched to the first Death of the Heavens castbar in the catalogue (Lightning Storm), lead = cast time. The Death of the Heavens cast itself (~15s earlier) is not in the catalogue. P2 Strength of the Ward shares the castbar (NS is on cooldown there)."
+  },
+  {
+   "id": "p5-heavensflame",
+   "phase": "P5",
+   "name": "Death of the Heavens: star when going mid, Asp Helios once everyone is mid",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 7.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'star when going mid' + 'asp helios after everyone is mid' (before the playstation knockback). lead = cast time, the earliest the castbar allows. The P1 playstation shares the castbar. PHASE: Heavensflame (25310) is also the P1 playstation, which pulls from the P2 checkpoint skip, so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = the Death of the Heavens playstation."
+  },
+  {
+   "id": "p5-heavensflame-2",
+   "phase": "P5",
+   "name": "Death of the Heavens: after knockback - Macrocosmos, pop star",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "StellarDetonation"
+    ]
+   },
+   "note": "'after knockback go middle, you can pot and card urself, use macro and lord, pop star if it doesnt automatically'. The row's hit time is the Heavensflame cast end; the Faith Unmoving knockback resolves 1.9s before it (catalogue notes), so lead 2.6 starts the hand-out about 0.7s before the knockback and leaves a full GCD for Macrocosmos. Not entered: pot, cards, Lord of Crowns. A star placed from the castbar is less than 10s old here, so popping it gives the weaker Stellar Burst. PHASE: Heavensflame (25310) is also the P1 playstation, which pulls from the P2 checkpoint skip, so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = the Death of the Heavens playstation. TIMING: lead 1.5 (was 2.6) so the star pop and Macrocosmos start 0.4s after the knockback ('after knockback'; P5 +135.5 to +138.0s, knockback at +135.1s) instead of 0.7s before it."
+  },
+  {
+   "id": "p5-heavenly-heel-2",
+   "phase": "P5",
+   "name": "Heavenly Heel 2 - CI on the Heel tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Make sure tanks are topped up for tankbuster, ci heel tank'."
+  },
+  {
+   "id": "p5-ascalons-might-2",
+   "phase": "P5",
+   "name": "Ascalon's Might after Heel 2 - CI/ED/Exaltation on the slashes tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "EssentialDignity",
+     "Exaltation"
+    ]
+   },
+   "note": "'ci/ed/exaltation slashes tank' (any of them). The delay is to the 3rd cleave."
+  },
+  {
+   "id": "p6-wyrmsbreath-1",
+   "phase": "P6",
+   "name": "Wyrmsbreath 1 - Horoscope, star, CO",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.3,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "EarthlyStar",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'prep horoscope in downtime and put star down when arena changes' + 'Wyrmsbreath 1: top people up with star explosion and CO'. The plugin first sees the Wyrmsbreath castbar, so lead = cast time; the star then explodes on its own before Akh Afah 1. Wyrmsbreath 2 shares the castbar."
+  },
+  {
+   "id": "p6-akh-afah-1",
+   "phase": "P6",
+   "name": "Akh Afah 1 - bubble",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Akh afah 1: bubble, ci to dps with rot'. The CI on the DPS with rot is not entered because the plugin can only target self, the MT or the OT. Akh Afah 2 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-1",
+   "phase": "P6",
+   "name": "Hallowed Plume tankbuster 1 - CI/Exaltation",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'Help tanks on Hallowed plumes tankbusters with ci/exaltation'. The target is the tank a boss is attacking; with two dragons up, check that this is the tank taking the plume. Hallowed Wings 2 shares the castbar."
+  },
+  {
+   "id": "p6-akh-morn",
+   "phase": "P6",
+   "name": "Wroth Flames - NS, Horoscope, star, Asp Helios",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "EarthlyStar",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Wroth flames: neutral sect, lightspeed, horoscope, star, 1-2 asp helios during mechanic'. Lightspeed is not in the plugin vocabulary. Matched to the Akh Morn stacks, the first damage of Wroth Flames."
+  },
+  {
+   "id": "p6-akh-afah-2",
+   "phase": "P6",
+   "name": "Akh Afah 2 - bubble",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Akh afah 2: bubble'. Akh Afah 1 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-2",
+   "phase": "P6",
+   "name": "Hallowed Plume tankbuster 2 - CI/Exaltation",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'Help tanks on Hallowed plumes tankbusters with ci/exaltation'. The target is the tank a boss is attacking; check that this is the tank taking the plume. Hallowed Wings 1 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-2-2",
+   "phase": "P6",
+   "name": "After the Akh Afah 2 stack - Asp Helios + CO",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 7.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Akh afah 2: ... asp helios + CO after the stack'. The Hallowed Wings 2 castbar starts 4.5s after the Akh Afah 2 stack, so lead = cast time puts these right after it. Hallowed Wings 1 shares the castbar, so an Aspected Helios may go out there too."
+  },
+  {
+   "id": "p6-wyrmsbreath-2",
+   "phase": "P6",
+   "name": "Wyrmsbreath 2 - star",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Wyrmsbreath 2: star, make sure tanks are healthy for the buster'. Wyrmsbreath 1 shares the castbar."
+  },
+  {
+   "id": "p6-cauterize-wild-charge",
+   "phase": "P6",
+   "name": "Cauterize - Helios + Macrocosmos",
+   "trigger": {
+    "cast": [
+     27966,
+     27967
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Cauterize: helios + macrocosmos'. Cauterize N/H are also cast during Hallowed Wings 1 and Wroth Flames (occurrences 1 and 2): occurrence 3 is the Touchdown wild charge, so Macrocosmos is not spent there."
+  },
+  {
+   "id": "p7-alternative-end",
+   "phase": "P7",
+   "name": "Transition: star + bubble after the 2nd bleed (Alternative End)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Alternative End"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'put star down when 2nd bleed has 3 or less seconds' + 'hold bubble after 2nd bleed is done', for the Alternative End raidwide. UNMATCHED: the transition raidwides have no castbar and no anchor (cutscene). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-akh-morns-edge-1",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 - NS + Asp Helios",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'neutral sect, asp helios'. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-1-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 (during) - Asp Helios, prep Horoscope, CO",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "Horoscope",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'during the mechanic 2-3 asp helios, prep horoscope (dont pop), CO'. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-trinity-4",
+   "phase": "P7",
+   "name": "Between ranged autos after Akh Morn's Edge 1 - star",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      28051
+     ],
+     "delay": 16.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'put star down between ranged autos (yeah its abit delayed)': between the two Trinity combos after AME1 (default lead, ~5s before Trinity 4), so the star explodes after the 2nd Gigaflare hit. All Akh Morn's Edges share the anchor."
+  },
+  {
+   "id": "p7-gigaflares-edge-1",
+   "phase": "P7",
+   "name": "Gigaflare 1 - Helios, pop Horoscope, bubble after the first hit",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "HoroscopeHeal",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'helios, pop horo, use bubble after first hit'. Gigaflare 2 shares the castbar. PRESS: the pop is named HoroscopeHeal (a 'Horoscope' row only hands out the prep, never its pop). TIMING: lead 2.5 (was the global lead): hit 2 counts from the 28057 visual's end (P7 +109.9s, 1s before the first hit at +110.9s), so the row opened before the first hit; now it opens at about +111.4s and runs to the 2nd hit (+114.9s) ('after first hit')."
+  },
+  {
+   "id": "p7-gigaflares-edge-1-2",
+   "phase": "P7",
+   "name": "Gigaflare 1 - Helios after the 2nd hit",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios"
+    ]
+   },
+   "note": "'helios + star explodes by itself after 2nd hit'. The star from the Trinity row explodes on its own."
+  },
+  {
+   "id": "p7-akh-morns-edge-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2, option 1 - Macrocosmos, prep Horoscope, Asp Helios before",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "Option 1 (safer, but not usable when the dragons die instantly after touchdown): 'macrocosmos + prep horo + asp helios before the mechanic'. Options 1 and 2 are alternatives: untick the rows of the option you do not use. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2, option 1 (during) - Helios, CO, pop Horoscope, pop Macrocosmos",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "CelestialOpposition",
+     "HoroscopeHeal",
+     "Microcosmos"
+    ]
+   },
+   "note": "Option 1: '3-4 helios + CO + pop horo + pop macrocosmos during the mechanic' (Horoscope and Macrocosmos here are the pops). PRESS: the pops are named HoroscopeHeal and Microcosmos (rows naming Horoscope / Macrocosmos only hand out the prep / cast, never the pop)."
+  },
+  {
+   "id": "p7-trinity-10",
+   "phase": "P7",
+   "name": "Between ranged autos after Akh Morn's Edge 2 (option 1) - star",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      28051
+     ],
+     "delay": 17.6
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "Option 1: 'put star between ranged autos' (between the two Trinity combos after AME2). All Akh Morn's Edges share the anchor."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-3",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2, option 2 - star, prep Horoscope, Asp Helios before",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "Option 2 (less safe, but works with any killtime): 'star on cd, prep horo + asp helios before the mechanic'. Options 1 and 2 are alternatives: untick the rows of the option you do not use."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-4",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2, option 2 (during) - Helios, CO, pop Horoscope, pop star",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "CelestialOpposition",
+     "HoroscopeHeal",
+     "StellarDetonation"
+    ]
+   },
+   "note": "Option 2: '3-4 helios + co + pop horo + pop star during the mechanic' (Horoscope here is the pop). PRESS: the horo pop is named HoroscopeHeal (a 'Horoscope' row only hands out the prep, never its pop)."
+  },
+  {
+   "id": "p7-gigaflares-edge-2",
+   "phase": "P7",
+   "name": "Gigaflare 2 - precast Helios (option 2: Macrocosmos during the castbar)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "Macrocosmos"
+    ]
+   },
+   "note": "'precast helios' + option 2 'macrocosmos during giga2 castbar'. With option 1, Macrocosmos is still on cooldown from AME2, so only the Helios goes out. Gigaflare 1 shares the castbar."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-2",
+   "phase": "P7",
+   "name": "Gigaflare 2 - Helios after the first hit",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios"
+    ]
+   },
+   "note": "'precast helios + helios first hit': the second Helios, for the first hit."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-3",
+   "phase": "P7",
+   "name": "Gigaflare 2 - pop star/macro at the 2nd hit",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation",
+     "Microcosmos"
+    ]
+   },
+   "note": "'star/macro 2nd hit' + option 2 'pop after 2nd hit' (Macrocosmos here is the Microcosmos pop). Set to hit 3, so the default lead starts it 1-2s before the 2nd hit. Gigaflare 1 shares the castbar, where it pops the star placed after AME1. PRESS: the macro pop is named Microcosmos (a 'Macrocosmos' row never hands out the pop). TIMING: lead 2.5 (was the global lead, 5s by default, which opened the row up to 2s before the 2nd hit) so the pops start after the 2nd hit ('pop after 2nd hit'): the hits are counted from the 28057 visual's end (P7 +189.8s, 1s before the first hit), so the row runs from about P7 +195.3s (2nd hit +194.8s) to the 3rd hit (+198.8s). occurrence 2: the row does not fire at Gigaflare 1."
+  },
+  {
+   "id": "p7-akh-morns-edge-3",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 - neutral shield + Asp Helios",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'neutral shield + asp helios before mechanic'. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (during) - Asp Helios + CO",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'1-3 asp helios + CO during mechanic'. Not entered: 'if you have warrior using holmgang there, make sure he lives auto after' (no action named)."
+  }
+ ]
+}

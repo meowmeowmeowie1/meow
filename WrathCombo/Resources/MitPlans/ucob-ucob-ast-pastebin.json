@@ -1,0 +1,766 @@
+{
+ "schema": 1,
+ "name": "UCoB AST (pastebin)",
+ "source": "https://pastebin.com/N2LfrWvX",
+ "fight": "UCOB",
+ "territory": [
+  733
+ ],
+ "jobs": [
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1a-fireball-1",
+   "phase": "P1a",
+   "name": "Fireball #1 - Collective Unconscious while running in to the stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'with Lightspeed active weave Bubble (Collective Unconscious) while running in to the stack'. Lightspeed is not in the plugin vocabulary. The pre-pull Star ('put down Star 4 seconds before pull, it will trigger just as Fireball #1 hits') is not entered because the plugin cannot act before the pull. Occurrence 1: the first Twister of the pull."
+  },
+  {
+   "id": "p1b-death-sentence-1",
+   "phase": "P1b",
+   "name": "2nd tank swap (Death Sentence #2) - Aspected Benefic on the swapped tank",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "AspectedBenefic"
+    ]
+   },
+   "note": "'Aspected Benefic is great to use after 2nd Neurolink on MT or after 2nd swap on OT as this is where tanks will take the most damage'. Entered as the '2nd swap on OT' choice. The Benefic goes on the tank taking the 2nd Death Sentence (the boss's target during the castbar), who is the OT after the swap, and its regen runs through the swap. Occurrence 2 = the 2nd Death Sentence of the pull: usually the first one in P1b, or the second one in P1a if your group is slow to reach 74%. The '2nd Neurolink on MT' choice is not entered because the 44% push has no castbar or catalogue anchor."
+  },
+  {
+   "id": "p1c-fireball-1",
+   "phase": "P1c",
+   "name": "Fireball #2 (with Liquid Hells) - CO / Star / Lady of Crowns, Bubble before it hits",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "enabled": false,
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "EarthlyStar",
+     "LadyOfCrowns",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Use Celestial Opposition / Star / Minor Arcana (if not used before) to heal up, Bubble before Fireball #2 hits, both Regen-Effects will heal the party afterwards'. Fireball #2 is the stack with the 44% Liquid Hells (P1c). Minor Arcana = Lady of Crowns (the heal). EarthlyStar places the Star; if a Star is already down, the plugin skips it (it does not detonate it). Not entered: Lightspeed for the Liquid Hell baits (not in the vocabulary) and the Aspected Benefic for the low-HP Liquid Hell baiter (a DPS; the plugin only targets self, MT or OT). OFF BY DEFAULT (tick it to use it): nothing marks the start of P1c (the 44% push spawns a neurolink, not an action), and the Generate (9902) count before it depends on how long P1b lasts (two Generates per ~46s cycle). The row was occurrence 0, so it came up 10.3s after EVERY Generate (P1b x2, P1c x2, P3 Tenstrike x2, P4 x2); it is now occurrence 3 = P1c's first hatch when P1b has exactly two Generates (P1b lasting ~38-61s, as in a normal pull, P1b +18.3/+40.8 in the BossMod States). A longer or shorter P1b puts it 10.3s after a Generate with no Fireball. PHASE MARKER (review): phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones), so even when ticked it never comes up after the P3 Tenstrike or P4 Generates: with a single Generate in both P1b (under ~38s) and P1c (under ~45s), occurrence 3 would be Tenstrike hatch 1 (P3 +251.8) and the row would come up in the Tenstrike Trio, before Gigaflare 4."
+  },
+  {
+   "id": "p2-heavensfall",
+   "phase": "P2",
+   "name": "Heavensfall knockback - Earthly Star, optional Bubble before the hit",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavensfall"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'place down Star just as the Heavensfall knockback happens' and 'you can Bubble before the initial hit aswell if you prefer' (the Bubble is optional; it is back in time for the quote 2 stack either way). UNMATCHED: the catalogue's P2 Heavensfall (9912) has no castbar and no anchor because it comes at the start of the phase. This row falls back to the cast name, which matches Nael's 3.0s Heavensfall visual cast (9911), but that cast may not show a castbar. Occurrence 1: the P3 Heavensfall Trio knockback is the 2nd."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-1",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 1, if stack) - Celestial Opposition",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9922
+     ],
+     "delay": 16.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'cycle through possible Thermionic Beams (Stack Quotes) with Celestial Opposition / Bubble / Minor Arcana; do not hold them, if you dont get a Stack Quote use them inbetween to heal the Party'. One cooldown per stack quote, cycled in the source's order: quote 1 CO, quote 2 Bubble, quote 4 Lady of Crowns (Minor Arcana), quote 5 CO, quote 6 Bubble. Quote 1 has the stack in only one of its random variants. The row goes out either way, as the source wants. Not entered: 'Lightspeed will likely be ready around the 2nd Quote' (not in the vocabulary). Occurrence 1: Bahamut's Favor is cast once."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 2) - Bubble",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Bubble. Quote 2 always resolves the stack first. Occurrence 2: the anchor is the 2nd Wings of Salvation of set 1."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-4",
+   "phase": "P2",
+   "name": "Thermionic Beam (divebombs quote, if stack) - Lady of Crowns",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9910
+     ],
+     "delay": 22.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Minor Arcana = Lady of Crowns. The divebombs quote has the stack in only one of its random variants, and the row goes out either way. Occurrence 1: the anchor is Ravensbeak 1."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-5",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 5, if stack) - Celestial Opposition",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 19.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): CO again. The random quote 5 may have no stack, or have it 3.1s later. Occurrence 3: the 5 Cauterizes resolve in 3 groups (2, then 1, then 2), and the anchor is the last group."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-6",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 6, if stack) - Bubble",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 31.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Bubble again. The random quote 6 may have no stack, or have it 3.1s later. Occurrence 3: the anchor is the last Cauterize group."
+  },
+  {
+   "id": "p3-calamitous-blaze",
+   "phase": "P3",
+   "name": "Transition: last hit (Calamitous Blaze) - Bubble if no tank LB3",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 7.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'If you cannot Tank-LB3 the transition, spam GCD heals during pulses and be sure to cover ATLEAST the very last hit with Bubble!'. Untick it if your tank uses LB3. The GCD heals during the Calamitous Flame pulses are 'heal as needed' and are not entered. UNMATCHED: the transition hits (Seventh Umbral Era, Calamitous Flame x3, Calamitous Blaze) have no castbar, and nothing before them can serve as an anchor because P2 ends on Nael's HP. The Blaze lands 7.9s after the Seventh Umbral Era knockback (9937, once per pull; pulses +3.0/+4.0/+5.0s, Blaze 2.9s after the 3rd; BossMod States), so the Bubble comes up during the pulses, before the last hit. Anchored on Seventh Umbral Era #1 +7.9s (no castbar of its own)."
+  },
+  {
+   "id": "p3-quickmarch-trio",
+   "phase": "P3",
+   "name": "Quickmarch Trio - Earthly Star as Bahamut disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Quickmarch Trio"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'do not use Star on re-opener, place it when Bahamut isn't targetable anymore, this will guarantee an empowered Star'. UNMATCHED: the Quickmarch Trio cast (9954, 4.0s; Bahamut disappears 2.1s after it ends) is not a catalogue mechanic. This row falls back to the cast name, so the Star goes down near the end of that cast, a few seconds before Bahamut disappears. That is still about 16s before the stack, so the Star is empowered in time."
+  },
+  {
+   "id": "p3-quickmarch-megaflare-stack",
+   "phase": "P3",
+   "name": "Quickmarch Flarestack - Stellar Detonation before it hits the DPS",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'... which you can manually trigger before DPS players are hit by Flarestack'. UNMATCHED: the Quickmarch Megaflare stack (9950, no cast; BossMod 'Enumeration', 2.0s after the Megaflare Puddle casts end) is not a catalogue mechanic. This row is timed from the Megaflare Puddle casts (9949, the catalogue anchor of the Quickmarch tethers) + 2.0s, so the detonation comes up in the last seconds before the stack, when the Star placed at the Quickmarch Trio cast is empowered. Occurrence 1: the Heavensfall Trio puddles are the 2nd. Not entered: 'keep an eye on active Tank, they need to be healthy for Flare Breath' (heal as needed)."
+  },
+  {
+   "id": "p3-thermionic-beam-bft",
+   "phase": "P3",
+   "name": "Blackfire Trio stack - Bubble after the 1st/2nd puddle, Aspected Helios + CO right after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 7.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "AspectedHelios",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'while placing Firepuddles, use Bubble after the 1st/2nd Puddle-bait' and 'hold your Swiftcast for an Aspected Helios right after Thermionic Beam, weave in Celestial Opposition'. The first puddles drop about 3s before the stack. The Helios and CO are meant right after the stack, but the row starts before the hit and stays up only about 1s after it. Swiftcast is not in the plugin vocabulary, and the plugin does not offer a cast-time Helios while you move."
+  },
+  {
+   "id": "p3-gigaflare-1",
+   "phase": "P3",
+   "name": "Gigaflare (Blackfire Trio) - Aspected Helios / Lady of Crowns to heal up, Star for after",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "LadyOfCrowns",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'be sure to heal up the party with Aspected Helios / Minor Arcana' and 'place down Star once its ready to heal the Party after Gigaflare'. Read as the heal-up before the Blackfire Trio Gigaflare (Bahamut reappears 0.1s before the cast starts). Minor Arcana = Lady of Crowns. The Star placed at Quickmarch comes off cooldown at about the start of this cast. Occurrence 1: Gigaflare 1-4 share the castbar."
+  },
+  {
+   "id": "p3-aetheric-profusion",
+   "phase": "P3",
+   "name": "Aetheric Profusion (Fellruin Trio) - CO / Lady of Crowns after it",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9905
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'you should have Swiftcast and Celestial Opposition ready again for quick burst healing to cover Meteor Stream spread-hits and Aetheric Profusion. GCD-Heal the spread-hits, Celestial Opposition / Minor Arcana after Aetheric Profusion'. Minor Arcana = Lady of Crowns. The row's hit is set 6.0s after the Aetheric Profusion cast (9905, 5.0s, cast once) ends, so with the default 5s lead it comes up 1s after Aetheric Profusion lands (Meteor Stream spread +3.9s, Gigaflare cast end +8.7s; BossMod States). Not entered: the unspecified GCD heals for the spread hits, and the tip to step out of the neurolink (it cuts healing by about 15%). Aetheric Profusion is cast once. Anchored on Aetheric Profusion #1 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p3-gigaflare-2",
+   "phase": "P3",
+   "name": "Gigaflare (Fellruin Trio) - Bubble",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Bubble for Gigaflare'. Not entered: the alternative 'can use Bubble right before Aetheric Profusion (this can cover Meteor Stream aswell but it's a tight timing)', because one Bubble cannot do both. The Meteor Stream spread lands 1.2s into the cast. Occurrence 2."
+  },
+  {
+   "id": "p3-heavensfall",
+   "phase": "P3",
+   "name": "Heavensfall Trio towers - Earthly Star in the middle",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 1.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'put down Star in the middle of the arena after you took your Heavensfall Tower, manually trigger it before Fireball'. The towers resolve 2.4s after the knockback, and this row (the catalogue's knockback) comes up a few seconds before that. The plugin places ground-targeted actions on you or on the boss, so if you can, place the Star by hand in the middle after your tower. Occurrence 2: the Quickmarch puddles are the 1st."
+  },
+  {
+   "id": "p3-fireball-hft",
+   "phase": "P3",
+   "name": "Heavensfall Trio Fireball - detonate Star, Bubble / Lady of Crowns for Fireball + Gigaflare",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 16.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation",
+     "CollectiveUnconscious",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'manually trigger it before Fireball' and 'quickly weave in Bubble / Minor Arcana (if not used yet) to cover both Fireball and Gigaflare hits'. Minor Arcana = Lady of Crowns. The Fireball stack lands 1.2s into the Gigaflare cast, 4.8s before the cast ends. Timing: the catalogue anchors this stack to the LAST Thermionic Burst pizza cast (9913) + 2.7s, but the plugin times an anchor from the first cast of its occurrence, and the first pizza pair ends 5.2s before the last one, so that anchor would hand out the Bubble too early to cover the stack. This row uses the fixed anchor instead: Megaflare Puddle (9949, the anchor of the catalogue's Heavensfall Trio knockback) cast end + 16.5s (BossMod States: knockback +1.6, towers +2.4, pizza +1.6/+1.6/+1.4/+0.2/+1.6/+0.9/+2.5, boss reappears +1.4, Gigaflare cast +0.1, stack +1.2). Occurrence 2: the Quickmarch Trio puddles are the 1st."
+  },
+  {
+   "id": "p3-tenstrike-trio",
+   "phase": "P3",
+   "name": "Tenstrike Trio - Aspected Helios as Bahamut disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Tenstrike Trio"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios"
+    ]
+   },
+   "note": "'cast Aspected Helios as Bahamut disappears to get a few free heals during Hatches'. UNMATCHED: the Tenstrike Trio cast (9958, 4.0s; Bahamut disappears 2.1s after it ends) is not a catalogue mechanic. This row falls back to the cast name, so it comes up near the end of that cast. Not entered: the hatch tips (be an interceptor; as an initial Hatch, Sprint after the 2nd hatch, run to the middle, Lightspeed + Aspected Helios), which depend on your hatch role and use actions outside the vocabulary."
+  },
+  {
+   "id": "p3-tenstrike-earth-shaker",
+   "phase": "P3",
+   "name": "Tenstrike Earthshaker/Firepuddle combo - Stellar Detonation",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 21.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "StellarDetonation"
+    ]
+   },
+   "note": "'put down Star asap when it's off cooldown, trigger it manually after it's empowered to heal the Party before/during Earthshaker/Firepuddle Combo'. Only the detonation has a row. Place the Star by hand as soon as it is off cooldown: no castbar marks that moment, and the Star placed at the Heavensfall Trio is still on cooldown during the Tenstrike Trio and Generate castbars. UNMATCHED: the Tenstrike baited cones (Earth Shaker 9945, no cast) are not in the catalogue and have no castbar. BossMod States: cones 1 land 21.5s after the Tenstrike Trio cast (9958, 4.0s, cast once) ends and cones 2 5.0s later; the row's hit is cones 1, so the detonation comes up in the 5s before the 1st combo. Anchored on Tenstrike Trio #1 +21.5s (no castbar of its own)."
+  },
+  {
+   "id": "p3-gigaflare-4",
+   "phase": "P3",
+   "name": "Gigaflare (Tenstrike Trio) - Bubble",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Bubble for Gigaflare'. Occurrence 4. (Review: removed the warning that p1c-fireball-1 can come up during the Tenstrike hatches; that row is now off by default, limited to Generate occurrence 3 and stops once P2 starts.)"
+  },
+  {
+   "id": "p4-thermionic-beam-quote-1",
+   "phase": "P4",
+   "name": "Adds-phase quote 1 (stack) - CO + Aspected Helios + Lady of Crowns",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 52.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "AspectedHelios",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Celestial Opposition and Aspected Helios to keep Party and Tanks healthy inbetween Quotes, especially if it's a Stack-Quote' and 'utilize Minor Arcana (if available) for healing inbetween Quotes'. Minor Arcana = Lady of Crowns. The hit is the quote's 2nd mechanic: the stack of quote 6504; on 6505/6506 the stack is 3.1s later, and 6507 has none. Not entered: 'use Star on cooldown' and 'give both Tanks Aspected Benefic as necessary'. SPLIT from the single row p4-thermionic-beam-quote (Twister 9898 cast end +10.9 at occurrence 0), which also came up after every P1 Twister and after the 2nd Twister of each adds cycle (during Megaflare 1 and Death Sentence/Ravensbeak 2). Quote 1 is now anchored on Megaflare Tower (9951) occurrence 3, the Grand Octet towers (P3 has no HP pushes, so they are always the 3rd set; cast end P3-4 +341.1), +52.0s = P3-4 +393.1 (BossMod States: adds appear +357.5, 1st adds Twister ends +382.2, quote 2nd mechanic +10.9). Quote 2 is the row p4-thermionic-beam-quote-2."
+  },
+  {
+   "id": "p4-megaflare-1",
+   "phase": "P4",
+   "name": "Megaflare #1 - Bubble",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Bubble Megaflare #1 and #2'. Occurrence 1."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-2",
+   "phase": "P4",
+   "name": "Adds-phase quote 2 (stack) - CO + Aspected Helios + Lady of Crowns",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 45.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "AspectedHelios",
+     "LadyOfCrowns"
+    ]
+   },
+   "note": "'Celestial Opposition and Aspected Helios to keep Party and Tanks healthy inbetween Quotes, especially if it's a Stack-Quote' and 'utilize Minor Arcana (if available) for healing inbetween Quotes'. Minor Arcana = Lady of Crowns. The hit is the quote's 2nd mechanic: the stack of quote 6504; on 6505/6506 the stack is 3.1s later, and 6507 has none. SPLIT from the single row p4-thermionic-beam-quote (Twister 9898 cast end +10.9 at occurrence 0), which also came up after every P1 Twister and after the 2nd Twister of each adds cycle. Quote 2 is anchored on Nael's Megaflare (9914) occurrence 1 (P4 only; cast end P3-4 +410.6), +45.5s = P3-4 +456.1 (BossMod States: Death Sentence/Ravensbeak 1 ends +418.8, 2nd adds Generate + Twister ends +445.2, quote 2nd mechanic +10.9). Quote 1 is the row p4-thermionic-beam-quote-1."
+  },
+  {
+   "id": "p4-megaflare-2",
+   "phase": "P4",
+   "name": "Megaflare #2 - Bubble",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Bubble Megaflare #1 and #2'. Occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-1",
+   "phase": "P5",
+   "name": "Morn Afah #1 - Bubble early, CO / Aspected Helios after",
+   "time": "0:06",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "CelestialOpposition",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Bubble 2s before Bahamut is targetable and re-apply the Mitigation Effect once (just when Golden Bahamut roars or you read the \"Bahamut Prime unleashes his inner rage!\" chat notice)' and 'Celestial Opposition/Aspected Helios after Morn Afah's'. The plugin cannot act before the castbar, which starts 0.1s after Bahamut is targetable, so lead = cast time (6.0) for the earliest hand-out. Re-applying the Bubble's mitigation is up to you. The row ends at the hit, so press CO and Helios as late as you can. Occurrence 1."
+  },
+  {
+   "id": "p5-morn-afah-2",
+   "phase": "P5",
+   "name": "Morn Afah #2 - Bubble if back, CO / Aspected Helios after",
+   "time": "1:01",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "CelestialOpposition",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'if you timed it correctly, you can Bubble here aswell' (only if the Bubble is back from Morn Afah 1) and 'Celestial Opposition/Aspected Helios after Morn Afah's'. Occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-3",
+   "phase": "P5",
+   "name": "Morn Afah #3 - CO / Aspected Helios after",
+   "time": "1:35",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'1:35 Morn Afah #3: TANK LB3' (Limit Break, not entered) and 'Celestial Opposition/Aspected Helios after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack. Occurrence 3. Anchored on Morn Afah #3 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-morn-afah-4",
+   "phase": "P5",
+   "name": "Morn Afah #4 - Bubble, CO / Aspected Helios after",
+   "time": "2:25",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "CelestialOpposition",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'2:25 Morn Afah #4: Bubble' and 'Celestial Opposition/Aspected Helios after Morn Afah's'. Occurrence 4."
+  },
+  {
+   "id": "p5-morn-afah-5",
+   "phase": "P5",
+   "name": "Morn Afah #5 - CO / Aspected Helios after",
+   "time": "3:17",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'3:17 Morn Afah #5: -/-' (nothing extra) and 'Celestial Opposition/Aspected Helios after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack; the enrage follows. Occurrence 5. Anchored on Morn Afah #5 +6.0s (after its own castbar, so it comes up after the hit)."
+  }
+ ]
+}

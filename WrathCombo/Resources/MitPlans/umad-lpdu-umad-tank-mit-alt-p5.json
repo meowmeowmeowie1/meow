@@ -1,0 +1,2985 @@
+{
+ "schema": 1,
+ "name": "LPDU UMAD Tank Mit (alt P5)",
+ "source": "https://docs.google.com/spreadsheets/d/1KgyR0l3oP-NzHclakbnkwECKcgz7tMK9tlnTZX8DT64/edit",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1-revolting-ruin-1",
+   "phase": "P1",
+   "name": "Revolting Ruin 1",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column: KS. The MT takes both cleaves (castbar target, then 2nd aggro once the OT has provoked by hand). Catalogue umad-p1-revolting-ruin-1-mt. Occurrence 1 (the castbar returns at Revolting Ruin 2)."
+  },
+  {
+   "id": "p1-revolting-ruin-1-cotank",
+   "phase": "P1",
+   "name": "Revolting Ruin 1 - Short to cotank",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "Sheet OT column 'Provoke + Short to cotank': short on the MT (late in the castbar so it also covers the 2nd cleave 3.2s after). Provoke BY HAND before the 2nd cleave so the MT takes it and you hold the boss for Hyperdrive 1 (Provoke is not automated: the plugin's MT/OT follows the boss's target, so a provoke row would fire again for the other tank once the swap happens). Catalogue umad-p1-revolting-ruin-1-mt castbar, occurrence 1."
+  },
+  {
+   "id": "p1-graven-image-1",
+   "phase": "P1",
+   "name": "Graven Image 1",
+   "time": "0:28",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: no Graven Image hit in the catalogue. Sheet MT column 'Rep+Party Mit': 'Mit immediately after 2nd buster hit'. Timed 5s after the 2nd Revolting Ruin cleave (castbar end + 3.2s) so the plugin hands it out right after that cleave (BossMod: Graven Image 48370 3s cast ~0:26, knockback ~0:35, stack/spread ~0:38). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p1-graven-image-1-reprisal",
+   "phase": "P1",
+   "name": "Graven Image 1 - Reprisal",
+   "time": "0:28",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: no Graven Image hit in the catalogue. Sheet: MT column, right after the 2nd Revolting Ruin cleave. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-mystery-magic-1",
+   "phase": "P1",
+   "name": "Mystery Magic 1",
+   "time": "0:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits the P1 Flagrant Fire stack/spread. Sheet OT column 'Party Mit'; 'GNB/DRK can mit when tether KB appears'. Hit = stack/spread ~0:38 (Revolting Ruin castbar end + 22.9s). No castName on purpose: Mystery Magic is also cast 3x in P4. Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p1-light-of-judgement-1-reprisal",
+   "phase": "P1",
+   "name": "Light of Judgement 1 - Reprisal",
+   "time": "1:02",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Catalogue umad-p1-light-of-judgment-1 (Light of Judgment castbar, occurrence 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-hyperdrive-1",
+   "phase": "P1",
+   "name": "Hyperdrive 1",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column 'KS': the OT provoked at Revolting Ruin 1 and holds the boss (Hyperdrive hits the boss's target 3x). Catalogue umad-p1-hyperdrive-1 (Light of Judgment castbar end + 3.1s, occurrence 1)."
+  },
+  {
+   "id": "p1-hyperdrive-1-cotank",
+   "phase": "P1",
+   "name": "Hyperdrive 1 - Short to cotank",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "Sheet MT column 'Short to cotank' (on the OT tanking Hyperdrive). Catalogue umad-p1-hyperdrive-1, occurrence 1."
+  },
+  {
+   "id": "p1-revolting-ruin-2",
+   "phase": "P1",
+   "name": "Revolting Ruin 2",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet: 'OT Invuln' - the OT still holds the boss and takes both cleaves; 'MT Provoke obviously': the MT provokes BY HAND after the 1st cleave and before the 2nd (3s later), so the OT (now 2nd aggro) takes the 2nd cleave under the invuln. Catalogue umad-p1-revolting-ruin-2-mt (Revolting Ruin castbar, occurrence 2): the row follows the castbar target (the OT, 1st aggro) and is only due while the castbar is up, so it is no longer due when the MT provokes."
+  },
+  {
+   "id": "p1-gravitas-2-reprisal",
+   "phase": "P1",
+   "name": "Gravitas 2 - Reprisal",
+   "time": "1:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 43.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits the Gravitas stacks. Sheet MT column 'Rep after'. Hit = Gravitas 2 stacks ~1:46 (1st Light of Judgment castbar end + 43.1s, occurrence 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-confettis-2",
+   "phase": "P1",
+   "name": "Confettis 2 (DRK/GNB)",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits Double-Trouble Trap (Confetti). Sheet MT column 'Party Mit': 'Press when Confetti is on 1s to catch LoJ' (lead 1s so Dark Missionary / Heart of Light still cover Light of Judgement 2). Hit = Confetti 2 ~1:58 (1st Light of Judgment castbar end + 55.4s, occurrence 1). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p1-confettis-2-pld-war",
+   "phase": "P1",
+   "name": "Confettis 2 (PLD/WAR, after the Confetti hit)",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 35.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 14.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits Double-Trouble Trap (Confetti). Sheet MT column: 'WAR/PLD mit after Confetti hit'. Hit = Light of Judgement 2 (~2:12, Revolting Ruin 2 castbar end + 35.0s) with lead 14s, so the shield goes out right after the Confetti hit (Revolting Ruin castbar occurrence 2). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p1-confettis-2-reprisal",
+   "phase": "P1",
+   "name": "Confettis 2 - Reprisal",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits Double-Trouble Trap (Confetti). Sheet: OT column. Hit = Confetti 2 ~1:58 (1st Light of Judgment castbar end + 55.4s, occurrence 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-light-of-judgement-2",
+   "phase": "P1",
+   "name": "Light of Judgement 2",
+   "time": "2:12",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column 'Party Mit': 'Press on CD'. Catalogue umad-p1-light-of-judgment-2 (Light of Judgment castbar, occurrence 2). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p1-hyperdrive-2",
+   "phase": "P1",
+   "name": "Hyperdrive 2",
+   "time": "2:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet: 'MT Invuln' (the MT provoked at Revolting Ruin 2 and holds the boss). Catalogue umad-p1-hyperdrive-2 (Light of Judgment castbar end + 3.1s, occurrence 2)."
+  },
+  {
+   "id": "p1-confettis-3-reprisal",
+   "phase": "P1",
+   "name": "Confettis 3 - Reprisal",
+   "time": "2:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 35.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits Double-Trouble Trap (Confetti). Sheet: MT column. Hit = Confetti 3 ~2:47 (2nd Light of Judgment castbar end + 35.4s, occurrence 2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-mt",
+   "phase": "P2",
+   "name": "Ultimate Embrace",
+   "time": "3:40",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column 'KS'. Shared stack buster on the castbar target. Catalogue umad-p2-ultimate-embrace-1 (occurrence 1; the castbar returns at Ultimate Embrace 2)."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-ot",
+   "phase": "P2",
+   "name": "Ultimate Embrace",
+   "time": "3:40",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column 'KS+Rep' (Reprisal: separate row). Catalogue umad-p2-ultimate-embrace-1."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-holmgang",
+   "phase": "P2",
+   "name": "Ultimate Embrace - Holmgang (WAR)",
+   "time": "3:40",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "Sheet note 'Holmgang if WAR' (the WAR, whichever column). Catalogue umad-p2-ultimate-embrace-1."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-reprisal",
+   "phase": "P2",
+   "name": "Ultimate Embrace - Reprisal",
+   "time": "3:40",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-forsaken",
+   "phase": "P2",
+   "name": "Forsaken",
+   "time": "3:55",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: MT 'Party Mit+Rep', OT 'Party Mit' (both tanks). Catalogue umad-p2-forsaken."
+  },
+  {
+   "id": "p2-forsaken-reprisal",
+   "phase": "P2",
+   "name": "Forsaken - Reprisal",
+   "time": "3:55",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: MT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-towers-set-4-reprisal",
+   "phase": "P2",
+   "name": "Towers Set 4 - Reprisal",
+   "time": "4:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits the P2 towers. Sheet: OT column. Hit = BossMod 'Towers 4' (Forsaken castbar end + 44.3s). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-towers-set-6-reprisal",
+   "phase": "P2",
+   "name": "Towers Set 6 - Reprisal",
+   "time": "5:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 65.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue omits the P2 towers. Sheet: MT column. Hit = BossMod 'Towers 6' (Forsaken castbar end + 65.4s). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-light-of-judgement",
+   "phase": "P2",
+   "name": "Light of Judgement",
+   "time": "5:41",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: MT 'Party Mit', OT 'Party Mit+Rep' (both tanks). Catalogue umad-p2-light-of-judgment."
+  },
+  {
+   "id": "p2-light-of-judgement-reprisal",
+   "phase": "P2",
+   "name": "Light of Judgement - Reprisal",
+   "time": "5:41",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-wings-of-destruction-mt",
+   "phase": "P2",
+   "name": "Wings of Destruction",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "Bulwark",
+     "Rampart"
+    ],
+    "WAR": [
+     "Vengeance",
+     "ThrillOfBattle",
+     "Rampart"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "DarkMind",
+     "Rampart"
+    ],
+    "GNB": [
+     "Nebula",
+     "Camouflage",
+     "Rampart"
+    ]
+   },
+   "note": "Sheet MT column '120S+90S+Rampart+Rep' (Reprisal: separate row). Busters on the closest and farthest player: both tanks. Catalogue umad-p2-wings-of-destruction-buster."
+  },
+  {
+   "id": "p2-wings-of-destruction-ot",
+   "phase": "P2",
+   "name": "Wings of Destruction",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "Bulwark",
+     "Rampart"
+    ],
+    "WAR": [
+     "Vengeance",
+     "ThrillOfBattle",
+     "Rampart"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "DarkMind",
+     "Rampart"
+    ],
+    "GNB": [
+     "Nebula",
+     "Camouflage",
+     "Rampart"
+    ]
+   },
+   "note": "Sheet OT column '120s+90S+Rampart'. Catalogue umad-p2-wings-of-destruction-buster."
+  },
+  {
+   "id": "p2-wings-of-destruction-reprisal",
+   "phase": "P2",
+   "name": "Wings of Destruction - Reprisal",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: MT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-mt",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2",
+   "time": "6:17",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column 'Short'. Catalogue umad-p2-ultimate-embrace-2 (Ultimate Embrace castbar, occurrence 2)."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-ot",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2",
+   "time": "6:17",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column 'Short'. Catalogue umad-p2-ultimate-embrace-2 (occurrence 2)."
+  },
+  {
+   "id": "p3-targetable-reprisal",
+   "phase": "P3",
+   "name": "Targetable - Reprisal",
+   "time": "7:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: 'bosses become targetable' is not a catalogue mechanic. Sheet: MT column. Hit = BossMod 'Bosses appear' (Aero III Assault castbar end + 40.8s). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-crystal-1",
+   "phase": "P3",
+   "name": "Crystal 1",
+   "time": "7:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 20.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: the crystal baits (Inferno/Tsunami) are not in the catalogue. Sheet OT column 'Rep+Party Mit'. Hit = BossMod 'Crystals 1' (Bowels of Agony castbar end + 20.2s). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p3-crystal-1-reprisal",
+   "phase": "P3",
+   "name": "Crystal 1 - Reprisal",
+   "time": "7:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 20.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the crystal baits (Inferno/Tsunami) are not in the catalogue. Sheet: OT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-thunder-iii-1-mt",
+   "phase": "P3",
+   "name": "Thunder III 1",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column (Exdeath tank) 'Ramp + 90 + Short', hit 1. 'THIS ASSUMES EXDEATH IS IN MID' (Walldeath tab not included). Catalogue umad-p3-thunder-iii-buster-1 (Thunder III castbar 47881, shared by all five busters: occurrence 1). P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-thunder-iii-1-ot",
+   "phase": "P3",
+   "name": "Thunder III 1",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column (Chaos tank) 'Ramp + 90 + Short', hit 2. Trigger as the MT row (occurrence 1). P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-crystal-2-reprisal",
+   "phase": "P3",
+   "name": "Crystal 2 - Reprisal",
+   "time": "8:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 47.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the crystal baits (Inferno/Tsunami) are not in the catalogue. Sheet: MT column. Hit = BossMod 'Crystals 2' (Bowels of Agony castbar end + 47.2s; the Implosion castbar would repeat at White Hole and spend the Reprisal needed at Stompies). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-winds",
+   "phase": "P3",
+   "name": "Winds",
+   "time": "8:37",
+   "trigger": {
+    "cast": [
+     47891
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet MT column 'Party Mit'. Catalogue umad-p3-vacuum-wave (Headwind/Tailwind knockback ~8:35; the Cyclone wind stacks finish ~4s later). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p3-thunder-iii-2",
+   "phase": "P3",
+   "name": "Thunder III 2",
+   "time": "8:56",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet: 'MT Invuln' - the Exdeath tank takes both hits ('PALADIN WILL BE FORCED OFFTANK FOR P3+', invulns do not line up with a PLD MT). Catalogue umad-p3-thunder-iii-buster-2 (Thunder III castbar 47881, occurrence 2). The plugin currently counts both tanks as MT in P3: the sheet OT (Chaos tank) must untick this row or it spends the invuln needed at Thunder III 4."
+  },
+  {
+   "id": "p3-thunder-iii-3-mt",
+   "phase": "P3",
+   "name": "Thunder III 3",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column '120S+Short' (+Rep: separate row): swap during Decisive Battle (stand under your boss after it cast-locks and provoke), so the OT now tanks Exdeath and takes hit 1. Catalogue umad-p3-thunder-iii-buster-3 (Thunder III castbar 47881, occurrence 3). P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-thunder-iii-3-ot",
+   "phase": "P3",
+   "name": "Thunder III 3",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column '120S+Short' (now the Chaos tank), hit 2. P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-thunder-iii-3-reprisal",
+   "phase": "P3",
+   "name": "Thunder III 3 - Reprisal",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column (on Exdeath). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-kefka-stack-thd-1",
+   "phase": "P3",
+   "name": "Kefka Stack/THD 1",
+   "time": "9:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column 'Party Mit'. Catalogue umad-p3-slap-happy-1 (Slap Happy castbar end + 3.5s, occurrence 1 of 3). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p3-kefka-stack-thd-1-reprisal",
+   "phase": "P3",
+   "name": "Kefka Stack/THD 1 - Reprisal",
+   "time": "9:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet MT column 'Rep(Chaos)': Reprisal on Chaos. Catalogue umad-p3-slap-happy-1 (occurrence 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-thunder-iii-4",
+   "phase": "P3",
+   "name": "Thunder III 4",
+   "time": "9:55",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet: 'OT Invuln' - after the swap the OT tanks Exdeath and takes both hits. Catalogue umad-p3-thunder-iii-buster-4 (Thunder III castbar 47881, occurrence 4). The plugin currently counts both tanks as MT in P3: the sheet MT (now Chaos tank) must untick this row."
+  },
+  {
+   "id": "p3-kefka-stack-thd-2",
+   "phase": "P3",
+   "name": "Kefka Stack/THD 2",
+   "time": "10:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet MT column 'Party Mit'. Catalogue umad-p3-slap-happy-2 (occurrence 2). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p3-thunder-iii-5-mt",
+   "phase": "P3",
+   "name": "Thunder III 5",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column (Exdeath tank) 'Rampart+90s+Short+Rep', hit 1. Catalogue umad-p3-thunder-iii-buster-5 (Thunder III castbar 47881, occurrence 5). P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-thunder-iii-5-ot",
+   "phase": "P3",
+   "name": "Thunder III 5",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 5
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column (Chaos tank) 'Rampart+90s+Short+Rep', hit 2. P3 roles: MT = the tank Exdeath targets (Exdeath tank takes hit 1, the Chaos tank swaps in for hit 2). The plugin currently counts both tanks as MT in P3 (each has a boss on them): MT rows fire for both tanks, OT rows do not fire."
+  },
+  {
+   "id": "p3-thunder-iii-5-reprisal",
+   "phase": "P3",
+   "name": "Thunder III 5 - Reprisal",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: both columns list Rep (each tank on its boss). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-kefka-stack-thd-3",
+   "phase": "P3",
+   "name": "Kefka Stack/THD 3",
+   "time": "11:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column 'Party Mit'. Catalogue umad-p3-slap-happy-3 (occurrence 3). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p3-3rd-in-line-tank-self",
+   "phase": "P3",
+   "name": "3rd in Line Tank",
+   "time": "11:30~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole lasers are not in the catalogue. Sheet (both columns): '120+Short if this is you' - only the tank with Third in Line; the other tank unticks. Hit = BossMod final laser ~11:32 (White Hole castbar end + 19.2s; 'Lasers 9' is 7s earlier)."
+  },
+  {
+   "id": "p3-3rd-in-line-tank-cotank",
+   "phase": "P3",
+   "name": "3rd in Line Tank - Short to cotank",
+   "time": "11:30~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole lasers are not in the catalogue. Sheet note: 'Please short your cotank if they are TIL'. Untick if you are the one in line."
+  },
+  {
+   "id": "p3-stompies-stacks",
+   "phase": "P3",
+   "name": "Stompies+Stacks",
+   "time": "11:45",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      47887
+     ],
+     "delay": 5.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Stomp-a-Mole towers and the Knock Down stacks are not in the catalogue. Sheet MT column 'Rep+Party Mit'. Hit = BossMod 'Stack 1'/'Stomp 1' (White Hole castbar end + 33.8s); castName fallback 'Stomp-a-Mole'. Party-mit assignment: untick if it is your co-tank's. Anchored on Blizzard III puddle cast #1 +5.6s (no castbar of its own: castName 'Stomp-a-Mole' matches no game action; Exdeath's 3s puddle castbar 47887, cast once, ends 5.6s before Knock Down stack 1 / Stomp 1 in the BossMod States; replaces the White Hole +33.8s anchor)."
+  },
+  {
+   "id": "p3-stompies-stacks-reprisal",
+   "phase": "P3",
+   "name": "Stompies+Stacks - Reprisal",
+   "time": "11:45",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      47887
+     ],
+     "delay": 5.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Stomp-a-Mole towers and the Knock Down stacks are not in the catalogue. Sheet: both columns list Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs. Anchored on Blizzard III puddle cast #1 +5.6s (no castbar of its own: castName 'Stomp-a-Mole' matches no game action; Exdeath's 3s puddle castbar 47887, cast once, ends 5.6s before Knock Down stack 1 / Stomp 1 in the BossMod States; replaces the White Hole +33.8s anchor)."
+  },
+  {
+   "id": "p4-chaos-2",
+   "phase": "P4",
+   "name": "Chaos 2/GC3 - Chaos 2 (DRK/GNB)",
+   "time": "13:01",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column 'Party Mit' (one party mit for Chaos 2 and Grand Cross 3; DRK/GNB before Chaos 2). Catalogue umad-p4-inferno-tsunami-2 (Inferno/Tsunami castbars, occurrence 2). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p4-gc3",
+   "phase": "P4",
+   "name": "Chaos 2/GC3 - Grand Cross 3 (PLD/WAR)",
+   "time": "13:01",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "Sheet OT column: 'PLD/WAR - Press after Chaos 2 debuff damage'. Catalogue umad-p4-grand-cross-3 (Grand Cross castbar, occurrence 3; it starts ~1s after Chaos 2 lands, lead 3s). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p4-ultima-upsurge-1-reprisal",
+   "phase": "P4",
+   "name": "Ultima Upsurge 1 - Reprisal",
+   "time": "13:53",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: MT column. Catalogue umad-p4-ultima-upsurge-1 (occurrence 1; the castbar returns at Upsurge 2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-stacks-spread-2",
+   "phase": "P4",
+   "name": "Stacks/Spread 2 (PLD/WAR)",
+   "time": "14:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 6.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "UNMATCHED: the Death Wave/Bolt stacks are not in the catalogue. Sheet MT column 'Party Mit'. Hit = BossMod 'Stack/spread/bombs 2' (Ultima Upsurge castbar end + 6.7s, occurrence 1). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p4-stacks-spread-2-drk-gnb",
+   "phase": "P4",
+   "name": "Stacks/Spread 2 (DRK/GNB, at the Upsurge castbar)",
+   "time": "14:00",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: the Death Wave/Bolt stacks are not in the catalogue. Sheet MT column: 'DRK/GNB - Press on the start of Ultima Upsurge castbar' - keyed on that castbar (catalogue umad-p4-ultima-upsurge-1, occurrence 1) so it covers Upsurge 1 and the stacks. Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p4-ultima-upsurge-2-reprisal",
+   "phase": "P4",
+   "name": "Ultima Upsurge 2 - Reprisal",
+   "time": "14:29",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Catalogue umad-p4-ultima-upsurge-2 (Ultima Upsurge castbar, occurrence 2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-targetable",
+   "phase": "P5",
+   "name": "Targetable",
+   "time": "14:55~",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 39.2
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 12.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT column 'Party Mit' at a third of the 'I'll raze to the ground' textbox (before the boss is targetable), for Ultima Repeater 1. Catalogue umad-p5-ultima-repeater-1. Party-mit assignment: untick if it is your co-tank's. Anchored on Ultima Upsurge #2 +39.2s (re-anchored from the Ultima Repeater castbar, which starts only ~5s before the hits, too late for the textbox and for Repeater 2's cooldown: Repeater 1 hit 1 lands 39.2s after P4's last Ultima Upsurge castbar ends (P5 intro 31s + 3.1s + 5.1s castbar); lead 12 = handed out ~4s before Kefka is targetable)."
+  },
+  {
+   "id": "p5-ultima-repeater-1-reprisal",
+   "phase": "P5",
+   "name": "Ultima Repeater 1 - Reprisal",
+   "time": "15:07~",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: MT column; 'OT Starts with aggro'. Catalogue umad-p5-ultima-repeater-1 (occurrence 1; the castbar returns at Repeater 2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-autos-1-mt",
+   "phase": "P5",
+   "name": "Autos 1",
+   "time": "15:07~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column '120s+Short' - the OT starts with aggro (tank stack on the boss's target, co-tank stacks in). Catalogue umad-p5-fell-forces-1 (Ultima Repeater castbar end + 6.0s, occurrence 1)."
+  },
+  {
+   "id": "p5-autos-1-ot",
+   "phase": "P5",
+   "name": "Autos 1",
+   "time": "15:07~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column '120s+Short'. Catalogue umad-p5-fell-forces-1."
+  },
+  {
+   "id": "p5-flood-reprisal",
+   "phase": "P5",
+   "name": "Flood - Reprisal",
+   "time": "15:23~",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Catalogue umad-p5-chaotic-flood. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-flood-provoke",
+   "phase": "P5",
+   "name": "Flood - Provoke",
+   "time": "15:23~",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Provoke"
+    ],
+    "WAR": [
+     "Provoke"
+    ],
+    "DRK": [
+     "Provoke"
+    ],
+    "GNB": [
+     "Provoke"
+    ]
+   },
+   "note": "Sheet OT column 'Rep+Provoke': 'Just voke again for safety, remember, OT needs aggro' - the OT is the tank the boss targets here, hence role MT (re-provoking as the target does not move the boss). Catalogue umad-p5-chaotic-flood."
+  },
+  {
+   "id": "p5-flare-1-mt",
+   "phase": "P5",
+   "name": "Flare 1",
+   "time": "15:39~",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet MT column 'Invuln': the MT provokes BY HAND as the Orchestra castbar starts ('Voke' in the Flare Diffusion 1 row; Provoke is not automated: the plugin's MT/OT follows the boss's target, so a provoke row would fire again for the other tank once the swap happens), then takes the Flare and the Chaotic Flare stack buster (carries into Autos 2). 'DRK needs to use TBN on SECOND hit. WAR press equil': separate row. Catalogue umad-p5-maddening-orchestra-1-flare (hit 2 = -chaotic-flare, 3.1s later): Maddening Orchestra castbar, occurrence 1; lead 3s so it comes due after the swap."
+  },
+  {
+   "id": "p5-flare-1-mt-hit-2",
+   "phase": "P5",
+   "name": "Flare 1 - 2nd hit (DRK TBN / WAR Equilibrium)",
+   "time": "15:39~",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "WAR": [
+     "Equilibrium"
+    ]
+   },
+   "note": "Sheet note: 'DRK needs to use TBN on SECOND hit. WAR press equil' (2nd hit = the Chaotic Flare stack buster, 3.1s after the Flare)."
+  },
+  {
+   "id": "p5-flare-diffusion-1-mt",
+   "phase": "P5",
+   "name": "Flare Diffusion 1",
+   "time": "15:39~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column 'Rampart + Short + Voke' (provoke by hand, see Flare 1). Catalogue umad-p5-maddening-orchestra-1-flare-diffusion, Maddening Orchestra castbar end + 7.5s, occurrence 1."
+  },
+  {
+   "id": "p5-flare-diffusion-1-ot",
+   "phase": "P5",
+   "name": "Flare Diffusion 1",
+   "time": "15:39~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column 'Rampart+Short'. Trigger as Flare Diffusion 1."
+  },
+  {
+   "id": "p5-tower-set-1-reprisal",
+   "phase": "P5",
+   "name": "Tower Set 1 - Reprisal",
+   "time": "16:08~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 44.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: the Celestriad towers are not in the catalogue. Sheet: MT column. Hit = BossMod 'Towers 1' (Chaotic Flood castbar end + 44.0s). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5",
+   "name": "Ultima Repeater",
+   "time": "16:24~",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: MT 'Party Mit', OT 'Rep+Party Mit' (both tanks). Catalogue umad-p5-ultima-repeater-2 (Ultima Repeater castbar, occurrence 2). Party-mit assignment: untick if it is your co-tank's."
+  },
+  {
+   "id": "p5-ultima-repeater-2-reprisal",
+   "phase": "P5",
+   "name": "Ultima Repeater - Reprisal",
+   "time": "16:24~",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-autos-3-mt",
+   "phase": "P5",
+   "name": "Autos 3",
+   "time": "16:29~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT column '90s+Short' (the MT holds the boss since Orchestra 1); 'If all mits are in place and not playing WAR/PLD 90s is skippable here and can potentially be saved for Maddening 2'. Catalogue umad-p5-fell-forces-3 (Ultima Repeater castbar end + 5.9s, occurrence 2)."
+  },
+  {
+   "id": "p5-autos-3-ot",
+   "phase": "P5",
+   "name": "Autos 3",
+   "time": "16:29~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT column '90s+Short'; 'If all mits are in place and not playing WAR/PLD 90s is skippable here and can potentially be saved for Maddening 2'."
+  },
+  {
+   "id": "p5-flare-2-mt",
+   "phase": "P5",
+   "name": "Flare 2",
+   "time": "17:08~",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column 'Invuln': the OT provokes BY HAND as the Orchestra 2 castbar starts ('Voke' in the Flare Diffusion 2 row: 'Tank swap so the boss doesn't get dragged out'; Provoke is not automated: the plugin's MT/OT follows the boss's target, so a provoke row would fire again for the other tank once the swap happens), then takes the Flare and the Chaotic Flare stack buster (carries into Autos 4). Catalogue umad-p5-maddening-orchestra-2-flare (Maddening Orchestra castbar, occurrence 2); lead 3s so it comes due after the swap."
+  },
+  {
+   "id": "p5-flare-2-ot",
+   "phase": "P5",
+   "name": "Flare 2",
+   "time": "17:08~",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel"
+    ],
+    "WAR": [
+     "Vengeance"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "Sheet MT column '120s'. Trigger as Flare 2."
+  },
+  {
+   "id": "p5-flare-diffusion-2-mt",
+   "phase": "P5",
+   "name": "Flare Diffusion 2",
+   "time": "17:08~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron",
+     "Rampart"
+    ],
+    "WAR": [
+     "Bloodwhetting",
+     "Rampart"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Rampart"
+    ],
+    "GNB": [
+     "HeartOfCorundum",
+     "Rampart"
+    ]
+   },
+   "note": "Sheet OT column 'Rampart Late + Short + Voke' (provoke by hand, see Flare 2): 'Press Rampart LAST so it stays until last auto'. Catalogue umad-p5-maddening-orchestra-2-flare-diffusion, Maddening Orchestra castbar end + 7.5s, occurrence 2."
+  },
+  {
+   "id": "p5-flare-diffusion-2-ot",
+   "phase": "P5",
+   "name": "Flare Diffusion 2",
+   "time": "17:08~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HolySheltron",
+     "Rampart"
+    ],
+    "WAR": [
+     "Bloodwhetting",
+     "Rampart"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Rampart"
+    ],
+    "GNB": [
+     "HeartOfCorundum",
+     "Rampart"
+    ]
+   },
+   "note": "Sheet MT column 'Rampart Late + Short': Rampart last. Trigger as Flare Diffusion 2."
+  },
+  {
+   "id": "p5-autos-4-mt",
+   "phase": "P5",
+   "name": "Autos 4",
+   "time": "17:16~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "Sheet OT column 'Invuln Carryover + 120s on 3rd auto'; 'Extra short on PLD+DRK' (WAR: separate row, before the 2nd auto). Catalogue umad-p5-fell-forces-4 (Maddening Orchestra castbar end + 12.2s, occurrence 2), 3rd auto."
+  },
+  {
+   "id": "p5-autos-4-mt-war",
+   "phase": "P5",
+   "name": "Autos 4 - WAR 120s before the 2nd auto",
+   "time": "17:16~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ]
+   },
+   "note": "Sheet note: 'Pop your 120s before 2nd auto on WAR for slight extra regen'."
+  },
+  {
+   "id": "p5-autos-4-ot",
+   "phase": "P5",
+   "name": "Autos 4",
+   "time": "17:16~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Bulwark"
+    ],
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "Sheet MT column 'Share 3rd auto with 90s'."
+  },
+  {
+   "id": "p5-forsaken-cast-reprisal",
+   "phase": "P5",
+   "name": "Forsaken Cast - Reprisal",
+   "time": "17:40~",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: MT column. Catalogue umad-p5-forsaken-cast. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-after-stack-2",
+   "phase": "P5",
+   "name": "After Stack 2",
+   "time": "17:57~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: MT 'Party Mit', OT 'Rep + Party Mit' (both tanks). Catalogue umad-p5-forsaken-instant, raidwide 2 (after the 2nd Forsaken Bonds stack)."
+  },
+  {
+   "id": "p5-after-stack-2-reprisal",
+   "phase": "P5",
+   "name": "After Stack 2 - Reprisal",
+   "time": "17:57~",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: OT column. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  }
+ ],
+ "alternative": true
+}

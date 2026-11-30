@@ -1,0 +1,1490 @@
+{
+ "schema": 1,
+ "name": "LPDU TOP Tank Mit (WAR+GNB)",
+ "source": "https://docs.google.com/spreadsheets/d/1Dlnye-i7SZ0ZZ7TY7r8SKMu3nMj_PZI45zy2QqDzuCU/edit",
+ "fight": "TOP",
+ "territory": [
+  1122
+ ],
+ "jobs": [
+  "WAR",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1-pantokrator-party-mit",
+   "phase": "P1",
+   "name": "Pantokrator - Party Mit",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P1P2 tab: MT + OT 'Party Mit' for Pantokrator (covers the 4 spread/stack sets). Healers use everything."
+  },
+  {
+   "id": "p1-pantokrator-stack-1-reprisal",
+   "phase": "P1",
+   "name": "Pantokrator 1st Stack - Reprisal",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT). M1 Feints this stack"
+  },
+  {
+   "id": "p1-pantokrator-stack-3-reprisal",
+   "phase": "P1",
+   "name": "Pantokrator 3rd Stack - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 24.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT). M2 Feint, R1 Dismantle, R2 Addle on this stack"
+  },
+  {
+   "id": "p1-diffuse-wave-cannon-invuln",
+   "phase": "P1",
+   "name": "Pantokrator - Invuln Diffuse Wave Cannon",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 38.8
+    },
+    "hits": 5,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "General Tank Mit: both tanks invuln the Diffuse Wave Cannon tankbusters (5 hits, 2.1s apart, one cone per tank). MT prepull mit for autos (not automated). Rampart as P1 dies (no castbar, not automated)."
+  },
+  {
+   "id": "p2-solar-ray",
+   "phase": "P2",
+   "name": "Solar Ray - Filler + Short CD",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Filler + Short CD' (both tanks are hit at once, M on one, F on the other). Rep + Dark Mind can be used for autos after Party Synergy (not automated)."
+  },
+  {
+   "id": "p2-limitless-bladedance",
+   "phase": "P2",
+   "name": "Limitless (Optimized Bladedance) - Rampart + 30% + Short CD",
+   "trigger": {
+    "cast": [
+     31540,
+     31541
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Rampart + 30% + Short CD' for the Limitless Synergy tether tankbusters (both tanks)."
+  },
+  {
+   "id": "p2-limitless-party-mit",
+   "phase": "P2",
+   "name": "Limitless - Party Mit",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P1P2 tab: MT + OT 'Party Mit'. 15 sec mit is used as the clone jumps (covers flares + stack + Cosmo Memory). Addle and Feint may be used on Female to cover autos after Party Synergy."
+  },
+  {
+   "id": "p3-hello-world-reprisal",
+   "phase": "P3",
+   "name": "Hello World - Reprisal",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT)"
+  },
+  {
+   "id": "p3-latent-1-mt",
+   "phase": "P3",
+   "name": "Latent 1 - Rampart (use during Hello World cast)",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "General Tank Mit (MT), Latent 1 row: 'Rampart use during HW cast' -> tied to the Hello World castbar (31573), so the 90s Rampart is back for Latent 4 ('Rampart when ever ready'). Short CDs are fed to MT on CD by the co-tank."
+  },
+  {
+   "id": "p3-latent-1-cotank",
+   "phase": "P3",
+   "name": "Latent 1 - Short CD on MT (co-tank)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Short CDs are fed to MT on CD'. If you want to tank swap discuss this beforehand."
+  },
+  {
+   "id": "p3-latent-1-reprisal",
+   "phase": "P3",
+   "name": "Latent 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p3-latent-2-party-mit",
+   "phase": "P3",
+   "name": "Latent 2 - Party Mit",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P3 tab: MT 'Party Mit' (OT keeps theirs for Latent 4). Healers: WHM Wings, AST CU + Neutralsect, SCH Expedient + Seraph, SGE Panhaima."
+  },
+  {
+   "id": "p3-latent-2-mt",
+   "phase": "P3",
+   "name": "Latent 2 - 30%",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "General Tank Mit (MT): sheet cell reads '0.3' = 30% mitigation."
+  },
+  {
+   "id": "p3-latent-2-cotank",
+   "phase": "P3",
+   "name": "Latent 2 - Short CD on MT (co-tank)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Short CDs are fed to MT on CD'."
+  },
+  {
+   "id": "p3-latent-3-mt",
+   "phase": "P3",
+   "name": "Latent 3 - Filler",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "General Tank Mit (MT): 'Filler'."
+  },
+  {
+   "id": "p3-latent-3-cotank",
+   "phase": "P3",
+   "name": "Latent 3 - Short CD on MT (co-tank)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Short CDs are fed to MT on CD'."
+  },
+  {
+   "id": "p3-latent-3-reprisal",
+   "phase": "P3",
+   "name": "Latent 3 - Reprisal",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT). R1 Party Mit + R2 Magick Barrier here"
+  },
+  {
+   "id": "p3-latent-4-party-mit",
+   "phase": "P3",
+   "name": "Latent 4 - Party Mit",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P3 tab: OT 'Party Mit' (MT used theirs on Latent 2). Healers: Soil/Kera when the debuffs are at 13 secs / when rots explode."
+  },
+  {
+   "id": "p3-latent-4-mt",
+   "phase": "P3",
+   "name": "Latent 4 - Rampart whenever ready",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "General Tank Mit (MT): 'Rampart when ever ready'."
+  },
+  {
+   "id": "p3-latent-4-cotank",
+   "phase": "P3",
+   "name": "Latent 4 - Short CD on MT (co-tank)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "General Tank Mit: 'Short CDs are fed to MT on CD'."
+  },
+  {
+   "id": "p3-critical-error-reprisal",
+   "phase": "P3",
+   "name": "Critical Error - Reprisal",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p4-protean-1-war-shake",
+   "phase": "P4",
+   "name": "Protean 1 - WAR Shake (as P3 dies)",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "P3 tab footer: 'WAR can use Shake as P3 dies for 1st P4 Proteans' (no castbar at the P3 kill, so it is tied to the Wave Cannon 1 castbar)."
+  },
+  {
+   "id": "p4-protean-1-reprisal",
+   "phase": "P4",
+   "name": "Protean 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT). Sheet also says MT: Short CD to R1, OT: Short CD to R2 (targets a DPS, not automated)"
+  },
+  {
+   "id": "p4-protean-2-reprisal",
+   "phase": "P4",
+   "name": "Protean 2 - Reprisal",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p5-solar-ray-1",
+   "phase": "P5",
+   "name": "Solar Ray 1",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "WAR + GNB: Kitchen Sink. Solar Ray: 2 hits 3.2s apart, hit 1 on the cast target, hit 2 on the boss's target after the swap."
+  },
+  {
+   "id": "p5-solar-ray-1-reprisal",
+   "phase": "P5",
+   "name": "Solar Ray 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT)"
+  },
+  {
+   "id": "p5-solar-ray-1-party-mit-after",
+   "phase": "P5",
+   "name": "Solar Ray 1 - Party Mit after Solar Ray",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P5 tab: MT + OT 'Party Mit after Solar Ray' (used right after Solar Ray 1; tied to the Delta raidwide castbar it covers)."
+  },
+  {
+   "id": "p5-delta-reprisal",
+   "phase": "P5",
+   "name": "Delta - Reprisal",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p5-solar-ray-2",
+   "phase": "P5",
+   "name": "Solar Ray 2",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "GNB: Superbolide (takes both hits; WAR: nothing). Solar Ray: 2 hits 3.2s apart, hit 1 on the cast target, hit 2 on the boss's target after the swap."
+  },
+  {
+   "id": "p5-solar-ray-2-reprisal",
+   "phase": "P5",
+   "name": "Solar Ray 2 - Reprisal",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT)"
+  },
+  {
+   "id": "p5-sigma-party-mit",
+   "phase": "P5",
+   "name": "Sigma - Party Mit on CD",
+   "trigger": {
+    "cast": [
+     32788
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P5 tab: MT + OT 'Party Mit on CD' through the Sigma trio (raidwide, then proteans/knockback/towers while the boss is untargetable). Every damage instance has a GCD shield (Sigma raidwide can usually be skipped)."
+  },
+  {
+   "id": "p5-sigma-reprisal",
+   "phase": "P5",
+   "name": "Sigma - Reprisal",
+   "trigger": {
+    "cast": [
+     32788
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p5-solar-ray-3",
+   "phase": "P5",
+   "name": "Solar Ray 3",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "WAR: Holmgang (takes both hits; GNB: nothing). Solar Ray: 2 hits 3.2s apart, hit 1 on the cast target, hit 2 on the boss's target after the swap."
+  },
+  {
+   "id": "p5-solar-ray-3-reprisal",
+   "phase": "P5",
+   "name": "Solar Ray 3 - Reprisal",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT)"
+  },
+  {
+   "id": "p5-omega-party-mit",
+   "phase": "P5",
+   "name": "Omega - Party Mit on CD",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P5 tab: MT + OT 'Party Mit on CD' through the Omega trio."
+  },
+  {
+   "id": "p5-omega-reprisal",
+   "phase": "P5",
+   "name": "Omega - Reprisal",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: OT)"
+  },
+  {
+   "id": "p5-solar-ray-4",
+   "phase": "P5",
+   "name": "Solar Ray 4",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "WAR + GNB: Kitchen Sink. Solar Ray: 2 hits 3.2s apart, hit 1 on the cast target, hit 2 on the boss's target after the swap."
+  },
+  {
+   "id": "p5-solar-ray-4-reprisal",
+   "phase": "P5",
+   "name": "Solar Ray 4 - Reprisal",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: MT)"
+  },
+  {
+   "id": "p5-blind-faith-party-mit",
+   "phase": "P5",
+   "name": "Blind Faith - Party Mit on CD",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P5 tab: MT + OT 'Party Mit on CD'."
+  },
+  {
+   "id": "p6-cosmo-memory-reprisal",
+   "phase": "P6",
+   "name": "Cosmo Memory - Reprisal",
+   "trigger": {
+    "cast": [
+     31649
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM Rep Tank). CM LB Tank: Tank LB3 (not automated). Tanks follow LB3 prio WAR > DRK > PLD > GNB and adjust Rep order accordingly; talk about LB3 order during the cutscene"
+  },
+  {
+   "id": "p6-cd1",
+   "phase": "P6",
+   "name": "CD1 (Cosmo Dive 1)",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Use Rampart as Cosmo Arrow cast finishes."
+  },
+  {
+   "id": "p6-cd1-reprisal",
+   "phase": "P6",
+   "name": "CD1 (Cosmo Dive 1) - Reprisal",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM LB Tank)"
+  },
+  {
+   "id": "p6-wc1-party-mit",
+   "phase": "P6",
+   "name": "WC1 - Party Mit after 6th puddle (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P6 tab: CM LB Tank + CM Rep Tank 'Party Mit after 6th puddle*'. *Press 10s mit on the side dodge / ~1/5th into the cast to catch both proteans and the stack."
+  },
+  {
+   "id": "p6-wc1-reprisal",
+   "phase": "P6",
+   "name": "WC1 (Wave Cannon 1) - Reprisal",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM Rep Tank). *Press 10s mit when doing the side dodge / about 1/5th into the cast to catch both proteans and the stack, never too early"
+  },
+  {
+   "id": "p6-wc1-self",
+   "phase": "P6",
+   "name": "WC1 (Wave Cannon 1 wild charge)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "WAR: Holmgang + Nascent Flash on the co-tank (separate entry). GNB: Nebula + HoC."
+  },
+  {
+   "id": "p6-wc1-party-mit-war-pld",
+   "phase": "P6",
+   "name": "WC1 - Party Mit after protean, before stack (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "P6 tab: 'Party Mit after 6th puddle*'; *WAR/PLD use mit after protean before stack (tied to the wild charge)."
+  },
+  {
+   "id": "p6-wc1-cotank",
+   "phase": "P6",
+   "name": "WC1 - Nascent Flash on co-tank",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "WAR: 'Nascant Co-Tank'."
+  },
+  {
+   "id": "p6-wc2-reprisal",
+   "phase": "P6",
+   "name": "WC2 (Wave Cannon 2) - Reprisal",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM LB Tank). 'Rep*': press ~1/5th into the cast to catch both proteans and the stack"
+  },
+  {
+   "id": "p6-wc2-self",
+   "phase": "P6",
+   "name": "WC2 (Wave Cannon 2 wild charge)",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "WAR: Vengeance + BW. GNB: Superbolide + HoC on the co-tank (separate entry)."
+  },
+  {
+   "id": "p6-wc2-cotank",
+   "phase": "P6",
+   "name": "WC2 - HoC on co-tank",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "GNB: 'HoC Co-Tank'."
+  },
+  {
+   "id": "p6-cd2",
+   "phase": "P6",
+   "name": "CD2 (Cosmo Dive 2)",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "p6-cd2-reprisal",
+   "phase": "P6",
+   "name": "CD2 (Cosmo Dive 2) - Reprisal",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM Rep Tank)"
+  },
+  {
+   "id": "p6-meteors-party-mit",
+   "phase": "P6",
+   "name": "Meteors - Party Mit",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "P6 tab: both tanks 'Party Mit + Short CD to R1/2' (short CD on a DPS is not automated). Use personals and self healing all during Meteors; discuss who goes mid to heal."
+  },
+  {
+   "id": "p6-meteors-reprisal",
+   "phase": "P6",
+   "name": "Meteors - Reprisal",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM LB Tank)"
+  },
+  {
+   "id": "p6-magic-number-1-reprisal",
+   "phase": "P6",
+   "name": "Magic Number 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     31670
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs (sheet: CM Rep Tank). CM LB Tank: Tank LB3 on Magic Number 1, CM Rep Tank: Tank LB3 on Magic Number 2 (LB, not automated)"
+  }
+ ]
+}

@@ -1,0 +1,2722 @@
+{
+ "schema": 1,
+ "name": "UMAD SGE (reqcat)",
+ "source": "https://pastebin.com/9BB0B5SX",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1-revolting-ruin-1",
+   "phase": "P1",
+   "name": "Revolting Ruin buster - Taurochole/Krasis",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole",
+     "Krasis"
+    ]
+   },
+   "note": "Source: Revolting Ruin buster: taurochole/krasis (on the MT, who has Kardia until the swap). Catalogue umad-p1-revolting-ruin-1-mt (1st-aggro hit at the castbar end); occurrence 1 (the castbar returns for Revolting Ruin 2). Kardia swap to OT afterwards is not automated."
+  },
+  {
+   "id": "p1-revolting-ruin-1-between-hits",
+   "phase": "P1",
+   "name": "Revolting Ruin buster - Eprog between hits",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: eprog between hits. Hit 1 = 1st-aggro cleave at the castbar end, hit 2 = the 2nd-aggro cleave on the OT 3.1s later (catalogue umad-p1-revolting-ruin-1-ot); hit 2 = handed out between them. Occurrence 1."
+  },
+  {
+   "id": "p1-revolting-ruin-1-zoe",
+   "phase": "P1",
+   "name": "Revolting Ruin buster - prep Zoe after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 5.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe"
+    ]
+   },
+   "note": "Source: then prep zoe after (for the Eprog after the first Graven stack/spread). Timed just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it) on the 2nd-aggro hit (catalogue umad-p1-revolting-ruin-1-ot, 3.2s after the castbar)."
+  },
+  {
+   "id": "p1-graven-image-1-physis",
+   "phase": "P1",
+   "name": "First graven - Physis at castbar end",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 14.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: the Graven Image castbar is not in the catalogue; timed from the BossMod States. Source: First graven: physis castbar end. Graven Image castbar 0:26.2-0:29.2 ends 14.0s after the 1st Revolting Ruin castbar; lead 2 = at the end of the castbar."
+  },
+  {
+   "id": "p1-graven-image-1-knockback",
+   "phase": "P1",
+   "name": "First graven - Panhaima before knocks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 19.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: the Pulse Wave knockback is not in the catalogue; timed from the BossMod States. Source: panhaima before knocks. Pulse Wave knockback 0:35.0 = 19.8s after the 1st Revolting Ruin castbar."
+  },
+  {
+   "id": "p1-graven-image-1-stack-spread",
+   "phase": "P1",
+   "name": "First graven - Zoe Eprog after stack/spread",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 25.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Graven Image stack/spread is not in the catalogue; timed from the BossMod States. Source: zoe eprog after stack/spread. Flagrant Fire stack/spread 0:38.1 = 22.9s after the 1st Revolting Ruin castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it). Zoe was prepped after Revolting Ruin (then on cooldown here; its buff boosts this Eprog)."
+  },
+  {
+   "id": "p1-confetti-1-kerachole",
+   "phase": "P1",
+   "name": "Confetti 1 - Kera @ 1 confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 34.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Double Trouble Trap confetti 1 is not in the catalogue; timed from the BossMod States. Source: Light of judgement: ... kera @ 1 confetti (placed with 1s left on the confetti debuff, so its 15s also covers Light of Judgement). Double Trouble Trap confetti 1 at 0:49.6 = 34.4s after the 1st Revolting Ruin castbar; lead 1."
+  },
+  {
+   "id": "p1-light-of-judgment-1",
+   "phase": "P1",
+   "name": "Light of Judgement - Eprog",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Light of judgement: Eprog (+ the Kera from 1 confetti). Catalogue umad-p1-light-of-judgment-1; occurrence 1."
+  },
+  {
+   "id": "p1-gravitas-1-stack",
+   "phase": "P1",
+   "name": "2nd graven - 1st stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 24.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Philosophia",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Gravitas stacks are not in the catalogue; timed from the BossMod States. Source: 2nd graven: 1st stack: kera + philo eprog. Gravitas stack 1 resolves 1:27.3 = 24.7s after the 1st Light of Judgment castbar (occurrence 1)."
+  },
+  {
+   "id": "p1-gravitas-2-stack",
+   "phase": "P1",
+   "name": "2nd graven - 2nd stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 8.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "Physis",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Gravitas stacks are not in the catalogue; timed from the BossMod States. Source: 2nd stack philo + physis + eprog (+ holos @ 14 confetti, next row). Philosophia is still running from an earlier row (on cooldown here, so normally not pressed again). Gravitas stack 2 at 1:45.7 = 8.6s after the 2nd Revolting Ruin castbar (occurrence 2)."
+  },
+  {
+   "id": "p1-gravitas-2-holos",
+   "phase": "P1",
+   "name": "2nd graven - Holos @ 14 confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 20.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 14.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: Double Trouble Trap confetti 2 is not in the catalogue; timed from the BossMod States. Source: 2nd stack ... holos @ 14 confetti (its 20s then cover stack 2, the knockback and the soaks). Confetti 2 at 1:58.0 = 20.9s after the 2nd Revolting Ruin castbar; lead 14 = 14s left on the confetti."
+  },
+  {
+   "id": "p1-confetti-2-kerachole",
+   "phase": "P1",
+   "name": "2nd graven knockback - Kera @ 1 confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 20.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Double Trouble Trap confetti 2 is not in the catalogue; timed from the BossMod States. Source: knockback: kera @ 1 confetti (its 15s then also covers the soaks and about reach Light of Judgement 2). Confetti 2 knockback at 1:58.0; lead 1."
+  },
+  {
+   "id": "p1-confetti-2",
+   "phase": "P1",
+   "name": "2nd graven knockback - Eprog",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 20.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: Double Trouble Trap confetti 2 is not in the catalogue; timed from the BossMod States. Source: knockback: ... + eprog + holos. Holos (from @ 14 confetti) is still running from an earlier row (on cooldown here, so normally not pressed again). Confetti 2 knockback 1:58.0 = 20.9s after the 2nd Revolting Ruin castbar."
+  },
+  {
+   "id": "p1-gravitas-2-soaks",
+   "phase": "P1",
+   "name": "2nd graven - soaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 23.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: the Gravity III puddle soaks are not in the catalogue; timed from the BossMod States. Source: soaks: kera + eprog + holos. Puddle soaks right after the confetti 2 knockback (1:58.0, puddles gone by 2:03.5); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it). Kerachole and Holos are still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p1-light-of-judgment-2",
+   "phase": "P1",
+   "name": "Light of Judgement 2",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Light of Judgement 2: zoe eprog + kera. Catalogue umad-p1-light-of-judgment-2; occurrence 2. The knockback Kerachole (30s recast) is normally still on cooldown here, so Kera is pressed only if that row did not fire. Kardia swap to MT is not automated."
+  },
+  {
+   "id": "p1-tele-trouncing-arrows",
+   "phase": "P1",
+   "name": "Trouncing - Eprog before placing arrows",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 26.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Tele-trouncing arrows are not in the catalogue; timed from the BossMod States. Source: Trouncing: Eprog before placing arrows. Arrows 1 at 2:39.0 = 26.9s after the 2nd Light of Judgment castbar (occurrence 2)."
+  },
+  {
+   "id": "p1-tele-trouncing-after-arrows",
+   "phase": "P1",
+   "name": "Trouncing - Panhaima + Physis after arrows placed",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 32.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: Tele-trouncing arrows are not in the catalogue; timed from the BossMod States. Source: panhaima + physis after arrows placed. Arrows 2 at 2:42.0 = 29.9s after the 2nd Light of Judgment castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p1-tele-trouncing-knockback",
+   "phase": "P1",
+   "name": "Trouncing - Eprog after knock",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 37.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Double Trouble Trap confetti 3 is not in the catalogue; timed from the BossMod States. Source: eprog after knock. Confetti 3 knockback 2:47.5 = 35.4s after the 2nd Light of Judgment castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p1-mystery-magic",
+   "phase": "P1",
+   "name": "Mistery Magic",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 54.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Mystery Magic is not in the catalogue; timed from the BossMod States. Source: Mistery Magic: Eprog + Kera. Last Mystery Magic (lightning + gaze 3:06.2, stack/spread 3:06.9 = 54.8s after the 2nd Light of Judgment castbar)."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-kerachole",
+   "phase": "P2",
+   "name": "Forsaken cast - Kera after buster",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49740
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Forsaken cast: ... + kera after buster. Buster = Ultimate Embrace 1 (catalogue umad-p2-ultimate-embrace-1, occurrence 1); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it). Its 15s cover the Forsaken raidwide and it is back for Tower 2."
+  },
+  {
+   "id": "p2-forsaken",
+   "phase": "P2",
+   "name": "Forsaken cast - Zoe Eprog",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Forsaken cast: zoe eprog. Catalogue umad-p2-forsaken (7s castbar, cast once). NB from the source: Eprog can be used on any set here for comfort (not automated)."
+  },
+  {
+   "id": "p2-forsaken-holos",
+   "phase": "P2",
+   "name": "Forsaken cast - Holos 80% castbar",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.4,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Source: holos 80% castbar (7s cast: 1.4s left = lead 1.4); its 20s also cover Tower 1. Catalogue umad-p2-forsaken."
+  },
+  {
+   "id": "p2-tower-1",
+   "phase": "P2",
+   "name": "Tower 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 13.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 1: Physis + eprog + holos. Tower set 1 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 51.0s into P2 = 13.2s after the Forsaken castbar. Holos (80% castbar): still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p2-tower-2",
+   "phase": "P2",
+   "name": "Tower 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 23.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 2: Kera + eprog. Tower set 2 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 61.0s into P2 = 23.2s after the Forsaken castbar."
+  },
+  {
+   "id": "p2-tower-3",
+   "phase": "P2",
+   "name": "Tower 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 34.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Philosophia"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 3: Kera + eprog + philo. Tower set 3 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 72.1s into P2 = 34.3s after the Forsaken castbar. Kerachole: still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p2-tower-4",
+   "phase": "P2",
+   "name": "Tower 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 4: Philo + eprog. Tower set 4 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 82.1s into P2 = 44.3s after the Forsaken castbar. Philosophia: still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p2-tower-5",
+   "phase": "P2",
+   "name": "Tower 5",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 5: Panhaima. Tower set 5 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 93.2s into P2 = 55.4s after the Forsaken castbar."
+  },
+  {
+   "id": "p2-tower-6",
+   "phase": "P2",
+   "name": "Tower 6",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 65.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 6: Panhaima. Tower set 6 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 103.2s into P2 = 65.4s after the Forsaken castbar. Panhaima: still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p2-tower-7",
+   "phase": "P2",
+   "name": "Tower 7",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 76.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 7: panhaima + Kera. Tower set 7 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 114.3s into P2 = 76.5s after the Forsaken castbar. Panhaima (120s recast, pressed at Tower 5) is on cooldown here, so normally only Kerachole is pressed."
+  },
+  {
+   "id": "p2-tower-8",
+   "phase": "P2",
+   "name": "Tower 8",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 86.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States. Source: Tower 8: Kera. Tower set 8 of 8 (Path of Light towers, the stack/spread/cone shapes 0.6s later) at 124.3s into P2 = 86.5s after the Forsaken castbar. Kerachole: still running from an earlier row (on cooldown here, so normally not pressed again)."
+  },
+  {
+   "id": "p2-light-of-judgment",
+   "phase": "P2",
+   "name": "Light of Judgement",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Light of Judgement: Zoe Eprog + kera. Catalogue umad-p2-light-of-judgment."
+  },
+  {
+   "id": "p2-wings-of-destruction",
+   "phase": "P2",
+   "name": "Trine busters - Physis",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis"
+    ]
+   },
+   "note": "Source: Trine busters: physis + haima. Catalogue umad-p2-wings-of-destruction-buster (castbar, closest + farthest player = both tanks)."
+  },
+  {
+   "id": "p2-wings-of-destruction-haima",
+   "phase": "P2",
+   "name": "Trine busters - Haima",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Source: haima war -> drk -> gnb -> pld prio. The plugin cannot pick a tank by job: Haima goes on the mt (the tank the boss is attacking); change the target or untick if your priority tank is the other one."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-mt",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2 - GCD shield MT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "Source: (gcd shielding both tank for embrace is free as boss is locked to 0.1 here usually) - optional. Catalogue umad-p2-ultimate-embrace-2; occurrence 2."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-ot",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2 - GCD shield OT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "Source: gcd shielding both tank for embrace (optional). Occurrence 2."
+  },
+  {
+   "id": "p3-bosses-appear-mt",
+   "phase": "P3",
+   "name": "P3 start - GCD shield MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: Gcd shield both tanks (start of P3, before the autos). Exdeath/Chaos become targetable 0:46.2 into P3 = 40.8s after the Aero III Assault castbar (catalogue umad-p3-aero-iii-assault). With no boss targeting yet, the plugin's mt is the first tank in the party list. Kardia on the Chaos tank for the whole phase is not automated."
+  },
+  {
+   "id": "p3-bosses-appear-ot",
+   "phase": "P3",
+   "name": "P3 start - GCD shield OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: Gcd shield both tanks (start of P3, before the autos). Exdeath/Chaos become targetable 0:46.2 into P3 = 40.8s after the Aero III Assault castbar (catalogue umad-p3-aero-iii-assault). With no boss targeting yet, the plugin's mt is the first tank in the party list. Kardia on the Chaos tank for the whole phase is not automated."
+  },
+  {
+   "id": "p3-bosses-appear-physis",
+   "phase": "P3",
+   "name": "P3 start - Physis after 1st GCD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: physis after 1st gcd. Same timing as the tank shields (0:46.2 into P3); lead 2.5 = one GCD after their hand-out starts."
+  },
+  {
+   "id": "p3-bowels-of-agony",
+   "phase": "P3",
+   "name": "Bowels of agony cast",
+   "trigger": {
+    "cast": [
+     47858
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Philosophia",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Bowels of agony cast: kera + philo + eprog. Catalogue umad-p3-bowels-of-agony."
+  },
+  {
+   "id": "p3-bowels-of-agony-after",
+   "phase": "P3",
+   "name": "After Bowels - Eprog + Holos",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "Source: Eprog ... + Holos after bowels cast (can delay Holos to half the Thunder III cast to help the tanks: untick and press manually). Just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it) (catalogue umad-p3-bowels-of-agony)."
+  },
+  {
+   "id": "p3-bowels-of-agony-zoe",
+   "phase": "P3",
+   "name": "After Bowels - prep Zoe",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe"
+    ]
+   },
+   "note": "Source: Prep zoe immediately after (the Eprog) but don't use yet - it is spent on the Eprog before the 1st buster hit. Window 4.0-7.0s after the Bowels castbar (lead 2 before the 6.0s point, 1s grace), after the previous row's Eprog. Avoid other GCD heals until then."
+  },
+  {
+   "id": "p3-thunder-iii-1",
+   "phase": "P3",
+   "name": "1st buster - Pepsis, Zoe Eprog",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pepsis",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Pepsis off excess shields -> Zoe Eprog before 1st buster hit. Catalogue umad-p3-thunder-iii-buster-1 (2 hits 3.1s apart); occurrence 1 of the Thunder III castbar (cast 5x in P3). Zoe was prepped after Bowels (on cooldown here, its buff boosts this Eprog)."
+  },
+  {
+   "id": "p3-elements-2-kerachole",
+   "phase": "P3",
+   "name": "Secondary elements - Kera @ 14s",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 17.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 14.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: the P3 element debuffs are not in the catalogue; timed from the BossMod States. Source: kera secondary elements @ 14sec cd (read: when the 2nd element debuffs show 14s). 'Elements 2' at 1:55.1 into P3 = 17.8s after the 1st Thunder III castbar (occurrence 1); lead 14."
+  },
+  {
+   "id": "p3-front-sides-1-physis",
+   "phase": "P3",
+   "name": "After 1st chaos dodge - Physis",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 16.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: the Implosion front/sides dodge is not in the catalogue; timed from the BossMod States. Source: physis for second debuff healing + tank autos (after 1st chaos dodge). Implosion front/sides 1 at 1:50.9 into P3 = 13.6s after the 1st Thunder III castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-ultima-blaster",
+   "phase": "P3",
+   "name": "Kefka asks if you're jealous - Panhaima",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47869,
+      47870
+     ],
+     "delay": 16.0
+    },
+    "hits": 8,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Source: After kefka asks if you're jealous press panhaima to mitigate your ego. Read as the Kefka-clone Ultima Blaster raidwides (catalogue umad-p3-ultima-blaster-raidwides, 8 hits, 16.0s after the Implosion castbar); occurrence 1 = the first Implosion of P3 (the second one, at White Hole, has no Blaster)."
+  },
+  {
+   "id": "p3-umbra-smash",
+   "phase": "P3",
+   "name": "Kera when chaos jumps",
+   "trigger": {
+    "cast": [
+     47872
+    ],
+    "after": {
+     "cast": [
+      47872
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Source: kera when chaos jumps. Catalogue umad-p3-umbra-smash (superjump at the castbar end); lead 2 = at the end of the castbar. The after-delay 2.0 keeps the row open ~3s past the jump because the Kerachole from the secondary elements (pressed ~1:41) comes back about 1s after it."
+  },
+  {
+   "id": "p3-vacuum-wave",
+   "phase": "P3",
+   "name": "Eprog 90% of Vacuum Wave",
+   "trigger": {
+    "cast": [
+     47891
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: eprog 90% of vaccuum wave (8s cast: 0.8s left; lead 2 = late on the cast, so Eukrasia + the shield fit). Catalogue umad-p3-vacuum-wave."
+  },
+  {
+   "id": "p3-blaster-numbers",
+   "phase": "P3",
+   "name": "Ixochole + Eprog after numbers show",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 5.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Ultima Blaster charge numbers are not in the catalogue; timed from the BossMod States. Source: ixochole + eprog after numbers show. Ultima Blaster charge numbers appear ~2:16.2 into P3 (12.1s before the charges at 2:28.3) = 2.8s after the Vacuum Wave castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-thunder-iii-3-mt",
+   "phase": "P3",
+   "name": "3rd thunder buster - Taurochole first hit tank",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "Source: taurochole first hit tank ... on third thunder buster. Catalogue umad-p3-thunder-iii-buster-3; occurrence 3. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here; untick and press it yourself if they do not match your swap."
+  },
+  {
+   "id": "p3-thunder-iii-3-ot",
+   "phase": "P3",
+   "name": "3rd thunder buster - Haima second hit tank",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Source: haima second hit tank on third thunder buster. Occurrence 3. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here; untick and press it yourself if they do not match your swap."
+  },
+  {
+   "id": "p3-earthquake",
+   "phase": "P3",
+   "name": "Earthquake - Physis + Zoe Eprog",
+   "trigger": {
+    "cast": [
+     50545,
+     50546
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: physis + zoe eprog before eq cast finishes (the Black Hole 'earthquake: physis' is the same Physis). Catalogue umad-p3-earthquake. Not automated: Krasis + Diagnosis + Druochole on the top-down first healer Accretion target (a specific player)."
+  },
+  {
+   "id": "p3-earthquake-after",
+   "phase": "P3",
+   "name": "Earthquake - Eprog the party once the quake procs",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the quake proc may be the separate instant Earthquake (47866), which has no castbar or BossMod state; timed on the Earthquake raidwide instead. Source: once the quake procs, eprog the party. Read as the Earthquake raidwide landing (catalogue umad-p3-earthquake); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-earthquake-ixochole",
+   "phase": "P3",
+   "name": "Earthquake - Ixochole after the vuln vanishes",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.5,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "UNMATCHED: the Earthquake vuln expiry has no castbar or BossMod state. Source: ixochole after the vuln vanishes. The vuln's duration is not in the sources: the row opens at the Slap Happy 1 castbar start (3:08.3 into P3, ~10s after the Earthquake) and runs to party slap 1 (catalogue umad-p3-slap-happy-1 anchor, occurrence 1; lead 8.5)."
+  },
+  {
+   "id": "p3-slap-happy-1",
+   "phase": "P3",
+   "name": "Party slap 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: party slap 1: kera + eprog. Catalogue umad-p3-slap-happy-1 (stack/spread 3.5s after the Slap Happy castbar); occurrence 1."
+  },
+  {
+   "id": "p3-thunder-iii-4-mt",
+   "phase": "P3",
+   "name": "Krasis thunder 4 tank",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "Source: krasis thunder 4 tank. Catalogue umad-p3-thunder-iii-buster-4; occurrence 4. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here; untick and press it yourself if they do not match your swap."
+  },
+  {
+   "id": "p3-slap-happy-2",
+   "phase": "P3",
+   "name": "Party slap 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: party slap 2: holos + kera + eprog. Catalogue umad-p3-slap-happy-2; occurrence 2."
+  },
+  {
+   "id": "p3-beam-set-2-1",
+   "phase": "P3",
+   "name": "2nd beam set - Eprog after quake pop 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 13.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 2nd beam set: eprog after each quake pop. Black Hole lasers 3 at 235.1s into P3 = 11.0s after the 2nd Slap Happy castbar (occurrence 2); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-beam-set-2-2",
+   "phase": "P3",
+   "name": "2nd beam set - Eprog after quake pop 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 18.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 2nd beam set: eprog after each quake pop. Black Hole lasers 4 at 240.1s into P3 = 16.0s after the 2nd Slap Happy castbar (occurrence 2); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-beam-set-2-3",
+   "phase": "P3",
+   "name": "2nd beam set - Eprog after quake pop 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 23.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 2nd beam set: eprog after each quake pop. Black Hole lasers 5 at 245.1s into P3 = 21.0s after the 2nd Slap Happy castbar (occurrence 2); just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-thunder-iii-5-mt",
+   "phase": "P3",
+   "name": "Thunder 5 - Taurochole first tank hit",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "Source: taurochole first tank hit on thunder 5. Catalogue umad-p3-thunder-iii-buster-5; occurrence 5. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here; untick and press it yourself if they do not match your swap."
+  },
+  {
+   "id": "p3-thunder-iii-5",
+   "phase": "P3",
+   "name": "Thunder 5 - Panhaima, Philo, Eprog",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Philosophia",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: panhaima during thunder 3 cast (the Thunder III castbar) and philo on cd + eprog party; they carry into the 3rd beam set. Catalogue umad-p3-thunder-iii-buster-5; occurrence 5."
+  },
+  {
+   "id": "p3-beam-set-3-1",
+   "phase": "P3",
+   "name": "3rd beam set - beam 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 13.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "Physis",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 3rd beam set: carried over philo and physis + eprogs (Philosophia from Thunder 5 is still running from an earlier row (on cooldown here, so normally not pressed again)). Black Hole lasers 6 at 269.6s into P3 = 13.4s after the 5th Thunder III castbar (occurrence 5); handed out after the previous beam."
+  },
+  {
+   "id": "p3-beam-set-3-2",
+   "phase": "P3",
+   "name": "3rd beam set - beam 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 18.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 3rd beam set: ... + eprogs (one per beam, as in the other sets). Black Hole lasers 7 at 274.6s into P3 = 18.4s after the 5th Thunder III castbar (occurrence 5); handed out after the previous beam."
+  },
+  {
+   "id": "p3-beam-set-3-3",
+   "phase": "P3",
+   "name": "3rd beam set - beam 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 23.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 3rd beam set: ... + eprogs (one per beam, as in the other sets). Black Hole lasers 8 at 279.7s into P3 = 23.5s after the 5th Thunder III castbar (occurrence 5); handed out after the previous beam."
+  },
+  {
+   "id": "p3-white-hole",
+   "phase": "P3",
+   "name": "White hole - Zoe Pneuma + Ixo",
+   "trigger": {
+    "cast": [
+     48486
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "Pneuma",
+     "Ixochole"
+    ]
+   },
+   "note": "Source: white hole: zoe pneuma + ixo to make sure everyone is full hp. Catalogue umad-p3-white-hole. Optional Krasis on the 2nd-in-line player is not automated (a specific player)."
+  },
+  {
+   "id": "p3-slap-happy-3",
+   "phase": "P3",
+   "name": "Party slap 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: party slap 3: kera + eprog. Catalogue umad-p3-slap-happy-3; occurrence 3."
+  },
+  {
+   "id": "p3-beam-set-4-1",
+   "phase": "P3",
+   "name": "4th beam set - Eprog after quake pop 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 14.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 4th beam set: eprog after each quake pop. Black Hole lasers 9 at 303.0s into P3 = 12.2s after the White Hole castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-beam-set-4-2",
+   "phase": "P3",
+   "name": "4th beam set - Eprog after quake pop 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 21.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Black Hole beams (Nothingness) are not in the catalogue; timed from the BossMod States. Source: 4th beam set: eprog after each quake pop. Black Hole final laser at 310.0s into P3 = 19.2s after the White Hole castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-stomp-a-mole",
+   "phase": "P3",
+   "name": "Kefka feet towers",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 33.8
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis",
+     "Ixochole"
+    ]
+   },
+   "note": "UNMATCHED: Stomp a Mole is not in the catalogue; timed from the BossMod States. Source: kefka feet towers: eprog + kera + physis / ixochole (either: Physis is usually still recharging here, Ixochole is back). Stomp a Mole: Knock Down stack + 4 stomps 1.3s apart from 5:24.6 into P3 = 33.8s after the White Hole castbar."
+  },
+  {
+   "id": "p3-stomp-a-mole-reshield",
+   "phase": "P3",
+   "name": "Kefka feet towers - reshield",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 37.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Stomp a Mole is not in the catalogue; timed from the BossMod States. Source: and reshield after stack + both first towers hit. Stomp 2 at 5:26.0 = 35.2s after the White Hole castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p4-kefka-says",
+   "phase": "P4",
+   "name": "Cross 1 - Kera at end of Kefka Says castbar",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      49884
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: the Kefka Says castbar is not in the catalogue; matched by its name. Source: cross 1: ... kera (end of Kefka Says castbar). Kefka Says castbar 0:09.6-0:14.6 into P4 (BossMod States); lead 2 = at the end of the castbar. NB: party mit will be on these sets, filling the gaps. Anchored on Kefka Says #1 +0.0s (castName 'Kefka Says' matches no game action: the Action sheet name of 49884 is a placeholder; the hit is the end of its own 5s castbar, cast once)."
+  },
+  {
+   "id": "p4-grand-cross-1",
+   "phase": "P4",
+   "name": "Cross 1",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: cross 1: holos + kera (end of Kefka Says castbar) + eprog. Kerachole is normally already placed by the Kefka Says row (then on cooldown here). Holos' 20s also cover chaos 1 and cross 2. Catalogue umad-p4-grand-cross-1; occurrence 1."
+  },
+  {
+   "id": "p4-inferno-tsunami-1",
+   "phase": "P4",
+   "name": "Chaos 1",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: chaos 1: holos + eprog. Holos is still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p4-inferno-tsunami-1; occurrence 1."
+  },
+  {
+   "id": "p4-grand-cross-2",
+   "phase": "P4",
+   "name": "Cross 2",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis",
+     "Panhaima"
+    ]
+   },
+   "note": "Source: cross 2: holos + eprog + panhaima. Holos is still running from an earlier row (on cooldown here, so normally not pressed again); Panhaima's stacks carry into chaos 2 and cross 3. Catalogue umad-p4-grand-cross-2; occurrence 2."
+  },
+  {
+   "id": "p4-inferno-tsunami-2",
+   "phase": "P4",
+   "name": "Chaos 2",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Panhaima"
+    ]
+   },
+   "note": "Source: chaos 2: kera + eprog + panhaima. Panhaima is still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p4-inferno-tsunami-2; occurrence 2."
+  },
+  {
+   "id": "p4-grand-cross-3",
+   "phase": "P4",
+   "name": "Cross 3",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Panhaima"
+    ]
+   },
+   "note": "Source: cross 3: kera + eprog + panhaima. Kerachole and Panhaima are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p4-grand-cross-3; occurrence 3."
+  },
+  {
+   "id": "p4-antilight",
+   "phase": "P4",
+   "name": "Antilight beams - Eprog",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 12.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Flood of Naught / Antilight is not in the catalogue; timed from the BossMod States. Source: Antilight beams: Eprog. Antilight 1:11.2 into P4 (0.5s after the Flood of Naught castbar) = 12.6s after the 3rd Grand Cross castbar (occurrence 3)."
+  },
+  {
+   "id": "p4-antilight-physis",
+   "phase": "P4",
+   "name": "Antilight beams - Physis on hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 12.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: Flood of Naught / Antilight is not in the catalogue; timed from the BossMod States. Source: physis on hit. Antilight 1:11.2 into P4; lead 1 = from 1s before to 1s after the hit."
+  },
+  {
+   "id": "p4-antilight-pneuma",
+   "phase": "P4",
+   "name": "Pneuma after antilight",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 15.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "UNMATCHED: Flood of Naught / Antilight is not in the catalogue; timed from the BossMod States. Source: Pneuma after antilight; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p4-stack-spread-1",
+   "phase": "P4",
+   "name": "1st stack spreads - Zoe Eprog + Ixochole after yellow debuff",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 23.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "UNMATCHED: the Death Wave/Bolt stacks/spreads are not in the catalogue; timed from the BossMod States. Source: 1st stack spreads: zoe eprog + ixohole after yellow debuff expires (care stillness: nothing is handed out before the Acceleration Bomb resolves). Death Wave/Bolt stacks/spreads + bombs 1:19.9 into P4 = 21.3s after the 3rd Grand Cross castbar; just after the hit (anchor + hit delay + 2.5s, lead 2: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p4-ultima-upsurge-1",
+   "phase": "P4",
+   "name": "Ultima upsurge",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Ultima upsurge: philo + eprog + kera. Catalogue umad-p4-ultima-upsurge-1; occurrence 1."
+  },
+  {
+   "id": "p4-stack-spread-2",
+   "phase": "P4",
+   "name": "2nd stack spreads - reshield (stillness!)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 3.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Philosophia",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: the Death Wave/Bolt stacks/spreads are not in the catalogue; timed from the BossMod States. Source: 2nd stack spreads: kera + philo + (reshield scary here be careful of stillness). Kerachole and Philosophia are still running from an earlier row (on cooldown here, so normally not pressed again). The reshield window is 0.7-4.7s after the Ultima Upsurge castbar and closes 2s before the stacks/spreads + Acceleration Bomb (1:44.9 into P4), so nothing is pressed as the bomb goes off. Untick if you prefer not to reshield."
+  },
+  {
+   "id": "p4-ultima-upsurge-2",
+   "phase": "P4",
+   "name": "Ultimate upsurge 2",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Ultimate upsurge 2: kera + eprog. Catalogue umad-p4-ultima-upsurge-2; occurrence 2."
+  },
+  {
+   "id": "p5-ultima-repeater-1",
+   "phase": "P5",
+   "name": "Ultimate repeater",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Physis",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Ultimate repeater: Zoe eprog + physis + Kera + haima. Catalogue umad-p5-ultima-repeater-1; occurrence 1. Autos 1 'eprog as necessary' is heal-as-needed (not automated)."
+  },
+  {
+   "id": "p5-ultima-repeater-1-haima",
+   "phase": "P5",
+   "name": "Ultimate repeater - Haima",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Source: haima // drk -> gnb -> war -> pld (for the autos after). The plugin cannot pick a tank by job: Haima goes on the mt (the tank Kefka is attacking); change the target or untick if your priority tank is the other one."
+  },
+  {
+   "id": "p5-fell-forces-1-holos",
+   "phase": "P5",
+   "name": "Between 1st and 2nd auto - Holos",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Source: Between 1st and 2nd auto use holos (covers entire flood too). Catalogue umad-p5-fell-forces-1 (3 autos 3.1s apart, 6.0s after the Ultima Repeater castbar; occurrence 1); hit 2 = between hits 1 and 2."
+  },
+  {
+   "id": "p5-chaotic-flood",
+   "phase": "P5",
+   "name": "Flood",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Flood: holos + eprog. Holos is still running from an earlier row (on cooldown here, so normally not pressed again). 'eprog as you move for comfort' is optional (not automated). Catalogue umad-p5-chaotic-flood (4 stacks)."
+  },
+  {
+   "id": "p5-chaotic-flood-pneuma",
+   "phase": "P5",
+   "name": "Flood - Pneuma after last hit",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "hit": 5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Source: pneuma after last hit. Catalogue umad-p5-chaotic-flood (4 stacks 1.0s apart); hit 5 = after the 4th, lead 1."
+  },
+  {
+   "id": "p5-maddening-orchestra-1",
+   "phase": "P5",
+   "name": "Maddening 1",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Maddening 1: Kera + panhaima + eprog. Catalogue umad-p5-maddening-orchestra-1-flare (flares, then the tank stack and party stack within 7.5s); occurrence 1."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-krasis",
+   "phase": "P5",
+   "name": "Maddening 1 - Krasis DRK if invuln",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "Source: krasis drk if invuln here. Catalogue umad-p5-maddening-orchestra-1-chaotic-flare (tank stack on the 1st-enmity tank = mt, 4.0s after the castbar; occurrence 1). Only with a DRK; untick if your DRK does not invuln here or is not the mt."
+  },
+  {
+   "id": "p5-celestriad",
+   "phase": "P5",
+   "name": "Celestriad",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 30.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: the Celestriad towers are not in the catalogue; timed from the BossMod States. Source: Celestriad: Eprog + physis, additional mit not necessary here just health and shields. Towers 1 at 1:39.6 into P5 = 30.9s after the 1st Maddening Orchestra castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5",
+   "name": "Ultimate repeater // Autos 3 - Kera",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Ultimate repeater // Autos 3: Kera + eprog as necessary (2 hits). Kera placed for Ultima Repeater 2 (catalogue umad-p5-ultima-repeater-2, occurrence 2) also covers Autos 3 (umad-p5-fell-forces-3); the 'eprog as necessary' part is heal-as-needed (not automated)."
+  },
+  {
+   "id": "p5-stray-entropy",
+   "phase": "P5",
+   "name": "Exaflare spreads",
+   "trigger": {
+    "cast": [
+     47934
+    ],
+    "after": {
+     "cast": [
+      47934
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Exaflare spreads: Eprog. Catalogue umad-p5-stray-entropy."
+  },
+  {
+   "id": "p5-maddening-orchestra-2",
+   "phase": "P5",
+   "name": "Maddening 2 - early Kera + Eprog",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Maddening 2: Early kera to cover first 2 hits only // Eprog. Early = as the cast starts (lead 5 = the castbar). Catalogue umad-p5-maddening-orchestra-2-flare; occurrence 2."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-haima",
+   "phase": "P5",
+   "name": "Maddening 2 - Haima non invuln tank",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Source: haima non invuln tank. Assumes the invulning tank takes the tank stack (1st enmity = mt), so Haima goes on the ot; change the target if your invuln is on the other tank. Occurrence 2."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-krasis",
+   "phase": "P5",
+   "name": "Maddening 2 - Krasis invuln tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "Source: krasis invuln tank (especially if war). Catalogue umad-p5-maddening-orchestra-2-chaotic-flare (tank stack on the 1st-enmity tank = mt, 4.0s after the castbar; occurrence 2). Untick if no tank invulns here. Autos 4 'Eprog as necessary' is heal-as-needed (not automated)."
+  },
+  {
+   "id": "p5-forsaken-raidwide-1",
+   "phase": "P5",
+   "name": "Forsaken raidwide 1 - Zoe Eprog",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Source: Raidwide 1: Zoe Eprog. Catalogue umad-p5-forsaken-cast (10s castbar)."
+  },
+  {
+   "id": "p5-forsaken-raidwide-1-late",
+   "phase": "P5",
+   "name": "Forsaken raidwide 1 - Holos + Kera @ 80% castbar",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Holos // Kera both @ 80% castbar (10s cast: 2s left = lead 2). Catalogue umad-p5-forsaken-cast."
+  },
+  {
+   "id": "p5-forsaken-stack-1",
+   "phase": "P5",
+   "name": "Forsaken stack 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ]
+   },
+   "note": "Source: Stack 1: Eprog + Holos + Kera. Holos and Kerachole are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-bonds hit 1 (4 stacks 8.2s apart, the 1st 5.1s after the castbar)."
+  },
+  {
+   "id": "p5-forsaken-raidwide-2",
+   "phase": "P5",
+   "name": "Forsaken raidwide 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "Source: Raidwide 2: Eprog + Holos + Kera + Philo. Holos and Kerachole are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-instant hit 1 (instant raidwides 3.1s after each stack); lead 3 = right after the stack before it, so the shield is not eaten by that stack."
+  },
+  {
+   "id": "p5-forsaken-stack-2",
+   "phase": "P5",
+   "name": "Forsaken stack 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Philosophia",
+     "Panhaima"
+    ]
+   },
+   "note": "Source: Stack 2: Eprog + Holos + Philo + Panhaima. Holos and Philosophia are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-bonds hit 2 (4 stacks 8.2s apart, the 1st 5.1s after the castbar)."
+  },
+  {
+   "id": "p5-forsaken-raidwide-3",
+   "phase": "P5",
+   "name": "Forsaken raidwide 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Philosophia",
+     "Panhaima"
+    ]
+   },
+   "note": "Source: Raidwide 3: Eprog + Holos + Philo + Panhaima. Holos, Philosophia and Panhaima are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-instant hit 2 (instant raidwides 3.1s after each stack); lead 3 = right after the stack before it, so the shield is not eaten by that stack."
+  },
+  {
+   "id": "p5-forsaken-stack-3",
+   "phase": "P5",
+   "name": "Forsaken stack 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Philosophia",
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "Source: Stack 3: Eprog + Philo + Panhaima + Physis. Philosophia and Panhaima are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-bonds hit 3 (4 stacks 8.2s apart, the 1st 5.1s after the castbar)."
+  },
+  {
+   "id": "p5-forsaken-raidwide-4",
+   "phase": "P5",
+   "name": "Forsaken raidwide 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "Source: Raidwide 4: Eprog + Panhaima + Physis. Panhaima and Physis are still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-instant hit 3 (instant raidwides 3.1s after each stack); lead 3 = right after the stack before it, so the shield is not eaten by that stack."
+  },
+  {
+   "id": "p5-forsaken-raidwide-4-pneuma",
+   "phase": "P5",
+   "name": "Forsaken raidwide 4 - Pneuma after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 7.5,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Source: Raidwide 4: ... // Pneuma after. Catalogue umad-p5-forsaken-instant; hit 4 = after the 3rd instant raidwide (the source's raidwide 4); lead 7.5 = handed out from 0.7s after it (stack 4 lands 5.1s after it; the window runs to 1s past the virtual 4th instant hit, 3.1s after stack 4)."
+  },
+  {
+   "id": "p5-forsaken-stack-4",
+   "phase": "P5",
+   "name": "Forsaken stack 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ]
+   },
+   "note": "Source: Stack 4: Eprog + Kera + Physis. Physis is still running from an earlier row (on cooldown here, so normally not pressed again). Catalogue umad-p5-forsaken-bonds hit 4 (4 stacks 8.2s apart, the 1st 5.1s after the castbar)."
+  }
+ ]
+}

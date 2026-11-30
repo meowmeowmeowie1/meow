@@ -1,0 +1,2691 @@
+{
+ "schema": 1,
+ "name": "FRU Tank Mit (landa)",
+ "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQhCPIFsDC-Jo6ohWc9n1UdkqAxT860UQYoJZHSoYQe7vUWpUKW7ITLI0lVEsfTn_2_t2Sc0cc5z3l/pubhtml",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "WAR",
+  "PLD",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1-pull-aoe-mit",
+   "phase": "P1",
+   "name": "Pull: AOE MIT (optional; WAR/PLD can prepull) - MT",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "DLC (optional extras) column, PULL row: 'AOE MIT' (every tank's party mit, as in the sheet's other 'AOE MIT' cells), 'WAR/PLD can prepull their mit'. The plugin cannot press before the pull, so it goes out on the Cyclonic Break 1 castbar (first damage, 14.3 s in). Role MT: the MT mit macro lists '/p 90s: opener' (a DRK/GNB DM/HoL used here is back for the Fall of Faith tethers), and an OT Shake It Off / Divine Veil used here would not be back for its 'use after stacks' slot before Burnished Glory 1 (~81 s)."
+  },
+  {
+   "id": "p1-cyclonic-break-1-mt",
+   "phase": "P1",
+   "name": "Cyclone Break - MT",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "Vengeance"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Sentinel"
+    ],
+    "DRK": [
+     "Reprisal",
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Reprisal",
+     "Nebula"
+    ]
+   },
+   "note": "MT: REPRISAL + '120s late on cast' (lead 2). Sheet: '120s can be used on first protean dodge as well'. The 120s is still up for Powder Mark Trail 1 (24.3 s)."
+  },
+  {
+   "id": "p1-cyclonic-break-1-ot",
+   "phase": "P1",
+   "name": "Cyclone Break - OT",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL. The sheet gives both tanks a Reprisal on the opener (both mit macros say 'reps: opener'); two Reprisals do not stack, the later one refreshes the debuff."
+  },
+  {
+   "id": "p1-powder-mark-trail-1-mt",
+   "phase": "P1",
+   "name": "Powder Mark - MT",
+   "trigger": {
+    "cast": [
+     40168
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'rampart during cast + short CD'. Tankbuster aimed at the boss's target. Occurrence 1 (the second Powder Mark Trail shares the castbar)."
+  },
+  {
+   "id": "p1-powder-mark-trail-1-ot",
+   "phase": "P1",
+   "name": "Powder Mark - OT short CD to MT",
+   "trigger": {
+    "cast": [
+     40168
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'short CD to MT'. Occurrence 1."
+  },
+  {
+   "id": "p1-burn-mark-1-ot",
+   "phase": "P1",
+   "name": "PM Explosion - OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40154,
+      40155
+     ],
+     "delay": 5.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "PM EXPLOSION (Burn Mark 1: the marked MT and the closest player, the OT): OT 'rampart + leftovers'; MT 'leftovers' (nothing new to press). No castbar: 5.4 s after the Utopian Sky cast ends."
+  },
+  {
+   "id": "p1-bound-of-faith-ot",
+   "phase": "P1",
+   "name": "Red Tether Stack - OT (DRK/GNB)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40152,
+      40153
+     ],
+     "delay": 4.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "RED TETHER STACK (Bound of Faith stacks): OT 'AOE MIT'; 'WAR/PLD use after stacks', so on the stacks only DRK/GNB (WAR/PLD: next row). No castbar: 4.0 s after the Brightfire casts end."
+  },
+  {
+   "id": "p1-bound-of-faith-ot-after",
+   "phase": "P1",
+   "name": "Red Tether Stack: after the stacks (WAR/PLD) - OT",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "OT 'AOE MIT', 'WAR/PLD use after stacks' (the shields would be eaten by the stacks). Handed out on the Burnished Glory 1 castbar, which starts 2.5 s after the stacks, so the shield is up for that raidwide. Occurrence 1 (Burnished Glory 2 shares the castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-1-mt",
+   "phase": "P1",
+   "name": "Burnished Glory - MT",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (macro: '1st bleed'). Occurrence 1 (Burnished Glory 2 shares the castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-1-wings",
+   "phase": "P1",
+   "name": "Burnished Glory - Wings (PLD)",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms, for whichever tank is the PLD. Occurrence 1."
+  },
+  {
+   "id": "p1-fall-of-faith-tether-2-mt",
+   "phase": "P1",
+   "name": "2nd Tether - MT (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "2ND TETHER: MT 'DM / HoL', 'can be used right after first tether'; 3rd and 4th tether 'covered by ^'; Burnished Glory 2: 'DM/HoL and reprisal from tethers are still active'. hit 2: handed out once the first tether has resolved (Fall of Faith cast end + 4.1 s)."
+  },
+  {
+   "id": "p1-burnished-glory-2-mt",
+   "phase": "P1",
+   "name": "Burnished Glory (2) - MT (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "MT: 'covered by ^ / SHAKE / VEIL': WAR/PLD Shake It Off / Divine Veil; DRK/GNB are covered by the tether DM/HoL ('DM/HoL and reprisal from tethers are still active'). Occurrence 2."
+  },
+  {
+   "id": "p1-burnished-glory-2-ot",
+   "phase": "P1",
+   "name": "Burnished Glory (2) - OT",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL (macro: '2nd bleed'). Occurrence 2."
+  },
+  {
+   "id": "p1-powder-mark-trail-2-invuln",
+   "phase": "P1",
+   "name": "Powder Mark (2) - OT invuln (tank taking the buster)",
+   "trigger": {
+    "cast": [
+     40168
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT column: INVULN on the second Powder Mark Trail (the MT keeps its cooldowns for the explosion, where both tanks kitchen sink). The buster lands on the player the cast is aimed at, so the OT must hold the boss when the cast starts; the plugin's MT is the tank the cast targets, hence role MT. Occurrence 2."
+  },
+  {
+   "id": "p1-burn-mark-2",
+   "phase": "P1",
+   "name": "PM Explosion (2) - MT + OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40168
+     ],
+     "delay": 16.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "PM EXPLOSION (Burn Mark 2: the marked tank and the closest player): MT and OT 'Kitchensink (All Mit)'; 'if both tanks kitchensink they can stack for the explosion'. No castbar: 16.1 s after the second Powder Mark Trail cast ends (occurrence 2)."
+  },
+  {
+   "id": "p2-quadruple-slap-mt",
+   "phase": "P2",
+   "name": "Quad Slap - MT",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: INVULN (covers both slaps). Sheet: 'if GNB/PLD is invulning just give them short CD, WAR/DRK might die if healers are afk'."
+  },
+  {
+   "id": "p2-quadruple-slap-ot",
+   "phase": "P2",
+   "name": "Quad Slap - OT short CD to MT",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'short CD to MT / or voke'. The co-tank short CD is entered; the provoke alternative (taking the second slap) is not automated."
+  },
+  {
+   "id": "p2-diamond-dust-mt",
+   "phase": "P2",
+   "name": "Diamond Dust - MT",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL."
+  },
+  {
+   "id": "p2-heavenly-strike-ot",
+   "phase": "P2",
+   "name": "Heavenly Strike (KB) - OT",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavenly Strike"
+    ],
+    "after": {
+     "cast": [
+      40202,
+      40203
+     ],
+     "delay": 6.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'AOE MIT' (macro: 'dd kb'). UNMATCHED: no catalogue row for the Diamond Dust knockback (Heavenly Strike 40207, no castbar); anchored on the Axe/Scythe Kick cast end (45.1) + 6.7 s from the catalogue's Diamond Dust notes (BossMod States: knockback 51.8). Occurrence 1 (the boss's Mirror, Mirror Scythe Kick is occurrence 2 of this set)."
+  },
+  {
+   "id": "p2-hallowed-ray-ot",
+   "phase": "P2",
+   "name": "Hallowed Ray - OT",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL (line stack)."
+  },
+  {
+   "id": "p2-hallowed-ray-wings",
+   "phase": "P2",
+   "name": "Hallowed Ray - Wings (PLD)",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms (PLD)."
+  },
+  {
+   "id": "p2-hallowed-ray-90s",
+   "phase": "P2",
+   "name": "Hallowed Ray: 90s after the stack - MT + OT",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "PLD": [
+     "Bulwark"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "MT and OT: 'spread out personals to mitigate autos' (boss autos during Mirror, Mirror); notes: '90s after Stack'. hit 2: handed out right after the line stack lands (Hallowed Ray cast end + 0.6 s)."
+  },
+  {
+   "id": "p2-mirror-mirror-1-120s",
+   "phase": "P2",
+   "name": "Mirror, Mirror 1: 120s - MT + OT",
+   "trigger": {
+    "cast": [
+     40202,
+     40203
+    ],
+    "after": {
+     "cast": [
+      40202,
+      40203
+     ],
+     "delay": 0.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "PLD": [
+     "Sentinel"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT and OT: 'spread out personals to mitigate autos'; notes: '120s during first set of spreads/scythe kick' = the boss's Scythe Kick + House of Light cones of Mirror, Mirror 1 (catalogue fru-p2-mirror-mirror-1, cast 40203). Axe Kick 40202 is added to the set so the count is fixed: the Diamond Dust kick (Axe or Scythe at random) is occurrence 1, this one occurrence 2."
+  },
+  {
+   "id": "p2-banish-1-mt",
+   "phase": "P2",
+   "name": "Banish III - MT",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'REPRISAL / DM / HoL', 'both late on cast bar' (lead 2); they carry into Light Rampant 9.4 s later. Occurrence 1 (the Light Rampant Banish shares the castbar)."
+  },
+  {
+   "id": "p2-light-rampant-mt",
+   "phase": "P2",
+   "name": "Light Rampant - MT (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "MT: 'covered by ^ / SHAKE / VEIL': WAR/PLD Shake It Off / Divine Veil; DRK/GNB covered by the Banish Reprisal + DM/HoL."
+  },
+  {
+   "id": "p2-banish-2-ot",
+   "phase": "P2",
+   "name": "Banish III (2) - OT (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'DM / HoL', 'use after middle tower explodes' (the central tower resolves 3.1 s before this castbar ends: lead 2). Occurrence 2."
+  },
+  {
+   "id": "p2-house-of-light-ot",
+   "phase": "P2",
+   "name": "House of Light - OT",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'REPRISAL / SHAKE / VEIL' (boss proteans after Light Rampant); DRK/GNB Reprisal only (their DM/HoL went on the Banish)."
+  },
+  {
+   "id": "p2-absolute-zero-mt",
+   "phase": "P2",
+   "name": "Absolute Zero - MT",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (macro: 'p2 enrage')."
+  },
+  {
+   "id": "p2-end-of-intermission-ot",
+   "phase": "P2",
+   "name": "End of Intermission - OT",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Endless Ice Age"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "lead": 4,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'AOE MIT', 'use at G in the castbar or after crystal dies' (macro: 'end of p2'), for the Junction raidwide 13.3 s after the Ice Veil dies. UNMATCHED: Junction (catalogue fru-p3-junction) has no castbar or anchor; keyed by name to the Ice Veil's 40 s Endless Ice Age castbar, lead 4 = the G of 'Endless Ice Age'. If the crystal dies before that, the castbar is interrupted and this row does not fire: press it by hand."
+  },
+  {
+   "id": "p2-end-of-intermission-wings",
+   "phase": "P2",
+   "name": "End of Intermission - Wings (PLD)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Endless Ice Age"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 4,
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms (PLD), same timing as the OT row. UNMATCHED: Junction has no castbar or anchor; keyed by name to the Endless Ice Age castbar (lead 4)."
+  },
+  {
+   "id": "p3-hells-judgment-mt",
+   "phase": "P3",
+   "name": "Hell's Judgement - MT",
+   "trigger": {
+    "cast": [
+     40265
+    ],
+    "hits": 1,
+    "interval": 0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'REPRISAL 2nd gcd', 'use after 2nd gcd/end of Hell's Judgement Cast': hit 2 = handed out right after Hell's Judgment resolves, so the 15 s Reprisal still covers the Ultimate Relativity raidwide 14.3 s later (macro: 'UR'; used 2 s before the cast end it would drop 1.3 s early). Hell's Judgment itself sets HP to 1; changelog: 'early p3 rep to get one extra during UR' (back for Shell Crusher)."
+  },
+  {
+   "id": "p3-dark-fire-10s-ot",
+   "phase": "P3",
+   "name": "Dark Fire (10s) - OT",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "DARK FIRE (10s), the first Ultimate Relativity spread/stack set: OT REPRISAL. Occurrence 1 (the Crystallize Time Speed cast shares the castbar)."
+  },
+  {
+   "id": "p3-dark-fire-20s-mt",
+   "phase": "P3",
+   "name": "Dark Fire (20s) - MT (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "DARK FIRE (20s), the second set: MT 'DM / HoL' (macro: '20s Fire'). hit 2: 10 s after the first set. Occurrence 1."
+  },
+  {
+   "id": "p3-dark-fire-30s-mt",
+   "phase": "P3",
+   "name": "Dark Fire (30s) - MT (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "DARK FIRE (30s), the third set: MT 'SHAKE / VEIL'. hit 3. Occurrence 1."
+  },
+  {
+   "id": "p3-shell-crusher-mt",
+   "phase": "P3",
+   "name": "Shell Crusher - MT",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (still up for Shockwave Pulsar 1, 8.5 s later)."
+  },
+  {
+   "id": "p3-shell-crusher-ot",
+   "phase": "P3",
+   "name": "Shell Crusher - OT (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'DM / HoL'."
+  },
+  {
+   "id": "p3-shockwave-pulsar-1-ot",
+   "phase": "P3",
+   "name": "Shockwave Pulsar - OT (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "OT: 'SHAKE / VEIL'. Occurrence 1 (Shockwave Pulsar 2 shares the castbar)."
+  },
+  {
+   "id": "p3-black-halo-mt",
+   "phase": "P3",
+   "name": "Black Halo - MT",
+   "trigger": {
+    "cast": [
+     40290
+    ],
+    "after": {
+     "cast": [
+      40290
+     ],
+     "delay": 0.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'SINK' (kitchen sink), shared tankbuster. Notes tab: 'PLEASE DISCUSS WHO TAKES TB P3+ BEFORE PULLING': 'it does not matter who does what TB P3+, there is no fixed setup', 'just make sure to not take the darklit TB as a PLD'."
+  },
+  {
+   "id": "p3-black-halo-ot",
+   "phase": "P3",
+   "name": "Black Halo - OT short CD to MT",
+   "trigger": {
+    "cast": [
+     40290
+    ],
+    "after": {
+     "cast": [
+      40290
+     ],
+     "delay": 0.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'SHORT TO MT'."
+  },
+  {
+   "id": "p3-dark-eruption-ot",
+   "phase": "P3",
+   "name": "Dark Eruption (Spread) - OT",
+   "trigger": {
+    "cast": [
+     40273
+    ],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 1.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula"
+    ]
+   },
+   "note": "OT: 'rampart + 120s', for Darkest Dance (the Apocalypse tankbuster on the OT, 8 s later). Notes: 'WAR/DRK/GNB are able to invuln Darkest Dance', 'WAR/DRK invuln will be back for first P5 TB', 'GNB invuln will be back for second P5 TB' (optional alternative, not entered)."
+  },
+  {
+   "id": "p3-dark-water-2-mt",
+   "phase": "P3",
+   "name": "Dark Water II (Stack) - MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 6.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (macro: 'apoc kb': also covers Darkest Dance and its knockback). No castbar: 6.9 s after the Dark Eruption cast ends."
+  },
+  {
+   "id": "p3-dark-water-2-mt-cotank",
+   "phase": "P3",
+   "name": "Dark Water II (Stack) - MT short CD to OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 6.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'SHORT CD TO OT', for the OT's Darkest Dance 2.2 s after this stack."
+  },
+  {
+   "id": "p3-dark-water-2-ot",
+   "phase": "P3",
+   "name": "Dark Water II (Stack) - OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 6.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'leftovers + short CD' (Rampart + 120s from Dark Eruption still running), for Darkest Dance: 'snapshot is on castbar so plan out accordingly (can talk out p3-5 tbs prepull)'."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-mt",
+   "phase": "P3",
+   "name": "Shockwave Pulsar (2) - MT (DRK/GNB)",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'late DM / HoL', 'use at P of Pulsar' (late on the castbar: lead 2). Occurrence 2."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2-ot",
+   "phase": "P3",
+   "name": "Shockwave Pulsar (2) - OT",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'late REPRISAL', 'use at P of Pulsar' (lead 2; macro: 'end of p3'). Occurrence 2."
+  },
+  {
+   "id": "p3-memorys-end-mt",
+   "phase": "P3",
+   "name": "Memory's End - MT (WAR/PLD)",
+   "trigger": {
+    "cast": [
+     40300
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "MT: 'SHAKE / VEIL'."
+  },
+  {
+   "id": "p3-memorys-end-wings",
+   "phase": "P3",
+   "name": "Memory's End - Wings (PLD)",
+   "trigger": {
+    "cast": [
+     40300
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms (PLD)."
+  },
+  {
+   "id": "p4-darklit-dragonsong-mt",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - MT",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (macro: 'darklit & ct')."
+  },
+  {
+   "id": "p4-darklit-dragonsong-ot",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - OT",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'AOE MIT' (macro: '90s: Darklit')."
+  },
+  {
+   "id": "p4-somber-dance-mt",
+   "phase": "P4",
+   "name": "Somber Dance - MT (WAR/DRK)",
+   "trigger": {
+    "cast": [
+     40283
+    ],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ]
+   },
+   "note": "MT: INVULN (sheet MT column). 'PLEASE DO NOT INVULN SOMBER DANCE AS PLD, THE INVULN WON'T BE BACK FOR P5' / 'make sure to not take the darklit TB as a PLD': no PLD action. GNB: next row."
+  },
+  {
+   "id": "p4-somber-dance-mt-gnb",
+   "phase": "P4",
+   "name": "Somber Dance - MT (GNB)",
+   "trigger": {
+    "cast": [
+     40283
+    ],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 3,
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT INVULN: 'as GNB use bolide as Waterstacks resolve' (the Darklit stacks resolve 3.7 s before the first Somber Dance hit: lead 3)."
+  },
+  {
+   "id": "p4-akh-morn-1-mt",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) - MT",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'AOE MIT' (MT under Ryne, OT under Gaia); 'use VEIL / SHAKE after crystal raidwide' (that raidwide is not in the catalogue). Morn Afah 1: 'covered by ^'. Occurrence 1."
+  },
+  {
+   "id": "p4-akh-morn-1-ot",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) - OT",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL (macro: 'akh morns'); Morn Afah 1 'covered by ^'. Occurrence 1."
+  },
+  {
+   "id": "p4-crystallize-time-mt",
+   "phase": "P4",
+   "name": "Crystallize Time - MT",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL (macro: 'darklit & ct')."
+  },
+  {
+   "id": "p4-hallowed-wings-mt",
+   "phase": "P4",
+   "name": "Hallowed Wings (cast) - MT",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "PLD": [
+     "Sentinel"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT: '120s', 'use after placing rewind, 120s CD is enough to live a vuln TB hit with all the extra aoe mit' (first Crystallize Time knockback cleave). Occurrence 1."
+  },
+  {
+   "id": "p4-hallowed-wings-ot",
+   "phase": "P4",
+   "name": "Hallowed Wings (cast) - OT",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Vengeance",
+     "Rampart"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Sentinel",
+     "Rampart"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "ShadowWall",
+     "Rampart"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Nebula",
+     "Rampart"
+    ]
+   },
+   "note": "OT: 'AOE MIT' + '120s + rampart', after placing the rewind (macro: '90s: CT'); the OT takes the second knockback cleave 4.5 s later. Occurrence 1."
+  },
+  {
+   "id": "p4-akh-morn-2-mt",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) (2) - MT",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'leftovers + short CD' ('MT under RYNE and OT+PARTY under GAIA': the MT takes Ryne's stack alone). Occurrence 2."
+  },
+  {
+   "id": "p4-akh-morn-2-mt-reprisal",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) (2) - MT Reprisal (DLC)",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "DLC (optional extras) column: 'MT REP' (the MT's Reprisal on Ryne). Occurrence 2."
+  },
+  {
+   "id": "p4-akh-morn-2-ot",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) (2) - OT",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL (on Gaia, for the party stack; macro: 'akh morns'). Occurrence 2."
+  },
+  {
+   "id": "p4-akh-morn-2-ot-cotank",
+   "phase": "P4",
+   "name": "Akh Morn (LP stacks) (2) - OT short CD to MT",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'short CD to MT' (the MT solos Ryne's stack). Occurrence 2."
+  },
+  {
+   "id": "p4-morn-afah-2-mt",
+   "phase": "P4",
+   "name": "Morn Afah (stack) (2) - MT",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'AOE MIT', 'use VEIL / SHAKE after crystal raidwide' (that raidwide is not in the catalogue). Occurrence 2."
+  },
+  {
+   "id": "p4-morn-afah-2-wings",
+   "phase": "P4",
+   "name": "Morn Afah (stack) (2) - Wings (PLD)",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms (PLD). Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-1-mt",
+   "phase": "P5",
+   "name": "Fulgent Blade - MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL. Sheet: 'talk out who invulns/reps what during cutscene, whoever LBs should start with REPRISAL'; 'tank who invulns 1st buster can use all personals while dodging exas + give short CD to COTANK' (optional, not entered). Occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1-exa",
+   "phase": "P5",
+   "name": "While dodging last exa (Akh Morn 1) - MT + OT",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT and OT: 'AOE MIT' while dodging the last exaline, for the Akh Morn stacks: the last exaline is about 5.8 s before the Akh Morn castbar ends (lead 6). Occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1-ot",
+   "phase": "P5",
+   "name": "Akh Morn - OT",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL. Sheet: 'generally tanks that invuln P4 will not invuln here' (about the next buster). Occurrence 1."
+  },
+  {
+   "id": "p5-paradise-regained-1-mt",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark - MT",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'Kitchensink (All Mit)' for the first cleave (the boss's target); 'tankswap buster': the OT provokes and takes the second. The plugin re-reads MT/OT from the boss's target, so the OT should provoke only after the rows went out. Occurrence 1."
+  },
+  {
+   "id": "p5-paradise-regained-1-ot",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark - OT invuln",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "OT: 'Invuln' for the second cleave after the swap (also covers the tether bait on the first). Occurrence 1."
+  },
+  {
+   "id": "p5-paradise-regained-1-ot-cotank",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark - OT short CD to MT",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'short CD to MT' for the MT's first cleave. Occurrence 1."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-mt",
+   "phase": "P5",
+   "name": "Polarizing Strikes - MT",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'REPRISAL / late on cast' (lead 2). After the Paradise Regained swap the boss is on the OT until the MT provokes back ('MT can voke back during Polarizing Strikes'); with the automatic tank role the plugin's MT is whoever the boss attacks, so provoke back before the end of the castbar or set the tank role in the settings. Occurrence 1."
+  },
+  {
+   "id": "p5-pandoras-box-ot",
+   "phase": "P5",
+   "name": "Pandora's Box - OT",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "lead": 3,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'REPRISAL / B of Box' (the B of 'Pandora's Box' is about 2.8 s before the 12 s castbar ends: lead 3). DLC 'TANK LB3 (NOT DLC)', 'LB on D of PanDora', 'LB Prio: WAR>DRK>PLD>GNB': Limit Break, not automated."
+  },
+  {
+   "id": "p5-akh-morn-2-exa",
+   "phase": "P5",
+   "name": "While dodging last exa (Akh Morn 2) - MT + OT",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 6,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT and OT: 'AOE MIT' while dodging the last exaline (lead 6), for Akh Morn 2. Fulgent Blade 2 itself has no cell. Occurrence 2."
+  },
+  {
+   "id": "p5-akh-morn-2-mt",
+   "phase": "P5",
+   "name": "Akh Morn (2) - MT",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL. Occurrence 2."
+  },
+  {
+   "id": "p5-paradise-regained-2-mt",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark (2) - MT invuln",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: 'Invuln' for the first cleave (the MT holds the boss again after provoking back); 'tankswap buster': the OT provokes and takes the second. Occurrence 2."
+  },
+  {
+   "id": "p5-paradise-regained-2-mt-cotank",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark (2) - MT short CD to OT",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'short CD to OT' (the OT takes the first tether and, after provoking, the second cleave: 'tankswap buster'). Handed out before the first cleave, while the boss is still on the MT. Occurrence 2."
+  },
+  {
+   "id": "p5-paradise-regained-2-ot",
+   "phase": "P5",
+   "name": "Paradise Regained / Wings of Light & Dark (2) - OT",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'Kitchensink (All Mit)' for the first tether and the second cleave (it provokes after the first cleave: 'tankswap buster'). Handed out before the first cleave, while the boss is still on the MT. Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-ot",
+   "phase": "P5",
+   "name": "Polarizing Strikes (2) - OT",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: REPRISAL. 'MT can voke back during Polarizing Strikes': with the automatic tank role, until the MT has provoked back the boss is on the OT and the plugin reads the OT as MT, so this row fires for the OT only after the MT provoked back (or set the tank role in the settings). Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-3-mt",
+   "phase": "P5",
+   "name": "Fulgent Blade (3) - MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: REPRISAL. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-wings",
+   "phase": "P5",
+   "name": "Fulgent Blade (3) - Wings (PLD)",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "DLC (optional extras) column: WINGS = Passage of Arms (PLD); 'no Kera/Soil from Healers so WINGS are a nice safety guard'. Occurrence 3."
+  },
+  {
+   "id": "p5-akh-morn-3-exa",
+   "phase": "P5",
+   "name": "While dodging last exa (Akh Morn 3) - MT + OT",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 6,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT and OT: 'AOE MIT' while dodging the last exaline (lead 6), 'can use CD freely', for Akh Morn 3 (its own row is empty). Occurrence 3."
+  }
+ ]
+}

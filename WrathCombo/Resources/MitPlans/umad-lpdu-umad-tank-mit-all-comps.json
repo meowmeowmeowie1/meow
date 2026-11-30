@@ -1,0 +1,510 @@
+{
+ "schema": 1,
+ "name": "LPDU UMAD Tank Mit (All Comps)",
+ "source": "https://docs.google.com/spreadsheets/d/1aA_qF_UsoS51MCDZ4PwQHhprpK7eGO8TXOdZ7pQlkV0/edit",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1-revolting-ruin-iii-1-mt",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin III (0:16) - MT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Kitchen Sink. Sheet note: Revolting Ruin III targets first in enmity and retargets to second in enmity when the castbar ends (the co-tank Provokes during the castbar, so one tank takes both hits). Occurrence 1 of the Revolting Ruin III castbar (2 = 1:38)."
+  },
+  {
+   "id": "p1-revolting-ruin-iii-1-cotank",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin III (0:16) - OT buddy mit",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Buddy Mit + Provoke During Castbar (Provoke not automated). Sheet note: Revolting Ruin III targets first in enmity and retargets to second in enmity when the castbar ends (the co-tank Provokes during the castbar, so one tank takes both hits). Occurrence 1 of the Revolting Ruin III castbar."
+  },
+  {
+   "id": "p1-hyperdrive-1-mt",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive (3x) (1:05) - tank holding the boss",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Kitchen Sink (the OT holds the boss after the 0:16 Provoke: plugin role MT). Sheet note: Hyperdrive does not have a castbar and occurs immediately after Light of Judgement (3 hits 2.1s apart on the boss's target, 3.1s after the castbar). Anchor occurrence 1 of the Light of Judgement castbar (2 = 2:16)."
+  },
+  {
+   "id": "p1-hyperdrive-1-cotank",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive (3x) (1:05) - buddy mit",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Buddy Mit (on the off-tank taking Hyperdrive). Sheet note: Hyperdrive does not have a castbar and occurs immediately after Light of Judgement (3 hits 2.1s apart on the boss's target, 3.1s after the castbar). Anchor occurrence 1 of the Light of Judgement castbar (2 = 2:16)."
+  },
+  {
+   "id": "p1-revolting-ruin-iii-2-invuln",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin III (1:38) - invuln",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "OT: Invulnerability (castbar target: plugin role MT). MT: Provoke During Castbar (not automated). Occurrence 2 of the Revolting Ruin III castbar (1 = 0:16). Sheet note: Revolting Ruin III targets first in enmity and retargets to second in enmity when the castbar ends (the co-tank Provokes during the castbar, so one tank takes both hits)."
+  },
+  {
+   "id": "p1-hyperdrive-2-mt",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive (3x) (2:16) - tank holding the boss",
+   "time": "2:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Kitchen Sink (the MT holds the boss after the 1:38 Provoke). Sheet note: Hyperdrive does not have a castbar and occurs immediately after Light of Judgement (3 hits 2.1s apart on the boss's target, 3.1s after the castbar). Anchor occurrence 2 of the Light of Judgement castbar (1 = 1:05)."
+  },
+  {
+   "id": "p1-hyperdrive-2-cotank",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive (3x) (2:16) - buddy mit",
+   "time": "2:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Buddy Mit (on the MT taking Hyperdrive). Sheet note: Hyperdrive does not have a castbar and occurs immediately after Light of Judgement (3 hits 2.1s apart on the boss's target, 3.1s after the castbar). Anchor occurrence 2 of the Light of Judgement castbar (1 = 1:05)."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-invuln",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace (3:40) - MT invuln",
+   "time": "3:40",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: Invulnerability. Occurrence 1 of the Ultimate Embrace castbar (2 = 6:18). Sheet warning: tank mitigation may need to be altered to accommodate an invulnerability in P3 or future phases; Omnitank is not possible."
+  },
+  {
+   "id": "p2-wings-of-destruction",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction + Ultimate Embrace (6:11) - Wings",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage"
+    ]
+   },
+   "note": "MT + OT: Kitchen Sink (short mit kept for Ultimate Embrace: separate entry; DRK keeps TBN, Oblation has 2 charges). Near/far tankbusters. Sheet warning: tank mitigation may need to be altered to accommodate an invulnerability in P3 or future phases; Omnitank is not possible."
+  },
+  {
+   "id": "p2-ultimate-embrace-2",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction + Ultimate Embrace (6:18) - Ultimate Embrace",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT + OT: Short Mit for Ultimate Embrace (shared stack buster, 7.1s after the Wings busters). Occurrence 2 of the Ultimate Embrace castbar (1 = 3:40). Sheet warning: tank mitigation may need to be altered to accommodate an invulnerability in P3 or future phases; Omnitank is not possible."
+  },
+  {
+   "id": "p3-thunder-iii-1-invuln",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (7:59) - OT invuln",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "hasPLD"
+   ],
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "OT (Exdeath): Invulnerability (plugin role MT: Exdeath's target). Tank tab P3 columns: MT (Chaos), OT (Exdeath). With both bosses tanked the plugin counts both tanks as MT in P3, so the invulns use the party tab's rule that the PLD is the Chaos-start tank: condition hasPLD; without a PLD press the invuln yourself. Occurrence 1 of the Thunder III buster castbar (5 sets in P3)."
+  },
+  {
+   "id": "p3-thunder-iii-2",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (8:56) - share",
+   "time": "8:56",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Rampart + 90s + Short Mit (Provoke, not automated). OT: Rampart + 90s + Short Mit. One entry for both tanks. Occurrence 2 of the Thunder III buster castbar (5 sets in P3)."
+  },
+  {
+   "id": "p3-thunder-iii-3-invuln",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (9:14) - MT invuln",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "conditions": [
+    "hasPLD"
+   ],
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "MT (Chaos start, on Exdeath after the 8:56 Provoke): Invulnerability = the PLD. Tank tab P3 columns: MT (Chaos), OT (Exdeath). With both bosses tanked the plugin counts both tanks as MT in P3, so the invulns use the party tab's rule that the PLD is the Chaos-start tank: condition hasPLD; without a PLD press the invuln yourself. Occurrence 3 of the Thunder III buster castbar (5 sets in P3)."
+  },
+  {
+   "id": "p3-thunder-iii-4",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (9:55) - share",
+   "time": "9:55",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 40% + Short Mit. OT: 40% + Short Mit (Provoke, not automated). One entry for both tanks. Occurrence 4 of the Thunder III buster castbar (5 sets in P3)."
+  }
+ ]
+}

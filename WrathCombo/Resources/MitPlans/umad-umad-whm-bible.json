@@ -1,0 +1,2451 @@
+{
+ "schema": 1,
+ "name": "UMAD WHM Bible",
+ "source": "https://pastebin.com/fjWaQ5GU",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "WHM"
+ ],
+ "entries": [
+  {
+   "id": "p1-revolting-ruin-1-mt",
+   "phase": "P1",
+   "name": "Revolting Ruin III - tank mits on MT",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: All of your tank mits on MT. Catalogue umad-p1-revolting-ruin-1-mt (1st-aggro hit at the castbar end); occurrence 1 (the castbar comes back for Revolting Ruin 2)."
+  },
+  {
+   "id": "p1-revolting-ruin-1-ot",
+   "phase": "P1",
+   "name": "Revolting Ruin III - Tetra on OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 5.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: > Tetra on OT. Catalogue umad-p1-revolting-ruin-1-ot (2nd-aggro hit 3.2s after the castbar); Tetra is a heal, so timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p1-graven-image-1-stack-spread",
+   "phase": "P1",
+   "name": "Graven Image 1 - stack/spread appear",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "UNMATCHED: Graven Image / Mystery Magic stack-spread is not in the catalogue; timed from the BossMod States. Source: Temperance as spread/stacks initially appear. Flagrant Fire III stack/spread resolves 0:38.1, 22.9s after the 1st Revolting Ruin castbar; lead 8s = from the Graven Image castbar end (~0:29), when the markers show. Temperance then covers lasers, towers and confetti 1."
+  },
+  {
+   "id": "p1-graven-image-1-after-stack-spread",
+   "phase": "P1",
+   "name": "Graven Image 1 - after stack/spread",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 25.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "UNMATCHED: Graven Image stack/spread is not in the catalogue; timed from the BossMod States. Source: Divine Caress after stack/spread goes off; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it) (stack/spread 0:38.1)."
+  },
+  {
+   "id": "p1-graven-image-1-towers",
+   "phase": "P1",
+   "name": "Graven Image 1 - tower/confetti soaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 30.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap towers/confetti are not in the catalogue; timed from the BossMod States. Source: Plenary for tower/confetti soaks (optional - can save it for Light of Judgement). Towers 0:45.9 (30.7s after the 1st Revolting Ruin castbar), confetti 0:49.6. If used here, the Light of Judgment row's Plenary is still recharging."
+  },
+  {
+   "id": "p1-graven-image-1-confetti",
+   "phase": "P1",
+   "name": "Graven Image 1 - right before confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 34.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap confetti is not in the catalogue; timed from the BossMod States. Source: Right before confetti resolves: go middle and toss a lily (lead 2s = right before; positioning not automated). Confetti 1 at 0:49.6, 34.4s after the 1st Revolting Ruin castbar."
+  },
+  {
+   "id": "p1-graven-image-1-after-confetti",
+   "phase": "P1",
+   "name": "Graven Image 1 - after confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 36.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap confetti is not in the catalogue; timed from the BossMod States. Source: After confetti resolves: another lily; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it) (confetti 0:49.6)."
+  },
+  {
+   "id": "p1-light-of-judgment-1",
+   "phase": "P1",
+   "name": "Light of Judgement",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Asylum; Plenary (optional from above: only handed out if not used for the Graven Image 1 towers). Catalogue umad-p1-light-of-judgment-1; occurrence 1 of the castbar."
+  },
+  {
+   "id": "p1-hyperdrive-1-mt",
+   "phase": "P1",
+   "name": "Pots and Pans TB (Hyperdrive 1)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison on MT. Pots and Pans = Hyperdrive, catalogue umad-p1-hyperdrive-1 (3 hits 2.1s apart, 3.1s after the Light of Judgment castbar; occurrence 1 of that anchor)."
+  },
+  {
+   "id": "p1-graven-image-2-lilybell",
+   "phase": "P1",
+   "name": "Graven Image 2 - before the cast",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 14.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "UNMATCHED: the Graven Image (Gravitas) castbar is not in the catalogue; timed from the BossMod States. Source: Lilybell right before the cast begins - let it resolve by itself (lead 2s = right before). Graven Image castbar starts 1:17.1, 14.5s after the 1st Light of Judgment castbar."
+  },
+  {
+   "id": "p1-revolting-ruin-2-invuln",
+   "phase": "P1",
+   "name": "Graven Image 2 - Benediction if DRK invuln",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Benediction"
+    ]
+   },
+   "note": "Source: Benediction if DRK invuln. Revolting Ruin 2 (catalogue umad-p1-revolting-ruin-2-mt/-ot: castbar hit, 2nd-aggro hit 3.1s later); hit 2 = handed out after the first hit (Walking Dead needs the heal after the invuln triggers). Only with a DRK in the party; untick if your DRK does not invuln here."
+  },
+  {
+   "id": "p1-graven-image-2-puddles",
+   "phase": "P1",
+   "name": "Graven Image 2 - after 2nd puddles",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 11.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Gravitas stacks/puddles are not in the catalogue; timed from the BossMod States. Source: Lily right after 2nd puddles. Gravitas stacks/puddles 2 at 1:45.7, 8.6s after the 2nd Revolting Ruin castbar; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p1-graven-image-2-confetti",
+   "phase": "P1",
+   "name": "Graven Image 2 - before confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 20.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap confetti 2 is not in the catalogue; timed from the BossMod States. Source: Plenary as you're walking back to middle; Lily right before confetti. Confetti 2 at 1:58.0, 20.9s after the 2nd Revolting Ruin castbar."
+  },
+  {
+   "id": "p1-graven-image-2-after-confetti",
+   "phase": "P1",
+   "name": "Graven Image 2 - after confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 23.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap confetti 2 is not in the catalogue; timed from the BossMod States. Source: Lily right after confetti; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it) (confetti 2 at 1:58.0)."
+  },
+  {
+   "id": "p1-light-of-judgment-2",
+   "phase": "P1",
+   "name": "Light of Judgement 2 - Asylum off cd",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Source: Asylum off cd. Catalogue umad-p1-light-of-judgment-2 (castbar 50722, occurrence 2), but the Asylum from Light of Judgment 1 (90s recast) is only back ~16s after this castbar at BossMod timings, so the row is timed 18s after it (hand-out window from ~13s after the castbar) to press Asylum as it comes off cooldown."
+  },
+  {
+   "id": "p1-hyperdrive-2-mt",
+   "phase": "P1",
+   "name": "Pots and Pants TB (Hyperdrive 2)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: All of your tank mits on MT. Pots and Pans = Hyperdrive, catalogue umad-p1-hyperdrive-2 (3.1s after the Light of Judgment castbar, occurrence 2 of that anchor)."
+  },
+  {
+   "id": "p1-tele-trouncing",
+   "phase": "P1",
+   "name": "Tele-trouncing - Temperance off cd",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "UNMATCHED: the Tele-trouncing castbar is not in the catalogue; timed from the BossMod States. Source: Temperance off cd (so we get it back asap in P2). Timed at the Tele-trouncing castbar end (2:31.3, 19.2s after the 2nd Light of Judgment castbar); the Graven Image 1 Temperance is back ~2:30."
+  },
+  {
+   "id": "p1-tele-trouncing-confetti",
+   "phase": "P1",
+   "name": "Tele-trouncing - after confetti / KB",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 37.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Double-Trouble Trap confetti 3 is not in the catalogue; timed from the BossMod States. Source: Divine Caress after confetti resolves; Lily after KB (the confetti stack knocks back). Confetti 3 at 2:47.5, 35.4s after the 2nd Light of Judgment castbar; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p1-mystery-magic",
+   "phase": "P1",
+   "name": "Mystery Magic",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 54.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Mystery Magic (stack/spread + lightning/gaze) is not in the catalogue; timed from the BossMod States. Source: Lily as you're positioning for the mech. Flagrant Fire III stack/spread at 3:06.9, 54.8s after the 2nd Light of Judgment castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-mt",
+   "phase": "P2",
+   "name": "Ultimate Embrace 1 - MT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Mitigate MT & OT accordingly - Benison on both. Catalogue umad-p2-ultimate-embrace-1; occurrence 1 (the castbar comes back for Ultimate Embrace 2)."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-ot",
+   "phase": "P2",
+   "name": "Ultimate Embrace 1 - OT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Benison on both + Aquaveil on OT."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-invuln",
+   "phase": "P2",
+   "name": "Ultimate Embrace 1 - invulning tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49740
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton",
+     "Benediction"
+    ]
+   },
+   "note": "Source: Tetra/Benison/Benediction on the invulning tank (Benison comes from the -mt row). Only when a tank invulns Ultimate Embrace (it lands on the castbar target = mt); untick otherwise. Heals, so timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p2-forsaken",
+   "phase": "P2",
+   "name": "Forsaken",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "Asylum",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Plenary mid-cast; Asylum off cd; Lily. Catalogue umad-p2-forsaken (7s castbar, cast once; the global lead hands out mid-cast). NB: the author slightly delays Assizes here to heal some of the sets."
+  },
+  {
+   "id": "p2-forsaken-set-1",
+   "phase": "P2",
+   "name": "Forsaken - set 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 13.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 1st set: Assize. Tower/shape set 1 of 8 resolves 13.8s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-2",
+   "phase": "P2",
+   "name": "Forsaken - set 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 23.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 2nd set: Lilybell off cd; Lily. Tower/shape set 2 of 8 resolves 23.8s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-3",
+   "phase": "P2",
+   "name": "Forsaken - set 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 34.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 3rd set: Lily. Tower/shape set 3 of 8 resolves 34.9s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-4-bell",
+   "phase": "P2",
+   "name": "Forsaken - set 4 (resolve Lilybell)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 37.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBellBurst"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 4th set: Resolve all stacks of Lilybell. Timed at the start of the 4th set, just after set 3 resolves (34.9s after the Forsaken castbar ends; anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it): the 20s bell placed on p2-forsaken-set-2 (set 2 resolves 23.8s) is gone before set 4 resolves (44.9s). Press: LiturgyOfTheBellBurst (bursts the bell placed at set 2; only handed out while that bell is still out), moved here from p2-forsaken-set-4."
+  },
+  {
+   "id": "p2-forsaken-set-4",
+   "phase": "P2",
+   "name": "Forsaken - set 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 4th set: Temperance; resolve all stacks of Lilybell (row p2-forsaken-set-4-bell). Tower/shape set 4 of 8 resolves 44.9s after the Forsaken castbar ends. Press: LiturgyOfTheBellBurst ('Resolve all stacks of Lilybell') moved from this row to p2-forsaken-set-4-bell, just after set 3: the bell placed at set 2 lasts 20s and set 4 resolves 21.1s after set 2, so it is never out at this row's hit and the burst could not be handed out here."
+  },
+  {
+   "id": "p2-forsaken-set-5",
+   "phase": "P2",
+   "name": "Forsaken - set 5",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 56.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "Assize"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 5th set: Divine Caress; Assize. Tower/shape set 5 of 8 resolves 56.0s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-6",
+   "phase": "P2",
+   "name": "Forsaken - set 6",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 66.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 6th set: Plenary; Lily. Tower/shape set 6 of 8 resolves 66.0s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-7",
+   "phase": "P2",
+   "name": "Forsaken - set 7",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 77.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 7th set: Lily (Medica III optional - watch HPs: not automated). Tower/shape set 7 of 8 resolves 77.1s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-forsaken-set-8",
+   "phase": "P2",
+   "name": "Forsaken - set 8",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 87.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Forsaken tower/stack-spread sets are not in the catalogue; timed from the BossMod States. Source: 8th set: Lily. Tower/shape set 8 of 8 resolves 87.1s after the Forsaken castbar ends."
+  },
+  {
+   "id": "p2-light-of-judgment",
+   "phase": "P2",
+   "name": "Light of Judgement",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Source: Asylum off cd. Catalogue umad-p2-light-of-judgment."
+  },
+  {
+   "id": "p2-wings-of-destruction-mt",
+   "phase": "P2",
+   "name": "Before the TB sequence (Wings of Destruction)",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: Toss MT Tetras to keep him alive before TB sequence begins. Catalogue umad-p2-wings-of-destruction-buster (castbar). The 'Solace lily on MT if his HP is way too low' line is HP-dependent and not automated."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-mt",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2 - MT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benisons on both tanks. Catalogue umad-p2-ultimate-embrace-2; occurrence 2 of the castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-ot",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2 - OT",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Benisons on both tanks + Aquaveil on OT."
+  },
+  {
+   "id": "p2-ultimate-embrace-2",
+   "phase": "P2",
+   "name": "Ultimate Embrace 2 - Plenary",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Plenary. NB: charge a Misery for the start of P3 (not automated)."
+  },
+  {
+   "id": "p3-bosses-targetable-mt",
+   "phase": "P3",
+   "name": "Before the bosses are targetable - Regen MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: Regen on both tanks before the bosses are targetable. Exdeath/Chaos become targetable 0:46.2 into P3, 40.8s after the Aero III Assault castbar (catalogue umad-p3-aero-iii-assault). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-bosses-targetable-ot",
+   "phase": "P3",
+   "name": "Before the bosses are targetable - Regen OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: Regen on both tanks before the bosses are targetable. Exdeath/Chaos become targetable 0:46.2 into P3, 40.8s after the Aero III Assault castbar (catalogue umad-p3-aero-iii-assault). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-bosses-targetable",
+   "phase": "P3",
+   "name": "Before the bosses are targetable - Asylum",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 40.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "UNMATCHED: the bosses becoming targetable is not a catalogue mechanic; timed from the BossMod States. Source: Asylum center to help sustain them from the autos (placed on you or the boss per the ground-target setting). Bosses targetable 0:46.2, 40.8s after the Aero III Assault castbar."
+  },
+  {
+   "id": "p3-bowels-of-agony",
+   "phase": "P3",
+   "name": "Bowels of Agony",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Lily after cast finishes. Catalogue umad-p3-bowels-of-agony (castbar 47858); timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it)."
+  },
+  {
+   "id": "p3-debuffs-1",
+   "phase": "P3",
+   "name": "1st debuffs",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "UNMATCHED: the P3 element debuffs are not in the catalogue; timed from the BossMod States. Source: 1st debuffs: Plenary. Entropy/Dynamic Fluid + crystals ('Thunder + elements 1') 1:28.1 into P3, 19.2s after the Bowels of Agony castbar."
+  },
+  {
+   "id": "p3-debuffs-1-ot",
+   "phase": "P3",
+   "name": "1st debuffs - non-invulning tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ]
+   },
+   "note": "UNMATCHED: the P3 element debuffs are not in the catalogue; timed from the BossMod States. Source: Aquaveil non invulning tank; Benison on non invulning tank to keep them healthy throughout (the invulning tank takes the next Thunder III = mt, so this one is ot). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-1-mt",
+   "phase": "P3",
+   "name": "Thunder III 1 - invulning tank",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "AfflatusSolace",
+     "Tetragrammaton",
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: 2 lilies + Tetra + Benison on invulning tank (NB: lilies heal the invulning tank and charge Misery; Solace is listed once, the plugin hands each action out once per hit). Catalogue umad-p3-thunder-iii-buster-1 (2 hits 3.1s apart); hit 2 = after the first hit, when the invuln needs the heals; occurrence 1 of the Thunder III castbar (cast 5x in P3). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-debuffs-2",
+   "phase": "P3",
+   "name": "2nd debuffs",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 46.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ]
+   },
+   "note": "UNMATCHED: the P3 element debuffs are not in the catalogue; timed from the BossMod States. Source: 2nd debuffs: Temperance; Divine Caress. 'Elements 2' 1:55.1 into P3, 46.2s after the Bowels of Agony castbar; lead 8s so Temperance (120s) is back for Slap Happy 2 at BossMod timings."
+  },
+  {
+   "id": "p3-vacuum-wave",
+   "phase": "P3",
+   "name": "Vacuum Wave + Trance",
+   "trigger": {
+    "cast": [
+     47891
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Source: Lilybell (Optional - what I personally do right now). Catalogue umad-p3-vacuum-wave (8s castbar, Ultima Blaster raidwides start during it)."
+  },
+  {
+   "id": "p3-vacuum-wave-after",
+   "phase": "P3",
+   "name": "Vacuum Wave + Trance - after knockback",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII",
+     "Asylum"
+    ]
+   },
+   "note": "Source: Medica III after knockback; Asylum around Exdeath (placed on you or the boss per the ground-target setting). Timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it) (knockback at the castbar end)."
+  },
+  {
+   "id": "p3-vacuum-wave-after-mt",
+   "phase": "P3",
+   "name": "Vacuum Wave + Trance - Regen MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "Source: Regen on both tanks as you're going to your LC position; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-vacuum-wave-after-ot",
+   "phase": "P3",
+   "name": "Vacuum Wave + Trance - Regen OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "Source: Regen on both tanks as you're going to your LC position; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it). P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-2-mt",
+   "phase": "P3",
+   "name": "Thunder III 2 - top up MT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "AfflatusSolace"
+    ]
+   },
+   "note": "Source: Top tanks up with Lilies - charge Misery before the next set of TBs; Lilies to top up. Catalogue umad-p3-thunder-iii-buster-2; hit 2 = between the two hits; occurrence 2. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-2-ot",
+   "phase": "P3",
+   "name": "Thunder III 2 - top up OT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "AfflatusSolace"
+    ]
+   },
+   "note": "Source: Top tanks up with Lilies - charge Misery before the next set of TBs; Lilies to top up. Catalogue umad-p3-thunder-iii-buster-2; hit 2 = between the two hits; occurrence 2. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-3-mt",
+   "phase": "P3",
+   "name": "Thunder III 3 - MT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: Benison on both tanks; Tetra them as they're taking autos before the TBs (NB: save Benisons for these 2nd TBs). Catalogue umad-p3-thunder-iii-buster-3; occurrence 3. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-3-ot",
+   "phase": "P3",
+   "name": "Thunder III 3 - OT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil",
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: Benison on both tanks; Aquaveil on OT; Tetra them before the TBs. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-earthquake",
+   "phase": "P3",
+   "name": "Earthquake",
+   "trigger": {
+    "cast": [
+     50545,
+     50546
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Plenary as cast begins (lead 5s = the castbar). Catalogue umad-p3-earthquake."
+  },
+  {
+   "id": "p3-earthquake-after",
+   "phase": "P3",
+   "name": "Earthquake - after the cast",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Medica III + Lily immediately after cast finishes; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it). Not automated: Benediction on the Accretion healer, the extra top-up Lily / Cure III."
+  },
+  {
+   "id": "p3-slap-happy-1-mt",
+   "phase": "P3",
+   "name": "Slap Happy 1 - Regen MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "Source: Regen on both tanks. Catalogue umad-p3-slap-happy-1 (stack/spread 3.5s after the Slap Happy castbar); occurrence 1. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-slap-happy-1-ot",
+   "phase": "P3",
+   "name": "Slap Happy 1 - Regen OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ]
+   },
+   "note": "Source: Regen on both tanks. Catalogue umad-p3-slap-happy-1 (stack/spread 3.5s after the Slap Happy castbar); occurrence 1. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-slap-happy-2",
+   "phase": "P3",
+   "name": "Slap Happy 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress",
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Source: Temperance; Divine Caress (can be delayed for the tether set after); Lilybell (Optional - the author does not use this one: still recharging if it was used at Vacuum Wave). Catalogue umad-p3-slap-happy-2; occurrence 2."
+  },
+  {
+   "id": "p3-thunder-iii-5",
+   "phase": "P3",
+   "name": "Slap Happy 3 + Thunder III",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "Asylum"
+    ]
+   },
+   "note": "Source: Plenary; Asylum off cd. Matched to catalogue umad-p3-thunder-iii-buster-5 (occurrence 5): the source counts the Look Upon Me and Despair slam before it as Slap Happy 3, and Aquaveil/Asylum from Thunder III 3 / Vacuum Wave are only back for this buster, not Thunder III 4."
+  },
+  {
+   "id": "p3-thunder-iii-5-mt",
+   "phase": "P3",
+   "name": "Slap Happy 3 + Thunder III - MT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison both tanks. Catalogue umad-p3-thunder-iii-buster-5; occurrence 5. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-thunder-iii-5-ot",
+   "phase": "P3",
+   "name": "Slap Happy 3 + Thunder III - OT",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Benison both tanks; Aquaveil OT. P3 has two bosses: the plugin's mt is the tank the first boss it sees is attacking, so mt/ot can be swapped here."
+  },
+  {
+   "id": "p3-white-hole",
+   "phase": "P3",
+   "name": "Slap Happy 4 + White Hole",
+   "trigger": {
+    "cast": [
+     48486
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Plenary (Optional - the author saves it for Stomp a Mole; at BossMod timings the Thunder III 5 Plenary is still recharging here). Catalogue umad-p3-white-hole. Not automated: Cure III/Medica III if HPs are low."
+  },
+  {
+   "id": "p3-stomp-a-mole",
+   "phase": "P3",
+   "name": "Stomp a Mole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 33.8
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "MedicaIII",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: Stomp a Mole is not in the catalogue; timed from the BossMod States. Source: Plenary; Medica III; Lily. Knock Down stack + 4 stomps 1.3s apart, 33.8s after the White Hole castbar. NB: end up with a Misery for P4 (not automated)."
+  },
+  {
+   "id": "p4-start-mt",
+   "phase": "P4",
+   "name": "P4 start - MT",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 9.0,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Benison + Aquaveil MT (at the start of P4, before Grand Cross 1). Timed on the first Grand Cross castbar (catalogue umad-p4-grand-cross-1, occurrence 1) with lead 9s = as the castbar starts."
+  },
+  {
+   "id": "p4-grand-cross-1",
+   "phase": "P4",
+   "name": "Grand Cross 1",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "Temperance"
+    ]
+   },
+   "note": "Source: Asylum off cd; Temperance mid cast. Catalogue umad-p4-grand-cross-1 (9s castbar); occurrence 1."
+  },
+  {
+   "id": "p4-tsunami",
+   "phase": "P4",
+   "name": "Tsunami",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Divine Caress; Lily. Catalogue umad-p4-inferno-tsunami-1 (Inferno or Tsunami); occurrence 1."
+  },
+  {
+   "id": "p4-grand-cross-2",
+   "phase": "P4",
+   "name": "Grand Cross 2",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "Source: Medica III. Catalogue umad-p4-grand-cross-2; occurrence 2."
+  },
+  {
+   "id": "p4-inferno",
+   "phase": "P4",
+   "name": "Inferno",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Lily. Catalogue umad-p4-inferno-tsunami-2 (Inferno or Tsunami); occurrence 2."
+  },
+  {
+   "id": "p4-grand-cross-3",
+   "phase": "P4",
+   "name": "Grand Cross 3",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Plenary. Catalogue umad-p4-grand-cross-3; occurrence 3."
+  },
+  {
+   "id": "p4-flood-of-naught",
+   "phase": "P4",
+   "name": "Flood of Naught",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 12.6
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "UNMATCHED: Flood of Naught is not in the catalogue; timed from the BossMod States. Source: Lilybell off cd - pop all the stacks after the hit (the pop: row p4-flood-of-naught-pop). Antilight 0.5s after the Flood of Naught castbar, 12.6s after the 3rd Grand Cross castbar. Press: base LiturgyOfTheBell kept here (place the bell before the hit); the pop after the hit is LiturgyOfTheBellBurst on the new row p4-flood-of-naught-pop."
+  },
+  {
+   "id": "p4-flood-of-naught-pop",
+   "phase": "P4",
+   "name": "Flood of Naught - pop Lilybell",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 15.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBellBurst"
+    ]
+   },
+   "note": "UNMATCHED: Flood of Naught is not in the catalogue; timed from the BossMod States. Source: Lilybell off cd - pop all the stacks after the hit. Antilight 0.5s after the Flood of Naught castbar, 12.6s after the 3rd Grand Cross castbar; timed just after the hit (anchor + hit delay + 2.5s, lead 2s: handed out 0.5-3.5s after it). Press: LiturgyOfTheBellBurst for 'pop all the stacks after the hit' (bursts the bell placed on p4-flood-of-naught; only handed out while that bell is still out)."
+  },
+  {
+   "id": "p4-ultima-upsurge",
+   "phase": "P4",
+   "name": "Ultima Upsurge",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Medica III; Lily. Catalogue umad-p4-ultima-upsurge-1; occurrence 1 (the castbar comes back at the end of P4). NB: end up with a Misery for P5 (not automated)."
+  },
+  {
+   "id": "p5-ultima-repeater-1",
+   "phase": "P5",
+   "name": "Ultima Repeater 1",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "Temperance",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "Source: Asylum beginning of cast; Temperance mid cast; Plenary towards the end of the cast (lead 4s = the castbar, handed out in that order). Catalogue umad-p5-ultima-repeater-1; occurrence 1."
+  },
+  {
+   "id": "p5-fell-forces-1-mt",
+   "phase": "P5",
+   "name": "Autos 1 - MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison MT. Catalogue umad-p5-fell-forces-1 (3 autos 3.1s apart, 6.0s after the Ultima Repeater castbar; occurrence 1). Not automated: Tetras and Lilies to heal party + tanks."
+  },
+  {
+   "id": "p5-fell-forces-1-ot",
+   "phase": "P5",
+   "name": "Autos 1 - OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Aquaveil OT."
+  },
+  {
+   "id": "p5-chaotic-flood",
+   "phase": "P5",
+   "name": "Flood",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Divine Caress; Lilies. Catalogue umad-p5-chaotic-flood (4 stacks)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1",
+   "phase": "P5",
+   "name": "Maddening Orchestra 1",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Lily. Catalogue umad-p5-maddening-orchestra-1-flare; occurrence 1."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-mt",
+   "phase": "P5",
+   "name": "Maddening Orchestra 1 - MT",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison MT (NB: the autos hurt the tanks more than the Orchestra busters)."
+  },
+  {
+   "id": "p5-fell-forces-2",
+   "phase": "P5",
+   "name": "Autos 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "Source: Medica III. Catalogue umad-p5-fell-forces-2 (2 autos, 12.2s after the Maddening Orchestra castbar; occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-2-invuln",
+   "phase": "P5",
+   "name": "Autos 2 - invulning tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: Tetra invulning tank after last auto (Benediction saved for recovery / the very last autos). hit 3 = after the 2nd (last) auto; lead 2s so it is handed out after that auto, not before. Untick if no tank invulns here."
+  },
+  {
+   "id": "p5-celestriad-1",
+   "phase": "P5",
+   "name": "Celestriad - set 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 30.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Celestriad towers are not in the catalogue; timed from the BossMod States. Source: set 1: Plenary (can be saved for Ultima Repeater 2); Lily. Tower set 1 of 3, 30.9s after the 1st Maddening Orchestra castbar."
+  },
+  {
+   "id": "p5-celestriad-2",
+   "phase": "P5",
+   "name": "Celestriad - set 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 37.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UNMATCHED: the Celestriad towers are not in the catalogue; timed from the BossMod States. Source: set 2: Lily. Tower set 2 of 3, 37.0s after the 1st Maddening Orchestra castbar."
+  },
+  {
+   "id": "p5-celestriad-3",
+   "phase": "P5",
+   "name": "Celestriad - set 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 43.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture",
+     "MedicaIII"
+    ]
+   },
+   "note": "UNMATCHED: the Celestriad towers are not in the catalogue; timed from the BossMod States. Source: set 3: Lily/Medica III (either; Medica III if no lily is up). Tower set 3 of 3, 43.0s after the 1st Maddening Orchestra castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5",
+   "name": "Ultima Repeater 2",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "MedicaIII",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Plenary (optional from above: still recharging if used at Celestriad); Medica III; Lily. Catalogue umad-p5-ultima-repeater-2; occurrence 2."
+  },
+  {
+   "id": "p5-fell-forces-3-mt",
+   "phase": "P5",
+   "name": "Autos 3 - MT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison MT. Catalogue umad-p5-fell-forces-3 (occurrence 2 of the Ultima Repeater anchor). Not automated: Tetras and Lilies to heal party + tanks."
+  },
+  {
+   "id": "p5-fell-forces-3-ot",
+   "phase": "P5",
+   "name": "Autos 3 - OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Aquaveil OT."
+  },
+  {
+   "id": "p5-maddening-orchestra-2",
+   "phase": "P5",
+   "name": "Maddening Orchestra 2",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Lily (and top up before the hits). Catalogue umad-p5-maddening-orchestra-2-flare; occurrence 2."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-mt",
+   "phase": "P5",
+   "name": "Maddening Orchestra 2 - MT",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "Source: Benison MT."
+  },
+  {
+   "id": "p5-fell-forces-4-ot",
+   "phase": "P5",
+   "name": "Autos 4 - OT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Aquaveil"
+    ]
+   },
+   "note": "Source: Aquaveil OT. Catalogue umad-p5-fell-forces-4 (3 autos; occurrence 2 of the Maddening Orchestra anchor). At BossMod timings the Autos 3 Aquaveil (60s) is back only ~1s after the last auto."
+  },
+  {
+   "id": "p5-fell-forces-4-mt",
+   "phase": "P5",
+   "name": "Autos 4 - leftover Benisons + Tetras",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Source: Leftover Benisons + Tetras (on the tanks; the tank stack lands on the 1st-enmity tank = mt)."
+  },
+  {
+   "id": "p5-forsaken",
+   "phase": "P5",
+   "name": "Forsaken",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "PlenaryIndulgence",
+     "LiturgyOfTheBell",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: Asylum mid cast; Plenary end of cast; Lilybell (pop its stacks whenever you need: manual); set 1: Lily. Catalogue umad-p5-forsaken-cast (10s castbar). Sets 1-4 = the cast raidwide + the 3 instant raidwides, stacks 1-4 = Forsaken Bonds, alternating."
+  },
+  {
+   "id": "p5-forsaken-stack-1",
+   "phase": "P5",
+   "name": "Forsaken - stack 1",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: stack 1: Lily. Catalogue umad-p5-forsaken-bonds (4 stacks 8.2s apart), hit 1."
+  },
+  {
+   "id": "p5-forsaken-set-2",
+   "phase": "P5",
+   "name": "Forsaken - set 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "MedicaIII"
+    ]
+   },
+   "note": "Source: set 2: Temperance (use right after stack 1); Medica III. Catalogue umad-p5-forsaken-instant hit 1 (3.1s after stack 1); lead 3s = right after stack 1."
+  },
+  {
+   "id": "p5-forsaken-stack-2",
+   "phase": "P5",
+   "name": "Forsaken - stack 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: stack 2: Lily. Catalogue umad-p5-forsaken-bonds hit 2."
+  },
+  {
+   "id": "p5-forsaken-set-3",
+   "phase": "P5",
+   "name": "Forsaken - set 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "Source: set 3: Divine Caress. Catalogue umad-p5-forsaken-instant hit 2."
+  },
+  {
+   "id": "p5-forsaken-stack-3",
+   "phase": "P5",
+   "name": "Forsaken - stack 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "CureIII"
+    ]
+   },
+   "note": "Source: stack 3: Cure III. Catalogue umad-p5-forsaken-bonds hit 3."
+  },
+  {
+   "id": "p5-forsaken-set-4",
+   "phase": "P5",
+   "name": "Forsaken - set 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "Source: set 4: Medica III. Catalogue umad-p5-forsaken-instant hit 3."
+  },
+  {
+   "id": "p5-forsaken-stack-4",
+   "phase": "P5",
+   "name": "Forsaken - stack 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Source: stack 4: Lily. Catalogue umad-p5-forsaken-bonds hit 4."
+  }
+ ]
+}

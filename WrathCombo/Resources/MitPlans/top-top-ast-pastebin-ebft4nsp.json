@@ -1,0 +1,1649 @@
+{
+ "schema": 1,
+ "name": "TOP AST (pastebin ebft4nsP)",
+ "source": "https://pastebin.com/ebft4nsP",
+ "fight": "TOP",
+ "territory": [
+  1122
+ ],
+ "jobs": [
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1-program-loop-2",
+   "phase": "P1",
+   "name": "Loop: CO right before towers 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 9.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'If you can press CO right before tower 2 explode'. lead 2 = right before the hit. Skipped from Loop: 'Star prepull -15s' (before the pull), 'Exalt 3 gcd before 1 tower hits' and '2xCI & 2xED on 3s/4s' (targets are numbered players, not MT/OT)."
+  },
+  {
+   "id": "p1-program-loop-3",
+   "phase": "P1",
+   "name": "Loop: Star on CD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 18.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Star on CD' (Loop). The prepull Star at -15s (not automated) comes back about 45s into the pull, so this row is tied to Loop towers 3 (46.4s). If Star is still on cooldown in this window, the row does nothing."
+  },
+  {
+   "id": "p1-program-loop-4",
+   "phase": "P1",
+   "name": "Loop: Neutral Sect (Panto setup)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 27.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "'Setup for Panto: NS Horo AH 1 gcd before panto cast (NS is popped during Loop)'. This row is the NS part: it is pressed during the Loop so it is still up (20s) for the Aspected Helios shield. Tied to Loop towers 4 (55.4s). Horoscope and AH are in the Pantokrator row."
+  },
+  {
+   "id": "p1-pantokrator-1",
+   "phase": "P1",
+   "name": "Setup for Panto: Horoscope + AH 1 GCD before the Pantokrator cast",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Setup for Panto: NS Horo AH 1 gcd before panto cast (NS is popped during Loop)'. NS is the Loop 4 row (20s, still up here). Timed on the Pantokrator castbar itself (no 'after'), so lead 2.5 = 1 GCD before the castbar ends; the castbar is the earliest moment the plugin can see. Macrocosmos is the next row."
+  },
+  {
+   "id": "p1-pantokrator-1-2",
+   "phase": "P1",
+   "name": "Panto: Macro when the 1st puddle spawns",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Panto: Macro when 1st puddle spawns'. The puddles have no catalogue row, so this is tied to the first spread/stack set (12.1s after the Pantokrator cast ends) and Macro goes out a few seconds before it."
+  },
+  {
+   "id": "p1-diffuse-wave-cannon-kyrios",
+   "phase": "P1",
+   "name": "After the 4th beam: CO; Star when boss 8%",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 38.8
+    },
+    "hits": 5,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'CO after 4th beam': the 4th Panto set lands at 98.7s, so this row is tied to the next hit, the Wave Cannon tankbusters and spreads at 107.4s. 'Star when boss 8%': the plugin cannot read boss HP, so Star is tied to the same last P1 hit. If the boss reaches 8% elsewhere, press it by hand."
+  },
+  {
+   "id": "p2-solar-ray",
+   "phase": "P2",
+   "name": "1st uptime: Exalt + CI + ED on MT (Solar Ray)",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection",
+     "EssentialDignity"
+    ]
+   },
+   "note": "'P2 1st uptime: Exalt+2xCI+2xED to tanks'. Both tanks take a Solar Ray. This row puts Exalt, CI and ED on the MT (there is only one Exalt). The other CI and ED are in the OT row."
+  },
+  {
+   "id": "p2-solar-ray-2",
+   "phase": "P2",
+   "name": "1st uptime: CI + ED on OT (Solar Ray)",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "EssentialDignity"
+    ]
+   },
+   "note": "'P2 1st uptime: Exalt+2xCI+2xED to tanks': the second CI and ED, on the OT."
+  },
+  {
+   "id": "p2-party-synergy-discharger",
+   "phase": "P2",
+   "name": "Party Synergy: CO AH CU when middle",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 24.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "AspectedHelios",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Party Synergy: CO AH CU when middle'. Read as the party gathering in the middle for the knockback (Discharger, 56.3s), after the spreads and before the stacks."
+  },
+  {
+   "id": "p2-party-synergy-spotlight",
+   "phase": "P2",
+   "name": "2nd uptime: Star during the 1st weave",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 28.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'P2 2nd uptime: Star during 1st weave'. M/F reappear 3.1s after the Party Synergy stacks, and there is no castbar until Synthetic Shield (about 73s). This row is tied to the stacks (60.7s), so the Star goes down a few seconds before the bosses reappear. 'ED to female tank if needed' is skipped (heal as needed)."
+  },
+  {
+   "id": "p2-limitless-synergy",
+   "phase": "P2",
+   "name": "NS + Horoscope + AH 1 GCD after Limitless Synergy cast begins",
+   "trigger": {
+    "cast": [
+     31544,
+     31545
+    ],
+    "castName": [
+     "Limitless Synergy"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'NS + Horoscope + AH 1 gcd after Limitless Synergy cast begins'. lead 2.5 = 1 GCD into the 5s cast. The shield covers the Bladedance and the flares. UNMATCHED: the catalogue has no row for the Limitless Synergy cast itself ('Limitless Synergy' is an alias of the Bladedance row, whose castbar starts 10.5s later). The cast is 79.3-84.3s per the notes of that row; 31544 is the M/F twin of 31545 in BossMod's enums."
+  },
+  {
+   "id": "p2-optimized-bladedance",
+   "phase": "P2",
+   "name": "2nd uptime: CI + Exalt on MT (Bladedance tankbusters)",
+   "trigger": {
+    "cast": [
+     31540,
+     31541
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'2xCI and Exalt to tanks' (P2 2nd uptime). The tethered Bladedance tankbusters hit both tanks. This row puts CI and the only Exalt on the MT. The second CI is in the OT row."
+  },
+  {
+   "id": "p2-optimized-bladedance-2",
+   "phase": "P2",
+   "name": "2nd uptime: CI on OT (Bladedance tankbusters)",
+   "trigger": {
+    "cast": [
+     31540,
+     31541
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'2xCI and Exalt to tanks': the second CI, on the OT."
+  },
+  {
+   "id": "p2-optimized-meteor",
+   "phase": "P2",
+   "name": "CO on Flares",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'CO on Flares' (Limitless Synergy flares + stack)."
+  },
+  {
+   "id": "p2-cosmo-memory",
+   "phase": "P2",
+   "name": "CU on Cosmo Memory",
+   "trigger": {
+    "cast": [
+     31522,
+     31523
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU on Cosmo Memory'."
+  },
+  {
+   "id": "p3-sniper-cannon",
+   "phase": "P3",
+   "name": "Transition: Horoscope + AH when conga'd up, Macrocosmos when debuffs <15s",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31566
+     ],
+     "delay": 1.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios",
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Transi: Horoscope AH when congalined up' + 'Macrocosmos when debuffs are <15s from middle (try to hit everyone)'. Neither moment has a castbar. The first P3 anchor is the Colossal Blow cast, about 4s before the Sniper Cannon spreads and stacks (28.4s), so all three go out there. Cast Macrocosmos from the middle."
+  },
+  {
+   "id": "p3-hello-world",
+   "phase": "P3",
+   "name": "Hello World: CU CO, Star after the 1st auto",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "CelestialOpposition",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'P3 Hello World: CU CO' + 'Star after 1st auto'. Boss autos are not observable, so the Star comes in the same window, a few seconds early."
+  },
+  {
+   "id": "p3-hello-world-1",
+   "phase": "P3",
+   "name": "Latent Defect 1: Exalt on MT (when you can)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "'Extra note for P3: Use Exalt on tank after Latent defects when you can'. There is one row per Hello World set. Exalt (60s) is back about every 3rd set, so the other rows only fire when it is ready."
+  },
+  {
+   "id": "p3-hello-world-2",
+   "phase": "P3",
+   "name": "Latent Defect 2: Exalt on MT (when you can)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "'Use Exalt on tank after Latent defects when you can' (set 2). 'P3 after 1st set: ED/CIs on people that didn't get topped' is skipped: the targets are any players."
+  },
+  {
+   "id": "p3-hello-world-3",
+   "phase": "P3",
+   "name": "After the 2nd set: NS + Horoscope + AH, Star on CD",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "Horoscope",
+     "AspectedHelios",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'P3 after 2nd set: NS + Horoscope + AH' + 'Star on CD'. Tied to the next set (Latent Defect 3), so it covers set 3. The plugin cannot hand out right after a hit."
+  },
+  {
+   "id": "p3-hello-world-3-2",
+   "phase": "P3",
+   "name": "Latent Defect 3: Exalt on MT (when you can)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "'Use Exalt on tank after Latent defects when you can' (set 3)."
+  },
+  {
+   "id": "p3-hello-world-4",
+   "phase": "P3",
+   "name": "After the 3rd set: CO as the Latent Defect cast starts",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "lead": 9.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'P3 after 3rd set: CO as latent defect cast starts'. lead = cast time (9.0)."
+  },
+  {
+   "id": "p3-hello-world-4-2",
+   "phase": "P3",
+   "name": "Latent Defect 4: Exalt on MT (when you can)",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "'Use Exalt on tank after Latent defects when you can' (set 4)."
+  },
+  {
+   "id": "p3-critical-error",
+   "phase": "P3",
+   "name": "Critical Error: CU",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'P3 Critical Error: CU + ED/CI pre monitor if needed'. The ED/CI part is skipped: the targets are the monitor players, and the source says 'if needed'."
+  },
+  {
+   "id": "p4-wave-cannon-1",
+   "phase": "P4",
+   "name": "P3 downtime: Helios + Horoscope + AH; P4: 1st GCD then Star",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Helios",
+     "Horoscope",
+     "AspectedHelios",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'P3 downtime: Helios Horoscope AH right after boss dies' + 'P4: 1st gcd then Star'. The P3 kill and the start of P4 have no castbar. The first castbar is the P4 Wave Cannon (16.5-21.5s), so these go out during it, before Proteans 1."
+  },
+  {
+   "id": "p4-wave-cannon-2",
+   "phase": "P4",
+   "name": "1st set: Macro right after; 2nd set: CU",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'1st set: Macro right after' + '2nd set: CU'. The window opens right after Stack 1 (27.0s) and runs to Proteans 2 (32.3s)."
+  },
+  {
+   "id": "p4-blue-screen",
+   "phase": "P4",
+   "name": "3rd set: CO right after",
+   "trigger": {
+    "cast": [
+     31611
+    ],
+    "after": {
+     "cast": [
+      31611
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'3rd set: CO right after'. The plugin cannot hand out after a hit, so this row is tied to the next hit, Blue Screen. CO goes out during its castbar, about 10s after Stack 3."
+  },
+  {
+   "id": "p5-solar-ray-1",
+   "phase": "P5",
+   "name": "Solar Ray 1: CI + Exalt on MT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'P5 Tankbuster special note: Ask your tanks which one they are gonna invuln. When they don't, you give them CIs/Exalt, preferable during downtimes'. Untick this row when the MT invulns."
+  },
+  {
+   "id": "p5-solar-ray-1-2",
+   "phase": "P5",
+   "name": "Solar Ray 1: CI on OT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt'. The OT takes the 2nd hit after the swap. Untick this row when the OT invulns."
+  },
+  {
+   "id": "p5-run-mi-delta",
+   "phase": "P5",
+   "name": "Delta raidwide: CU, Horoscope + AH",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'P5 Delta: Raidwide: CU, horoscope AH at the beginning of downtime'. No castbar starts at the beginning of the downtime, so Horoscope and AH come with the raidwide, a few seconds early."
+  },
+  {
+   "id": "p5-delta-beyond-defense",
+   "phase": "P5",
+   "name": "Delta: NS + Horoscope + AH after the hand bait",
+   "trigger": {
+    "cast": [
+     31527
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 0.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect",
+     "HoroscopeHeal",
+     "AspectedHelios"
+    ]
+   },
+   "note": "Green: 'after hand bait, pop NS Sprint Swiftcast, run middle and press horoscope + AH then back to wall'. Blue: 'Run dead center, press NS + Horoscope, go to your side and AH'. Sprint and Swiftcast are not in the vocabulary. Horoscope here detonates the Horoscope Helios from the raidwide. Tied to the Delta Beyond Defense jump, which comes right after the puddle bait. 'As green: CI + AB both people from the green stack' and 'AB / ED to top people who missed heals' are skipped (targets are other players). Press: Horoscope -> HoroscopeHeal; the Horoscope Helios from the Delta raidwide (40.2s) is still up at the hand bait (69.0s) and Horoscope (60s recast) is not back, so 'press horoscope' here is the pop."
+  },
+  {
+   "id": "p5-delta-swivel-cannon",
+   "phase": "P5",
+   "name": "Delta: AH after monitors, then Star",
+   "trigger": {
+    "cast": [
+     31636,
+     31637
+    ],
+    "castName": [
+     "Swivel Cannon"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 10.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "EarthlyStar"
+    ]
+   },
+   "note": "'After monitors: go dead center, AH, AB on people who missed heals' + 'Star when you're done with that'. AB goes on any player and is skipped. lead = cast time (10.0): the Swivel Cannon castbar starts 2.9s after the Delta monitors (73.8s). UNMATCHED: the Delta monitors and the Swivel Cannon cleave are not catalogue rows. The ids and the 76.7-86.7s cast come from the notes of the Delta Pile Pitch row."
+  },
+  {
+   "id": "p5-solar-ray-2",
+   "phase": "P5",
+   "name": "Solar Ray 2: CI + Exalt on MT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt, preferable during downtimes' (Solar Ray 2). Untick this row when the MT invulns."
+  },
+  {
+   "id": "p5-solar-ray-2-2",
+   "phase": "P5",
+   "name": "Solar Ray 2: CI on OT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt' (Solar Ray 2, 2nd hit on the OT). Untick this row when the OT invulns."
+  },
+  {
+   "id": "p5-run-mi-sigma",
+   "phase": "P5",
+   "name": "Sigma raidwide: CU",
+   "trigger": {
+    "cast": [
+     32788
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'P5 Sigma: Raidwide: CU, ...'. Horoscope and AH 'at the beginning of downtime (wait at least 2 seconds)' are in the Sigma Wave Cannon row."
+  },
+  {
+   "id": "p5-sigma-wave-cannon",
+   "phase": "P5",
+   "name": "Sigma downtime: Horoscope + AH",
+   "trigger": {
+    "cast": [
+     31603
+    ],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 0.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'horoscope AH at the beginning of downtime (wait at least 2 seconds)'. The boss disappears at 125.5s, and the first castbar after that is the Sigma Wave Cannon (135.8-143.8s), so these go out before the proteans."
+  },
+  {
+   "id": "p5-sigma-discharger",
+   "phase": "P5",
+   "name": "Sigma: after proteans, AH CO Helios",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 9.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "CelestialOpposition",
+     "Helios"
+    ]
+   },
+   "note": "'After proteans: Run middle, AH CO Helios'. Tied to the Sigma knockback (153.4s), the next hit after the proteans (144.6s)."
+  },
+  {
+   "id": "p5-sigma-near-distant-world",
+   "phase": "P5",
+   "name": "Sigma: Star when the Near/Distant World debuff is at 15s",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 37.8
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 15,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'After tower: Star when DW/NW debuff is at 15s'. The debuff runs out on the first Near/Distant World jump, so lead 15. UNMATCHED: the Sigma Near/Distant World jumps are not a catalogue row. Timing from BossMod States: the 1st jump at 181.6s is 37.8s after the Sigma Wave Cannon cast ends at 143.8s. The jumps have no castbar, so castName is only a fallback."
+  },
+  {
+   "id": "p5-solar-ray-3",
+   "phase": "P5",
+   "name": "Solar Ray 3: CI + Exalt on MT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt, preferable during downtimes' (Solar Ray 3). Untick this row when the MT invulns."
+  },
+  {
+   "id": "p5-solar-ray-3-2",
+   "phase": "P5",
+   "name": "Solar Ray 3: CI on OT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt' (Solar Ray 3, 2nd hit on the OT). Untick this row when the OT invulns."
+  },
+  {
+   "id": "p5-run-mi-omega",
+   "phase": "P5",
+   "name": "Omega raidwide: CU, Horoscope (no AH), CO",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious",
+     "Horoscope",
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'P5 Omega: Raidwide: CU, Horoscope (no AH), CO'."
+  },
+  {
+   "id": "p5-omega-diffuse-wave-cannon",
+   "phase": "P5",
+   "name": "Omega: Star + early pop during dodges",
+   "trigger": {
+    "cast": [
+     31643,
+     31644
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "StellarDetonation"
+    ]
+   },
+   "note": "'During dodges: Star + early pop'. UNMATCHED: the Omega dodges are not a catalogue row. Tied to the Omega Diffuse Wave Cannon castbar (31643/31644, 8.0s, first cones about 230s), ids from the notes of the Run Mi Omega row. castName is left out because the in-game name is not certain."
+  },
+  {
+   "id": "p5-omega-oversampled-wave-cannon",
+   "phase": "P5",
+   "name": "Omega: Macrocosmos right before the boss disappears",
+   "trigger": {
+    "cast": [
+     31638,
+     31639
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 10.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'After both dodges, right before boss disappears: Macrocosmos'. The Omega monitor castbar (10.0s) starts 0.2s after the boss disappears, so lead = cast time. It covers the monitors and Near/Distant World 1-3. UNMATCHED: the Omega monitors are not a catalogue row. The ids (BossMod DeltaOversampledWaveCannonR/L) are shared with the Delta monitors, hence occurrence 2. castName is left out because 'Oversampled Wave Cannon' also names the P3 monitors and would change the count."
+  },
+  {
+   "id": "p5-omega-blaster",
+   "phase": "P5",
+   "name": "Omega: AH after the first Hello World",
+   "trigger": {
+    "cast": [
+     32374
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 11.9,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios"
+    ]
+   },
+   "note": "'AH after first HW'. Tied to the Omega Blaster tether castbar (11.9s, ends 263.5s), which starts right after Near/Distant World 1-3, so lead = cast time (11.9) and AH goes out as that castbar starts. UNMATCHED: not a catalogue row. The id comes from the notes of the Run Mi Omega row. castName is left out because 'Blaster' also names P1 casts. 'Top tanks if they had tether' is skipped as heal-as-needed."
+  },
+  {
+   "id": "p5-solar-ray-4",
+   "phase": "P5",
+   "name": "Solar Ray 4: CI + Exalt on MT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection",
+     "Exaltation"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt, preferable during downtimes' (Solar Ray 4). Untick this row when the MT invulns."
+  },
+  {
+   "id": "p5-solar-ray-4-2",
+   "phase": "P5",
+   "name": "Solar Ray 4: CI on OT (if no invuln)",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'When they don't [invuln], you give them CIs/Exalt' (Solar Ray 4, 2nd hit on the OT). Untick this row when the OT invulns."
+  },
+  {
+   "id": "p5-blind-faith",
+   "phase": "P5",
+   "name": "Blind Faith: Star + early pop + Horoscope (no AH) + CU",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "StellarDetonation",
+     "Horoscope",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'P5 Blind faith: Star + Early pop + Horoscope (no AH) + CU + CO last second'. CO 'last second' is a separate row so these four have the normal window."
+  },
+  {
+   "id": "p5-blind-faith-2",
+   "phase": "P5",
+   "name": "Blind Faith: CO last second",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'... + CO last second'. lead 2 = at the end of the castbar."
+  },
+  {
+   "id": "p6-cosmo-memory",
+   "phase": "P6",
+   "name": "Star first weave",
+   "trigger": {
+    "cast": [
+     31649
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'P6: Star first weave'. The first P6 castbar is Cosmo Memory. 'First weave' is read as early, so lead = cast time (6.0)."
+  },
+  {
+   "id": "p6-cosmo-dive-1",
+   "phase": "P6",
+   "name": "Dive 1: CI on MT before exalines",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      31650
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Dive 1: CI both tanks before exalines'. The exalines are the Cosmo Arrow exasquares: the 1st set lands 2.0s after the 1st P6 Cosmo Arrow cast (31650, 77.4-83.4; BossMod States) ends, so CI goes out just before it instead of on the Cosmo Dive castbar (during the exalines). Its 30s barrier still covers the Cosmo Dive 1 tankbuster (100.6); no Flash Gale autos land in between. The other CI is in the OT row. Anchored on Cosmo Arrow #1 +2.0s (exasquare 1)."
+  },
+  {
+   "id": "p6-cosmo-dive-1-2",
+   "phase": "P6",
+   "name": "Dive 1: CI on OT before exalines",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      31650
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "'Dive 1: CI both tanks before exalines': the second CI, on the OT, with the MT row's timing (just before the 1st Cosmo Arrow exasquares; the 30s barrier still covers the Cosmo Dive 1 tankbuster). Anchored on Cosmo Arrow #1 +2.0s (exasquare 1)."
+  },
+  {
+   "id": "p6-cosmo-dive-1-3",
+   "phase": "P6",
+   "name": "Dive 1: CU the big hit",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'CU the big hit' (Cosmo Dive 1 tankbusters + stack)."
+  },
+  {
+   "id": "p6-flash-gale-2",
+   "phase": "P6",
+   "name": "Dive 1: run middle & CO",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 10.0
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'run middle & CO' after the Cosmo Dive 1 hit. Tied to the next hit, the autos at 108.1s."
+  },
+  {
+   "id": "p6-unlimited-wave-cannon-1",
+   "phase": "P6",
+   "name": "Exajoel 1: Star on CD",
+   "trigger": {
+    "cast": [
+     31660
+    ],
+    "castName": [
+     "Unlimited Wave Cannon"
+    ],
+    "after": {
+     "cast": [
+      31660
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Exajoel1: Star on CD'. Timed on the exaflare start (7.0s after the Unlimited Wave Cannon cast ends), so it goes out in the usual lead window before that; Star from the Cosmo Memory row comes back right around then, so if it is still on cooldown the row does nothing. UNMATCHED: the exaflares are not a catalogue row. The id and the 'Exaflares start' timing come from the notes of the P6 protean 1 row."
+  },
+  {
+   "id": "p6-wave-cannon-proteans-1",
+   "phase": "P6",
+   "name": "WC1: NS during proteans",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 10.9,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "'WC1: NS during proteans'. The proteans are baited from the castbar start and hit 3s and 5s into it. lead = cast time (10.9) so NS goes out as the cast starts. A castbar row is timed to the cast end, which falls after the proteans."
+  },
+  {
+   "id": "p6-wave-cannon-wild-charge-1",
+   "phase": "P6",
+   "name": "WC1: AH after running south, Horoscope",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios",
+     "Horoscope"
+    ]
+   },
+   "note": "'AH after running south, horoscope, AH again right after wild charge'. The second AH is in the Flash Gale 3 row."
+  },
+  {
+   "id": "p6-flash-gale-3",
+   "phase": "P6",
+   "name": "WC1: AH again right after the wild charge",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 5.3
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "AspectedHelios"
+    ]
+   },
+   "note": "'AH again right after wild charge'. Tied to the next hit, the autos at 150.9s. It turns the Horoscope into Horoscope Helios."
+  },
+  {
+   "id": "p6-wave-cannon-wild-charge-2",
+   "phase": "P6",
+   "name": "WC2: CO after proteans, CU for the wild charge",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'WC2: CO + top people after proteans + CU for wild charge'. 'Top people' is heal-as-needed and is skipped."
+  },
+  {
+   "id": "p6-unlimited-wave-cannon-2",
+   "phase": "P6",
+   "name": "Exajoel 2: Star on CD",
+   "trigger": {
+    "cast": [
+     31660
+    ],
+    "castName": [
+     "Unlimited Wave Cannon"
+    ],
+    "after": {
+     "cast": [
+      31660
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar"
+    ]
+   },
+   "note": "'Exajoel2: Star on CD' (the second Unlimited Wave Cannon, before Cosmo Dive 2). UNMATCHED: the exaflares are not a catalogue row. Same anchor as Exajoel 1."
+  },
+  {
+   "id": "p6-flash-gale-5",
+   "phase": "P6",
+   "name": "Dive 2: Horoscope + AH after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 10.0
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Horoscope",
+     "AspectedHelios"
+    ]
+   },
+   "note": "'Dive 2: Horoscope AH after the hit'. Tied to the next hit after Cosmo Dive 2, the autos at 221.7s."
+  },
+  {
+   "id": "p6-cosmo-meteor-spreads",
+   "phase": "P6",
+   "name": "Meteors: Macro as you run out",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "'Meteors: Macro as you run out'."
+  },
+  {
+   "id": "p6-cosmo-meteor-spreads-2",
+   "phase": "P6",
+   "name": "Meteors: Horoscope after the 1st set",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "HoroscopeHeal"
+    ]
+   },
+   "note": "'Horoscope after the 1st set is over': it detonates the Horoscope Helios from Dive 2. The 1st set is spreads 1-2, so hit 3. The spread waves are irregular (+0, +1, +6, +7s), and hit 3 at +2s lands in the gap after the 1st set. Press: Horoscope -> HoroscopeHeal; the Horoscope Helios from Dive 2 (221.7s) is still up at the meteor spreads (about 240s) and Horoscope (60s recast) is not back, so this press is the pop."
+  },
+  {
+   "id": "p6-cosmo-meteor-flares",
+   "phase": "P6",
+   "name": "Meteors: Star on CD; Flares: CU if stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 23.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "'Meteors: ... Star on CD' (Star comes back late in Meteors) + 'Flares: CU if stack'. Untick if there is no stack. 'CO after' is in the Magic Number 1 row."
+  },
+  {
+   "id": "p6-magic-number-1",
+   "phase": "P6",
+   "name": "Flares: CO after",
+   "trigger": {
+    "cast": [
+     31670
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CelestialOpposition"
+    ]
+   },
+   "note": "'Flares: CU if stack, CO after'. Tied to the next hit after the flares, Magic Number 1. The healer LB there is not automated."
+  },
+  {
+   "id": "p6-run-mi-enrage",
+   "phase": "P6",
+   "name": "Enrage: Star + pop before the boss dies",
+   "trigger": {
+    "cast": [
+     31648
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 16.0,
+   "target": "self",
+   "actions": {
+    "AST": [
+     "EarthlyStar",
+     "StellarDetonation"
+    ]
+   },
+   "note": "'Enrage: Star + pop before boss dies' (damage use). The boss dies during the 16s Run: Mi enrage cast, so lead = cast time. Star may still be on cooldown from Meteors. UNMATCHED: the enrage is not a catalogue row. Id 31648 comes from the notes of the Magic Number 2 row. castName is left out because the in-game name is not certain."
+  }
+ ]
+}

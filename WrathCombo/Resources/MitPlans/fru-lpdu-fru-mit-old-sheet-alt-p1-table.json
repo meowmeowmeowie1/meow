@@ -1,0 +1,510 @@
+{
+ "schema": 1,
+ "name": "LPDU FRU Mit (old sheet, alt P1 table)",
+ "source": "https://docs.google.com/spreadsheets/d/1aA_qF_UsoS51MCDZ4PwQHhprpK7eGO8TXOdZ7pQlkV0/edit",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB",
+  "WHM",
+  "SCH",
+  "AST",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "SCH": [
+     "Concitation",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Party Mit. SCH: Concitation/Soil. SGE: Kerachole/EukProg. AST: CU. Melee 1: Feint. Phys Range: Party Mit. Caster: Addle. Tank 1: Reprisal (separate entry). Sheet: use the first Cyclonic Break mitigation late to cover Powder Mark Trail (tankbuster ~3.7s after the 4th protean). 4 protean sets ~0:14-0:21 P1."
+  },
+  {
+   "id": "p1-cyclonic-break-1-reprisal",
+   "phase": "P1",
+   "name": "Cyclonic Break 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~0:14 P1; use late to cover Powder Mark Trail). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-utopian-sky",
+   "phase": "P1",
+   "name": "Utopian Sky",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40154,
+      40155
+     ],
+     "delay": 15.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Spreadlo (Recitation + Adloquium + Deployment Tactics). SGE: EukProg. Shields for the Utopian Sky stack/spread (Sinbound Fire / Thunder, ~0:50 P1), 15.1s after the Utopian Sky castbar ends (boss untargetable)."
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Cyclonic Break 2 (Fatebreaker's Image)",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Tank 1: Party Mit. SGE: Holos. WHM: Temperance. AST: Neutral Sect. 4 protean sets from ~0:56 P1."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Concitation",
+     "SacredSoil",
+     "FeyIllumination",
+     "SummonSeraph"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "MCH": [
+     "Dismantle"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "SCH: Concitation/Soil/Fey Illumination/Seraph. SGE: Kerachole/EukProg/Panhaima. WHM: Divine Caress. AST: Suntouched (Sun Sign)/CU. Melee 2: Feint. Extras: Magick Barrier/Dismantle/Tempera Grassa. Tank 2: Reprisal (separate entry). Raidwide ~1:26 P1 (1st of the two Burnished Glory castbars). Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up), as in the main sheet."
+  },
+  {
+   "id": "p1-burnished-glory-1-reprisal",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Reprisal",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~1:26 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-fall-of-faith",
+   "phase": "P1",
+   "name": "Fall of Faith",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Philosophia"
+    ]
+   },
+   "note": "SCH: Succor. SGE: Philosophia. AST: Macrocosmos. Tank 1: Reprisal (separate entry). Tethers resolve ~1:46-1:54 P1."
+  },
+  {
+   "id": "p1-fall-of-faith-reprisal",
+   "phase": "P1",
+   "name": "Fall of Faith - Reprisal",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 1 Reprisal (~1:46 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Concitation",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Pneuma"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Tank 2: Reprisal + Party Mit (Reprisal is a separate entry). SCH: Concitation/Soil. SGE: Kerachole/EukProg/Pneuma. WHM: Bell. AST: CU. Melee 1: Feint. Phys Range: Party Mit. Caster: Addle. Raidwide ~2:02 P1 (2nd Burnished Glory castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-2-reprisal",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Reprisal",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Sheet: Tank 2 Reprisal (~2:02 P1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  }
+ ],
+ "alternative": true
+}

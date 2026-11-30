@@ -1,0 +1,2544 @@
+{
+ "schema": 1,
+ "name": "LPDU DSR Tank Mit 7.0",
+ "source": "https://docs.google.com/spreadsheets/d/1guZ85HiMavZAvOG4Bpsire6Km-db5BLkBg-Losa3Nag/htmlview",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "WAR",
+  "PLD",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p2-ascalons-mercy-concealed",
+   "phase": "P2",
+   "name": "Ascalon's Mercy Concealed (+ Ascalon's Might x3)",
+   "time": "0:13",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "Holmgang covers the three Ascalon's Might cleaves that follow this cast (no castbar; the 3rd cleave lands 6.5s after the Mercy cast ends). Sheet: (NW) marks mit that must be done if no Warrior is present; MT/OT do not decide Reprisals in this fight, they are class dependent and discussed with the co-tank at the start of P2."
+  },
+  {
+   "id": "p2-ascalons-mercy-concealed-nw",
+   "phase": "P2",
+   "name": "Ascalon's Mercy Concealed (+ Ascalon's Might x3, NW)",
+   "time": "0:13",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW): only when no Warrior is present. Pre-mitigation for the three Ascalon's Might cleaves that follow the Mercy cast."
+  },
+  {
+   "id": "p2-ascalons-mercy-concealed-reprisal",
+   "phase": "P2",
+   "name": "Ascalon's Mercy Concealed - Reprisal",
+   "time": "0:13",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs. Sheet macro: Reprisal: BUSTERS, 1ST STACK, REWIND CLEAVES, WROTH, CAUT, GIGAS / QUAGAS, UE, 2ND STACK, EYE, POH, AFAHS, AMS."
+  },
+  {
+   "id": "p2-ascalons-might-1-cotank",
+   "phase": "P2",
+   "name": "Ascalon's Might (co-tank, NW)",
+   "time": "0:15",
+   "trigger": {
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW) Intervention / TBN + Obl / HoC on the co-tank taking the three cleaves (sheet rows 0:17 and 0:19 are cleaves 2-3 of the same set). Catalogue: no castbar; delay is to the 3rd cleave after the Ascalon's Mercy Concealed cast end, spacing of the cleaves not in the sources."
+  },
+  {
+   "id": "p2-dragons-rage",
+   "phase": "P2",
+   "name": "The Dragon's Rage",
+   "time": "0:58",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Strength of the Ward stack (with Skyward Leap)."
+  },
+  {
+   "id": "p2-holy-shield-bash",
+   "phase": "P2",
+   "name": "Holy Shield Bash",
+   "time": "0:59",
+   "trigger": {
+    "after": {
+     "cast": [
+      25548
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting",
+     "ThrillOfBattle"
+    ],
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks (each tethered to Ser Adelphel / Ser Janlenoux). DRK '+ DM' for the Holy Bladedance that follows is the separate p2-holy-bladedance entry. Anchor: Lightning Storm cast end + 16.9s (BossMod state resolve time for the charges, not a measured offset). Sheet: PLD/DRK/GNB combos like to invuln Strength of the Ward Heel and slashes; discuss before pull and give the P3 boss tether to the tank that will be mitigating."
+  },
+  {
+   "id": "p2-holy-bladedance",
+   "phase": "P2",
+   "name": "Holy Bladedance",
+   "time": "1:01",
+   "trigger": {
+    "after": {
+     "cast": [
+      25548
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMind"
+    ]
+   },
+   "note": "DRK '+ DM' on the Holy Bladedance row: Dark Mind on top of the Holy Shield Bash kit. The catalogue folds the Bladedance cones into the Holy Shield Bash mechanic (dsr-p2-holy-shield-bash), so this row uses the same anchor."
+  },
+  {
+   "id": "p2-ancient-quaga-reprisal",
+   "phase": "P2",
+   "name": "Ancient Quaga - Reprisal",
+   "time": "1:10",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-heavenly-heel-invuln",
+   "phase": "P2",
+   "name": "Heavenly Heel (invuln, NW)",
+   "time": "1:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "(NW) First row of the merged Heel cell: the Heel tank invulns (covers the Heel and the cleaves if no swap). Heel prio (NW): DRK > PLD > GNB."
+  },
+  {
+   "id": "p2-heavenly-heel",
+   "phase": "P2",
+   "name": "Heavenly Heel",
+   "time": "1:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "hasWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Second row of the merged Heel cell (no (NW) tag): kit for the Heel tank when the invuln row does not apply, i.e. with a Warrior in the party (hasWAR inferred from the layout; edit if your group does it differently). The Heel forces a tank swap; the Warrior takes the cleaves."
+  },
+  {
+   "id": "p2-heavenly-heel-reprisal",
+   "phase": "P2",
+   "name": "Heavenly Heel - Reprisal",
+   "time": "1:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-ascalons-might-2",
+   "phase": "P2",
+   "name": "Ascalon's Might (after Heavenly Heel)",
+   "time": "1:23",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "For the tank taking the three cleaves after the Heel tank swap (sheet rows 1:25 / 1:27 are cleaves 2-3). PLD cell empty on the sheet. Catalogue: no castbar; delay is to the 3rd cleave after the Heavenly Heel cast end."
+  },
+  {
+   "id": "p2-ultimate-end",
+   "phase": "P2",
+   "name": "Ultimate End",
+   "time": "2:44",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "No castbar: anchored on the Conviction tower cast (28651) end + 18.0s (BossMod: raidwide 13.5s after the boss reappears)."
+  },
+  {
+   "id": "p2-ultimate-end-mt",
+   "phase": "P2",
+   "name": "Ultimate End (if MT, NW)",
+   "time": "2:44",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "'MISSIONARY if MT (NW)' / 'HOL if MT (NW)'. No castbar: anchored on the Conviction tower cast (28651) end + 18.0s."
+  },
+  {
+   "id": "p2-ultimate-end-reprisal",
+   "phase": "P2",
+   "name": "Ultimate End - Reprisal",
+   "time": "2:44",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-final-chorus",
+   "phase": "P3",
+   "name": "Final Chorus",
+   "time": "3:20",
+   "trigger": {
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "UNMATCHED: the catalogue has the mechanic (dsr-p3-final-chorus) but no castbar and no anchor; the raidwide lands as Nidhogg becomes targetable 9.2s into P3. castName fallback only. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-final-chorus-ot",
+   "phase": "P3",
+   "name": "Final Chorus (if OT, NW)",
+   "time": "3:20",
+   "trigger": {
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "'MISSIONARY if OT (NW)' / 'HOL if OT (NW)'. UNMATCHED: no castbar and no anchor in the catalogue (raidwide as Nidhogg becomes targetable). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1-reprisal",
+   "phase": "P3",
+   "name": "Eye of the Tyrant 1 - Reprisal",
+   "time": "3:50",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs. First Dive from Grace stack."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2",
+   "phase": "P3",
+   "name": "Eye of the Tyrant 2",
+   "time": "4:11",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet: '<- Optional 90s'. Second Dive from Grace stack."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2-reprisal",
+   "phase": "P3",
+   "name": "Eye of the Tyrant 2 - Reprisal",
+   "time": "4:11",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-soul-tether",
+   "phase": "P3",
+   "name": "Soul Tether (WAR invuln)",
+   "time": "4:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "WAR HOLMGANG has no MT/OT qualifier: with a Warrior every other cell of this row is (NW), and the sheet says 'stack both invulns middle if warrior', so the WAR invulns whichever tether it holds. Without a Warrior: MT = boss tether (kitchen sink), OT = add tether (invuln). No castbar: anchored on the Darkdragon Dive tower cast end + 7.1s."
+  },
+  {
+   "id": "p3-soul-tether-nw",
+   "phase": "P3",
+   "name": "Soul Tether (kitchen sink, NW)",
+   "time": "4:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW) Kitchen sink for the boss-tether tank. Sheet: the other tank invulns and takes the add tether if no Warrior. Anchored on the Darkdragon Dive tower cast end + 7.1s."
+  },
+  {
+   "id": "p3-soul-tether-self",
+   "phase": "P3",
+   "name": "Soul Tether (WAR, with Holmgang)",
+   "time": "4:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting",
+     "Equilibrium"
+    ]
+   },
+   "note": "Second row of the merged Soul Tether cell: 'Ramp + BW + Equi' for the WAR alongside the Holmgang of the first row (heals back up from 1 HP); no MT/OT qualifier on the WAR cells."
+  },
+  {
+   "id": "p3-soul-tether-cotank",
+   "phase": "P3",
+   "name": "Soul Tether (co-tank, NW)",
+   "time": "4:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW) Intervention / TBN + Obl / HoC on the co-tank (boss tether tank)."
+  },
+  {
+   "id": "p3-soul-tether-reprisal",
+   "phase": "P3",
+   "name": "Soul Tether - Reprisal",
+   "time": "4:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-hatebound",
+   "phase": "P4",
+   "name": "Hatebound",
+   "time": "5:48",
+   "trigger": {
+    "castName": [
+     "Hatebound"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: not in the catalogue (P4 lists only Resentment and Steep in Rage). Sheet: DO NOT 90S THE BLEED; use all tank 90s after the bleed runs out to catch orbs; spam short mit on cd during eyes for autos."
+  },
+  {
+   "id": "p4-flare-nova",
+   "phase": "P4",
+   "name": "Flare Nova",
+   "time": "5:57",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      26814
+     ],
+     "delay": 6.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: not in the catalogue; orb damage on the tanks catching the Hatebound orbs (helper hit, no castbar). Anchored on Hatebound #1 +6.9s (no castbar of its own): BossMod 'Pop yellow orbs' is 0.8 + 6.1s after the eyes' 3.0s Hatebound cast ends; the pop itself is up to the orb catcher (the sheet's 5:57 is ~2s later)."
+  },
+  {
+   "id": "p4-steep-in-rage-reprisal",
+   "phase": "P4",
+   "name": "Steep in Rage - Reprisal",
+   "time": "6:40",
+   "trigger": {
+    "cast": [
+     26813
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4r-brightwing-2",
+   "phase": "P4 Rewind",
+   "name": "Brightwing 2 (short cd on a melee)",
+   "time": "7:24",
+   "trigger": {
+    "castName": [
+     "Brightwing"
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet: YOU WILL BE GIVING A MELEE A SHORT COOLDOWN HERE - DISCUSS WITH COTANK - THIS IS NOT 'OPTIONAL' AND 'HEALERS HEAL' IS NOT AN EXCUSE. MANUAL: Nascent Flash / Intervention / TBN + Oblation / HoC go on a melee DPS (PLD Rampart on self to boost Intervention); the plugin can only target self / cotank / mt / ot, so no target is set and the row is display-only (Brightwing has no castbar). UNMATCHED: Brightwing (25369, no cast) is not in the catalogue (the Pure of Heart notes place the cones at +8.7/+5/+5/+5s after the Pure of Heart cast start). Not anchored on purpose: the rewind Pure of Heart -15.0s would time it, but the plugin would then spend TBN/Oblation/HoC on yourself instead of on the melee. PHASE: Brightwing (25369) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 2 = the rewind's second cone pair."
+  },
+  {
+   "id": "p4r-brightwing-2-cotank",
+   "phase": "P4 Rewind",
+   "name": "Brightwing 2 (short cd on a melee) (co-tank)",
+   "time": "7:24",
+   "trigger": {
+    "castName": [
+     "Brightwing"
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "Sheet: YOU WILL BE GIVING A MELEE A SHORT COOLDOWN HERE - DISCUSS WITH COTANK - THIS IS NOT 'OPTIONAL' AND 'HEALERS HEAL' IS NOT AN EXCUSE. MANUAL: Nascent Flash / Intervention / TBN + Oblation / HoC go on a melee DPS (PLD Rampart on self to boost Intervention); the plugin can only target self / cotank / mt / ot, so no target is set and the row is display-only (Brightwing has no castbar). UNMATCHED: Brightwing (25369, no cast) is not in the catalogue (the Pure of Heart notes place the cones at +8.7/+5/+5/+5s after the Pure of Heart cast start). Not anchored on purpose: the rewind Pure of Heart -15.0s would time it, but the plugin would then spend TBN/Oblation/HoC on yourself instead of on the melee. PHASE: Brightwing (25369) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 2 = the rewind's second cone pair.",
+   "target": "cotank"
+  },
+  {
+   "id": "p4r-brightwing-2-reprisal",
+   "phase": "P4 Rewind",
+   "name": "Brightwing 2 - Reprisal",
+   "time": "7:24",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -15.0
+    },
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs ('REWIND CLEAVES' in the sheet macro). UNMATCHED: Brightwing is not in the catalogue. Anchored on the rewind Pure of Heart -15.0s (no castbar of its own): cone 2 lands 15.0s before the end of Ser Charibert's 35.5s intermission cast (BossMod: cones 5s apart, cone 4 5s before the cast end). PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p4r-skyblind-1",
+   "phase": "P4 Rewind",
+   "name": "Skyblind 1",
+   "time": "7:28",
+   "trigger": {
+    "castName": [
+     "Skyblind"
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: not in the catalogue (P4 intermission lists Pure of Heart and Shockwave only). 90s raidwides for the rewind cleaves / shockwaves around Skyblind 1. PHASE: Skyblind (25370) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind's first puddle pair."
+  },
+  {
+   "id": "p4r-pure-of-heart-reprisal",
+   "phase": "P4 Rewind",
+   "name": "Pure of Heart - Reprisal",
+   "time": "7:39",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs. 35.5s cast; sheet: LIMIT BREAK PRIO: WAR>DRK>PLD>GNB. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p5-dragons-eye",
+   "phase": "P5",
+   "name": "The Dragon's Eye (opener autos)",
+   "time": "8:15",
+   "trigger": {
+    "cast": [
+     27527
+    ],
+    "castName": [
+     "The Dragon's Eye"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: no catalogue mechanic (The Dragon's Eye is a buff cast; the sheet uses it as the timing for short cds on the P5 opener autos). Cast id 27527 (3.0s) taken from the catalogue's P5 timeline notes."
+  },
+  {
+   "id": "p5-thunderstruck",
+   "phase": "P5",
+   "name": "Thunderstruck",
+   "time": "9:02",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      25546
+     ],
+     "delay": 7.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: not in the catalogue (Wrath of the Heavens lightning spreads, no castbar; the catalogue's P5 timeline puts the Trio 1 resolve ~8s after the Ascalon's Mercy Revealed (25546) cast end and ~7s before the Ancient Quaga castbar). Sheet: spam these 90s on cd so they cover both Quagas. Also: DO NOT UNDER ANY CIRCUMSTANCE EVER MAKE DRK TAKE SLASHES, IT IS GRIEFING YOUR HEALERS. castName 'Thunderstruck' matched no game action; the sheet's 9:02 event is the Chain Lightning explosion (ChainLightningAOE 27536, helper, no cast). Anchored on Ascalon's Mercy Revealed #1 +7.9s (no castbar of its own): BossMod has the lightning spreads resolve right after the Trio 1 donut, 0.8 + 0.9 + 1.2 + 5.0s after that 3.3s cast ends (once per pull)."
+  },
+  {
+   "id": "p5-ancient-quaga-1-reprisal",
+   "phase": "P5",
+   "name": "Ancient Quaga 1 - Reprisal",
+   "time": "9:10",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs. Sheet: HEEL PRIO (NW) IS DRK > PLD > GNB."
+  },
+  {
+   "id": "p5-heavenly-heel-1",
+   "phase": "P5",
+   "name": "Heavenly Heel 1",
+   "time": "9:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "Holmgang covers the Heel and the three cleaves. Sheet: 90s personal cds used on the 1st GCD after Wrath so they are back up for the DotH buster."
+  },
+  {
+   "id": "p5-heavenly-heel-1-nw",
+   "phase": "P5",
+   "name": "Heavenly Heel 1 (NW)",
+   "time": "9:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW) HEEL PRIO (NW) IS DRK > PLD > GNB. 'Kitchen (NW)' = full personal kit for DRK/GNB; PLD Ramp + Bul + Shell."
+  },
+  {
+   "id": "p5-heavenly-heel-1-reprisal",
+   "phase": "P5",
+   "name": "Heavenly Heel 1 - Reprisal",
+   "time": "9:20",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-ascalons-might-1",
+   "phase": "P5",
+   "name": "Ascalon's Might (after Heavenly Heel 1)",
+   "time": "9:23",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ]
+   },
+   "note": "Sheet (WAR): 'maybe a lil veng paddington' = optional Vengeance/Damnation on top of the Holmgang. Catalogue: no castbar; delay is to the 3rd cleave after the Heel cast end."
+  },
+  {
+   "id": "p5-ascalons-might-1-nw",
+   "phase": "P5",
+   "name": "Ascalon's Might (after Heavenly Heel 1, NW)",
+   "time": "9:23",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "conditions": [
+    "noWAR"
+   ],
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "(NW) kit for the tank taking the three cleaves after the Heel swap (DRK cell empty: the DRK takes the Heel by prio). Sheet rows 9:25 / 9:26 are cleaves 2-3."
+  },
+  {
+   "id": "p5-ascalons-might-1-cotank",
+   "phase": "P5",
+   "name": "Ascalon's Might (co-tank, NW)",
+   "time": "9:25",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "'Intervention Cotank (NW)' on the second cleave row (9:25)."
+  },
+  {
+   "id": "p5-ancient-quaga-2",
+   "phase": "P5",
+   "name": "Ancient Quaga 2",
+   "time": "10:33",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "After Death of the Heavens."
+  },
+  {
+   "id": "p5-ancient-quaga-2-reprisal",
+   "phase": "P5",
+   "name": "Ancient Quaga 2 - Reprisal",
+   "time": "10:33",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-heavenly-heel-2",
+   "phase": "P5",
+   "name": "Heavenly Heel 2",
+   "time": "10:44",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "WAR and DRK cells empty on the sheet."
+  },
+  {
+   "id": "p5-heavenly-heel-2-reprisal",
+   "phase": "P5",
+   "name": "Heavenly Heel 2 - Reprisal",
+   "time": "10:44",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-ascalons-might-2",
+   "phase": "P5",
+   "name": "Ascalon's Might (after Heavenly Heel 2)",
+   "time": "10:47",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "Oblation",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "WAR: 'Ramp OR Thrill + BW' - DO NOT USE BOTH 90s HERE, CHOOSE 1 OR THE OTHER (Rampart transcribed; the other 90s is planned for P6 Hallowed Plume 1 - swap if you prefer). Warriors can Nascent co-tank if they think slashes won't happen (3% HP). Sheet rows 10:48 / 10:50 are cleaves 2-3. Catalogue: delay is to the 3rd cleave after the Heel cast end."
+  },
+  {
+   "id": "p6-wyrmsbreath-1",
+   "phase": "P6",
+   "name": "Great/Dread Wyrmsbreath 1",
+   "time": "11:32",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks (shared Dark Orb / Holy Orb, or solo Staggering Breath when one dragon glows). Sheet: GNB > DRK > WAR > PLD; MIDDLE PRIO FOR HALLOWED PLUMES."
+  },
+  {
+   "id": "p6-akh-afah-1-reprisal",
+   "phase": "P6",
+   "name": "Akh Afah 1 - Reprisal",
+   "time": "11:51",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs. Sheet: if the solo buster was not on you for WB1, give the co-tank a short cd."
+  },
+  {
+   "id": "p6-hallowed-plume-1",
+   "phase": "P6",
+   "name": "Hallowed Plume 1",
+   "time": "12:05",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "DarkMind",
+     "Oblation",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks (near/far tankbusters with Hallowed Wings 1). WAR: 'Ramp OR Thrill + BW' - whichever 90s you did NOT use at the end of P5 (Thrill transcribed, paired with Rampart at P5 Ascalon's Might 2)."
+  },
+  {
+   "id": "p6-akh-morn",
+   "phase": "P6",
+   "name": "Akh Morn",
+   "time": "12:30",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Wroth Flames stacks, 4 hits 1.6s apart. WAR Shake and PLD Veil are the separate 'after 1st hit' entry."
+  },
+  {
+   "id": "p6-akh-morn-hit2",
+   "phase": "P6",
+   "name": "Akh Morn (after 1st hit)",
+   "time": "12:30",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ]
+   },
+   "note": "'SHAKE after 1st hit' / 'VEIL after 1st hit' (so the shield is not eaten by the first hit)."
+  },
+  {
+   "id": "p6-akh-morn-reprisal",
+   "phase": "P6",
+   "name": "Akh Morn - Reprisal",
+   "time": "12:30",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs ('WROTH' in the sheet macro)."
+  },
+  {
+   "id": "p6-akh-afah-2-reprisal",
+   "phase": "P6",
+   "name": "Akh Afah 2 - Reprisal",
+   "time": "13:00",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p6-hallowed-plume-2",
+   "phase": "P6",
+   "name": "Hallowed Plume 2",
+   "time": "13:12",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "DarkMind",
+     "Oblation",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks (near/far tankbusters with Hallowed Wings 2). WAR: 'Ramp or Thrill + BW' - WHICHEVER 90 YOU USED AT THE END OF P5 USE IT HERE (Rampart transcribed)."
+  },
+  {
+   "id": "p6-wyrmsbreath-2",
+   "phase": "P6",
+   "name": "Great/Dread Wyrmsbreath 2",
+   "time": "13:32",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "ThrillOfBattle"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "Rampart"
+    ]
+   },
+   "note": "Both tanks. WAR: 'Veng + Ramp or Thrill' - USE THE 90 CD FROM HP1 HERE (Thrill transcribed)."
+  },
+  {
+   "id": "p6-cauterize",
+   "phase": "P6",
+   "name": "Cauterize (wild charges)",
+   "time": "13:46",
+   "trigger": {
+    "cast": [
+     27966,
+     27967
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Both tanks invuln their dragon's charge. IF HRAE ENRAGES ON THE CAUT HIT, PLEASE USE TANK LB INSTANTLY. PLD 'CLEMENCY COTANK' on the next row is the p6-cauterize-cotank entry; DRK: aoe on both dragons heals you faster and is free (south after caut hits)."
+  },
+  {
+   "id": "p6-cauterize-reprisal",
+   "phase": "P6",
+   "name": "Cauterize - Reprisal",
+   "time": "13:46",
+   "trigger": {
+    "cast": [
+     27966,
+     27967
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs ('CAUT' in the sheet macro)."
+  },
+  {
+   "id": "p6-cauterize-cotank",
+   "phase": "P6",
+   "name": "Cauterize - Clemency co-tank (after the charge)",
+   "time": "13:46",
+   "trigger": {
+    "after": {
+     "cast": [
+      27966,
+      27967
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Clemency"
+    ]
+   },
+   "note": "'CLEMENCY COTANK' (PLD) on the Dragons Untargetable row right after the Caut hit: heal the co-tank out of their invuln (1 HP / Walking Dead). Timed on the catalogue's next anchor (dsr-p6-touchdown: Cauterize cast end + 7.0s) so it goes out after the charge instead of during the Cauterize castbar."
+  },
+  {
+   "id": "p6-touchdown",
+   "phase": "P6",
+   "name": "Touchdown",
+   "time": "13:52",
+   "trigger": {
+    "after": {
+     "cast": [
+      27966,
+      27967
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet: 'please use your short cds' written across the four job cells; transcribed as each job's short cd. WAR: its short cd here is the sheet's 'NASCENT COTANK' (p6-touchdown-cotank; Bloodwhetting would share its recast and block it). No castbar: anchored on the Cauterize cast end + 7.0s (proximity raidwide)."
+  },
+  {
+   "id": "p6-touchdown-cotank",
+   "phase": "P6",
+   "name": "Touchdown (Nascent Flash co-tank)",
+   "time": "13:52",
+   "trigger": {
+    "after": {
+     "cast": [
+      27966,
+      27967
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "'NASCENT COTANK' on the Dragons Targetable row (13:52, with Touchdown): the WAR's short cd for Touchdown, on the co-tank coming out of their invuln (the WAR cell of the Touchdown row holds the 'please use your short cds' text)."
+  },
+  {
+   "id": "p6-alternative-end",
+   "phase": "P6",
+   "name": "Alternative End",
+   "time": "14:49",
+   "trigger": {
+    "castName": [
+     "Alternative End"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "PassageOfArms"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: catalogue dsr-p7-alternative-end has no castbar and no anchor (downtime raidwide 15.7s after the transition Shockwave). Sheet: SHAKE + VEIL AFTER THE BLEED FALLS OFF. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-trinity-1",
+   "phase": "P7",
+   "name": "Trinity 1 D1",
+   "time": "15:26",
+   "trigger": {
+    "after": {
+     "cast": [
+      28059
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "Both tanks (dark on MT, light on OT; D1 = the DPS taking the third hit). Trinity 2 D2 follows 4s later with no extra mit. No castbar: anchored on the Exaflare's Edge cast end + 9.2s. Sheet: VOKE AFTER 1ST GCD IF MT / SHIRK AFTER 1ST GCD IF OT; IF TAKING 2ND AGGRO AUTOS KEEP STANCE OFF."
+  },
+  {
+   "id": "p7-akh-morns-edge-1",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 (109k)",
+   "time": "15:39",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting",
+     "ThrillOfBattle"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Tank tower, 5 hits (sheet rows 15:40-15:44 are hits 2-5). Sheet: TURN STANCE ON WHEN IT'S YOUR TURN TO TAKE MAIN AGGRO; USING THE PURPLE AND YELLOW DEBUFFS WILL HELP YOU INFINITELY HERE."
+  },
+  {
+   "id": "p7-akh-morns-edge-1-reprisal",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 - Reprisal",
+   "time": "15:39",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs ('AMS' in the sheet macro)."
+  },
+  {
+   "id": "p7-trinity-3",
+   "phase": "P7",
+   "name": "Trinity 3 D3",
+   "time": "15:50",
+   "trigger": {
+    "after": {
+     "cast": [
+      28051
+     ],
+     "delay": 12.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Equilibrium"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ]
+   },
+   "note": "Both tanks. GNB cell empty on the sheet. No castbar: anchored on the Akh Morn's Edge cast end + 12.5s."
+  },
+  {
+   "id": "p7-gigaflares-edge-1-reprisal",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 1 (106k) - Reprisal",
+   "time": "16:05",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs ('GIGAS' in the sheet macro). 3 hits 4s apart (rows 16:10 / 16:14)."
+  },
+  {
+   "id": "p7-trinity-5",
+   "phase": "P7",
+   "name": "Trinity 5 H1",
+   "time": "16:23",
+   "trigger": {
+    "after": {
+     "cast": [
+      28057
+     ],
+     "delay": 19.2
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks. No castbar: anchored on the Gigaflare's Edge cast end + 19.2s."
+  },
+  {
+   "id": "p7-trinity-7",
+   "phase": "P7",
+   "name": "Trinity 1 D1 (2nd rotation)",
+   "time": "16:45",
+   "trigger": {
+    "after": {
+     "cast": [
+      28059
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "Both tanks. Catalogue Trinity 7 (after Exaflare's Edge 2); same anchor as the first rotation's Trinity 1."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-raidwide",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 - 90s (after 2nd auto)",
+   "time": "16:48",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet puts 'VEIL / MISSIONARY / HOL after 2nd auto' on the Trinity 2 D2 row (16:48): use after the second Trinity so the shield is not eaten by the auto, before Akh Morn's Edge 2 (145k); anchored here on the Akh Morn's Edge castbar, which starts after that Trinity. DO NOT USE SHAKE ON AM2 (it can be used with PLD but must be done after the 2nd auto and prior to mit; AM2 does not need Shake, one tank 90s is enough unless your healers are parsefrogs)."
+  },
+  {
+   "id": "p7-akh-morns-edge-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 (145k)",
+   "time": "16:57",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "DarkMind",
+     "Oblation"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet row 'Akh Morn's Edge 1' of the 2nd rotation; tank tower, 6 hits (rows 16:59-17:04). DO NOT USE SHAKE ON AM2."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-reprisal",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 - Reprisal",
+   "time": "16:57",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p7-trinity-9",
+   "phase": "P7",
+   "name": "Trinity 3 D3 (2nd rotation)",
+   "time": "17:10",
+   "trigger": {
+    "after": {
+     "cast": [
+      28051
+     ],
+     "delay": 13.6
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ]
+   },
+   "note": "Both tanks. GNB cell empty on the sheet. Catalogue Trinity 9 (after Akh Morn's Edge 2, cast end + 13.6s)."
+  },
+  {
+   "id": "p7-gigaflares-edge-2",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 2 (112k)",
+   "time": "17:25",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "PassageOfArms"
+    ]
+   },
+   "note": "Sheet row 'Gigaflare's Edge 1' of the 2nd rotation; 3 hits 4s apart (rows 17:29 / 17:33). WAR Shake is the separate 'after 1st hit' entry."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-hit2",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 2 (after 1st hit)",
+   "time": "17:25",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "'SHAKE after 1st hit'."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-reprisal",
+   "phase": "P7",
+   "name": "Gigaflare's Edge 2 - Reprisal",
+   "time": "17:25",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p7-trinity-11",
+   "phase": "P7",
+   "name": "Trinity 5 H1 (2nd rotation)",
+   "time": "17:43",
+   "trigger": {
+    "after": {
+     "cast": [
+      28057
+     ],
+     "delay": 19.2
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks. Catalogue Trinity 11 (after Gigaflare's Edge 2, cast end + 19.2s)."
+  },
+  {
+   "id": "p7-trinity-13",
+   "phase": "P7",
+   "name": "Trinity 1 D1 (3rd rotation)",
+   "time": "18:04",
+   "trigger": {
+    "after": {
+     "cast": [
+      28059
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "Both tanks. Catalogue Trinity 13 (after Exaflare's Edge 3, cast end + 9.2s)."
+  },
+  {
+   "id": "p7-akh-morns-edge-3",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (130k)",
+   "time": "18:17",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage"
+    ]
+   },
+   "note": "Sheet row 'Akh Morn's Edge 1' of the 3rd rotation; tank tower, 7 hits (rows 18:19-18:25). If with a Warrior, PLD/GNB/DRK have the option to leave the tank tower after the 1st hit and go into a group tower instead."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-reprisal",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 - Reprisal",
+   "time": "18:17",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-raidwide",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 - 90s on cd (hit 3)",
+   "time": "18:21",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "hit": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "'VEIL on cd' / 'MISSIONARY on cd' / 'HOL on cd' on the Akh Morn's Edge 3 (hit 3) row of the 3rd rotation."
+  },
+  {
+   "id": "p7-trinity-15",
+   "phase": "P7",
+   "name": "Trinity 3 D3 (3rd rotation)",
+   "time": "18:31",
+   "trigger": {
+    "after": {
+     "cast": [
+      28051
+     ],
+     "delay": 14.7
+    },
+    "hits": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "PLD": [
+     "HolySheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Both tanks. Catalogue Trinity 15 (after Akh Morn's Edge 3, cast end + 14.7s). Sheet (Trinity 4 D4 row): LB prio WAR>DRK>PLD>GNB."
+  }
+ ]
+}

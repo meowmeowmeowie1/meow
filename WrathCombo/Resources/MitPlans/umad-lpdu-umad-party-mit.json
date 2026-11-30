@@ -1,0 +1,6962 @@
+{
+ "schema": 1,
+ "name": "LPDU UMAD Party Mit",
+ "source": "https://docs.google.com/spreadsheets/d/1aA_qF_UsoS51MCDZ4PwQHhprpK7eGO8TXOdZ7pQlkV0/edit",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "PLD",
+  "WAR",
+  "DRK",
+  "GNB",
+  "WHM",
+  "SCH",
+  "AST",
+  "SGE",
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-revolting-ruin-1-mt",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - MT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Kitchen sink. Revolting Ruin III: castbar on the 1st in enmity, 2nd hit 3.1s later on the 2nd in enmity; the co-tank Provokes during the castbar so one tank eats both hits. Occurrence 1 of the Revolting Ruin III castbar."
+  },
+  {
+   "id": "p1-revolting-ruin-1-cotank",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - OT short on co-tank",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Short cotank + Provoke (Provoke not automated)."
+  },
+  {
+   "id": "p1-revolting-ruin-1-heal-mt",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - healers on MT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ],
+    "SCH": [
+     "Protraction"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "WHM: Benison + Aquaveil MT. AST: all single target mit MT (card mits not automated). SCH: Protraction (Spreadlo off MT after 2nd hit: separate row). SGE: Haima + Taurochole MT."
+  },
+  {
+   "id": "p1-revolting-ruin-1-heal-ot",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - healers on OT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "SCH: Excog OT. AST: Ewer OT (card, not automated)."
+  },
+  {
+   "id": "p1-revolting-ruin-1-heal",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - between hits",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SGE: Eprog between hits, then prep Zoe."
+  },
+  {
+   "id": "p1-revolting-ruin-1-spreadlo",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 1 - Spreadlo after 2nd hit",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "SCH: Spreadlo off MT after 2nd hit (Recitation + Adloquium + Deployment Tactics; hit 3 slot = 3.1s after the 2nd hit; the Adloquium goes on you, then is spread). Occurrence 1 of the Revolting Ruin III castbar."
+  },
+  {
+   "id": "p1-mystery-magic-1-mt",
+   "phase": "P1 Kefka",
+   "name": "Mystery Magic (0:38) - MT",
+   "time": "0:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Mystery Magic = Pulse Wave knockback + Flagrant Fire III stack/spread + Blizzard quadrants, stack/spread 22.9s after the 1st Revolting Ruin castbar ends (occurrence 1 of that castbar). The Mystery Magic castbar itself is cast 3x in P1 and 3x in P4, so it is not used. | MT: party mit after buster, (Veil between), Rep after knock (separate entry)."
+  },
+  {
+   "id": "p1-mystery-magic-1-ot",
+   "phase": "P1 Kefka",
+   "name": "Mystery Magic (0:38) - OT",
+   "time": "0:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Mystery Magic = Pulse Wave knockback + Flagrant Fire III stack/spread + Blizzard quadrants, stack/spread 22.9s after the 1st Revolting Ruin castbar ends (occurrence 1 of that castbar). The Mystery Magic castbar itself is cast 3x in P1 and 3x in P4, so it is not used. | OT: party mit after knock, Shake/Veil after stack/spread."
+  },
+  {
+   "id": "p1-mystery-magic-1-reprisal",
+   "phase": "P1 Kefka",
+   "name": "Mystery Magic (0:38) - Reprisal",
+   "time": "0:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.5,
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Mystery Magic = Pulse Wave knockback + Flagrant Fire III stack/spread + Blizzard quadrants, stack/spread 22.9s after the 1st Revolting Ruin castbar ends (occurrence 1 of that castbar). The Mystery Magic castbar itself is cast 3x in P1 and 3x in P4, so it is not used. | MT: Rep after the knockback (lead 2.5s so it lands after the Pulse Wave knockback). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-mystery-magic-1",
+   "phase": "P1 Kefka",
+   "name": "Mystery Magic (0:38)",
+   "time": "0:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 22.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Expedient"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Mystery Magic = Pulse Wave knockback + Flagrant Fire III stack/spread + Blizzard quadrants, stack/spread 22.9s after the 1st Revolting Ruin castbar ends (occurrence 1 of that castbar). The Mystery Magic castbar itself is cast 3x in P1 and 3x in P4, so it is not used. | WHM: Temperance. AST: Neutral + Sun Sign. SCH: Expedience. SGE: Panhaima + Physis. M1: Feint. R1: 90s. R2: Addle."
+  },
+  {
+   "id": "p1-wave-cannon",
+   "phase": "P1 Kefka",
+   "name": "Wave Cannon",
+   "time": "0:43",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 27.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Wave Cannon lasers (no castbar) 0:42.3, 27.1s after the 1st Revolting Ruin castbar (occurrence 1 of that castbar). | WHM: Caress. AST: Collective Unconscious. SCH: Succor. SGE: Zoe Eprog."
+  },
+  {
+   "id": "p1-double-trouble-trap-1",
+   "phase": "P1 Kefka",
+   "name": "Double-Trouble Trap (0:50)",
+   "time": "0:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 34.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Double-Trouble Trap confetti 1 (debuff light-party stacks, omitted by the catalogue) 0:49.6, 34.4s after the 1st Revolting Ruin castbar (occurrence 1 of that castbar). | WHM: Plenary. SCH: Succor + Soil + Illum. SGE: Eprog + Kera."
+  },
+  {
+   "id": "p1-light-of-judgment-1-reprisal",
+   "phase": "P1 Kefka",
+   "name": "Light of Judgment 1 - Reprisal",
+   "time": "1:03",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Occurrence 1 of the Light of Judgment castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-light-of-judgment-1",
+   "phase": "P1 Kefka",
+   "name": "Light of Judgment 1",
+   "time": "1:03",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Asylum. SCH: Succor + Soil. SGE: Eprog + Kera. M2: Feint. Fake Melee Extras: Addle / Pranged 90s. Occurrence 1 of the Light of Judgment castbar."
+  },
+  {
+   "id": "p1-hyperdrive-1-mt",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive 1 - tank holding the boss",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT: Kitchen Sink (the OT holds the boss after the Revolting Ruin 1 Provoke, so plugin role MT). Hyperdrive: 3 hits 2.1s apart on the boss's target, no castbar, 3.1s after Light of Judgment; occurrence 1 of the Light of Judgment castbar (Hyperdrive 2 has its own row)."
+  },
+  {
+   "id": "p1-hyperdrive-1-cotank",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive 1 - short on co-tank",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ],
+    "WAR": [
+     "NascentFlash"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT: Short cotank (on the off-tank taking Hyperdrive). Hyperdrive: 3 hits 2.1s apart on the boss's target, no castbar, 3.1s after Light of Judgment; occurrence 1 of the Light of Judgment castbar."
+  },
+  {
+   "id": "p1-hyperdrive-1-heal-mt",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive 1 - healers on the boss's target",
+   "time": "1:05",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "SCH": [
+     "Aetherpact"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "WHM: Benison OT. AST: Card mits (not automated) + Celestial Intersection OT. SCH: Tether (Fey Union). SGE: Taurochole OT. Sheet 'OT' = the off-tank, who holds the boss for Hyperdrive 1, so plugin target mt. Hyperdrive: 3 hits 2.1s apart on the boss's target, no castbar, 3.1s after Light of Judgment; occurrence 1 of the Light of Judgment castbar."
+  },
+  {
+   "id": "p1-gravitas-ii-1",
+   "phase": "P1 Kefka",
+   "name": "Gravitas II (Part I)",
+   "time": "1:28",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 24.7
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Seraphism",
+     "SacredSoil",
+     "Succor"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Gravitas stacks + puddles 1:27.3, 24.7s after Light of Judgment 1 (occurrence 1 of that castbar). | WHM: Lilybell. AST: Macrocosmos. SCH: Seraphism + Soil + Succor. SGE: Philo + Eprog + Kera."
+  },
+  {
+   "id": "p1-revolting-ruin-2-invuln",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 2 - invuln",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT: Invuln (the OT holds the boss since Hyperdrive 1, so it is the castbar target: plugin role MT); sheet MT: Provoke during the castbar (not automated). Occurrence 2 of the Revolting Ruin III castbar. Revolting Ruin III: castbar on the 1st in enmity, 2nd hit 3.1s later on the 2nd in enmity; the co-tank Provokes during the castbar so one tank eats both hits."
+  },
+  {
+   "id": "p1-revolting-ruin-2-heal-ot",
+   "phase": "P1 Kefka",
+   "name": "Revolting Ruin 2 - Benediction (DRK)",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     50179
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasDRK"
+   ],
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Benediction"
+    ]
+   },
+   "note": "WHM: Bene if DRK: Benediction on the Living Dead tank once Walking Dead is up, so handed out after the 1st hit (hit 2). Target ot: the sheet OT invulns while the sheet MT Provokes during the castbar, so after the 1st hit the boss targets the sheet MT. Untick if the DRK is not the invulning tank. Occurrence 2 of the Revolting Ruin III castbar."
+  },
+  {
+   "id": "p1-gravitas-ii-2-reprisal",
+   "phase": "P1 Kefka",
+   "name": "Gravitas II (Part II) - Reprisal",
+   "time": "1:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 43.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Gravitas stacks 1:45.7, 43.1s after Light of Judgment 1 (occurrence 1 of that castbar). | MT: Rep @ 14 sec debuff. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-gravitas-ii-2",
+   "phase": "P1 Kefka",
+   "name": "Gravitas II (Part II)",
+   "time": "1:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 43.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "Succor",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Gravitas stacks 1:45.7, 43.1s after Light of Judgment 1 (occurrence 1 of that castbar). | SCH: Seraphism + Succor + Seraph. SGE: Philo + Eprog + Holos. Press: SCH SummonSeraph -> SummonSeraph + Consolation: the SCH pastebin says summon Seraph and 'succor + seraph shield the next gravity hits', the 2nd Consolation is the 1:58 'Seraph after knock'."
+  },
+  {
+   "id": "p1-double-trouble-trap-2-mt",
+   "phase": "P1 Kefka",
+   "name": "Double-Trouble Trap (1:58) - MT",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: confetti 2 1:58.0, 55.4s after Light of Judgment 1. Occurrence 1 of that castbar. | MT: Party mit @ 1 sec debuff, Shake/Veil after knock."
+  },
+  {
+   "id": "p1-double-trouble-trap-2-reprisal",
+   "phase": "P1 Kefka",
+   "name": "Double-Trouble Trap (1:58) - Reprisal",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: confetti 2 1:58.0, 55.4s after Light of Judgment 1. Occurrence 1 of that castbar. | OT: Rep on knockback. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-double-trouble-trap-2",
+   "phase": "P1 Kefka",
+   "name": "Double-Trouble Trap (1:58)",
+   "time": "1:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 55.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "Consolation"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: confetti 2 1:58.0, 55.4s after Light of Judgment 1. Occurrence 1 of that castbar. | WHM: Plenary before knock. AST: Collective Unconscious. SCH: Succor + Soil + Seraph after knock. SGE: Physis + Eprog + Holos + Kera. M1: Feint. R1: 90s. R2: Addle. Press: SCH SummonSeraph -> Consolation: 'Seraph after knock' 12s after the 1:46 summon (Seraph still out, Summon on its 120s recast); pastebin '2nd seraph usage after 2nd gravity stack'."
+  },
+  {
+   "id": "p1-light-of-judgment-2-ot",
+   "phase": "P1 Kefka",
+   "name": "Light of Judgment 2 - OT",
+   "time": "2:12",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party mit. Occurrence 2 of the Light of Judgment castbar."
+  },
+  {
+   "id": "p1-light-of-judgment-2",
+   "phase": "P1 Kefka",
+   "name": "Light of Judgment 2",
+   "time": "2:12",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "WHM: Asylum off cd. SCH: Succor + Soil. SGE: Eprog + Kera. Occurrence 2 of the Light of Judgment castbar."
+  },
+  {
+   "id": "p1-hyperdrive-2-invuln",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive 2 - MT invuln (KS if WAR)",
+   "time": "2:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: Invuln (KS if WAR: kitchen sink instead of Holmgang). Hyperdrive: 3 hits 2.1s apart on the boss's target, no castbar, 3.1s after the Light of Judgment castbar ends; occurrence 2 (the sheet MT holds the boss again after the Revolting Ruin 2 Provoke)."
+  },
+  {
+   "id": "p1-hyperdrive-2-neutral",
+   "phase": "P1 Kefka",
+   "name": "Hyperdrive 2 - Neutral Sect off cooldown",
+   "time": "2:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 61.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "AST: Neutral off cd (back ~2:38 after the 0:38 use; feeds Sun Sign at 2:48). Timed 61.0s after the 2nd Revolting Ruin castbar (occurrence 2)."
+  },
+  {
+   "id": "p1-double-trouble-trap-3",
+   "phase": "P1 Kefka",
+   "name": "Double-Trouble Trap (2:48)",
+   "time": "2:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 70.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: confetti 3 2:47.5, 70.4s after the 2nd Revolting Ruin castbar (occurrence 2 of that castbar). | WHM: Temperance off cd. AST: Sun Sign. SCH: Succor + Expedience + Illum. SGE: Eprog + Panhaima + Physis. M2: Feint. Fake Melee Extras: Addle / Pranged 90s."
+  },
+  {
+   "id": "p1-indulgent-will-reprisal",
+   "phase": "P1 Kefka",
+   "name": "Indulgent Will - Reprisal",
+   "time": "2:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Indulgent Will / Idyllic Will stuns 2:53.1, 41.0s after Light of Judgment 2 (occurrence 2 of that castbar). | MT: Rep on confusion. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p1-indulgent-will",
+   "phase": "P1 Kefka",
+   "name": "Indulgent Will",
+   "time": "2:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Indulgent Will / Idyllic Will stuns 2:53.1, 41.0s after Light of Judgment 2 (occurrence 2 of that castbar). | WHM: Caress. SCH: Succor. SGE: Eprog."
+  },
+  {
+   "id": "p1-mystery-magic-3",
+   "phase": "P1 Kefka",
+   "name": "Mystery Magic (3:07)",
+   "time": "3:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 54.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Flagrant Fire III stack/spread 3:06.9, 54.8s after Light of Judgment 2 (occurrence 2 of that castbar). | SCH: Succor + Soil. SGE: Eprog + Kera."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1 - MT",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: Kitchen Sink (invuln solo if WAR: Holmgang instead, the OT then does not share). Occurrence 1 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1 - OT",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "OT: Kitchen Sink + Rep (Reprisal: separate entry). Stack buster shared by both tanks. Occurrence 1 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1 - Reprisal",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Occurrence 1 of the Ultimate Embrace castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-heal-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1 - healers on MT",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "WHM: Aquaveil MT + Benison both. AST: all single target mit MT (cards not automated) + CI both. SCH: Soil 80% cast (placed on the MT; Spreadlo off MT: Ultimate Embrace 1 row). SGE: Haima MT. Occurrence 1 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-heal-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1 - healers on OT",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "WHM: Benison both. AST: Exalt OT + CI both. SGE: Taurochole OT. Occurrence 1 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-1",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 1",
+   "time": "3:41",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Spreadlo off MT (Recitation + Adloquium + Deployment Tactics; Soil: healers-on-MT row). SGE: Eprog both. Occurrence 1 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-forsaken-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Forsaken - MT",
+   "time": "3:56",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: Party Mit + Rep."
+  },
+  {
+   "id": "p2-forsaken-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Forsaken - OT",
+   "time": "3:56",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party mit."
+  },
+  {
+   "id": "p2-forsaken-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Forsaken - Reprisal",
+   "time": "3:56",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-forsaken",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Forsaken",
+   "time": "3:56",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "Asylum"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Holos",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Plenary // Asylum off cd. AST: Collective Unconscious. SCH: Spreadlo + Soil. SGE: Zoe Eprog + Kera + Holos + Physis. M1: Feint. R1: 90s. R2: Addle."
+  },
+  {
+   "id": "p2-towers-1",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 1 (Stack)",
+   "time": "4:10",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 13.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "UNMATCHED: tower set 1 (light-party stacks/spreads) is not in the catalogue; timed from the BossMod States: shapes resolve 13.8s after the Forsaken castbar (47804, cast once) ends. | SCH: Succor. SGE: Eprog + Holos."
+  },
+  {
+   "id": "p2-towers-2",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 2 (Baits)",
+   "time": "4:20",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 23.8
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "UNMATCHED: tower set 2 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 23.8s after the Forsaken castbar (47804, cast once) ends. | WHM: Lilybell off cd. AST: Macrocosmos. SCH: Succor + Soil. SGE: Eprog + Kera + Philo."
+  },
+  {
+   "id": "p2-towers-3",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 3 (Stack)",
+   "time": "4:31",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 34.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Philosophia"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: tower set 3 (light-party stacks/spreads) is not in the catalogue; timed from the BossMod States: shapes resolve 34.9s after the Forsaken castbar (47804, cast once) ends. | AST: Neutral + Sun Sign. SCH: Succor + Soil + Seraph. SGE: Eprog + Kera + Philo. M2: Feint. Fake Melee Extras: Addle / Pranged 90s. Press: SCH SummonSeraph -> SummonSeraph + Consolation: sheet 'Seraph' on Towers 3 and Towers 4, pastebin 'Seraph on 3rd/4th (utilize stacks)': summon and one Consolation here, the other on Towers 4."
+  },
+  {
+   "id": "p2-towers-4-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 4 (Baits) - Reprisal",
+   "time": "4:41",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: tower set 4 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 44.9s after the Forsaken castbar (47804, cast once) ends. | OT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-towers-4",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 4 (Baits)",
+   "time": "4:41",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "Succor",
+     "Consolation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Philosophia"
+    ]
+   },
+   "note": "UNMATCHED: tower set 4 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 44.9s after the Forsaken castbar (47804, cast once) ends. | OT: Rep (separate entry). WHM: Temperance. SCH: Succor + Seraph. SGE: Eprog + Philo. Press: SCH SummonSeraph -> Consolation: 'Succor + Seraph' 10s after the Towers 3 summon (Seraph still out, Summon on recast)."
+  },
+  {
+   "id": "p2-towers-5",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 5 (Stack)",
+   "time": "4:52",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 56.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: tower set 5 (light-party stacks/spreads) is not in the catalogue; timed from the BossMod States: shapes resolve 56.0s after the Forsaken castbar (47804, cast once) ends. | WHM: Caress. AST: Collective Unconscious. SCH: Succor + Exped + Illum. SGE: Eprog + Panhaima."
+  },
+  {
+   "id": "p2-towers-6-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 6 (Baits) - Reprisal",
+   "time": "5:02",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 66.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: tower set 6 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 66.0s after the Forsaken castbar (47804, cast once) ends. | MT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-towers-6",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 6 (Baits)",
+   "time": "5:02",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 66.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: tower set 6 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 66.0s after the Forsaken castbar (47804, cast once) ends. | MT: Rep (separate entry). WHM: Plenary. SCH: Succor + Exped + Illum. SGE: Eprog + Panhaima."
+  },
+  {
+   "id": "p2-towers-7",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 7 (Stack)",
+   "time": "5:12",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 77.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: tower set 7 (light-party stacks/spreads) is not in the catalogue; timed from the BossMod States: shapes resolve 77.1s after the Forsaken castbar (47804, cast once) ends. | SCH: Succor + Soil. SGE: Eprog + Kera."
+  },
+  {
+   "id": "p2-towers-8",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Towers 8 (Baits)",
+   "time": "5:23",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 87.1
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: tower set 8 (baits + clone AOEs) is not in the catalogue; timed from the BossMod States: shapes resolve 87.1s after the Forsaken castbar (47804, cast once) ends. | SCH: Succor + Soil. SGE: Eprog + Kera."
+  },
+  {
+   "id": "p2-light-of-judgment-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Light of Judgement - MT",
+   "time": "5:43",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: Party Mit."
+  },
+  {
+   "id": "p2-light-of-judgment-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Light of Judgement - OT",
+   "time": "5:43",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party Mit + Rep."
+  },
+  {
+   "id": "p2-light-of-judgment-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Light of Judgement - Reprisal",
+   "time": "5:43",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-light-of-judgment",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Light of Judgement",
+   "time": "5:43",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Asylum off cd. SCH: Spreadlo + Soil. SGE: Zoe Eprog + Kera. M1: Feint. R1: 90s. R2: Addle."
+  },
+  {
+   "id": "p2-wings-of-destruction-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction - MT",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage"
+    ]
+   },
+   "note": "MT: Kitchen (no short) + Rep. Near/far tankbusters (closest and farthest player). Wall prio PLD>WAR>DRK>GNB."
+  },
+  {
+   "id": "p2-wings-of-destruction-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction - OT",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark"
+    ],
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage"
+    ]
+   },
+   "note": "OT: Kitchen (no short). Near/far tankbusters (closest and farthest player). Wall prio PLD>WAR>DRK>GNB."
+  },
+  {
+   "id": "p2-wings-of-destruction-reprisal",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction - Reprisal",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p2-wings-of-destruction-heal-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction - healers on MT",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ],
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "SCH: Excog MT. SGE: Haima + Taurochole MT."
+  },
+  {
+   "id": "p2-wings-of-destruction",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Wings of Destruction",
+   "time": "6:11",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "M2: Feint. Fake Melee Extras: Addle / Pranged 90s."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-tanks",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 2 - tanks",
+   "time": "6:18",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT + OT: Short (both tanks share the stack buster). Occurrence 2 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-heal-mt",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 2 - healers on MT",
+   "time": "6:18",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "SCH": [
+     "Adloquium",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "WHM: Aquaveil MT + Benison both. AST: all single target mit MT (cards not automated) + CI both. SCH: Adlo both + Soil (placed on the MT). SGE: Ediag both. Occurrence 2 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-2-heal-ot",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 2 - healers on OT",
+   "time": "6:18",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "SCH": [
+     "Adloquium"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "WHM: Benison both. AST: Exalt OT + CI both. SCH: Adlo both. SGE: Ediag both. Occurrence 2 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p2-ultimate-embrace-2",
+   "phase": "P2 Forsaken Kefka",
+   "name": "Ultimate Embrace 2",
+   "time": "6:18",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "SGE: Kera. Occurrence 2 of the Ultimate Embrace castbar."
+  },
+  {
+   "id": "p3-bowels-of-agony-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Bowels of Agony (Chaos) - Reprisal",
+   "time": "7:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep autos soon as targetable (Chaos's autos, ~7:08, before Bowels). Timed at the bosses becoming targetable: 41.0s after the Aero III Assault castbar (P3 opener) ends. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-bowels-of-agony-spawn-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Bosses spawn - healers on MT",
+   "time": "7:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "WHM: Regen both tanks (on spawn). SGE: Ediag both tanks. Timed at the bosses becoming targetable: 41.0s after the Aero III Assault castbar (P3 opener) ends."
+  },
+  {
+   "id": "p3-bowels-of-agony-spawn-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Bosses spawn - healers on OT",
+   "time": "7:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Regen"
+    ],
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "WHM: Regen both tanks (on spawn). SGE: Ediag both tanks. Timed at the bosses becoming targetable: 41.0s after the Aero III Assault castbar (P3 opener) ends."
+  },
+  {
+   "id": "p3-bowels-of-agony-spawn",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Bosses spawn - Asylum",
+   "time": "7:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 41.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "WHM: Asylum (on spawn). Timed at the bosses becoming targetable: 41.0s after the Aero III Assault castbar (P3 opener) ends."
+  },
+  {
+   "id": "p3-bowels-of-agony",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Bowels of Agony (Chaos)",
+   "time": "7:30",
+   "trigger": {
+    "cast": [
+     47858
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "SGE: Eprog + Kera + Physis. M1: Feint Chaos autos."
+  },
+  {
+   "id": "p3-stray-flames-tsunami-1-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stray Flames/Tsunami 1 - OT",
+   "time": "7:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Entropy/Dynamic Fluid expirations + crystal baits ('Thunder + elements 1') at 88.1s into P3, 19.2s after the Bowels of Agony castbar. | OT: Party Mit. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet."
+  },
+  {
+   "id": "p3-stray-flames-tsunami-1",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stray Flames/Tsunami 1",
+   "time": "7:46",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Physis",
+     "EukrasianPrognosis",
+     "Holos"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Entropy/Dynamic Fluid expirations + crystal baits ('Thunder + elements 1') at 88.1s into P3, 19.2s after the Bowels of Agony castbar. | WHM: Plenary. SCH: Spreadlo. SGE: Philo + Physis + Eprog + Holos + prep Zoe. M2: Feint Chaos autos."
+  },
+  {
+   "id": "p3-thunder-iii-1-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set) - tanks",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron",
+     "Rampart",
+     "Bulwark"
+    ],
+    "WAR": [
+     "Bloodwhetting",
+     "Rampart",
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation",
+     "Rampart",
+     "DarkMind"
+    ],
+    "GNB": [
+     "HeartOfCorundum",
+     "Rampart",
+     "Camouflage"
+    ]
+   },
+   "note": "MT: Shorts + Ramp + 90s (first hit). OT: Shorts + Ramp + 90s (second hit). One entry for both tanks (same cooldowns, pressed for hit 1; they last past hit 2). Thunder III buster castbar (47881), occurrence 1 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-1-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set) - Reprisal",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Thunder III buster castbar (47881), occurrence 1 of 5. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-thunder-iii-1-heal-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set) - healers on MT",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Aquaveil MT + Benison both. AST: all single target mit MT (cards not automated) + CI both. SCH: Soil (buster free here!!!, placed on the MT). Thunder III buster castbar (47881), occurrence 1 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-1-heal-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set) - healers on OT",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Benison both. AST: Exalt OT + CI both. Thunder III buster castbar (47881), occurrence 1 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-1",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set)",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Expedient. R2: Addle. Thunder III buster castbar (47881), occurrence 1 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-1-after-2nd-hit",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (1st Set) - after 2nd buster",
+   "time": "7:59",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Pepsis",
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "SGE: Pepsis + Zoe Eprog + Kera after 2nd buster (hit 3 slot = 3.1s after the 2nd hit; Pepsis only heals while Eukrasian shields are up). Thunder III buster castbar (47881), occurrence 1 of 5."
+  },
+  {
+   "id": "p3-stray-flames-tsunami-2-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stray Flames/Tsunami 2 - Reprisal",
+   "time": "8:17",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 46.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: 'Elements 2' 115.1s into P3, 46.2s after the Bowels of Agony castbar. | MT: Rep during the Lat/Long cast (make sure it hits Chaos). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-stray-flames-tsunami-2",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stray Flames/Tsunami 2",
+   "time": "8:17",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 46.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: 'Elements 2' 115.1s into P3, 46.2s after the Bowels of Agony castbar. | WHM: Temperance + Caress. AST: Neutral + Sun Sign. SCH: Succor + Expedient. SGE: Zoe Eprog + Kera. Fake Melee Extras: Pranged 90s + Addle."
+  },
+  {
+   "id": "p3-ultima-blaster",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Ultima Blaster",
+   "time": "8:27",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47869,
+      47870
+     ],
+     "delay": 16.0
+    },
+    "hits": 8,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Pneuma",
+     "Physis",
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "WHM: Lilybell. SCH: Succor + Soil + Seraphism. SGE: Pneuma + Physis + Panhaima + Eprog. 8 clone raidwides (no castbar). Timed 16.0s after the Longitudinal/Latitudinal Implosion castbar ends, occurrence 1 (the 2nd Implosion, at White Hole, has no Ultima Blaster)."
+  },
+  {
+   "id": "p3-vacuum-wave",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Vacuum Wave",
+   "time": "8:34",
+   "trigger": {
+    "cast": [
+     47891
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "AST: Collective Unconscious. SCH: Succor + Soil + Seraphism. SGE: Eprog + Kera. R1: 90s. LB prio WAR>DRK>PLD>GNB."
+  },
+  {
+   "id": "p3-cyclone-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Cyclone - MT",
+   "time": "8:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 3.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: wind stacks ('Final cyclones') 3.9s after the Vacuum Wave castbar. | MT: Party Mit + Shorts. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet."
+  },
+  {
+   "id": "p3-cyclone-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Cyclone - OT",
+   "time": "8:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 3.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: wind stacks ('Final cyclones') 3.9s after the Vacuum Wave castbar. | OT: Shorts. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet."
+  },
+  {
+   "id": "p3-cyclone",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Cyclone",
+   "time": "8:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 3.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Seraphism",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: wind stacks ('Final cyclones') 3.9s after the Vacuum Wave castbar. | SCH: Succor + Seraphism + Seraph. SGE: Eprog + Kera. Press: SCH SummonSeraph -> SummonSeraph + Consolation: sheet 'Succor + Seraphism + Seraph' shields this hit and no later row uses this Seraph (out 22s), so the summon and one Consolation both go here (same reading as Gravitas II 2 'Seraphism + Succor + Seraph'; SCH pastebin P3 'Summon seraph ... Use seraph stack 1, 2nd after debuffs resolve')."
+  },
+  {
+   "id": "p3-thunder-iii-2-invuln",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (2nd Set) - MT invuln",
+   "time": "8:56",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "conditions": [
+    "hasPLD"
+   ],
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT (on Exdeath): Invuln. Invulns need a PLD in the party: the sheet makes the PLD the OT for all of P3, so the condition hasPLD lets the plugin tell the tanks apart; without a PLD press it yourself (both P3 tanks count as MT in the plugin). Thunder III buster castbar (47881), occurrence 2 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-2",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (2nd Set)",
+   "time": "8:56",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "WHM: Asylum. Thunder III buster castbar (47881), occurrence 2 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - tanks",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Sentinel"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT: 120s (use late) (second hit) + Shorts (not Corundum). OT: 120s (use late) + Rep (first hit) (not Corundum). One entry for both tanks: PLD follows the OT cell (the PLD is always OT in P3: 120s only), the other jobs the MT cell (the OT also gets the shorts). Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - Reprisal",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep (first hit). Thunder III buster castbar (47881), occurrence 3 of 5. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-thunder-iii-3-heal-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - healers on MT",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "WHM: Aquaveil MT + Benison both. AST: all single target mit MT (cards not automated) + CI both. SGE: Haima MT (Ediag both after hits: separate rows). Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3-heal-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - healers on OT",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ],
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "WHM: Benison both. AST: Exalt OT + CI both. SGE: Taurochole OT. Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set)",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Spreadlo. SGE: Zoe Eprog. Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3-after-hits-heal-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - Ediag MT after hits",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "SGE: Ediag both after hits (hit 3 slot = 3.1s after the 2nd hit). Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-3-after-hits-heal-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (3rd Set) - Ediag OT after hits",
+   "time": "9:14",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "SGE: Ediag both after hits (hit 3 slot = 3.1s after the 2nd hit). Thunder III buster castbar (47881), occurrence 3 of 5."
+  },
+  {
+   "id": "p3-earthquake-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Earthquake - tanks at 1 HP",
+   "time": "9:21",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.5,
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting",
+     "Equilibrium"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT + OT: Shorts on 1 HP (Warrior: Equilibrium after HP drops to 1). Timed 1.0s after the Earthquake castbar with lead 1.5s, i.e. as the raidwide lands."
+  },
+  {
+   "id": "p3-earthquake",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Earthquake",
+   "time": "9:21",
+   "trigger": {
+    "cast": [
+     50545,
+     50546
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "WHM: Plenary (+ Benediction on the healer with Accretion, check pastebin line 107: a healer target cannot be expressed). AST: Macrocosmos (check pastebin). SGE: Physis + Eprog after first pop (Krasis + Druochole on a healer: target cannot be expressed; Pepsis + Prognosis + Ixochole after the vuln: no timing anchor). M1: Feint Chaos autos."
+  },
+  {
+   "id": "p3-stack-roles-1-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stack/Roles 1 - Reprisal",
+   "time": "9:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep early (lead 8s). Slap Happy stack/spread 1 of 3: 3.5s after the Slap Happy castbar ends (occurrence 1). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-stack-roles-1-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stack/Roles 1 - OT",
+   "time": "9:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party Mit. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet. Slap Happy stack/spread 1 of 3: 3.5s after the Slap Happy castbar ends (occurrence 1)."
+  },
+  {
+   "id": "p3-stack-roles-1",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stack/Roles 1",
+   "time": "9:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Asylum off cd. AST: Collective Unconscious. SCH: Succor + Soil. SGE: Eprog + Kera. Fake Melee Extras: Pranged 90s + Addle. Slap Happy stack/spread 1 of 3: 3.5s after the Slap Happy castbar ends (occurrence 1)."
+  },
+  {
+   "id": "p3-thunder-iii-4-invuln",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Thunder III (4th Set) - OT invuln",
+   "time": "9:55",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "conditions": [
+    "hasPLD"
+   ],
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "Sheet OT (on Exdeath since The Decisive Battle): Invuln ('use on either if stack', side note spanning 1st beams). Plugin role MT (Exdeath's target). Invulns need a PLD in the party: the sheet makes the PLD the OT for all of P3, so the condition hasPLD lets the plugin tell the tanks apart; without a PLD press it yourself (both P3 tanks count as MT in the plugin). Thunder III buster castbar (47881), occurrence 4 of 5."
+  },
+  {
+   "id": "p3-stack-roles-2-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stack/Roles 2 - MT",
+   "time": "10:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: Party mit. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet. Slap Happy stack/spread 2 of 3: 3.5s after the Slap Happy castbar ends (occurrence 2)."
+  },
+  {
+   "id": "p3-stack-roles-2",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stack/Roles 2",
+   "time": "10:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Holos"
+    ]
+   },
+   "note": "WHM: Temperance + Caress. AST: Neutral + Sun Sign. SCH: Succor + Soil. SGE: Eprog + Kera + Holos late. Slap Happy stack/spread 2 of 3: 3.5s after the Slap Happy castbar ends (occurrence 2)."
+  },
+  {
+   "id": "p3-beams-2",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "2nd Beams",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 57.2
+    },
+    "hits": 3,
+    "interval": 5.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Black Hole lasers 3/4/5 (Nothingness, no castbar) 57.2s / 62.2s / 67.2s after the Earthquake castbar (~10:16-10:26). | SCH: Succor(s) + Expedient. SGE: Eprog each set. M2: Feint Chaos autos."
+  },
+  {
+   "id": "p3-beams-2-last-beam",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "2nd Beams - last beam",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 57.2
+    },
+    "hits": 3,
+    "interval": 5.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Panhaima"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Black Hole lasers 3/4/5 (Nothingness, no castbar) 57.2s / 62.2s / 67.2s after the Earthquake castbar (~10:16-10:26). | SGE: Physis + Panhaima as last beam hits."
+  },
+  {
+   "id": "p3-thunder-iii-5-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Sides + Thunder III (5th Set) - tanks",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron",
+     "Rampart",
+     "Bulwark"
+    ],
+    "WAR": [
+     "Bloodwhetting",
+     "Rampart",
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation",
+     "Rampart",
+     "DarkMind"
+    ],
+    "GNB": [
+     "HeartOfCorundum",
+     "Rampart",
+     "Camouflage"
+    ]
+   },
+   "note": "MT: Shorts + Ramp + 90s (second hit). OT: Shorts + Ramp + 90s (first hit) + Rep. One entry for both tanks. Thunder III buster castbar (47881), occurrence 5 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-5-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Sides + Thunder III (5th Set) - Reprisal",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Thunder III buster castbar (47881), occurrence 5 of 5. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-thunder-iii-5-heal-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Sides + Thunder III (5th Set) - healers on MT",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Aquaveil MT + Benison both. AST: all single target mit MT (cards not automated) + CI both. Thunder III buster castbar (47881), occurrence 5 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-5-heal-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Sides + Thunder III (5th Set) - healers on OT",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Benison both. AST: Exalt OT + CI both. Thunder III buster castbar (47881), occurrence 5 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-5",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Sides + Thunder III (5th Set)",
+   "time": "10:37",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Philosophia",
+     "Physis",
+     "EukrasianPrognosis"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Plenary. AST: Collective Unconscious. SCH: Soil. SGE: Panhaima + Philo + Physis + Eprog. R2: Addle. Thunder III buster castbar (47881), occurrence 5 of 5."
+  },
+  {
+   "id": "p3-beams-3-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "3rd beams - tank shorts",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 91.7
+    },
+    "hits": 3,
+    "interval": 5.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Black Hole lasers 6/7/8 91.7s / 96.7s / 101.8s after the Earthquake castbar (~10:51-11:01). | MT + OT: Shorts on cd from this point (the plugin presses them once here)."
+  },
+  {
+   "id": "p3-stack-roles-3-ot",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Lat/Long + Stack/Roles 3 - OT",
+   "time": "11:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party Mit. MT: face boss NW Kefka-relative right after 3rd beam (positioning). P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet. Slap Happy stack/spread 3 of 3: 3.5s after the Slap Happy castbar ends (occurrence 3)."
+  },
+  {
+   "id": "p3-stack-roles-3",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Lat/Long + Stack/Roles 3",
+   "time": "11:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Pneuma",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "WHM: Asylum off cd. SCH: Succor + Soil. SGE: Pneuma (White Hole) + Eprog + Kera. M1: Feint Chaos autos. R1: 90s. Slap Happy stack/spread 3 of 3: 3.5s after the Slap Happy castbar ends (occurrence 3)."
+  },
+  {
+   "id": "p3-beams-4-tanks",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "4th beams - tank 120s",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 20.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "actions": {
+    "PLD": [
+     "Sentinel"
+    ],
+    "WAR": [
+     "Vengeance"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: final Black Hole laser 19.2s after the White Hole castbar; entry set 1s later. | MT + OT: 120s after last beam (lead 1s: pressed as the final laser lands). WHM: babysit beam tank. SGE: Haima beam tank, if not Haima Chaos tank (target not automatable)."
+  },
+  {
+   "id": "p3-stomp-a-mole-reprisal",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stomp-a-Mole - Reprisal",
+   "time": "11:45",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 33.8
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Stomp-a-Mole towers + Knock Down stack 33.8s after the White Hole castbar (4 stomps 1.3s apart). | MT: Rep. OT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p3-stomp-a-mole-mt",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stomp-a-Mole - MT",
+   "time": "11:45",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 33.8
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Stomp-a-Mole towers + Knock Down stack 33.8s after the White Hole castbar (4 stomps 1.3s apart). | MT: Rep + Party mit. P3 roles: MT = sheet 'MT Start Exdeath' (on Chaos after The Decisive Battle), OT = 'OT Start Chaos' (PLD is always OT from P3 on, so MT rows carry no PLD actions). With Chaos and Exdeath both tanked the plugin counts BOTH tanks as MT in P3: MT rows fire for both, OT rows do not fire yet."
+  },
+  {
+   "id": "p3-stomp-a-mole",
+   "phase": "P3 Chaos & Exdeath",
+   "name": "Stomp-a-Mole",
+   "time": "11:45",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48486
+     ],
+     "delay": 33.8
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "Seraphism",
+     "SacredSoil"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Stomp-a-Mole towers + Knock Down stack 33.8s after the White Hole castbar (4 stomps 1.3s apart). | WHM: Plenary. AST: Collective Unconscious. SCH: Succor + Seraphism + Soil. SGE: Eprog + Kera + Physis (reshield as necessary between hits). M2: Feint. Fake Melee Extras: Pranged 90s + Addle."
+  },
+  {
+   "id": "p4-grand-cross-1-mt",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 1 - MT",
+   "time": "12:43",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT: 90s + Shorts for autos. Occurrence 1 of the Grand Cross castbar (cast 3x)."
+  },
+  {
+   "id": "p4-grand-cross-1-ot",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 1 - OT",
+   "time": "12:43",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Bulwark"
+    ],
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "OT: 90s in case you forgot your stance lol. Occurrence 1 of the Grand Cross castbar (cast 3x)."
+  },
+  {
+   "id": "p4-grand-cross-1-heal-mt",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 1 - healers on MT",
+   "time": "12:43",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison",
+     "Aquaveil"
+    ]
+   },
+   "note": "WHM: Benison + Aquaveil MT. Occurrence 1 of the Grand Cross castbar (cast 3x)."
+  },
+  {
+   "id": "p4-grand-cross-1",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 1",
+   "time": "12:43",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "Temperance"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect"
+    ],
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Holos"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "WHM: Asylum off cd // Temperance 80% Grand Cross castbar. AST: Neutral. SCH: Spreadlo + Soil. SGE: Kera end of Kefka Says castbar // Eprog // Holos 80% Grand Cross castbar. M1: Feint autos. Occurrence 1 of the Grand Cross castbar (cast 3x)."
+  },
+  {
+   "id": "p4-inferno-tsunami-1",
+   "phase": "P4 Kefka Says",
+   "name": "Inferno/Tsunami 1",
+   "time": "12:49",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "WHM: Temperance + Caress. AST: Sun Sign. SCH: Succor + Soil. SGE: Eprog + Holos. Occurrence 1 of the Inferno/Tsunami castbars (cast 2x). Press: WHM Temperance + DivineCaress -> DivineCaress: Temperance is pressed at 80% of the Grand Cross 1 castbar (that row) and is only still active here; the press at this hit is Caress (WHM pastebin 'Tsunami: Divine Caress')."
+  },
+  {
+   "id": "p4-grand-cross-2",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 2",
+   "time": "12:58",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "SacredSoil",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Panhaima"
+    ]
+   },
+   "note": "WHM: Temperance. AST: Sun Sign. SCH: Succor + Expedient + Soil + Illum. SGE: Eprog + Holos + Panhaima. Occurrence 2 of the Grand Cross castbar. Press: removed WHM Temperance and AST SunSign: both were already pressed (Temperance on Grand Cross 1, Sun Sign on Inferno/Tsunami 1) and the sheet only notes they still cover this hit; neither can be pressed again here (pastebins: WHM Medica III, AST [N]Conj. Helios + CO)."
+  },
+  {
+   "id": "p4-inferno-tsunami-2-ot",
+   "phase": "P4 Kefka Says",
+   "name": "Inferno/Tsunami 2 - OT",
+   "time": "13:03",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: Party mit (HoL/Missionary). Occurrence 2 of the Inferno/Tsunami castbars."
+  },
+  {
+   "id": "p4-inferno-tsunami-2",
+   "phase": "P4 Kefka Says",
+   "name": "Inferno/Tsunami 2",
+   "time": "13:03",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "SCH: Succor + Expedient + Illum. SGE: Eprog + Panhaima + Kera. R1: 90s. Occurrence 2 of the Inferno/Tsunami castbars. Expedient/Illum/Panhaima are listed again 5s after Grand Cross 2 (pressed only if still available)."
+  },
+  {
+   "id": "p4-grand-cross-3-ot",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 3 - OT",
+   "time": "13:13",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "OT: Party mit (Shake/Veil). MT: Shorts to R1, OT: Shorts to R2 (short on a DPS: not automated). Occurrence 3 of the Grand Cross castbar."
+  },
+  {
+   "id": "p4-grand-cross-3",
+   "phase": "P4 Kefka Says",
+   "name": "Grand Cross 3",
+   "time": "13:13",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "FeyIllumination",
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "WHM: Plenary. AST: Collective Unconscious. SCH: Succor + Expedient + Illum + Seraph. SGE: Eprog + Panhaima + Kera. Occurrence 3 of the Grand Cross castbar. Press: SCH SummonSeraph -> SummonSeraph + Consolation: SCH pastebin 'GC3: Seraph (use 1 for cast and the second ... after antilight)'; the 2nd Consolation is on Flood of Naught."
+  },
+  {
+   "id": "p4-flood-of-naught",
+   "phase": "P4 Kefka Says",
+   "name": "Flood of Naught",
+   "time": "13:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47902,
+      47903,
+      47904,
+      47905
+     ],
+     "delay": 22.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "Consolation"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Physis"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Flood of Naught / Antilight 22.5s after the 2nd Inferno/Tsunami castbar (occurrence 2). | WHM: Lilybell / all stacks after hit. AST: Macrocosmos. SCH: Succor + Soil + Seraph. SGE: Eprog + Physis. Fake Melee Extras: Pranged 90s. Press: WHM LiturgyOfTheBell: place the bell here; the 'all stacks after hit' burst (pastebin 'Lilybell off cd - pop all the stacks after the hit') is LiturgyOfTheBellBurst on p4-flood-of-naught-after-hit, because on this row it would go out in the lead before the hit, right after the bell is placed, and pop every stack before the damage. SCH SummonSeraph -> Consolation: 'Seraph' 12s after the Grand Cross 3 summon (Seraph still out, Summon on recast)."
+  },
+  {
+   "id": "p4-flood-of-naught-after-hit",
+   "phase": "P4 Kefka Says",
+   "name": "Flood of Naught - after the hit",
+   "time": "13:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47902,
+      47903,
+      47904,
+      47905
+     ],
+     "delay": 22.5
+    },
+    "hits": 1,
+    "interval": 1.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBellBurst"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: Flood of Naught / Antilight 22.5s after the 2nd Inferno/Tsunami castbar (occurrence 2); 'hit 2' slot = just after that hit (handed out from the hit for 2.5s). | WHM: all stacks after hit (sheet 'Lilybell / all stacks after hit'; WHM pastebin 'Lilybell off cd - pop all the stacks after the hit'); the bell is placed on the p4-flood-of-naught row. Press: WHM LiturgyOfTheBellBurst, moved here from p4-flood-of-naught so the remaining stacks are popped after the hit, not in the lead before it."
+  },
+  {
+   "id": "p4-death-bolt-wave-1",
+   "phase": "P4 Kefka Says",
+   "name": "Death Bolt/Wave 1",
+   "time": "13:35",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47902,
+      47903,
+      47904,
+      47905
+     ],
+     "delay": 31.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Pneuma",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: 'Stack/spread/bombs 1' 31.2s after the 2nd Inferno/Tsunami castbar (occurrence 2). | SCH: Succor + Soil. SGE: Pneuma -> Zoe Eprog (after yellow debuff)."
+  },
+  {
+   "id": "p4-ultima-upsurge-1-mt",
+   "phase": "P4 Kefka Says",
+   "name": "Ultima Upsurge 1 - MT",
+   "time": "13:53",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: Rep + Party mit (HoL/Missionary). Occurrence 1 of the Ultima Upsurge castbar."
+  },
+  {
+   "id": "p4-ultima-upsurge-1-reprisal",
+   "phase": "P4 Kefka Says",
+   "name": "Ultima Upsurge 1 - Reprisal",
+   "time": "13:53",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep. Occurrence 1 of the Ultima Upsurge castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-ultima-upsurge-1",
+   "phase": "P4 Kefka Says",
+   "name": "Ultima Upsurge 1",
+   "time": "13:53",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Succor + Soil. SGE: Philo + Eprog + Kera. M2: Feint. R2: Addle. Occurrence 1 of the Ultima Upsurge castbar."
+  },
+  {
+   "id": "p4-death-bolt-wave-2-mt",
+   "phase": "P4 Kefka Says",
+   "name": "Death Bolt/Wave 2 - MT",
+   "time": "14:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 46.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: 'Stack/spread/bombs 2' 46.3s after the 3rd Grand Cross castbar (occurrence 3). | MT: Party mit (Shake)."
+  },
+  {
+   "id": "p4-death-bolt-wave-2",
+   "phase": "P4 Kefka Says",
+   "name": "Death Bolt/Wave 2",
+   "time": "14:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 46.3
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "UNMATCHED: Not in the catalogue; timed from the BossMod States: 'Stack/spread/bombs 2' 46.3s after the 3rd Grand Cross castbar (occurrence 3). | SGE: Philo + Eprog + Kera."
+  },
+  {
+   "id": "p4-ultima-upsurge-2-reprisal",
+   "phase": "P4 Kefka Says",
+   "name": "Ultima Upsurge 2 - Reprisal",
+   "time": "14:32",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Occurrence 2 of the Ultima Upsurge castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p4-ultima-upsurge-2",
+   "phase": "P4 Kefka Says",
+   "name": "Ultima Upsurge 2",
+   "time": "14:32",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Succor + Soil. SGE: Eprog + Kera. Occurrence 2 of the Ultima Upsurge castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-1-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 1 - Reprisal",
+   "time": "15:11",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep. Occurrence 1 of the Ultima Repeater castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-ultima-repeater-1-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 1 - tank with aggro",
+   "time": "15:11",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT: Start with aggro! // Party Mit @ Smile quote (Shake/Veil can be used earlier). P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Occurrence 1 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-1-heal-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 1 - Haima",
+   "time": "15:11",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "SGE: Haima MT (the sheet MT = plugin target ot in P5, as on the other P5 healer rows). Occurrence 1 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-1",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 1",
+   "time": "15:11",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "Temperance",
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil",
+     "FeyIllumination"
+    ],
+    "AST": [
+     "NeutralSect",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Asylum + Temperance + Plenary. AST: Neutral + Collective Unconscious. SCH: Spreadlo + Soil + Fey Illum. SGE: Eprog + Kera + Physis. M1: Feint. R1: 90s @ Smile quote. Fake Melee Extras: Addle. Occurrence 1 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-fell-forces-1-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1 - tank with aggro",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT: Ramp + 90s + Shorts. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-1-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1 - other tank",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Sentinel",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Vengeance",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT: 120s + Shorts (shares the tank auto). Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-1-heal-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1 - healers on sheet MT",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Benison MT. AST: Celestial Intersection MT (sheet MT = plugin target ot in P5). Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-1-heal-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1 - healers on sheet OT",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil"
+    ],
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "WHM: Aquaveil OT. AST: Exalt OT (sheet OT = plugin target mt in P5). Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-1",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Succor(s). SGE: Eprog(s). Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-1-after-1st-hit",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 1 - after 1st hit",
+   "time": "15:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 6.0
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "SCH: Exped after 1st hit. SGE: Holos after 1st hit. Fell Forces autos: no castbar, 6.0s after the 1st Ultima Repeater castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-chaotic-flood-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Chaotic Flood - Reprisal",
+   "time": "15:28",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-chaotic-flood",
+   "phase": "P5 Ultima Kefka",
+   "name": "Chaotic Flood",
+   "time": "15:28",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient"
+    ],
+    "AST": [
+     "SunSign"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "WHM: Caress. AST: Sun Sign. SCH: Succor + Exped. SGE: Eprog + Holos. 4 party stacks 1.0s apart."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - tank with aggro",
+   "time": "15:40",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Sentinel"
+    ],
+    "WAR": [
+     "Vengeance"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "Sheet OT: 120s first 2 hits. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-mt-flare",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - tank with aggro, flare",
+   "time": "15:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet OT: Shorts flare. Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare Diffusion (+7.5s). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - other tank",
+   "time": "15:40",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "Sheet MT: Ramp + 90s + Shorts. Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-ot-invuln",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - other tank, invuln flare",
+   "time": "15:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet MT: Invuln flare (Flare Diffusion). Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare Diffusion (+7.5s). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-heal-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - Benison sheet MT",
+   "time": "15:40",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "WHM: Benison MT (plugin target ot in P5). Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1-heal-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1 - CI sheet OT",
+   "time": "15:40",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "AST: Celestial Intersection OT (plugin target mt in P5). Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-1",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 1",
+   "time": "15:40",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Pneuma",
+     "Zoe",
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Kerachole"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "SCH: Succor + Soil. SGE: Pneuma -> Zoe Eprog + Panhaima + Kera. Fake Melee Extras: Pranged 90s. Maddening Orchestra castbar (47952), occurrence 1 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-fell-forces-2-ot-invuln",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 2 - other tank invuln",
+   "time": "15:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet MT: Invuln. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Timed 12.2s after the 1st Maddening Orchestra castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-2",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 2",
+   "time": "15:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Succor(s). SGE: Eprog(s). Timed 12.2s after the 1st Maddening Orchestra castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-fell-forces-2-2nd-auto",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 2 - 2nd auto",
+   "time": "15:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "SCH: Seraph on 2nd auto hit. Timed 12.2s after the 1st Maddening Orchestra castbar (occurrence 1)."
+  },
+  {
+   "id": "p5-celestriad-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Celestriad - Reprisal",
+   "time": "16:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 44.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "UNMATCHED: Celestriad towers are not in the catalogue; timed from the BossMod States: towers 1 44.0s after the Chaotic Flood castbar (the Celestriad castbar ends 9.1s before them). | MT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-celestriad",
+   "phase": "P5 Ultima Kefka",
+   "name": "Celestriad",
+   "time": "16:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 44.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "SCH": [
+     "Succor",
+     "Consolation"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Physis"
+    ]
+   },
+   "note": "UNMATCHED: Celestriad towers are not in the catalogue; timed from the BossMod States: towers 1 44.0s after the Chaotic Flood castbar (the Celestriad castbar ends 9.1s before them). | WHM: Plenary. AST: Collective Unconscious. SCH: Succor(s) + Seraph. SGE: Eprog(s) + Physis on 1st tower spawn. Press: SCH SummonSeraph -> Consolation: Seraph is summoned on the Fell Forces 2nd auto row ~17s earlier (pastebin 'use as autos are about to end'), so 'Seraph' here is its shield."
+  },
+  {
+   "id": "p5-ultima-repeater-2-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 2 - tank with aggro",
+   "time": "16:33",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT: Rep + Party Mit. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Occurrence 2 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-2-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 2 - other tank",
+   "time": "16:33",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet MT: Party Mit. Occurrence 2 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-ultima-repeater-2-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 2 - Reprisal",
+   "time": "16:33",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Occurrence 2 of the Ultima Repeater castbar. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5 Ultima Kefka",
+   "name": "Ultima Repeater 2",
+   "time": "16:33",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Succor(s) + Soil. SGE: Eprog(s) + Kera. M1: (Feint if double caster). M2: Feint. R1: 90s. R2: Addle. Occurrence 2 of the Ultima Repeater castbar."
+  },
+  {
+   "id": "p5-fell-forces-3-tanks",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 3 - tanks",
+   "time": "16:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT + OT: Shorts. Timed 5.9s after the 2nd Ultima Repeater castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-3-heal-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 3 - healers on sheet MT",
+   "time": "16:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "AST": [
+     "CelestialIntersection"
+    ]
+   },
+   "note": "WHM: Benison MT. AST: Celestial Intersection MT (plugin target ot in P5). Timed 5.9s after the 2nd Ultima Repeater castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-3-heal-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 3 - healers on sheet OT",
+   "time": "16:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil"
+    ],
+    "AST": [
+     "Exaltation"
+    ]
+   },
+   "note": "WHM: Aquaveil OT. AST: Exalt OT (plugin target mt in P5). Timed 5.9s after the 2nd Ultima Repeater castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-3",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 3",
+   "time": "16:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 5.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Succor(s) + Soil. SGE: Eprog(s) + Kera. Timed 5.9s after the 2nd Ultima Repeater castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-tanks",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 2 - tanks",
+   "time": "17:13",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Rampart",
+     "HolySheltron"
+    ],
+    "WAR": [
+     "Rampart",
+     "Bloodwhetting"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfCorundum"
+    ]
+   },
+   "note": "MT + OT: Ramp + Shorts. Maddening Orchestra castbar (47952), occurrence 2 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-ot-flare",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 2 - other tank, 120s flare",
+   "time": "17:13",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Sentinel"
+    ],
+    "WAR": [
+     "Vengeance"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "Sheet MT: 120s flare. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Maddening Orchestra castbar (47952), occurrence 2 of 2; this row = Flare Diffusion (+7.5s). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-mt-invuln",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 2 - tank with aggro, invuln flare",
+   "time": "17:13",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT: Invuln flare (Flare Diffusion). Maddening Orchestra castbar (47952), occurrence 2 of 2; this row = Flare Diffusion (+7.5s). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2-heal-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 2 - healers on sheet MT",
+   "time": "17:13",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ],
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "WHM: Benison MT. SGE: Haima non-invuln tank (the sheet MT; plugin target ot in P5). Maddening Orchestra castbar (47952), occurrence 2 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2",
+   "phase": "P5 Ultima Kefka",
+   "name": "Maddening Orchestra 2",
+   "time": "17:13",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 7.0,
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Succor(s) + Early Soil. SGE: Eprog(s) + Early Kera (lead 7s). Maddening Orchestra castbar (47952), occurrence 2 of 2; this row = Flare + Chaotic Flare (hits 1-2). Maddening Orchestra: Flare spreads on both tanks (+0.9s after the castbar), Chaotic Flare tank stack (+4.0s), then Flare Diffusion / Chaotic Holy (+7.5s)."
+  },
+  {
+   "id": "p5-fell-forces-4-mt-invuln",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 4 - tank with aggro invuln",
+   "time": "17:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ],
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "Sheet OT: Invuln (90s 3rd auto: separate entry). P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Timed 12.2s after the 2nd Maddening Orchestra castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-4-mt-3rd-auto",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 4 - tank with aggro, 3rd auto",
+   "time": "17:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "Bulwark"
+    ],
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "Sheet OT: 90s on the 3rd auto. Timed 12.2s after the 2nd Maddening Orchestra castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-4-ot-3rd-auto",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 4 - other tank, 3rd auto",
+   "time": "17:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "Bulwark"
+    ],
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "GNB": [
+     "Camouflage"
+    ]
+   },
+   "note": "Sheet MT: 90s on 3rd auto and share with OT. Timed 12.2s after the 2nd Maddening Orchestra castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-4-heal-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 4 - invuln tank after 2nd auto",
+   "time": "17:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Benediction"
+    ],
+    "SGE": [
+     "Krasis",
+     "Taurochole"
+    ]
+   },
+   "note": "WHM: Benediction invulning WAR/DRK after 2nd auto NOT NEGOTIABLE JUST DO IT (not needed for a PLD/GNB invuln: untick then). SGE: Krasis + Taurochole invuln tank after 2nd auto. Target: the sheet OT = plugin mt. Timed 12.2s after the 2nd Maddening Orchestra castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-4",
+   "phase": "P5 Ultima Kefka",
+   "name": "Fell Forces 4",
+   "time": "17:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "SCH: Succor(s). SGE: Eprog(s). Timed 12.2s after the 2nd Maddening Orchestra castbar (occurrence 2)."
+  },
+  {
+   "id": "p5-forsaken-1-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 1 - Reprisal",
+   "time": "17:42",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: Rep. Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-forsaken-1",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 1",
+   "time": "17:42",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "PlenaryIndulgence",
+     "LiturgyOfTheBell"
+    ],
+    "SCH": [
+     "FeyIllumination",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "AST": [
+     "NeutralSect",
+     "CollectiveUnconscious"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Asylum + Plenary + Lilybell. AST: Neutral + Collective Unconscious. SCH: Fey Illum + Spreadlo // Expedience + Soil both @ 80% castbar. SGE: Zoe Eprog + Holos // Kera both @ 80% castbar. M1: Feint. Fake Melee Extras: Addle. 10s castbar."
+  },
+  {
+   "id": "p5-forsaken-bonds-1",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken Bonds 1",
+   "time": "17:47",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Succor",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ]
+   },
+   "note": "SCH: Fey Illum + Succor + Expedience + Soil. SGE: Eprog + Holos + Kera. Forsaken Bonds stack 1 of 4: 5.1s after the Forsaken castbar, then every 8.2s (hit 1)."
+  },
+  {
+   "id": "p5-forsaken-2",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 2",
+   "time": "17:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "SCH": [
+     "FeyIllumination",
+     "Succor",
+     "Expedient",
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "AST": [
+     "SunSign",
+     "Macrocosmos"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "WHM: Temperance. AST: Sun Sign + Macrocosmos. SCH: Fey Illum + Succor + Expedience + Soil + Seraphism. SGE: Eprog + Holos + Kera + Philo. Forsaken instant raidwide 1 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 1)."
+  },
+  {
+   "id": "p5-forsaken-bonds-2",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken Bonds 2",
+   "time": "17:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "SacredSoil",
+     "Seraphism"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Philosophia",
+     "Panhaima"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "SCH: Succor + Expedience + Soil + Seraphism. SGE: Eprog + Holos + Philo + Panhaima. Fake Melee Extras: Addle / Pranged 90s. Forsaken Bonds stack 2 of 4: 5.1s after the Forsaken castbar, then every 8.2s (hit 2)."
+  },
+  {
+   "id": "p5-forsaken-3-mt",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 3 - tank with aggro",
+   "time": "17:59",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet OT: Rep + Party Mit. P5 roles: the sheet's OT starts with aggro ('Start with aggro!'), so OT-column cells are plugin role MT (the boss's target) and MT-column cells role OT; healer 'MT'/'OT' targets are swapped the same way. Forsaken instant raidwide 2 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 2)."
+  },
+  {
+   "id": "p5-forsaken-3-ot",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 3 - other tank",
+   "time": "17:59",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "actions": {
+    "PLD": [
+     "DivineVeil"
+    ],
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "Sheet MT: Party Mit. Forsaken instant raidwide 2 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 2)."
+  },
+  {
+   "id": "p5-forsaken-3-reprisal",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 3 - Reprisal",
+   "time": "17:59",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "PLD": [
+     "Reprisal"
+    ],
+    "WAR": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: Rep. Forsaken instant raidwide 2 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 2). Reprisal assignment: discuss with your co-tank; untick if it is theirs."
+  },
+  {
+   "id": "p5-forsaken-3",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 3",
+   "time": "17:59",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "Seraphism"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Philosophia",
+     "Panhaima"
+    ],
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "WHM: Caress. SCH: Succor + Expedience + Seraphism. SGE: Eprog + Holos + Philo + Panhaima. M1: (Feint if double caster). M2: Feint. R1: 90s. R2: Addle. Forsaken instant raidwide 2 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 2)."
+  },
+  {
+   "id": "p5-forsaken-bonds-3",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken Bonds 3",
+   "time": "18:04",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Seraphism",
+     "SummonSeraph"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Philosophia",
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "SCH: Succor + Seraphism + Seraph on cooldown. SGE: Eprog + Philo + Panhaima + Physis. Forsaken Bonds stack 3 of 4: 5.1s after the Forsaken castbar, then every 8.2s (hit 3)."
+  },
+  {
+   "id": "p5-forsaken-4",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken 4",
+   "time": "18:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Consolation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "MT: Shorts to R1, OT: Shorts to R2 (short on a DPS: not automated). SCH: Succor + Seraph. SGE: Eprog + Panhaima + Physis // Pneuma after (on the Forsaken Bonds 4 row). Forsaken instant raidwide 3 of 3: 8.2s after the Forsaken castbar, then every 8.2s (hit 3). Press: SCH SummonSeraph -> Consolation: Seraph is summoned 'on cooldown' on Forsaken Bonds 3 (3s earlier), so 'Seraph' here is Consolation charge 1."
+  },
+  {
+   "id": "p5-forsaken-bonds-4",
+   "phase": "P5 Ultima Kefka",
+   "name": "Forsaken Bonds 4",
+   "time": "18:12",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil",
+     "Consolation"
+    ],
+    "SGE": [
+     "Pneuma",
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Physis"
+    ]
+   },
+   "note": "SCH: Succor + Soil + Seraph. SGE: Pneuma (the Forsaken 4 row's \"Pneuma after\") + Eprog + Kera + Physis. Forsaken Bonds stack 4 of 4: 5.1s after the Forsaken castbar, then every 8.2s (hit 4). Press: SCH SummonSeraph -> Consolation: Seraph summoned on Forsaken Bonds 3 (8s earlier), so 'Seraph' here is Consolation charge 2."
+  }
+ ]
+}

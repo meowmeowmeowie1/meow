@@ -1,0 +1,1611 @@
+{
+ "schema": 1,
+ "name": "TOP SCH 6.5",
+ "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTecR50VFlMoGIdyLsAmzVscogUBqE9brlXC4J1ueAgfK-hAy-QTPqTcTlZsFZIJDHrDDnZBBUlSkK9/pubhtml",
+ "fight": "TOP",
+ "territory": [
+  1122
+ ],
+ "jobs": [
+  "SCH"
+ ],
+ "entries": [
+  {
+   "id": "p1-program-loop-1",
+   "phase": "P1",
+   "name": "Tower I + Tether I (Dissipation opener)",
+   "time": "0:29",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      31491
+     ],
+     "delay": 0.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 7.9,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "'DISSIPATION Opener'. The first castbar of the pull is Program Loop (31491, 4.0s, 10.2-14.2s; BossMod States, not a catalogue mechanic), so the row is timed from it: hit = its cast end with lead 7.9, so Dissipation goes out as soon as that castbar appears (~10s into the pull), the earliest the plugin can see, instead of at the Blaster castbar (~20s); the fairy is back ~40s in, well before the Tower IV Fey Blessing. Not entered: 'Excog for a III/IV - prioritize squishies ... never tanks' (single target on a debuffed non-tank player: no self/mt/ot target fits). Anchored on Program Loop #1 +0.0s (no castbar of its own)."
+  },
+  {
+   "id": "p1-program-loop-3",
+   "phase": "P1",
+   "name": "Tower III + Tether III",
+   "time": "0:47",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 18.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "'Sacred Soil - slightly delayed to catch Tower IV as well' (Tower IV lands 9s after Tower III)."
+  },
+  {
+   "id": "p1-program-loop-4",
+   "phase": "P1",
+   "name": "Tower IV + Tether IV",
+   "time": "0:55",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 27.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "'Fey blessing - Right after Tower III', listed before Tower IV: handed out ~5s before Tower IV (~4s after Tower III)."
+  },
+  {
+   "id": "p1-pantokrator-1",
+   "phase": "P1",
+   "name": "Stack I + Missile I",
+   "time": "1:21",
+   "trigger": {
+    "cast": [
+     31499
+    ],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 12.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Protraction",
+     "Adloquium",
+     "DeploymentTactics",
+     "FeyIllumination",
+     "Expedient"
+    ]
+   },
+   "note": "'Recitation + Protraction -> Critlo spread', 'Fey illumination', 'Expedient - After cones start moving'. Timed from the anchor only (Pantokrator cast end + 12.1s = Stack I), so it goes out ~5s before Stack I, while the cones are moving."
+  },
+  {
+   "id": "p1-pantokrator-2",
+   "phase": "P1",
+   "name": "Stack II + Missile II",
+   "time": "1:27",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 18.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Seraph', 'Sacred soil' (after Stack I)."
+  },
+  {
+   "id": "p1-pantokrator-3",
+   "phase": "P1",
+   "name": "Stack III + Missile III",
+   "time": "1:33",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 24.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 1'."
+  },
+  {
+   "id": "p1-pantokrator-4",
+   "phase": "P1",
+   "name": "Stack IV + Missile IV",
+   "time": "1:39",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 30.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 2'."
+  },
+  {
+   "id": "p1-wave-cannon-kyrios",
+   "phase": "P1",
+   "name": "Wave Cannon Kyrios + Diffuse Wave Cannon (after lasers)",
+   "time": "1:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 38.8
+    },
+    "hits": 2,
+    "interval": 9.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "'Fey blessing', 'Whispering Dawn' - 'After lasers'. The next sheet row is Atomic Ray (P1 enrage, normally not reached), so this is tied to the last Wave Cannon Kyrios line set (hit 2, ~116s); the plugin has no after-the-hit timing and hands it out ~5s before that set."
+  },
+  {
+   "id": "p2-solar-ray",
+   "phase": "P2",
+   "name": "Solar Ray",
+   "time": "0:11",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Protraction",
+     "Excogitation",
+     "Aetherpact",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Protraction, Excog, Aetherpact, Sacred Soil - Hand out as needed (for magical TB: DRK>GNB>WAR>PLD)'. Both tanks take a Solar Ray; the plugin puts these on the tank the boss attacks (Soil at that tank) and cannot pick the tank by job."
+  },
+  {
+   "id": "p2-party-synergy-spreads",
+   "phase": "P2",
+   "name": "Party Synergy spread (BPOG)",
+   "time": "0:45",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 16.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor - After uptime ends, before Party Synergy dodges'."
+  },
+  {
+   "id": "p2-party-synergy-knockback",
+   "phase": "P2",
+   "name": "Party Synergy Knockback + Stacks",
+   "time": "0:57",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 24.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor' before the knockback (Discharger); the stacks follow 4.4s later."
+  },
+  {
+   "id": "p2-party-synergy-stacks",
+   "phase": "P2",
+   "name": "Dissipation (right after Party Synergy)",
+   "time": "0:57",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 28.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "'DISSIPATION - before uptime starts, right after Party Synergy'. Tied to the Party Synergy stacks (the mechanic's last hit), handed out ~5s before them; the fairy is back in time for Seraph / Fey Illumination at Limitless Synergy."
+  },
+  {
+   "id": "p2-party-synergy-stacks-mt",
+   "phase": "P2",
+   "name": "Excog + Soil on tanks for autos",
+   "time": "0:57",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31550,
+      31551
+     ],
+     "delay": 28.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Excog, Sacred Soil - use on tanks to catch autos until Limitless starts casting' (uptime ~64s to the Limitless Synergy cast ~79s). No catalogue castbar in that window: tied to the Party Synergy stacks, Soil placed on the main tank. An Excogitation used on Solar Ray is still on cooldown here (60s), so usually only the Soil goes out; press Excog by hand when it returns."
+  },
+  {
+   "id": "p2-optimized-bladedance",
+   "phase": "P2",
+   "name": "BRD LB Dodge (Optimized Bladedance)",
+   "time": "1:26",
+   "trigger": {
+    "cast": [
+     31540,
+     31541
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Protraction",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "'Recitation + Protraction -> Critlo spread - Prepare everything before, cast Adloquium once Limitless cast finishes, otherwise the shield can run out before the big hit' (big hit = Meteors+Stack). Matched to the next sheet damage row 'BRD LB Dodge' = Sagittarius Arrow + Bladedance tankbusters; its castbar starts ~5s after the Limitless Synergy cast ends."
+  },
+  {
+   "id": "p2-optimized-meteor",
+   "phase": "P2",
+   "name": "Meteors+Stack",
+   "time": "1:48",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 3.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "Expedient",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Seraph - during the dodge', 'Seraph charge 1', 'Fey illumination', 'Expedient', 'Sacred soil' - 'start weaving these 3 once the flare markers appear and Soil should naturally line up to catch both Meteors+Stack and Cosmo memory (Soil used right after Beyond defense jump on tank)'. Seraph is kept on this row (not the dodge) so it is still out for charge 2 at Cosmo Memory. Beyond Defense is cast again in P5 Delta: occurrence 1."
+  },
+  {
+   "id": "p2-cosmo-memory",
+   "phase": "P2",
+   "name": "Cosmo Memory",
+   "time": "1:52",
+   "trigger": {
+    "cast": [
+     31522,
+     31523
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "'Seraph charge 2' before Cosmo Memory; 'Whispering Dawn' after it (handed out with it: the plugin has no after-the-hit timing, the regen runs past the hit). The next row, Laser Shower, is the P2 enrage."
+  },
+  {
+   "id": "p3-sniper-cannon",
+   "phase": "P3",
+   "name": "Spreads+2-Man-Stacks",
+   "time": "0:19",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31566
+     ],
+     "delay": 1.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor - during Conga line, nothing else needed' (the only castbar anchor is the first Colossal Blow set, so it goes out ~4s before the stack/spread)."
+  },
+  {
+   "id": "p3-hello-world",
+   "phase": "P3",
+   "name": "Hello World",
+   "time": "0:32",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "'Sacred Soil - As 2nd fist AoEs disappear'. Not entered: 'if necessary throw an Indomitability here from the middle if people aren't full for the next raidwide' (conditional heal)."
+  },
+  {
+   "id": "p3-latent-defect-1",
+   "phase": "P3",
+   "name": "Latent Defect 1",
+   "time": "0:55",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Protraction",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "'Protraction+Recitation --> Critlo spread' before LD1. The sheet's damage rows in Hello World are the blue / Christmas tether breaks (Patch raidwides, player-timed, no castbar), so rows here are tied to the Latent Defect sets (towers 1s after each castbar)."
+  },
+  {
+   "id": "p3-latent-defect-2",
+   "phase": "P3",
+   "name": "Latent Defect 2 (cast start)",
+   "time": "1:17",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 9.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Fey blessing' and 'Whispering Dawn' after the LD1 tether breaks (the next castbar is LD2) + 'Sacred Soil - At beginning of LD2 cast' (lead = cast time 9s). This Soil timing is what brings Soil back for LD3."
+  },
+  {
+   "id": "p3-latent-defect-2-seraph",
+   "phase": "P3",
+   "name": "Latent Defect 2 (Seraph)",
+   "time": "1:17",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph - halfway through LD2 cast' + 'Seraph charge 1' (sheet: after the blue tether break). Separate row from the Soil because of the later timing (Seraph must still be out for charge 2 at LD3). Seraph only returns ~120s after the P2 Seraph, which can be late here."
+  },
+  {
+   "id": "p3-latent-defect-3",
+   "phase": "P3",
+   "name": "Latent Defect 3",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     31599
+    ],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation",
+     "FeyIllumination",
+     "Expedient",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Seraph charge 2' (sheet: after the LD2 Christmas tether break; no castbar before LD3 and Seraph is still out), 'Fey illumination', 'Expedience', 'Sacred Soil - Use once the poofs from the expiring red/blue debuffs start, do not delay this!' (sheet: after the LD3 tether breaks). The Soil stays on LD3 so it is back for Critical Error; it comes off cooldown around the LD3 towers."
+  },
+  {
+   "id": "p3-critical-error",
+   "phase": "P3",
+   "name": "Critical Error",
+   "time": "2:21",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn",
+     "Succor",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Fey Blessing' and 'Whispering dawn' after the LD4 tether breaks (no castbar until Critical Error), 'Succor', 'Sacred Soil - With the timing from LD3, this should come back up around 5s before the cast finishes'."
+  },
+  {
+   "id": "p3-oversampled-wave-cannon",
+   "phase": "P3",
+   "name": "Oversampled Wave Cannon (Dissipation)",
+   "time": "2:42",
+   "trigger": {
+    "cast": [
+     31595,
+     31596
+    ],
+    "after": {
+     "cast": [
+      31595,
+      31596
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "'DISSIPATION' after Critical Error (next row: Monitors). Sheet tip, not entered: using Dissipation early in Hello World gains an extra use so it is back for P5 Sigma."
+  },
+  {
+   "id": "p4-wave-cannon-1",
+   "phase": "P4",
+   "name": "Bait 1",
+   "time": "0:14",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Protraction",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Protraction+Recitation --> Critlo spread - from the middle, during downtime before Omega reboots', 'Sacred Soil - right before Protean 1 hits'."
+  },
+  {
+   "id": "p4-wave-cannon-1-stack",
+   "phase": "P4",
+   "name": "Stack 1",
+   "time": "0:19",
+   "trigger": {
+    "cast": [
+     31617
+    ],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "'Seraph'."
+  },
+  {
+   "id": "p4-wave-cannon-2",
+   "phase": "P4",
+   "name": "Bait 2",
+   "time": "0:23",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "'Whispering dawn' (Angel's Whisper while Seraph is out)."
+  },
+  {
+   "id": "p4-wave-cannon-2-stack",
+   "phase": "P4",
+   "name": "Stack 2",
+   "time": "0:31",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 10.8
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 1'."
+  },
+  {
+   "id": "p4-wave-cannon-3",
+   "phase": "P4",
+   "name": "Bait 3",
+   "time": "0:36",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 21.1
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 2'."
+  },
+  {
+   "id": "p4-wave-cannon-3-stack",
+   "phase": "P4",
+   "name": "Stack 3",
+   "time": "0:41",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 21.1
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Expedient"
+    ]
+   },
+   "note": "'Fey illumination', 'Expedience - while running to the stack to ensure all party members get the buff'."
+  },
+  {
+   "id": "p4-blue-screen",
+   "phase": "P4",
+   "name": "Blue screen",
+   "time": "0:57",
+   "trigger": {
+    "cast": [
+     31611
+    ],
+    "after": {
+     "cast": [
+      31611
+     ],
+     "delay": 1.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyBlessing"
+    ]
+   },
+   "note": "'Sacred Soil - after Stack 3 hit', 'Fey blessing'."
+  },
+  {
+   "id": "p5-delta",
+   "phase": "P5",
+   "name": "Delta raidwide",
+   "time": "0:25",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Adlo spread - Adlo can be prepared once Omega M and F vanish, before M reappears. This is the only time you do not force a crit with Recitation', 'Sacred Soil'."
+  },
+  {
+   "id": "p5-delta-beyond-defense",
+   "phase": "P5",
+   "name": "Beyond defense (Delta)",
+   "trigger": {
+    "cast": [
+     31527
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 0.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Succor"
+    ]
+   },
+   "note": "'Recitation --> Succor' after the Delta raidwide, for the 2 blue tether breaks (player-timed, no castbar) and the Beyond Defense jump ('hit with knockback on ex-blue tether player in the middle'); handed out on the Delta Beyond Defense castbar, ~2s after the first (inner) blue break. Beyond Defense is also cast in P2: occurrence 2. Not entered: 'Emergency tactics+Succor - as needed to top people off'."
+  },
+  {
+   "id": "p5-delta-hello-world",
+   "phase": "P5",
+   "name": "Hello World jumps (Delta)",
+   "time": "1:14",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 18.7
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn",
+     "Succor",
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "After 'Monitors+Pile pitch stack': 'Fey blessing', 'Whispering Dawn', 'Succor', 'Seraph - As it comes off cooldown' (before the Christmas tether break), 'Succor' before the jumps (same action: one press), 'Seraph charge 1' (sheet: after the jumps; there is no castbar before Seraph would expire). Not entered: 'If necessary, Fey Blessing can be used before [Monitors+Pile pitch] hits'. UNMATCHED: the Delta Hello Near/Distant World jumps are not a catalogue mechanic; timing from the catalogue notes (jumps 87.4/88.4/89.4 = 18.7s after the Delta Beyond Defense cast end)."
+  },
+  {
+   "id": "p5-solar-ray-2",
+   "phase": "P5",
+   "name": "Solar Ray (Sigma)",
+   "time": "1:31",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "Delta 'Seraph charge 2' (sheet: after the last Christmas tether break). No castbar between the Delta jumps and this Solar Ray; the Seraph summoned before the jumps is still out as this cast starts."
+  },
+  {
+   "id": "p5-solar-ray-2-expedient",
+   "phase": "P5",
+   "name": "Solar Ray (Sigma) - Expedience",
+   "time": "1:31",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "'Expedience - Close to the TB cast finishing, so it is up for the Dynamis Omega dodge' (lead 2: end of the castbar)."
+  },
+  {
+   "id": "p5-sigma",
+   "phase": "P5",
+   "name": "Sigma raidwide",
+   "time": "1:47",
+   "trigger": {
+    "cast": [
+     32788
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Fey illumination', 'Sacred Soil'."
+  },
+  {
+   "id": "p5-sigma-wave-cannon",
+   "phase": "P5",
+   "name": "Cones+Fist lasers",
+   "time": "2:09",
+   "trigger": {
+    "cast": [
+     31603
+    ],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 0.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor' (Sigma Wave Cannon cones + Hyper Pulse lasers)."
+  },
+  {
+   "id": "p5-sigma-knockback",
+   "phase": "P5",
+   "name": "Knockback into Towers",
+   "time": "2:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 9.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "WhisperingDawn",
+     "Succor"
+    ]
+   },
+   "note": "'Fey blessing', 'Whispering Dawn', 'Succor' after the cones. Tied to the Sigma knockback (Discharger); the towers land 3.9s later. Not entered: 'Emergency tactics+Succor - as needed to top group off'."
+  },
+  {
+   "id": "p5-sigma-hello-world",
+   "phase": "P5",
+   "name": "Fist lasers+Hello world jumps",
+   "time": "2:48",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 37.8
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor - in the middle, before people run out again'. UNMATCHED: the Sigma Near/Distant World jumps are not a catalogue mechanic; timing from the catalogue notes (jumps at 181.6 = 37.8s after the Sigma Wave Cannon cast end at 143.8)."
+  },
+  {
+   "id": "p5-solar-ray-3",
+   "phase": "P5",
+   "name": "Solar Ray (Omega)",
+   "time": "3:00",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "hits": 2,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Protraction",
+     "Recitation",
+     "Adloquium"
+    ]
+   },
+   "note": "'Protraction+Recitation --> Critlo - after jumps, before uptime starts' (spread later with Deployment Tactics, see Omega raidwide). Handed out as the Solar Ray cast starts (~4s after uptime starts). Not entered (P5 general info, tank-comp specific and optional, aimed at a tank chosen by job, which mt/ot cannot express): PLD+GNB 'throw extra (Adloquium, Protraction) on PLD' on the 3rd buster and on the GNB on the 4th; DRK+GNB 'extra mit for the DRK on WC2 (Protraction, Adloquium)' in P6."
+  },
+  {
+   "id": "p5-omega",
+   "phase": "P5",
+   "name": "Omega raidwide",
+   "time": "3:16",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "DeploymentTactics",
+     "SacredSoil",
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "'Deployment tactics - After 2nd TB hit. In case this is a share (WAR+PLD comp), use it before the TB hits', 'Sacred Soil - After 2nd TB hit', 'Seraph', 'Seraph charge 1'. 'After this, the bosstank will receive auto attacks until Omega F vanishes'. Not entered: the share variant (Deployment before the Solar Ray hits; the P5 general info names PLD+GNB for a 3rd-buster share) and 'Seraph charge 2' right after the raidwide (no castbar before Seraph expires: press it by hand)."
+  },
+  {
+   "id": "p5-omega-hello-world-1",
+   "phase": "P5",
+   "name": "Hello World jumps (Omega 1)",
+   "time": "3:54",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 35.2
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "Succor"
+    ]
+   },
+   "note": "'Expedience - during dodge to give Sprint and mitigate Omega HW jumps 1', 'Succor'. Not entered: '(Excogitation) Apply to tank if needed'. UNMATCHED: Omega Near/Distant World jumps 1-3 are not a catalogue mechanic; timing from the catalogue notes (247.2 = 35.2s after the Omega raidwide cast end at 212.0)."
+  },
+  {
+   "id": "p5-omega-hello-world-2",
+   "phase": "P5",
+   "name": "Hello World jumps (Omega 2)",
+   "time": "4:12",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 53.2
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "Succor",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Fey blessing', 'Succor - Spotheal if necessary, people should move towards mid slightly to catch healing', 'Sacred Soil - Use as jumps start to catch TBs and have it ready for Blind faith again' (kept here, not on the next Solar Ray, so it is back for Blind Faith). UNMATCHED: Omega jumps 4-6 at 265.2 = 53.2s after the Omega raidwide cast end (catalogue notes; Omega Blaster tethers at 263.5)."
+  },
+  {
+   "id": "p5-blind-faith",
+   "phase": "P5",
+   "name": "Blind Faith",
+   "time": "4:46",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Succor",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Fey illumination', 'Succor', 'Sacred Soil'."
+  },
+  {
+   "id": "p6-cosmo-memory",
+   "phase": "P6",
+   "name": "Cosmo Memory",
+   "time": "0:13",
+   "trigger": {
+    "cast": [
+     31649
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation",
+     "SacredSoil"
+    ]
+   },
+   "note": "'DISSIPATION Opener', 'Sacred Soil'. lead = cast time (6s, 'early'): Cosmo Memory is the first P6 castbar. Not entered (P6 general info): 'Use Protraction as needed to help tanks out on their busters' (as needed)."
+  },
+  {
+   "id": "p6-cosmo-dive-1",
+   "phase": "P6",
+   "name": "Cosmo Dive 1",
+   "time": "0:44",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient",
+     "SacredSoil"
+    ]
+   },
+   "note": "Cosmo Arrow then Cosmo Dive: 'Succor - before first lines', 'Expedience - after first lines disappear at the earliest', 'Sacred Soil'."
+  },
+  {
+   "id": "p6-wave-cannon-1",
+   "phase": "P6",
+   "name": "Wave Cannon 1 lasers",
+   "time": "1:21",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SummonSeraph",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Recitation --> Critlo spread - in middle before running out for Unlimited Wave Cannon', 'Seraph - after 3rd puddle drops during Unlimited Wave Cannon', 'Sacred Soil - at 1/4 cast bar Wave Cannon'. The two lasers land 3.0s / 5.0s into the 10.9s castbar (after delay -7.9; the row is timed from the anchor only), so everything goes out from the start of the Wave Cannon castbar, ~3s before laser 1: later than the sheet's Critlo/Seraph timing (no earlier unique castbar)."
+  },
+  {
+   "id": "p6-wave-cannon-1-big-hit",
+   "phase": "P6",
+   "name": "Wave Cannon 1 BIG HIT",
+   "time": "1:29",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation",
+     "Succor"
+    ]
+   },
+   "note": "'Seraph charge 1', 'Succor' (after the lasers)."
+  },
+  {
+   "id": "p6-flash-gale-3",
+   "phase": "P6",
+   "name": "After Wave Cannon 1 BIG HIT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 5.3
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 2 - FAST after the hit to get it out and ready for WC2'. Tied to the Flash Gale autos that follow the big hit (5.3s after the Wave Cannon cast end), so it goes out right after the hit while Seraph is still out."
+  },
+  {
+   "id": "p6-wave-cannon-2",
+   "phase": "P6",
+   "name": "Wave Cannon 2 lasers",
+   "time": "1:54",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "hits": 2,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "FeyIllumination",
+     "SacredSoil"
+    ]
+   },
+   "note": "Cosmo Arrow then Wave Cannon 2: 'Succor - before first lines', 'Fey illumination - after first lines disappear at the earliest, if it's out first, delay slightly to make sure people are in range', 'Sacred Soil - at 1/4 cast bar'. Lasers 3.0s / 5.0s into the castbar (after delay -7.9, timed from the anchor only): handed out from the castbar start."
+  },
+  {
+   "id": "p6-wave-cannon-2-big-hit",
+   "phase": "P6",
+   "name": "Wave Cannon 2 BIG HIT",
+   "time": "2:02",
+   "trigger": {
+    "cast": [
+     31657
+    ],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor"
+    ]
+   },
+   "note": "'Succor' (after the lasers)."
+  },
+  {
+   "id": "p6-cosmo-dive-2",
+   "phase": "P6",
+   "name": "Cosmo Dive 2",
+   "time": "2:37",
+   "trigger": {
+    "cast": [
+     31654
+    ],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Succor - in middle before running out for Unlimited Wave Cannon', 'Sacred Soil'."
+  },
+  {
+   "id": "p6-cosmo-meteor-1",
+   "phase": "P6",
+   "name": "Meteor set 1",
+   "time": "3:04",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Expedient"
+    ]
+   },
+   "note": "'Succor - in middle before running out into spread positions', 'Expedience - after big meteor puddles in the middle drop and you start running out'."
+  },
+  {
+   "id": "p6-cosmo-meteor-2",
+   "phase": "P6",
+   "name": "Meteor set 2",
+   "time": "3:10",
+   "trigger": {
+    "cast": [
+     31664
+    ],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Protraction",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "FeyBlessing"
+    ]
+   },
+   "note": "'Protraction+Recitation --> Critlo spread - make sure you cast Adloquium AFTER you have been hit or you will spread nothing', 'Fey blessing'. hit 3 = the 2nd spread set (each player is hit once per set). The catalogue interval (1.0s) is the within-pair gap; set 2 really starts 6.0s after set 1, so the plugin's estimate for hit 3 is early. Not entered: '(Indomitability) If needed to top people off completely'."
+  },
+  {
+   "id": "p6-cosmo-meteor-flares",
+   "phase": "P6",
+   "name": "Meteor flares",
+   "time": "3:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 23.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ]
+   },
+   "note": "'Succor', 'Seraph', 'Seraph charge 1', 'Sacred Soil - People have to stand in the Soil! ... without the 10%, things can get tight!'. Seraph returns ~120s after the Wave Cannon 1 Seraph; if that one went out late it can miss this row."
+  },
+  {
+   "id": "p6-magic-number-1",
+   "phase": "P6",
+   "name": "Magic Number 1",
+   "time": "3:34",
+   "trigger": {
+    "cast": [
+     31670
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "'Seraph charge 2' after the flares. Not entered: '(Emergency tactics+Succor) if needed', 'Healer LB 1 - Usually H1' (LB)."
+  },
+  {
+   "id": "p6-magic-number-2",
+   "phase": "P6",
+   "name": "Magic Number 2 (Dissipation)",
+   "time": "3:52",
+   "trigger": {
+    "cast": [
+     31670
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Dissipation"
+    ]
+   },
+   "note": "'DISSIPATION' after Magic Number 2, before Run: Dynamis (the enrage, not a catalogue mechanic): handed out with Magic Number 2. Not entered: 'Healer LB 2 - Usually H2' (LB)."
+  }
+ ]
+}

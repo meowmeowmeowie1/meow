@@ -1,0 +1,1585 @@
+{
+ "schema": 1,
+ "name": "DSR SGE (pastebin x6sQsxyz)",
+ "source": "https://pastebin.com/x6sQsxyz",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1-holiest-of-holy-1",
+   "phase": "P1",
+   "name": "Pre-pull kera + first raidwide (Holiest of Holy 1)",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 0
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kera -5' (pre-pull) + 'panhaima + eprog first rw'. The plugin cannot act before the pull: press kera at -5 yourself; if it is still ready it goes out on the HoH 1 castbar (it still covers the raidwide). HoH 1-4 share the castbar, so a ready Kerachole / E. Prognosis also goes out at the later HoHs (source: 'you can generally gcd shield through this phase')."
+  },
+  {
+   "id": "p1-heavensblaze",
+   "phase": "P1",
+   "name": "Stack (Heavensblaze)",
+   "trigger": {
+    "cast": [
+     25309
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kera + eprog stack'."
+  },
+  {
+   "id": "p1-hyperdimensional-slash-1",
+   "phase": "P1",
+   "name": "First beams (Hyperdimensional Slash 1)",
+   "trigger": {
+    "cast": [
+     25302
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog first beams'."
+  },
+  {
+   "id": "p1-hyperdimensional-slash-2",
+   "phase": "P1",
+   "name": "Between beams (Hyperdimensional Slash 2)",
+   "trigger": {
+    "after": {
+     "cast": [
+      25302
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'holos + eprog inbetween' (between the two beam sets). No castbar: Hyperdimensional Slash (25302) cast end + 8.2s. Holos also still covers the Shining Blade raidwide (HoH 2) 9s later."
+  },
+  {
+   "id": "p1-heavensflame",
+   "phase": "P1",
+   "name": "Knockback spreads (Heavensflame playstation)",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseBefore": [
+     25544
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog knockback spreads' (Faith Unmoving knockback, then the Heavensflame spreads). The P5 Death of the Heavens playstation shares the castbar. PHASE: Heavensflame (25310) comes back in P5 Death of the Heavens and pulls from the P2 checkpoint skip P1, so the row stops at King Thordan's first P2 cast (Ascalon's Mercy Concealed 25544): phaseBefore [25544], occurrence 1 = the P1 playstation, counted within P1."
+  },
+  {
+   "id": "p1-holiest-of-holy-3",
+   "phase": "P1",
+   "name": "Raidwide after the playstation (Holiest of Holy 3)",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'eprog + kera raidwide after'. HoH 1-4 share the castbar."
+  },
+  {
+   "id": "p1-intermission-brightwing",
+   "phase": "P1",
+   "name": "Proteans (P2 opener Ascalon's Mercy Concealed, after a P1 clear)",
+   "trigger": {
+    "cast": [
+     25544,
+     25545
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     25300
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'panhaima + kera + eprog proteans' (the source calls the intermission Brightwing cones 'proteans', see its rewind section). The cones (Brightwing, 25369) have no castbar; they land 15.4/20.4/25.4/30.4s into Ser Charibert's 35.5s Pure of Heart cast (catalogue dsr-p1-pure-of-heart), so this row is anchored on that castbar: delay -20.1 from its end = cone 1. The P4 intermission shares the castbar. PHASE: Pure of Heart (25316) comes back in the P4 rewind and pulls from the P2 checkpoint skip P1, so the row stops at King Thordan's first P2 cast (Ascalon's Mercy Concealed 25544): phaseBefore [25544], occurrence 1 = the P1 Pure of Heart (its cone 1), counted within P1. RETARGETED: P1 has no Pure of Heart / Brightwing cones (Haurchefant and the Spear of the Fury exist only in the P4 rewind; BossMod DSW1's 'Pure Heart' phase is that rewind seen from the DSW1 module), so with the P1 Pure of Heart trigger this row never fired in any pull. The source's P1 'proteans' (its last P1 item) are read as the next baited cones, the P2 opener's Ascalon's Mercy Concealed (venaa also calls these cones 'proteans' in P2 Strength): cast [25544, 25545] occurrence 1, phaseAfter [25300] (Holiest of Holy, P1 only), so the row only applies in a pull that started at P1 and stays silent in pulls from the P2 checkpoint (and if combat breaks at the P1 -> P2 transition)."
+  },
+  {
+   "id": "p2-ascalons-might-1",
+   "phase": "P2",
+   "name": "Opener cleaves (no WAR): E. Diagnosis on the MT pre-pull",
+   "trigger": {
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 9.5,
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "'if you do not have a warrior ediag maintank prepull'. The plugin cannot act before P2 starts; lead 9.5 hands it out from the start of the Ascalon's Mercy Concealed cast (3.0s cast + 6.5s). The catalogue delay (6.5s after that cast ends) is to the 3rd cleave."
+  },
+  {
+   "id": "p2-ascalons-might-1-2",
+   "phase": "P2",
+   "name": "Opener cleaves (no WAR): Taurochole on the MT after the first slash",
+   "trigger": {
+    "after": {
+     "cast": [
+      25544
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "'give them taurochole after first slash'. trigger.hit (2) is not set: the catalogue has no cleave spacing and its delay already points at the 3rd cleave, so the default lead lands around the first one."
+  },
+  {
+   "id": "p2-dragons-rage",
+   "phase": "P2",
+   "name": "Strength of the Ward: shield + Physis after the baited proteans, Holos after the red puddles",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Physis",
+     "Holos"
+    ]
+   },
+   "note": "'shield physis after baited proteans' + 'holos after red puddles appear' (Dimensional Collapse). Matched to the Dragon's Rage castbar: stack, leaps and tank charges land at its end, ~10s after the baited cones (Ascalon's Mercy Concealed) and ~9s after the puddles appear."
+  },
+  {
+   "id": "p2-ancient-quaga",
+   "phase": "P2",
+   "name": "Ancient Quaga: (optional) shield, kera, top up with Ixochole + Pneuma",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Ixochole",
+     "Pneuma"
+    ]
+   },
+   "note": "'(optional) eprog after defams/stack hit' + 'kera for raidwide, top party up with ixochole pneuma' (the plugin hands the top-up out before the raidwide; it has no after-the-hit timing). Both P5 Quagas share the castbar, so a ready Ixochole/Pneuma also goes out there (at P5 Quaga 1 that spends the Pneuma meant for the P5 meteors)."
+  },
+  {
+   "id": "p2-ascalons-might-2",
+   "phase": "P2",
+   "name": "After Heel: Haima + Taurochole on the slashes tank",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "'if heel is not invulned, make sure heel tank is full hp, give slashes tank haima+tauro'. Untick if your Heel tank invulns. The target is the tank the boss attacks when the row comes up (~5s before the 3rd cleave, after the Heel swap); the delay is to the 3rd cleave. Both P5 Heels use the same anchor, so this also goes out there (with or without a WAR)."
+  },
+  {
+   "id": "p2-sacred-sever",
+   "phase": "P2",
+   "name": "Sanctity of the Ward: Zoe E. Prognosis, kera, Panhaima before splitting light parties",
+   "trigger": {
+    "castName": [
+     "Sanctity of the Ward"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "'press zoe anywhere after quaga' + 'zoe eprog, kera, panhaima before splitting light parties'. UNMATCHED: the catalogue's Sacred Sever stacks (dsr-p2-sacred-sever) have no castbar and no anchor; this row uses the Sanctity of the Ward castbar (Thordan, 4.0s, BossMod AID 25569, not in the catalogue), whose end is the last uptime before the split. Zoe is listed here so that it is spent on this E. Prognosis."
+  },
+  {
+   "id": "p2-sacred-sever-2",
+   "phase": "P2",
+   "name": "Sanctity of the Ward: E. Prognosis + Ixochole between stacks",
+   "trigger": {
+    "castName": [
+     "Sacred Sever"
+    ],
+    "hits": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "'eprog+ixo between stacks'. UNMATCHED: the four Sacred Sever stacks have no castbar and no anchor (no BossMod state tracks them); trigger.hit (2) is not set because their spacing is unknown. Press by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p2-holy-comet",
+   "phase": "P2",
+   "name": "Sanctity of the Ward 2: Physis + E. Prognosis to top people up",
+   "trigger": {
+    "castName": [
+     "Holy Comet"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'physis eprog to top people up (can do eprog pepsis eprog)', after the stacks. UNMATCHED: no catalogue mechanic between the Sanctity stacks and Ultimate End; matched to the meteors (Ser Noudenet's 12.0s Holy Comet cast, BossMod AID 25576). The 'eprog pepsis eprog' alternative is not entered."
+  },
+  {
+   "id": "p2-ultimate-end",
+   "phase": "P2",
+   "name": "Ultimate End",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kera+shields'. No castbar: Conviction tower cast (28651) end + 18.0s. Not entered: 'check if someone was late and missed shields, give them haima or singletarget shield' (a random player)."
+  },
+  {
+   "id": "p3-final-chorus",
+   "phase": "P3",
+   "name": "Transition (Final Chorus)",
+   "trigger": {
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Zoe",
+     "EukrasianPrognosis",
+     "Physis"
+    ]
+   },
+   "note": "'Transition: Holos + zoe eprog + physis'. UNMATCHED: Final Chorus has no castbar and no anchor (it lands as Nidhogg becomes targetable). Press by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-dive-from-grace",
+   "phase": "P3",
+   "name": "Kera when the numbers appear (Dive from Grace)",
+   "trigger": {
+    "castName": [
+     "Dive from Grace"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Stack 1 'kera (you need to press kera when numbers appear or after 3rd auto to have it for stack 2)'. From the Stack 1 castbar (29.5s) kera would be back ~1s after Stack 2, so it is tied to the Dive from Grace castbar (Nidhogg, 5.0s, 22.4-27.4s). UNMATCHED: Dive from Grace (BossMod AID 26381) is not in the catalogue; castName fallback."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1",
+   "phase": "P3",
+   "name": "Stack 1",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'Stack 1: eprog + kera'. Kera normally went out at Dive from Grace (row above); it is listed here as a fallback (it is then not back for Stack 2). Stack 2 shares the castbar."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2",
+   "phase": "P3",
+   "name": "Stack 2",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "'Stack 2: kera + panhaima'. Shares the castbar with Stack 1: occurrence 2 keeps a ready Panhaima for Stack 2."
+  },
+  {
+   "id": "p3-soul-tether",
+   "phase": "P3",
+   "name": "Tankbusters (Soul Tether): Kera + Soteria",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Soteria"
+    ]
+   },
+   "note": "'Tankbusters: Kera(can press after/during towers) + haima + soteria + taurochole on the maintank': the kera/Soteria part (Haima and Taurochole are the MT row below). No castbar: Darkdragon Dive tower cast end + 7.1s, so the default lead starts right after the towers."
+  },
+  {
+   "id": "p3-soul-tether-2",
+   "phase": "P3",
+   "name": "Tankbusters (Soul Tether): Haima + Taurochole on the MT",
+   "trigger": {
+    "after": {
+     "cast": [
+      26391,
+      26392,
+      26393,
+      26394
+     ],
+     "delay": 7.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "'haima + soteria + taurochole on the maintank': split from the kera/Soteria row because a row has one target."
+  },
+  {
+   "id": "p4-resentment",
+   "phase": "P4",
+   "name": "Bleed (Resentment)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Physis",
+     "Ixochole"
+    ]
+   },
+   "note": "'Bleed: zoe eprog(prep in downtime), physis + ixochole'. UNMATCHED: Resentment has no castbar and no anchor (it lands at the end of the P4 opening downtime). Press by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-hatebound",
+   "phase": "P4",
+   "name": "Orbs: Kerachole after the bleed is gone",
+   "trigger": {
+    "castName": [
+     "Hatebound"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Orbs: Kera after bleed is gone'. UNMATCHED: the orbs are not in the catalogue; matched to the eyes' Hatebound cast (3.0s, BossMod AID 26814, ~30-33s into P4); the yellow and blue orbs pop ~7s and ~13s after it ends."
+  },
+  {
+   "id": "p4-mirage-dive",
+   "phase": "P4",
+   "name": "Dives: Holos during the castbar",
+   "trigger": {
+    "castName": [
+     "Mirage Dive"
+    ],
+    "hits": 4,
+    "interval": 5.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "'Holos during castbar'. UNMATCHED: the dives are not in the catalogue; Mirage Dive is the eyes' 3.0s cast (BossMod AID 26819); 4 dives, 0.8s after the cast end and then every 5.1s (BossMod DSW2States). Not entered: 'make sure people are topped up before the mechanic, use pneuma or ixochole if needed'."
+  },
+  {
+   "id": "p4-mirage-dive-2",
+   "phase": "P4",
+   "name": "Dives: Pneuma or Ixochole after the 2nd dive",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      26819
+     ],
+     "delay": 0.8
+    },
+    "hits": 4,
+    "interval": 5.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma",
+     "Ixochole"
+    ]
+   },
+   "note": "'Pneuma or ixochole after 2nd dive' (either one; the plugin hands out both if both are ready). UNMATCHED (see the Holos row). The drakes' dive hits (26820) resolve under the same name, so with the castName each dive started a new occurrence and shifted it; the 3rd dive is now timed from the eyes' Mirage Dive cast end + 0.8 + 2 x 5.1s. Anchored on Mirage Dive #1 +0.8s (no castbar of its own)."
+  },
+  {
+   "id": "p4-mirage-dive-3",
+   "phase": "P4",
+   "name": "Dives: Kerachole after the 3rd dive",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      26819
+     ],
+     "delay": 0.8
+    },
+    "hits": 4,
+    "interval": 5.1,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole after 3rd dive'. UNMATCHED (see the Holos row). The drakes' dive hits (26820) resolve under the same name, so with the castName each dive started a new occurrence and shifted it; the 4th dive is now timed from the eyes' Mirage Dive cast end + 0.8 + 3 x 5.1s. Anchored on Mirage Dive #1 +0.8s (no castbar of its own)."
+  },
+  {
+   "id": "p4-steep-in-rage",
+   "phase": "P4",
+   "name": "Raidwide (Steep in Rage), if you see it",
+   "trigger": {
+    "cast": [
+     26813
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Eprog if you see the raidwide': the row only fires if the eyes live long enough to cast it."
+  },
+  {
+   "id": "p4-intermission-pure-of-heart",
+   "phase": "P4 Intermission",
+   "name": "Rewind: E. Prognosis in downtime",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 30.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog in downtime'. The plugin first sees the Pure of Heart castbar when Ser Charibert appears; lead 30 (the plugin's maximum; the cast is 35.5s) hands it out 5.5s into the cast, before the cones. The P1 intermission shares the castbar. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p4-intermission-brightwing",
+   "phase": "P4 Intermission",
+   "name": "Rewind: Physis after your cone, Panhaima after your puddle, kera when going mid",
+   "trigger": {
+    "after": {
+     "cast": [
+      25316
+     ],
+     "delay": -20.2
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "hit": 2,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "'physis after you take protean' + 'panhaima after you drop puddle' + 'kerachole when you go mid after dropping your puddle' (protean = your Brightwing cone). hit 2 assumes your pair takes the first cone. The cones (25369) have no castbar: anchored on the Pure of Heart castbar (catalogue dsr-p4i-pure-of-heart), cone 1 is 15.3s into its 35.5s cast (delay -20.2 from its end), then every 5s. The P1 intermission shares the castbar. Not entered: '(optional) give haima to one melee, taurochole to another' (DPS targets), 'make sure to have either ixochole or eprog after the raidwide', the Haurchefant healing guide (NPC target). PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind castbar."
+  },
+  {
+   "id": "p5-wrath-of-the-heavens",
+   "phase": "P5",
+   "name": "Wrath of the Heavens: Kerachole during the cast",
+   "trigger": {
+    "castName": [
+     "Wrath of the Heavens"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'kerachole during cast'. UNMATCHED: the Wrath of the Heavens cast (King Thordan, 4.0s, BossMod AID 27529, ~40-44s into P5) is not in the catalogue; castName fallback."
+  },
+  {
+   "id": "p5-ascalons-mercy-revealed",
+   "phase": "P5",
+   "name": "Wrath downtime: Zoe E. Prognosis + Holos (proteans)",
+   "trigger": {
+    "cast": [
+     25546
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos"
+    ]
+   },
+   "note": "'zoe eprog + holos for downtime'. Matched to the proteans (Ascalon's Mercy Revealed), the only catalogue hit in the Wrath downtime; Holos and the shield also cover Ancient Quaga 14s later."
+  },
+  {
+   "id": "p5-ancient-quaga-1",
+   "phase": "P5",
+   "name": "Ancient Quaga 1",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kerachole + eprog for quaga'. The P2 Quaga and P5 Quaga 2 share the castbar."
+  },
+  {
+   "id": "p5-ascalons-might-1",
+   "phase": "P5",
+   "name": "Heel 1 cleaves (no WAR): Haima + Taurochole on the slashes tank",
+   "trigger": {
+    "after": {
+     "cast": [
+      25543
+     ],
+     "delay": 6.5
+    },
+    "hits": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "noWAR"
+   ],
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "'if you dont have a warrior make sure to heal tanks for heel and between slashes with haima and taurochole'. trigger.hit (between slashes) is not set: no cleave spacing, and the delay is to the 3rd cleave. The P2 slashes row (no condition) uses the same anchor."
+  },
+  {
+   "id": "p5-lightning-storm",
+   "phase": "P5",
+   "name": "Death of the Heavens start: kera + E. Prognosis",
+   "trigger": {
+    "cast": [
+     25548
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kera+ eprog start'. Matched to Lightning Storm, the first Death of the Heavens castbar in the catalogue (spreads, charges and rings ~0.5s after it ends). P2 Strength of the Ward shares the castbar: there a ready kera is spent ~30s before the P2 Quaga and is back only just before it."
+  },
+  {
+   "id": "p5-heavensflame",
+   "phase": "P5",
+   "name": "Death of the Heavens knockback: Panhaima + E. Prognosis",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'panhaima + eprog knockback' (playstation knockback, then the spreads). The P1 playstation shares the castbar. PHASE: Heavensflame (25310) is also the P1 playstation, which pulls from the P2 checkpoint skip, so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = the Death of the Heavens playstation."
+  },
+  {
+   "id": "p5-holy-meteor",
+   "phase": "P5",
+   "name": "Meteors: Pneuma",
+   "trigger": {
+    "castName": [
+     "Holy Meteor"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "'pneuma meteors'. UNMATCHED: the meteors are not in the catalogue; Holy Meteor is Ser Noudenet's 8.0s cast (BossMod AID 27543), ending ~1.4s after the playstation. CAVEAT: Pneuma needs an enemy target and the meteors spawn ~1s after this castbar ends (the boss is untargetable), so the hand-out window is too early: untick and cast Pneuma on a meteor by hand."
+  },
+  {
+   "id": "p5-ancient-quaga-2",
+   "phase": "P5",
+   "name": "Ancient Quaga 2",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'eprog + kera raidwide'. Shares the castbar with the P2 Quaga and P5 Quaga 1."
+  },
+  {
+   "id": "p5-heavenly-heel-2",
+   "phase": "P5",
+   "name": "Heavenly Heel 2 (if you see it): E. Diagnosis on the Heel tank",
+   "trigger": {
+    "cast": [
+     25543
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "'heal tanks for tankbuster if you see it, preferrably even gcd shield'. The P2 Heel and P5 Heel 1 share the castbar, so the Heel tank gets the shield there too (source there: 'make sure heel tank is full hp' / 'heal tanks for heel')."
+  },
+  {
+   "id": "p6-wyrmsbreath-1",
+   "phase": "P6",
+   "name": "Wyrmsbreath 1: E. Prognosis in downtime",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.3,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog during downtime'. Wyrmsbreath 1 is the first P6 castbar, so lead = cast time. Not entered: the opener kera ('DoT->eukrasia->DoT->kera'): it comes before any P6 castbar (from this one it would be back ~4s after Akh Afah 1), so press it by hand. Wyrmsbreath 2 shares the castbar."
+  },
+  {
+   "id": "p6-akh-afah-1",
+   "phase": "P6",
+   "name": "Akh Afah 1: top up after Wyrmsbreath, E. Prognosis + kera",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Ixochole",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'physis + ixochole after mechanic is done' (Wyrmsbreath 1) + 'Akh Afah 1: eprog + kerachole'. The top-up heals go out with the Akh Afah 1 hand-out (the plugin has no after-the-hit timing). Not entered: '(druochole dps with rot if needed)' and the Holos fallback when kera was mistimed. Akh Afah 2 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-1",
+   "phase": "P6",
+   "name": "Hallowed Plume 1: Haima/Taurochole on the non-Kardia tank",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "'Help non-kardia tank on Hallowed plumes tankbusters with Haima/taurochole'. The plan cannot target 'the non-Kardia tank' (Kardia priority DRK>GNB>PLD>WAR): the target is the tank a boss is attacking, so check that it is the right one. Hallowed Wings 2 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-1-2",
+   "phase": "P6",
+   "name": "Hallowed Plume 1: E. Prognosis for safety",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'you can even ediag both tanks/eprog for safety' (optional; the E. Diagnosis on both tanks variant is not entered). Hallowed Wings 2 shares the castbar."
+  },
+  {
+   "id": "p6-akh-morn",
+   "phase": "P6",
+   "name": "Wroth Flames: Zoe E. Prognosis, Holos, Panhaima, kera",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos",
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "'Zoe eprog + holos + panhaima + kera(latest you can press kera is when 3rd orbs appear, if you fail to do so, dont press kera)'. Matched to the Akh Morn stacks, the first Wroth Flames damage; the default lead hands kera out before the stacks, early enough for Akh Afah 2."
+  },
+  {
+   "id": "p6-akh-morn-2",
+   "phase": "P6",
+   "name": "Wroth Flames (during): shields + Ixochole",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "'1-3 shields + ixochole during the mechanic' (one E. Prognosis per row; add more by hand)."
+  },
+  {
+   "id": "p6-akh-afah-2",
+   "phase": "P6",
+   "name": "Akh Afah 2: Physis top-up after Wroth Flames, E. Prognosis + kera",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'Physis to top people up after' (Wroth Flames) + 'Akh Afah 2: eprog + kera'. Akh Afah 1 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-2",
+   "phase": "P6",
+   "name": "Hallowed Plume 2: Haima/Taurochole on the non-Kardia tank",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Taurochole"
+    ]
+   },
+   "note": "'Help non-kardia tank on Hallowed plumes tankbusters with Haima/taurochole' (Haima is usually still on cooldown from Plume 1). The target is the tank a boss is attacking; check that it is the non-Kardia tank. Hallowed Wings 1 shares the castbar."
+  },
+  {
+   "id": "p6-hallowed-plume-2-2",
+   "phase": "P6",
+   "name": "Hallowed Plume 2: E. Prognosis to top the tanks up",
+   "trigger": {
+    "cast": [
+     27939,
+     27940,
+     27942,
+     27943
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Akh Afah 2 'eprog after the mechanic to help top tanks up for hp2' (hp2 read as Hallowed Plume 2) + 'eprog for safety'. Hallowed Wings 1 shares the castbar."
+  },
+  {
+   "id": "p6-wyrmsbreath-2",
+   "phase": "P6",
+   "name": "Wyrmsbreath 2: E. Prognosis for the tethers",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog for tethers'. Not entered: 'Make sure tanks are healthy for tankbusters'. Wyrmsbreath 1 shares the castbar."
+  },
+  {
+   "id": "p6-cauterize-wild-charge",
+   "phase": "P6",
+   "name": "Cauterize: Pneuma + kera + E. Prognosis",
+   "trigger": {
+    "cast": [
+     27966,
+     27967
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Pneuma + kera + eprog for caut'; kera also covers the Touchdown raidwide 7s later. Cauterize N/H (27966/27967) are also cast during Hallowed Wings 1 and Wroth Flames (occurrences 1 and 2): occurrence 3 is the Touchdown wild charge. Not entered: '(if doing 611) Make sure tanks are healthy for caut', 'Make sure tanks are not dying from DoT'."
+  },
+  {
+   "id": "p7-resentment",
+   "phase": "P7",
+   "name": "Transition: Kerachole before the first bleed",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole before first bleed'. UNMATCHED: the P7 transition raidwides have no castbar and no anchor (cutscene). Press by hand. Not entered: the Kardia swap and 'heal lmao (gcd shield pepsis ixochole whatever)'. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-alternative-end",
+   "phase": "P7",
+   "name": "Transition: Zoe E. Prognosis + Holos + kera after the second bleed",
+   "trigger": {
+    "castName": [
+     "Alternative End"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ]
+   },
+   "note": "'AFTER SECOND BLEED IS GONE (!) zoe eprog + holos + kera', for the 3rd transition raidwide (Alternative End). UNMATCHED: no castbar and no anchor. Press by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-akh-morns-edge-1",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1: Panhaima + kera + Physis",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole",
+     "Physis"
+    ]
+   },
+   "note": "'Panhaima + Kerachole(immediately after 2nd auto) + physis'. lead = cast time: the castbar starts 2s after the 2nd Trinity, which keeps kera ready for Gigaflare 1. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-1-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 1 (during): E. Prognosis + Ixochole",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "'2-3 eprog, ixochole during the mechanic' (one E. Prognosis per row; add more by hand)."
+  },
+  {
+   "id": "p7-gigaflares-edge-1",
+   "phase": "P7",
+   "name": "Gigaflare 1: E. Prognosis + kera",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'eprog + kera'. Gigaflare 2 shares the castbar. Not entered: 'make sure you are healthy enough to take an auto (42k total health(hp+shield) or more)'."
+  },
+  {
+   "id": "p7-gigaflares-edge-1-2",
+   "phase": "P7",
+   "name": "Gigaflare 1: Pneuma after the first hit, Ixochole when available",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Pneuma",
+     "Ixochole"
+    ]
+   },
+   "note": "'pneuma after 1st or 2nd hit' (hit 2 = after the 1st) + 'ixochole when available'. Gigaflare 2 shares the castbar (Pneuma is on cooldown there)."
+  },
+  {
+   "id": "p7-akh-morns-edge-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2: kera + Physis",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Physis"
+    ]
+   },
+   "note": "'kera immediately after 2nd auto + physis'. lead = cast time: the castbar starts 2s after the 2nd Trinity. All three Akh Morn's Edges share the castbar."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2 (during): E. Prognosis + Ixochole",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "'3-4 eprog + ixochole during the mechanic' (one E. Prognosis per row; add more by hand)."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-holos-pld-war",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2: Holos (PLD + WAR in the party)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasPLD",
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "'You should use holos on am2 when you have 2+ of the following jobs in the party: AST, PLD, WAR' (this row: PLD + WAR). Otherwise Holos goes to Gigaflare 2 (that row finds it on cooldown when it was used here)."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-holos-ast-pld",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2: Holos (AST + PLD in the party)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasAST",
+    "hasPLD"
+   ],
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "'holos on am2 when you have 2+ of AST, PLD, WAR' (this row: AST + PLD). hasAST is a non-tank condition: the plugin's ConditionsMet accepts any job."
+  },
+  {
+   "id": "p7-akh-morns-edge-2-holos-ast-war",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 2: Holos (AST + WAR in the party)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "conditions": [
+    "hasAST",
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "'holos on am2 when you have 2+ of AST, PLD, WAR' (this row: AST + WAR). hasAST is a non-tank condition: the plugin's ConditionsMet accepts any job."
+  },
+  {
+   "id": "p7-gigaflares-edge-2",
+   "phase": "P7",
+   "name": "Gigaflare 2: kera + E. Prognosis",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'kera eprog'. Gigaflare 1 shares the castbar."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-2",
+   "phase": "P7",
+   "name": "Gigaflare 2: Holos after the first hit, E. Prognosis, Ixochole",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   },
+   "note": "'holos after first hit' + 'eprog each hit, ixochole when available'. Holos is on cooldown here when it went to AME2 (2+ of AST/PLD/WAR). Gigaflare 1 shares the castbar (Holos is on cooldown there)."
+  },
+  {
+   "id": "p7-gigaflares-edge-2-3",
+   "phase": "P7",
+   "name": "Gigaflare 2: E. Prognosis for the 3rd hit",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "hit": 3,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'eprog each hit' (3rd hit). Gigaflare 1 shares the castbar. Not entered: 'make sure you are healthy enough to take an auto'."
+  },
+  {
+   "id": "p7-akh-morns-edge-3",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3: kera + E. Prognosis + Panhaima + Physis",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Physis"
+    ]
+   },
+   "note": "'Kera + eprog + panhaima + physis'. Shares the castbar with AME1/AME2."
+  },
+  {
+   "id": "p7-akh-morns-edge-3-2",
+   "phase": "P7",
+   "name": "Akh Morn's Edge 3 (during): E. Prognosis + Ixochole + Pneuma",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "hit": 2,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole",
+     "Pneuma"
+    ]
+   },
+   "note": "'2-3 eprog + ixochole + pneuma during the mechanic'. Shares the castbar with AME1/AME2: a Pneuma that is ready at AME1 is spent there. Not entered: 'if you have warrior using holmgang there, make sure he lives auto after' (no action named)."
+  }
+ ]
+}

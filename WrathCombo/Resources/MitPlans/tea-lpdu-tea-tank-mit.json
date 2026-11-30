@@ -1,0 +1,1649 @@
+{
+ "schema": 1,
+ "name": "LPDU TEA Tank Mit",
+ "source": "https://docs.google.com/spreadsheets/d/1qUlW8pkVKyJB1Iz3TOr7U4BWbCf2JN2fkLnr9WgKsck/edit + https://docs.google.com/spreadsheets/d/1fwHI5zbAnA2RhAogOgnWTHNS_4X0NtYeE6VeDU5qH_g/edit",
+ "fight": "TEA",
+ "territory": [
+  887
+ ],
+ "jobs": [
+  "WAR",
+  "GNB",
+  "DRK",
+  "PLD",
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1-fluid-swing-1-mt",
+   "phase": "P1",
+   "name": "Fluid Swing 1 (opener)",
+   "time": "0:10",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Fluid Swing"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 90s (at -8 CD) + 25s - Rampart (GNB: Rampart + Camouflage) at -8s on the countdown, the short mit at the hit. UNMATCHED: catalogue tea-p1-fluid-swing-1 has the mechanic but no castbar and no anchor (Fluid Swing 18864 is uncast and lands ~10s after the pull), so this row cannot fire - use it manually off the countdown. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p1-fluid-swing-1-ot-cotank",
+   "phase": "P1",
+   "name": "Fluid Swing 1 (opener) - 25s to MT",
+   "time": "0:10",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Fluid Swing"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "OT sheet: 25s to MT. UNMATCHED: catalogue tea-p1-fluid-swing-1 has no castbar and no anchor (timed from the pull), so this row cannot fire - give it manually at ~0:08. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p1-fluid-swing-2-mt",
+   "phase": "P1",
+   "name": "Fluid Swing 2 (cleaves) - Invuln",
+   "time": "0:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18869
+     ],
+     "delay": 1.1
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Superbolide"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "MT sheet: Invuln. Both tanks are cleaved at once (boss Fluid Swing on its target, hand Fluid Strike on the hand's target); the OT sheet has '-' here. Catalogue tea-p1-fluid-swing-2: tornado Protean Wave helper castbar (18869) end + 1.1s, occurrence 1 (that castbar is cast again at ~1:49, which must not spend the invuln a second time)."
+  },
+  {
+   "id": "p1-fluid-swing-3-mt",
+   "phase": "P1",
+   "name": "Fluid Swing 3 (cleaves)",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 120s + 25s. Catalogue tea-p1-fluid-swing-3: Hand of Pain castbar (18477) end + 13.9s, occurrence 1 (Hand of Pain is cast 5 times in P1). WAR Nascent Flash is the sheet's own 25s (self Stem the Flow; the Glint goes to the co-tank)."
+  },
+  {
+   "id": "p1-fluid-swing-3-mt-cotank",
+   "phase": "P1",
+   "name": "Fluid Swing 3 (cleaves) (co-tank)",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "MT sheet: 120s + 25s. Catalogue tea-p1-fluid-swing-3: Hand of Pain castbar (18477) end + 13.9s, occurrence 1 (Hand of Pain is cast 5 times in P1). WAR Nascent Flash is the sheet's own 25s (self Stem the Flow; the Glint goes to the co-tank)."
+  },
+  {
+   "id": "p1-fluid-swing-3-ot-self",
+   "phase": "P1",
+   "name": "Fluid Swing 3 (cleaves)",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 120s + 25s (PLD also Intervention to MT: separate row). The hand's Fluid Strike lands together with the boss cleave. Catalogue tea-p1-fluid-swing-3 (Hand of Pain 1 end + 13.9s, occurrence 1)."
+  },
+  {
+   "id": "p1-fluid-swing-3-ot-self-cotank",
+   "phase": "P1",
+   "name": "Fluid Swing 3 (cleaves) (co-tank)",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "OT sheet: 120s + 25s (PLD also Intervention to MT: separate row). The hand's Fluid Strike lands together with the boss cleave. Catalogue tea-p1-fluid-swing-3 (Hand of Pain 1 end + 13.9s, occurrence 1)."
+  },
+  {
+   "id": "p1-fluid-swing-3-ot-cotank",
+   "phase": "P1",
+   "name": "Fluid Swing 3 (cleaves) - Intervention to MT",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 13.9
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "OT sheet: 'Sentinel + Sheltron + Intervention (to MT)' - the Intervention half. Sentinel is used first (same hit), so Intervention gets the Sentinel bonus. Catalogue tea-p1-fluid-swing-3, occurrence 1."
+  },
+  {
+   "id": "p1-drainage-mt",
+   "phase": "P1",
+   "name": "Drainage (tornado tether)",
+   "time": "1:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 16.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "Sheltron"
+    ]
+   },
+   "note": "Sheet: 90s + 25s, same kit on both sheets (whichever tank takes the tether; it resolves with the 6th Splash). Catalogue tea-p1-drainage: Hand of Pain castbar (18477) end + 16.5s, occurrence 2 (Hand of Pain 2)."
+  },
+  {
+   "id": "p1-drainage-mt-cotank",
+   "phase": "P1",
+   "name": "Drainage (tornado tether) (co-tank)",
+   "time": "1:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 16.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "Sheet: 90s + 25s, same kit on both sheets (whichever tank takes the tether; it resolves with the 6th Splash). Catalogue tea-p1-drainage: Hand of Pain castbar (18477) end + 16.5s, occurrence 2 (Hand of Pain 2)."
+  },
+  {
+   "id": "p1-drainage-ot",
+   "phase": "P1",
+   "name": "Drainage (tornado tether)",
+   "time": "1:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 16.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMind",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Bulwark",
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 90s + 25s (identical to the MT row: whichever tank takes the tether). Catalogue tea-p1-drainage (Hand of Pain 2 end + 16.5s, occurrence 2)."
+  },
+  {
+   "id": "p1-drainage-ot-cotank",
+   "phase": "P1",
+   "name": "Drainage (tornado tether) (co-tank)",
+   "time": "1:25",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18477
+     ],
+     "delay": 16.5
+    },
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "OT sheet: 90s + 25s (identical to the MT row: whichever tank takes the tether). Catalogue tea-p1-drainage (Hand of Pain 2 end + 16.5s, occurrence 2)."
+  },
+  {
+   "id": "p1-protean-2-mt-cotank",
+   "phase": "P1",
+   "name": "Protean 2 - 25s to OT",
+   "time": "1:48",
+   "trigger": {
+    "cast": [
+     18466
+    ],
+    "castName": [],
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "MT sheet: 25s to OT. UNMATCHED: the catalogue has no Protean Wave mechanic. Read as the second set of baited boss proteans (BossMod P1ProteansBoth, after Drainage / Cascade 2 as on the sheet): boss Protean Wave castbar (18466, BossMod ProteanWaveLiquidVisBoss, 3.0s) ends ~1:46, the invisible waves hit at +2.1s and +5.1s, the tornado protean ~8s after the cast. Occurrence 2: the same castbar is cast at ~1:06 for the first protean set. Trigger: the boss's own Protean Wave castbar (18466) only, which is cast twice in P1 (~1:06 and ~1:43); this row is the second."
+  },
+  {
+   "id": "p1-protean-2-ot",
+   "phase": "P1",
+   "name": "Protean 2",
+   "time": "1:48",
+   "trigger": {
+    "cast": [
+     18466
+    ],
+    "castName": [],
+    "hits": 2,
+    "interval": 3.0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 25s. UNMATCHED: no Protean Wave mechanic in the catalogue; boss Protean Wave castbar (18466), occurrence 2 (the second set, after Drainage; the first set at ~1:06 is occurrence 1). Trigger: the boss's own Protean Wave castbar (18466) only, which is cast twice in P1 (~1:06 and ~1:43); this row is the second."
+  },
+  {
+   "id": "p2-whirlwind-1-ot-self",
+   "phase": "P2",
+   "name": "Whirlwind 1",
+   "time": "0:43",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 25s (WAR gives Nascent Flash to the MT: separate row). Catalogue tea-p2-whirlwind-1; occurrence 1 (the Whirlwind castbar 18882 is shared by all four P2 Whirlwinds)."
+  },
+  {
+   "id": "p2-whirlwind-1-ot-cotank",
+   "phase": "P2",
+   "name": "Whirlwind 1 - Nascent Flash to MT",
+   "time": "0:43",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "OT sheet: Nascent Flash (to MT). Catalogue tea-p2-whirlwind-1, occurrence 1."
+  },
+  {
+   "id": "p2-water-1-mt",
+   "phase": "P2",
+   "name": "Water 1 (Compressed Water stack)",
+   "time": "1:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19058
+     ],
+     "delay": 4.6
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 90s (on Photon Cast) + 25s. UNMATCHED: the catalogue has no Compressed Water row. 'Water' = the Compressed Water debuff resolving as a 3+-player stack (Crashing Wave 18496, no cast). BossMod TEAStates: 'Water/lightning 1' = Spin Crusher castbar (19058, Cruise Chaser, 3.0s, cast once) end + 4.6s, the anchor used here. The sheet's cue (Photon 1 castbar) ends 14.8s before the hit: Rampart from there still covers it, the plugin uses the actual hit time instead."
+  },
+  {
+   "id": "p2-mines-mt-self",
+   "phase": "P2",
+   "name": "Mines (Hidden Minefield soak) - if MT has Ice Puddle",
+   "time": "1:36",
+   "trigger": {
+    "cast": [
+     18513
+    ],
+    "castName": [
+     "Hidden Minefield"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Camouflage"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "PLD": [
+     "Bulwark"
+    ]
+   },
+   "note": "MT sheet: 'if MT has Ice Puddle' - Thrill / Camouflage / Dark Mind / Bulwark (PLD also Intervention to OT: separate row); otherwise these go to Flarethrower/Whirlwind instead - untick the rows you do not need (if Mines used them they are on cooldown there anyway). UNMATCHED: no catalogue row. Trigger: the helper Hidden Minefield castbars (18513, 3.0s, P2 only): the mines appear as they end (1:35.9) and explode unsoaked 9.2s later; the soak itself (Hidden Mine 18514) has no cast. Alternative anchor if helper castbars are not seen: Missile Command (18509, cast once) end + ~6s."
+  },
+  {
+   "id": "p2-mines-mt-cotank",
+   "phase": "P2",
+   "name": "Mines (Hidden Minefield soak) - Intervention to OT",
+   "time": "1:36",
+   "trigger": {
+    "cast": [
+     18513
+    ],
+    "castName": [
+     "Hidden Minefield"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "MT sheet: 'Bulwark + (Intervention to OT)' - the Intervention half for the OT soaking the mines. UNMATCHED: no catalogue row; helper Hidden Minefield castbar (18513)."
+  },
+  {
+   "id": "p2-mines-ot",
+   "phase": "P2",
+   "name": "Mines (Hidden Minefield soak) - Everything",
+   "time": "1:36",
+   "trigger": {
+    "cast": [
+     18513
+    ],
+    "castName": [
+     "Hidden Minefield"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ]
+   },
+   "note": "OT sheet: Everything (kitchen sink) - 'Invulns do not work for Mines'. UNMATCHED: no catalogue row. Trigger: helper Hidden Minefield castbar (18513, 3.0s); mines appear at its end (1:35.9), unsoaked ones explode at 1:45; soak them right away."
+  },
+  {
+   "id": "p2-water-2-mt",
+   "phase": "P2",
+   "name": "Water 2 (Compressed Water stack)",
+   "time": "1:52",
+   "trigger": {
+    "cast": [
+     18491
+    ],
+    "castName": [
+     "Verdict"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "lead": 5.0,
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 120s + 25s, the 120s 'use early'. UNMATCHED: no catalogue row. BossMod TEAStates: 'Water/lightning 2' resolves 2.2s after the Verdict castbar (18491, Brute Justice, 4.0s, cast once) starts, i.e. 1.8s before it ends; the row is keyed on that castbar with lead 5s so everything goes out the moment it appears. (Missile Command 18509, cast once, end + 22.5s is the same hit if an earlier hand-out is wanted.)"
+  },
+  {
+   "id": "p2-flarethrower-mt",
+   "phase": "P2",
+   "name": "Flarethrower/Whirlwind - Flarethrower (if MT didn't have Ice Puddle)",
+   "time": "2:01",
+   "trigger": {
+    "cast": [
+     18501
+    ],
+    "after": {
+     "cast": [
+      18501
+     ],
+     "delay": 0.3
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Camouflage"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "PLD": [
+     "Bulwark"
+    ]
+   },
+   "note": "MT sheet: '(if MT didn't have Ice Puddle)' - the bracketed 10-20s mit goes on Flarethrower/Whirlwind instead of Mines; untick the rows you do not need. Catalogue tea-p2-flarethrower (18501, 3.9s, P2 only; the MT baits the cone), occurrence 1. The row's Whirlwind half is a separate entry (p2-whirlwind-2-mt); the mits are single-use, so whatever is spent here is on cooldown there."
+  },
+  {
+   "id": "p2-whirlwind-2-mt",
+   "phase": "P2",
+   "name": "Flarethrower/Whirlwind - Whirlwind 2 (if MT didn't have Ice Puddle)",
+   "time": "2:13",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ThrillOfBattle"
+    ],
+    "GNB": [
+     "Camouflage"
+    ],
+    "DRK": [
+     "DarkMind"
+    ],
+    "PLD": [
+     "Bulwark"
+    ]
+   },
+   "note": "MT sheet: 'Flarethrower/Whirlwind (if MT didn't have Ice Puddle)' - the Whirlwind half of the row (same bracketed mits; anything already used on Mines or Flarethrower is still on cooldown here, so this row only hands out what is left). Catalogue tea-p2-whirlwind-2: Whirlwind castbar (18882, shared by all four P2 Whirlwinds), occurrence 2."
+  },
+  {
+   "id": "p2-water-3-mt",
+   "phase": "P2",
+   "name": "Water 3 (Compressed Water stack)",
+   "time": "2:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18501
+     ],
+     "delay": 21.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 25s. UNMATCHED: no catalogue row. BossMod TEAStates: 'Water/lightning 3' = Whirlwind 2 cast end + 8.7s = Flarethrower castbar (18501, 3.9s, P2 only) end + 21.0s, the anchor used here."
+  },
+  {
+   "id": "p2-water-3-mt-cotank",
+   "phase": "P2",
+   "name": "Water 3 (Compressed Water stack) (co-tank)",
+   "time": "2:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18501
+     ],
+     "delay": 21.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "MT sheet: 25s. UNMATCHED: no catalogue row. BossMod TEAStates: 'Water/lightning 3' = Whirlwind 2 cast end + 8.7s = Flarethrower castbar (18501, 3.9s, P2 only) end + 21.0s, the anchor used here."
+  },
+  {
+   "id": "p2-water-3-ot",
+   "phase": "P2",
+   "name": "Water 3 (Compressed Water stack)",
+   "time": "2:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      18501
+     ],
+     "delay": 21.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 25s. UNMATCHED: no catalogue row; anchor Flarethrower castbar (18501) end + 21.0s (BossMod 'Water/lightning 3')."
+  },
+  {
+   "id": "p2-gavel-mt",
+   "phase": "P2",
+   "name": "Gavel Lineup",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     18492
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 25s for the Propeller Wind / Gavel line-up. Catalogue tea-p2-gavel (Gavel 18492, 5.0s cast, cast once; the catalogue is unsure about its damage)."
+  },
+  {
+   "id": "p2-gavel-mt-cotank",
+   "phase": "P2",
+   "name": "Gavel Lineup (co-tank)",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     18492
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "MT sheet: 25s for the Propeller Wind / Gavel line-up. Catalogue tea-p2-gavel (Gavel 18492, 5.0s cast, cast once; the catalogue is unsure about its damage)."
+  },
+  {
+   "id": "p2-gavel-ot-self",
+   "phase": "P2",
+   "name": "Gavel Lineup",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     18492
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 25s (WAR gives Nascent Flash to the MT: separate row). Catalogue tea-p2-gavel."
+  },
+  {
+   "id": "p2-gavel-ot-cotank",
+   "phase": "P2",
+   "name": "Gavel Lineup - Nascent Flash to MT",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     18492
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "OT sheet: Nascent Flash (to MT). Catalogue tea-p2-gavel."
+  },
+  {
+   "id": "p2-double-rocket-punch-mt",
+   "phase": "P2",
+   "name": "Double Rocket Punch (shared TB)",
+   "time": "3:01",
+   "trigger": {
+    "cast": [
+     18503
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 90s + 25s. Catalogue tea-p2-double-rocket-punch (18503, 4.0s, cast at BJ's target; both tanks stack in it). Everyone is at 1 HP from Photon 7s earlier."
+  },
+  {
+   "id": "p2-double-rocket-punch-ot",
+   "phase": "P2",
+   "name": "Double Rocket Punch (shared TB)",
+   "time": "3:01",
+   "trigger": {
+    "cast": [
+     18503
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "GNB": [
+     "Rampart",
+     "Camouflage",
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 90s + 25s (GNB adds Camouflage). The cast targets the MT, so the OT is 'not aimed at' and this row applies to them. Catalogue tea-p2-double-rocket-punch."
+  },
+  {
+   "id": "p2-whirlwind-3-mt",
+   "phase": "P2",
+   "name": "Whirlwind 3 (after Apocalyptic Ray)",
+   "time": "3:21",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "MT sheet: 25s for the last Whirlwind row (after Double Rocket Punch; Whirlwind 4 follows 8s later). Catalogue tea-p2-whirlwind-3: Whirlwind castbar (18882, shared by all four P2 Whirlwinds), occurrence 3."
+  },
+  {
+   "id": "p2-whirlwind-3-mt-cotank",
+   "phase": "P2",
+   "name": "Whirlwind 3 (after Apocalyptic Ray) (co-tank)",
+   "time": "3:21",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "MT sheet: 25s for the last Whirlwind row (after Double Rocket Punch; Whirlwind 4 follows 8s later). Catalogue tea-p2-whirlwind-3: Whirlwind castbar (18882, shared by all four P2 Whirlwinds), occurrence 3."
+  },
+  {
+   "id": "p2-whirlwind-3-ot-self",
+   "phase": "P2",
+   "name": "Whirlwind 3 (after Apocalyptic Ray)",
+   "time": "3:21",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Sheltron"
+    ]
+   },
+   "note": "OT sheet: 25s (WAR gives Nascent Flash to the MT: separate row). Catalogue tea-p2-whirlwind-3 (Whirlwind castbar 18882), occurrence 3."
+  },
+  {
+   "id": "p2-whirlwind-3-ot-cotank",
+   "phase": "P2",
+   "name": "Whirlwind 3 (after Apocalyptic Ray) - Nascent Flash to MT",
+   "time": "3:21",
+   "trigger": {
+    "cast": [
+     18882
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ]
+   },
+   "note": "OT sheet: Nascent Flash (to MT). Catalogue tea-p2-whirlwind-3, occurrence 3."
+  },
+  {
+   "id": "p3-chastening-heat-1-mt",
+   "phase": "P3",
+   "name": "Chastening Heat 1 - Invuln",
+   "time": "0:37",
+   "trigger": {
+    "cast": [
+     19072
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Superbolide"
+    ],
+    "DRK": [
+     "LivingDead"
+    ]
+   },
+   "note": "MT sheet: Invuln (it also covers the three Divine Spears at +3.2s / +5.3s / +7.4s; Shirk after the last spear - tank swap, not automated). PLD cell: '- (Hallowed is never up here, let OT invuln)'. Editor's note: with Dawntrail kill times Superbolide / Living Dead might not be up at P3 start - agree with your co-tank who takes which P3 tankbuster. Catalogue tea-p3-chastening-heat-1 (19072, 5.0s, cast at a tank: the row fires for the cast target), occurrence 1 (Heat 2 uses the same castbar)."
+  },
+  {
+   "id": "p3-chastening-heat-1-ot-war",
+   "phase": "P3",
+   "name": "Chastening Heat 1 - Invuln if WAR (OT sheet)",
+   "time": "0:37",
+   "trigger": {
+    "cast": [
+     19072
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "conditions": [
+    "hasWAR"
+   ],
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ]
+   },
+   "note": "OT sheet: 'Invuln if WAR' - a Warrior off-tank provokes before the cast and takes Heat 1 (+ Spears) with Holmgang because a Paladin MT has no Hallowed Ground here (MT sheet Divine Spear 1: PLD 'Voke after last Spear'). Plugin role MT: the row is for the tank the cast targets; it does nothing if the Warrior is not the target. Catalogue tea-p3-chastening-heat-1, occurrence 1."
+  },
+  {
+   "id": "p3-chastening-heat-1-ast",
+   "phase": "P3",
+   "name": "Chastening Heat 1 - AST on the tank",
+   "time": "0:37",
+   "trigger": {
+    "cast": [
+     19072
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "Sheet Astro column (same on both sheets): 'Everything' - read as the AST's single-target mitigation on the tank taking Heat 1 + Divine Spears (the invuln drops before the healing is done); target mt = the tank Alexander is attacking (the Heat target). Catalogue tea-p3-chastening-heat-1, occurrence 1."
+  },
+  {
+   "id": "p3-divine-spear-1-ast",
+   "phase": "P3",
+   "name": "Divine Spear 1 (x3) - AST Collective Unconscious",
+   "time": "0:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      19072
+     ],
+     "delay": 3.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet Astro column: CU for the spears (the tank stands in the bubble). The tank cells of this row are tank-swap instructions only (Shirk / Provoke after the last spear) and are not entries. Catalogue tea-p3-divine-spear-1: Chastening Heat cast end + 3.2s, 3 hits every 2.1s, occurrence 1 (the Heat 2 spears, where the Astro cell is empty, are occurrence 2)."
+  },
+  {
+   "id": "p3-chastening-heat-2-mt",
+   "phase": "P3",
+   "name": "Chastening Heat 2 - Invuln if PLD",
+   "time": "2:07",
+   "trigger": {
+    "cast": [
+     19072
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "conditions": [
+    "hasPLD"
+   ],
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "MT sheet: 'Invuln if PLD' - Hallowed Ground* **. *sometimes if you kill P1 and P2 fast, HG isn't up here either; in that case you will have to share this tankbuster. **PLEASE COMMUNICATE WITH YOUR COTANK!! Covers Divine Spear 2 (x3 at +5.2s / +7.3s / +9.4s; Voke after the last spear). Catalogue tea-p3-chastening-heat-2 (same castbar as Heat 1), occurrence 2; fires for the tank the cast targets."
+  },
+  {
+   "id": "p3-chastening-heat-2-ot",
+   "phase": "P3",
+   "name": "Chastening Heat 2 - Invuln (OT sheet)",
+   "time": "2:07",
+   "trigger": {
+    "cast": [
+     19072
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "GNB": [
+     "Superbolide"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "OT sheet: Invuln (WAR: -); covers Divine Spear 2 (x3), Shirk after the last spear. After the Divine Spear 1 swap the off-tank is Alexander's target, so the plugin role is MT (the tank the cast targets). Editor's note: with Dawntrail kill times these invulns might not be up (if either of those tanks was MT) - agree with your co-tank. Catalogue tea-p3-chastening-heat-2, occurrence 2."
+  },
+  {
+   "id": "p4-ordained-capital-punishment-1-mt",
+   "phase": "P4",
+   "name": "Ordained Capital Punishment 1 - Everything",
+   "time": "3:11",
+   "trigger": {
+    "cast": [
+     18578
+    ],
+    "after": {
+     "cast": [
+      18578
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ]
+   },
+   "note": "MT sheet: Everything (kitchen sink). 3 shared hits (both tanks stack), then the solo Ordained Punishment with vuln on the MT 6.1s after the first hit - the 15-20s mits cover both; the OT provokes after that vuln hit. Catalogue tea-p4-ordained-capital-punishment-1: OCP castbar (18578) + 3.1s, occurrence 1 (all three OCP sequences use that castbar)."
+  },
+  {
+   "id": "p4-ordained-capital-punishment-1-ot",
+   "phase": "P4",
+   "name": "Ordained Capital Punishment 1 - Everything",
+   "time": "3:11",
+   "trigger": {
+    "cast": [
+     18578
+    ],
+    "after": {
+     "cast": [
+      18578
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ]
+   },
+   "note": "OT sheet: Everything (shared tankbuster: both tanks take the 3 hits; the OT then provokes after the MT's vuln hit). Catalogue tea-p4-ordained-capital-punishment-1, occurrence 1."
+  },
+  {
+   "id": "p4-ordained-capital-punishment-1-ast",
+   "phase": "P4",
+   "name": "Ordained Capital Punishment 1 - AST on the tank",
+   "time": "3:11",
+   "trigger": {
+    "cast": [
+     18578
+    ],
+    "after": {
+     "cast": [
+      18578
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "AST": [
+     "Exaltation",
+     "CelestialIntersection"
+    ]
+   },
+   "note": "Sheet Astro column (both sheets): 'Everything' - read as the AST's single-target mitigation on the tank Perfect Alexander is attacking (target mt) for the 3 shared hits + solo Ordained Punishment. Catalogue tea-p4-ordained-capital-punishment-1, occurrence 1."
+  },
+  {
+   "id": "p4-ordained-capital-punishment-2-ot",
+   "phase": "P4",
+   "name": "Ordained Capital Punishment 2 - Invuln (OT sheet)",
+   "time": "4:51",
+   "trigger": {
+    "cast": [
+     18578
+    ],
+    "after": {
+     "cast": [
+      18578
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Superbolide"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "OT sheet: Invuln - the off-tank took the boss after OCP 1's vuln hit and eats the 3 shared hits + solo Ordained Punishment (vuln) alone; MT sheet: 'Voke after Vuln Hit' (swap back, not an entry). Plugin role MT because the invulning tank is the boss's target here; as role OT it would fire for the other tank. Catalogue tea-p4-ordained-capital-punishment-2 (OCP castbar 18578 + 3.1s), occurrence 2."
+  },
+  {
+   "id": "p4-irresistible-grace-1-mt",
+   "phase": "P4",
+   "name": "Irresistible Grace 1 (during Trines 1) - Everything",
+   "time": "5:23",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ]
+   },
+   "note": "MT sheet: Everything (kitchen sink) for the full-party stack on the MT (the MT took the boss back after OCP 2's vuln hit). Catalogue tea-p4-irresistible-grace-1 (Irresistible Grace 18580, 5.0s, cast at the stack target: the row fires for that tank), occurrence 1 (Grace 2 uses the same castbar)."
+  },
+  {
+   "id": "p4-irresistible-grace-1-ot-cotank",
+   "phase": "P4",
+   "name": "Irresistible Grace 1 (during Trines 1) - 25s to MT",
+   "time": "5:23",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "OT sheet: 25s to MT - Nascent Flash / HoS / TBN (to MT), PLD 'Intervention (can be buffed with Rampart)' (the Rampart half is a separate self row). Catalogue tea-p4-irresistible-grace-1, occurrence 1."
+  },
+  {
+   "id": "p4-irresistible-grace-1-ot-self",
+   "phase": "P4",
+   "name": "Irresistible Grace 1 (during Trines 1) - Rampart to buff Intervention",
+   "time": "5:23",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "PLD": [
+     "Rampart"
+    ]
+   },
+   "note": "OT sheet: PLD 'Intervention (can be buffed with Rampart)' - optional Rampart on self so the Intervention carries the bonus; use it before the Intervention (the two halves are separate rows, untick this one if you need Rampart elsewhere). Catalogue tea-p4-irresistible-grace-1, occurrence 1."
+  },
+  {
+   "id": "p4-irresistible-grace-1-ast",
+   "phase": "P4",
+   "name": "Irresistible Grace 1 (during Trines 1) - AST Collective Unconscious",
+   "time": "5:23",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet Astro column (both sheets): CU on the stack. Catalogue tea-p4-irresistible-grace-1, occurrence 1."
+  },
+  {
+   "id": "p4-ordained-capital-punishment-3-mt",
+   "phase": "P4",
+   "name": "Ordained Capital Punishment 3 - Invuln",
+   "time": "5:37",
+   "trigger": {
+    "cast": [
+     18578
+    ],
+    "after": {
+     "cast": [
+      18578
+     ],
+     "delay": 3.1
+    },
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "GNB": [
+     "Superbolide"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ]
+   },
+   "note": "MT sheet: Invuln - the MT eats the 3 shared hits + solo Ordained Punishment (vuln) alone; OT sheet: 'Voke after Vuln Hit' (the OT takes the boss afterwards, not an entry). Catalogue tea-p4-ordained-capital-punishment-3 (OCP castbar 18578 + 3.1s), occurrence 3."
+  },
+  {
+   "id": "p4-irresistible-grace-2-mt-cotank",
+   "phase": "P4",
+   "name": "Irresistible Grace 2 (during Trines 2) - 25s to OT",
+   "time": "6:09",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "PLD": [
+     "Intervention"
+    ]
+   },
+   "note": "MT sheet: 25s to OT. The OT took the boss after OCP 3's vuln hit, so the Grace 2 stack lands on the OT-sheet tank and the MT-sheet tank is the one NOT targeted: plugin role OT (the untargeted tank gives its 25s to the co-tank). Catalogue tea-p4-irresistible-grace-2, occurrence 2."
+  },
+  {
+   "id": "p4-irresistible-grace-2-ot",
+   "phase": "P4",
+   "name": "Irresistible Grace 2 (during Trines 2) - Everything (OT sheet)",
+   "time": "6:09",
+   "trigger": {
+    "cast": [
+     18580
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "Bloodwhetting"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfCorundum"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "HolySheltron"
+    ]
+   },
+   "note": "OT sheet: Everything (kitchen sink) for the full-party stack; the OT-sheet tank is the stack target here (it provoked after OCP 3's vuln hit), so the plugin role is MT. Catalogue tea-p4-irresistible-grace-2, occurrence 2."
+  }
+ ]
+}

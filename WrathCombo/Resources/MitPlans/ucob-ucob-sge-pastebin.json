@@ -1,0 +1,1165 @@
+{
+ "schema": 1,
+ "name": "UCoB SGE (pastebin)",
+ "source": "https://pastebin.com/CHYV6Gnn",
+ "fight": "UCOB",
+ "territory": [
+  733
+ ],
+ "jobs": [
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1a-fireball-1",
+   "phase": "P1a",
+   "name": "Fireball #1 - Kerachole, Physis to heal up after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Physis"
+    ]
+   },
+   "note": "'Kerachole roughly after 3 GCDS to cover Fireball #1' and 'Physis to heal up after'. The row comes up with the first Twister castbar, about 5s before the stack. Physis is meant after the stack, but the row ends 1s after it. Not entered: 'Zoe-Eprog 5s before Pull', because the plugin cannot act before the pull. Do it by hand. Occurrence 1: the first Twister of the pull."
+  },
+  {
+   "id": "p1a-plummet-2",
+   "phase": "P1a",
+   "name": "1st tank swap (Plummet after Death Sentence #1) - Soteria for the active tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9897
+     ],
+     "delay": 3.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Soteria"
+    ]
+   },
+   "note": "'Soteria on active Tank after 1st Tankswap, this will grant you another use near the end of P1 before Twintania disappears'. Soteria is a self buff that strengthens Kardia, so keep Kardia on the new active tank. Kardia swaps are not in the plugin. This row uses the first Plummet after the swap, 3.2s after Death Sentence #1 ends. The second use near the end of P1 has no mechanic and is not entered. Occurrence 1: the first Death Sentence of the pull."
+  },
+  {
+   "id": "p1b-generate-1",
+   "phase": "P1b",
+   "name": "After the 1st neurolink (74%), first hatch castbar - Haima on the active tank",
+   "trigger": {
+    "cast": [
+     9902
+    ],
+    "castName": [
+     "Generate"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "'Haima on active Tank after 1st Neuro, or on active Tank after 2nd Neuro to cover auto-attacks'. Entered as the 'after 1st Neuro' choice. UNMATCHED: the 74% neurolink has no cast and is not a catalogue mechanic. This row uses the first Generate castbar of the pull (Twintania, 9902, 3.0s). That is the first hatch of P1b, about 15s after the push. Occurrence 1: P1a has no Generate. The 'after 2nd Neuro' choice is not entered. Generate is cast an unknown number of times in P1b, so the first P1c one has no fixed occurrence. Haima (120s) is usually still on cooldown then anyway."
+  },
+  {
+   "id": "p1b-death-sentence-1",
+   "phase": "P1b",
+   "name": "Death Sentence #2 - Taurochole on the active tank",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "'put Taurochole on Active Tank during 2nd and 3rd (or) 4th Death Sentence'. Occurrence 2 = the 2nd Death Sentence of the pull, wherever it falls. That is usually the first one of P1b, or the second one of P1a if the 74% push is slow."
+  },
+  {
+   "id": "p1c-fireball-1",
+   "phase": "P1c",
+   "name": "Fireball #2 (with Liquid Hells) - Physis + Kerachole, Ixochole after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "enabled": false,
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Kerachole",
+     "Ixochole"
+    ]
+   },
+   "note": "'Physis + Kerachole to heal and mit up the party for Fireball #2, Ixochole afterwards to heal up'. Fireball #2 is the stack with the 44% Liquid Hells. Ixochole is meant after the stack, but the row ends 1s after it. Not entered: '*keep an eye on range player baiting 2nd Liquid Hells earlier ... toss them a Druochole*', because the plugin only targets you, the MT or the OT. OFF BY DEFAULT (tick it to use it): nothing marks the start of P1c (the 44% push spawns a neurolink, not an action), and the Generate (9902) count before it depends on how long P1b lasts (two Generates per ~46s cycle). The row was occurrence 0, so it came up 10.3s after EVERY Generate (P1b x2, P1c x2, P3 Tenstrike x2, P4 x2); it is now occurrence 3 = P1c's first hatch when P1b has exactly two Generates (P1b lasting ~38-61s, as in a normal pull, P1b +18.3/+40.8 in the BossMod States). A longer or shorter P1b puts it 10.3s after a Generate with no Fireball. PHASE MARKER (review): phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones), so even when ticked it never comes up after the P3 Tenstrike or P4 Generates: with a single Generate in both P1b (under ~38s) and P1c (under ~45s), occurrence 3 would be Tenstrike hatch 1 (P3 +251.8) and the row would come up in the Tenstrike Trio, before Gigaflare 4."
+  },
+  {
+   "id": "p1c-death-sentence-1",
+   "phase": "P1c",
+   "name": "Death Sentence #3 - Taurochole on the active tank",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "'put Taurochole on Active Tank during 2nd and 3rd (or) 4th Death Sentence'. Occurrence 3 = the 3rd Death Sentence of the pull. That is usually the first one of P1c, or the second one of P1b if the 44% push is slow. Taurochole has a 45s recast, so it may not be back yet. The next row covers the '(or) 4th' choice."
+  },
+  {
+   "id": "p1c-death-sentence-2",
+   "phase": "P1c",
+   "name": "Death Sentence #4 - Taurochole on the active tank (the '(or) 4th' choice)",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "'... 3rd (or) 4th Death Sentence'. This one is meant only if Taurochole was not back for the 3rd. If it went out on the 3rd, it is usually back for this one too, and the plugin uses it again. Untick this row if you want only the 2nd and 3rd. Occurrence 4 = the 4th Death Sentence of the pull. PHASE MARKER: phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and Thermionic Burst cones). A typical pull has only three Death Sentences in P1 (one each in P1a, P1b and P1c), so the 4th of the pull is the one Twintania casts with Ravensbeak 1 in P4 (P3-4 +418.8). The row now stops once P2 starts, so it fires only when P1 itself has a 4th Death Sentence (a slow push), as the source means. (The note said 'usually the second one of P1c'; that is true only in a slow P1.)"
+  },
+  {
+   "id": "p2-heavensfall",
+   "phase": "P2",
+   "name": "Heavensfall knockback - Kerachole once Twintania disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavensfall"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole once Twintania disappears to cover the Heavensfall-impact and Meteor Stream'. Kerachole lasts 15s, so it also covers both Meteor Stream spreads (5.6s and 8.8s after the knockback). UNMATCHED: the catalogue's P2 Heavensfall (9912) has no castbar and no anchor because it opens the phase. This row falls back to the cast name. That matches Nael's 3.0s Heavensfall visual cast (9911), but the cast may not show a castbar. If the row does not come up, press Kerachole by hand as Twintania disappears. Occurrence 1: the Heavensfall Trio knockback is the 2nd."
+  },
+  {
+   "id": "p2-meteor-stream",
+   "phase": "P2",
+   "name": "Meteor Stream spreads (after the knockback) - Zoe + Eprog",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Meteor Stream"
+    ],
+    "after": {
+     "cast": [
+      9913
+     ],
+     "delay": 1.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Zoe-Eprog after the knockback'. The shield is for the Meteor Stream spreads that follow the knockback, then Dalamud Dive and Bahamut's Claw. UNMATCHED: the P2 Meteor Stream (9920, no cast) is not a catalogue mechanic. Anchor: the first set of Thermionic Burst cones (9913, 3.0s helper casts, occurrence 1). Their castbars appear 4s after the knockback. Spread 1 lands 1.6s after they start, and spread 2 1.8s after they end; this row is timed on spread 2 so it stays up through both. Zoe + Eprog may only land in time for the 2nd spread. If you can, press them by hand right after the knockback."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-1",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 1, if stack) - Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9922
+     ],
+     "delay": 16.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'cycle through possible Thermionic Beams (Stack Quotes) with Kerachole/Ixochole'. One cooldown per stack quote, alternating in the source's order: quote 1 Kerachole, quote 2 Ixochole, divebombs quote Kerachole, quote 5 Ixochole, quote 6 Kerachole. Each has a 30s recast. Quote 1 has the stack in only one of its random variants, and the row goes out either way. Not entered: 'use Ixochole/Physis/Pepsis as needed' (heal as needed). Occurrence 1: Bahamut's Favor is cast once."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 2) - Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Ixochole. It heals best right after the stack, but the row ends 1s after it. Quote 2 always resolves the stack first. Occurrence 2: the anchor is the 2nd Wings of Salvation of set 1."
+  },
+  {
+   "id": "p2-bahamuts-claw-3",
+   "phase": "P2",
+   "name": "Bahamut's Claw before the Spread In/Out quote - Haima + Soteria on the active tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 7.2
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Soteria"
+    ]
+   },
+   "note": "'active Tank needs to be healthy enough before each Bahamuts Claw and Ravensbeak; *especially during the Spread IN/OUT Quote/2nd Bahamuts Claw, you can utilize Haima + Soteria here*'. Read as the Claw right before the Spread In/Out quote (the 3rd quote). That is the 2nd Claw of Bahamut's Favor, or the 3rd of P2 if you count the one after Heavensfall. Haima (15s) then also covers the Raven Dive spread and the in/out. If you count the Claw after Heavensfall, the '2nd Claw' is the Favor set 1 one, about 37s earlier. Untick this row and press by hand then. Soteria strengthens Kardia, so keep Kardia on the active tank. Occurrence 5: the 3rd Wings of Salvation of set 2 is the 5th of the pull."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-4",
+   "phase": "P2",
+   "name": "Thermionic Beam (divebombs quote, if stack) - Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9910
+     ],
+     "delay": 22.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Kerachole. The divebombs quote has the stack only on 6501 (Dalamud Dive, then stack): 'you can keep 1 Addersgall for Kerachole if Quote is Stack after Dives'. The row goes out either way. Occurrence 1: the anchor is Ravensbeak #1."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-5",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 5, if stack) - Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 19.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Ixochole, best right after the stack. The random quote 5 may have no stack, or have it 3.1s later. Occurrence 3: the 5 Cauterizes resolve in 3 groups (2, then 1, then 2), and the anchor is the last group."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-6",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 6, if stack) - Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 31.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Stack-quote cycle (see quote 1): Kerachole. The random quote 6 may have no stack, or have it 3.1s later. Occurrence 3: the anchor is the last Cauterize group."
+  },
+  {
+   "id": "p3-seventh-umbral-era",
+   "phase": "P3",
+   "name": "Transition knockback (Seventh Umbral Era) - Eprog when Nael disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Seventh Umbral Era"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'TRANSITION - Eprog when Nael disappears'. UNMATCHED: the transition knockback (9937) has no castbar. Nothing before it can serve as an anchor, because Nael dies at an HP threshold. This row cannot trigger as it is. Press Eprog by hand when Nael disappears. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-calamitous-flame",
+   "phase": "P3",
+   "name": "Transition pulses (Calamitous Flame x3) - Kerachole + GCD shields if no tank LB3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 3.0
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'If you cannot Tank-LB3 the transition, spam GCD shields during pulses and use Kerachole (if available)'. Untick this row if your tank uses LB3 on the transition. The plugin hands out one Eprog per row, so re-shield by hand between pulses. Anchor: the Seventh Umbral Era knockback (9937) itself, a no-cast hit. The first Calamitous Flame pulse lands 3.0s after it (catalogue note, BossMod States), so the row comes up as soon as the knockback lands."
+  },
+  {
+   "id": "p3-calamitous-blaze",
+   "phase": "P3",
+   "name": "Transition last hit (Calamitous Blaze) - Ixochole after the 3rd pulse if needed",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9937
+     ],
+     "delay": 7.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "'you can Ixochole after 3rd Pulse if needed'. Calamitous Blaze is the last hit, 2.9s after the 3rd Calamitous Flame pulse. The row comes up about 2s before that pulse, so press Ixochole once the pulse has landed. Optional ('if needed'): untick it if the party does not need it. Anchor: the Seventh Umbral Era knockback (9937) + 3.0 + 1.0 + 1.0 + 2.9 = 7.9s."
+  },
+  {
+   "id": "p3-quickmarch-trio",
+   "phase": "P3",
+   "name": "Quickmarch Trio - Eprog as Bahamut becomes untargetable",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Quickmarch Trio"
+    ],
+    "after": {
+     "cast": [
+      9954
+     ],
+     "delay": 2.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'QUICKMARCH - Eprog as Bahamut becomes untargetable'. UNMATCHED: Bahamut disappearing is not a catalogue mechanic. Anchor: the Quickmarch Trio cast (9954, 4.0s). Bahamut becomes untargetable 2.1s after it ends (BossMod States)."
+  },
+  {
+   "id": "p3-quickmarch-megaflare-stack",
+   "phase": "P3",
+   "name": "Quickmarch DPS Flare-Stack - Kerachole after the spread, Ixochole + Zoe-Eprog",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Ixochole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'after Megaflare-Spread, get as close as possible to the middle while not blocking everyone with puddles and use Kerachole' and 'Ixochole + Zoe-Eprog afterwards to quickly heal up before DPS Flare-Stack'. UNMATCHED: the Quickmarch Megaflare stack (9950, no cast) is not a catalogue mechanic. Anchor: the Megaflare Puddle casts (9949, 3.0s). The spread lands 1.0s into them and the stack 2.0s after they end (BossMod States). The row comes up as the puddle castbars appear, so Kerachole may be offered up to 1s before the spread. Kerachole also covers the Earthshakers, the tethers and Flare Breath. No castName: the in-game name 'Megaflare' is shared by Nael's P4 raidwide and the P3 puddles, stacks and towers. Not entered: 'keep an eye on active Tank, they need to be healthy for Flare Breath' with the spare Addersgall for Druochole/Taurochole (heal as needed). Occurrence 1: the Heavensfall Trio puddles are the 2nd."
+  },
+  {
+   "id": "p3-thermionic-beam-bft",
+   "phase": "P3",
+   "name": "Blackfire Trio stack - Physis after the 1st/2nd puddle, Eprog into Pepsis right after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 7.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "EukrasianPrognosis",
+     "Pepsis"
+    ]
+   },
+   "note": "'while placing Firepuddles, use Physis after the 1st/2nd Puddle-bait' and 'Eprog into Pepsis right after Thermionic Beam'. The first puddles drop about 3s and 2s before the stack. Eprog + Pepsis are meant right after the stack, but the row ends 1s after it, so they may go out just before. The shield then takes the stack, and Pepsis turns what is left into healing. Pepsis does nothing without the shield: press it only after the Eprog."
+  },
+  {
+   "id": "p3-blackfire-megaflare-stack",
+   "phase": "P3",
+   "name": "Blackfire Flare-Stack - re-apply Eprog, Kerachole just before the 1st Hypernova",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 16.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'re-apply Eprog to shield players for Flare-stack' and 'use Kerachole just before 1st Hypernova to cover the Flare-stack and Gigaflare'. UNMATCHED: the Blackfire Megaflare stack (9950, no cast) is not a catalogue mechanic. Anchor: the Blackfire Trio cast (9955, 4.0s). The stack lands 16.4s after it ends (Thermionic Beam +7.4, dive +1.0, towers +2.0, stack markers +0.9, stack +5.1; BossMod States), and the 1st Hypernova about 1.9s before the stack. The row comes up about 3s before the 1st Hypernova. Kerachole pressed then still lasts through Gigaflare (8.3s after the stack). No castName: 'Megaflare' is shared by several UCoB casts."
+  },
+  {
+   "id": "p3-gigaflare-1",
+   "phase": "P3",
+   "name": "Gigaflare (Blackfire Trio) - Ixochole if the party is not full",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "'Ixochole as necessary if party shouldn't be full HP' (after the Flare-stack, before Gigaflare). Optional: untick it if the party is usually full here. Occurrence 1: Gigaflare 1-4 share the castbar."
+  },
+  {
+   "id": "p3-flare-breath-3",
+   "phase": "P3",
+   "name": "Triple Flare Breath (after Blackfire Trio) - Haima + Soteria on the active tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Soteria"
+    ]
+   },
+   "note": "'Haima + Soteria on active Tank for Triple Flare Breath'. Soteria strengthens Kardia, so keep Kardia on the active tank. Occurrence 1: the Blackfire Trio Gigaflare."
+  },
+  {
+   "id": "p3-aetheric-profusion",
+   "phase": "P3",
+   "name": "Aetheric Profusion (Fellruin Trio) - Physis + Kerachole late in the castbar",
+   "trigger": {
+    "cast": [
+     9905
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Kerachole"
+    ]
+   },
+   "note": "'you should have Physis ready again to cover Meteor Stream spread-hits and Aetheric Profusion' and 'Kerachole timing can be a tricky, press it just a moment before the Tank-Tethers dissappear or you resolve the 2nd part of the Quote; *this will ensure that it will cover Aetheric Profusion and Gigaflare*'. Lead 2: late in the 5s Aetheric Profusion castbar; the tank tethers resolve 0.4s after it. The other choice, just before the 2nd part of the quote, is 3.5s before Aetheric Profusion lands (1.5s into its castbar). The source's 'Kerachole ... after Aetheric Profusion' is the fallback in the next row. Aetheric Profusion is cast once."
+  },
+  {
+   "id": "p3-fellruin-meteor-stream",
+   "phase": "P3",
+   "name": "Fellruin Meteor Stream spreads - GCD shield, Kerachole + Ixochole + Eprog after Aetheric Profusion",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Meteor Stream"
+    ],
+    "after": {
+     "cast": [
+      9905
+     ],
+     "delay": 3.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Ixochole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'GCD-Shield the spread-hits, Kerachole + Ixochole + Eprog (if wholesome) after Aetheric Profusion'. Kerachole is normally already out from the Aetheric Profusion row; it is then on cooldown and skipped here. UNMATCHED: the Fellruin Meteor Stream spread (9920, no cast, the last part of the quote) is not a catalogue mechanic. Anchor: Aetheric Profusion (9905, 5.0s). The spread lands 3.9s after it ends (tethers +0.4, Bahamut back +2.2, Gigaflare cast start +0.1, spread +1.2; BossMod States), 4.8s before Gigaflare. The shields also cover that Gigaflare."
+  },
+  {
+   "id": "p3-heavensfall-trio",
+   "phase": "P3",
+   "name": "Heavensfall Trio - Zoe-Eprog before Bahamut is untargetable",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavensfall Trio"
+    ],
+    "after": {
+     "cast": [
+      9957
+     ],
+     "delay": 2.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Zoe-Eprog before Bahamut is untargetable'. UNMATCHED: Bahamut disappearing is not a catalogue mechanic. Anchor: the Heavensfall Trio cast (9957, 4.0s). Bahamut becomes untargetable 2.1s after it ends (BossMod States), so the row comes up near the end of that cast. The shield covers the knockback and the towers."
+  },
+  {
+   "id": "p3-heavensfall-trio-dives",
+   "phase": "P3",
+   "name": "Heavensfall Trio dive markers - Kerachole for the Heavensfall impact + towers",
+   "trigger": {
+    "cast": [
+     9953
+    ],
+    "castName": [
+     "Megaflare Dive"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 4,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole just as the Divemarkers appear to cover Heavensfall-Impact and Towersoaks'. UNMATCHED: the timing point (the dive markers) is not a catalogue mechanic. The catalogue's Heavensfall knockback (puddle anchor) only comes up 4.6s before the knockback. Kerachole pressed then would still be on cooldown for the Gigaflare. This row uses Bahamut's Megaflare Dive castbar (9953, 4.0s), which starts with the dive markers. Lead 4 = as the cast starts. The knockback lands 7.6s after the dive, and the towers 2.4s after that. Occurrence 3: the Quickmarch and Blackfire dives are the 1st and 2nd."
+  },
+  {
+   "id": "p3-fireball-hft",
+   "phase": "P3",
+   "name": "Heavensfall Trio Fireball - Eprog before it",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 12.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Eprog before Fireball'. The Fireball stack lands 1.2s into the Gigaflare cast. ANCHOR: the Heavensfall Trio Megaflare towers (9951, 8.0s helper casts) + 12.5s = the stack (BossMod States: towers end P3 +201.5, stack +214.0), as in the tank plan. Occurrence 2: the Blackfire towers are the 1st. Not the Thermionic Burst pizza (9913, occurrence 3): the plugin times an anchor from its first pair (P3 +206.1), 7.9s before the stack, and the 2nd pair lands only 2.0s after the 1st, so the pizza can split into two occurrences and drop an occurrence-3 row before the stack. The 30s shield also covers Gigaflare."
+  },
+  {
+   "id": "p3-gigaflare-3",
+   "phase": "P3",
+   "name": "Gigaflare (Heavensfall Trio) - Kerachole, back just in time",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole probably wont cover Fireball but it will be ready just before Gigaflare'. If Kerachole went out as the dive markers appeared, it is back about 1s before Gigaflare lands. Occurrence 3."
+  },
+  {
+   "id": "p3-flare-breath-6",
+   "phase": "P3",
+   "name": "Triple Flare Breath (after Heavensfall Trio) - Haima + Soteria on the active tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Soteria"
+    ]
+   },
+   "note": "'Haima + Soteria on active Tank for Triple Flare Breath'. Soteria strengthens Kardia, so keep Kardia on the active tank. Occurrence 3: the Heavensfall Trio Gigaflare."
+  },
+  {
+   "id": "p3-tenstrike-hatch",
+   "phase": "P3",
+   "name": "Tenstrike hatch soaks - Eprog in between",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hatch"
+    ],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 10.3
+    },
+    "hits": 2,
+    "interval": 4.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'always try to be an interceptor for a hatch so you can be as close to the middle as possible to Eprog/Ediag inbetween' and '*if you are initial Hatch, pop Sprint as the 2nd Hatch gets soaked, quickly run to the middle and shield*'. Entered as Eprog between the two hatch soaks (hit 2). Not entered: the Ediag choice (no target for a hatch soaker), Sprint and the positioning. UNMATCHED: the Tenstrike hatches (Hatch 9903, no cast) are not catalogue mechanics. Anchor: the Tenstrike Trio cast (9958, 4.0s). The 1st set of hatches explodes about 10.3s after it ends and the 2nd about 4s later (BossMod States: 'around this point'), during the eight Meteor Stream spreads. The row comes up as the 1st set explodes and lasts until the 2nd. Tenstrike Trio is cast once."
+  },
+  {
+   "id": "p3-tenstrike-earth-shaker",
+   "phase": "P3",
+   "name": "Tenstrike 2nd Earthshaker/puddle combo - Physis + Kerachole 1 GCD after the 1st, Ixochole",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Earth Shaker"
+    ],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 21.5
+    },
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Kerachole",
+     "Ixochole"
+    ]
+   },
+   "note": "'Use Physis + Kerachole roughly 1 GCD after the 1st Earthshaker/Puddle Combo, this will cover 2nd Earthshaker/Puddle Combo and Gigaflare' and 'Ixochole either inbetween Hatch Soaks or Earthshaker/Puddle Combos' (entered as between the Earthshaker combos). UNMATCHED: the Tenstrike baited cones (Earth Shaker 9945, no cast) are not in the catalogue. Anchor: the Tenstrike Trio cast (9958, 4.0s). Cones 1 land 21.5s after it ends and cones 2 5.0s later (BossMod States). hit 2: the row comes up when the 1st cones land and lasts until the 2nd. The fallback '*if you are not comfy with Kerachole timing yet, use it just before Gigaflare cast*' is in the Gigaflare row. The shield between the hatch soaks is in p3-tenstrike-hatch."
+  },
+  {
+   "id": "p3-gigaflare-4",
+   "phase": "P3",
+   "name": "Gigaflare (Tenstrike Trio) - always Eprog before it, Kerachole if not used yet",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'always Eprog before Gigaflare'. Kerachole is here only as the fallback '*if you are not comfy with Kerachole timing yet, use it just before Gigaflare cast*'. It is on cooldown here if the Earthshaker row used it. Occurrence 4. (Review: removed the warning that p1c-fireball-1 can come up during the Tenstrike hatches; that row is now off by default, limited to Generate occurrence 3 and stops once P2 starts.)"
+  },
+  {
+   "id": "p3-grand-octet-towers",
+   "phase": "P3",
+   "name": "Grand Octet stack + towers (no LB3) - Eprog after the dives, Kerachole as the towers spawn",
+   "trigger": {
+    "cast": [
+     9951
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 8,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'if you don't have LB3 to cheese it, Eprog after finishing the Mario Kart Lap (when Bahamut is done diving) and Kerachole ASAP when the Towers have visually spawned in the Arena'. Untick this row if your group uses LB3 here. UNMATCHED: the Grand Octet Megaflare stack and towers are not catalogue mechanics. This row uses the tower castbars (Megaflare Tower 9951, 8.0s), which start 1.8s after Bahamut's dive. Lead 8 = as the towers spawn. The Megaflare stack lands 2s before the towers. No castName: the in-game name 'Megaflare' is shared by Nael's P4 raidwide and the P3 puddles, stacks and towers. Occurrence 3: the Blackfire and Heavensfall towers are the 1st and 2nd."
+  },
+  {
+   "id": "p4-bahamuts-claw-1",
+   "phase": "P4",
+   "name": "1st set of tankbusters (Plummet + Bahamut's Claw) - Kerachole near both tanks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 24.6
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "'Kerachole to cover both Tanks for 1st Set of Tankbusters'. Stand so both tanks are in range. Plummet on the Twintania tank and Bahamut's Claw on the Nael tank land together, 8.2s after the adds appear. Occurrence 3: the Grand Octet towers are the 3rd Megaflare Tower set. Not entered (as needed): 'cast Ediag on both Tanks as necessary' and 'Haima + Soteria as needed on low HP / squishy Tank (usually Nael Tank during Bahamuts Claw)'; the plugin also cannot pick Nael's tank in P4."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-1",
+   "phase": "P4",
+   "name": "Adds 1st triple quote - Physis, Ixochole and/or Eprog if needed",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 52.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Ixochole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Physis will be ready during both Quotes, Ixochole and/or Eprog if needed'. Ixochole and Eprog are 'if needed'. The row is timed on the stack of quote 6504 (2nd slot). On 6505/6506 the stack is 3.1s later, and 6507 has none. ANCHOR: the Grand Octet towers (9951, occurrence 3) + 52.0s, from the fixed P4 timeline in BossMod States (Plummet/Claw +24.6s, quote stack 27.4s later). The catalogue anchors this quote on Twister + 10.9s instead. Twister resolves an unknown number of times in P1, so that anchor would also spend Physis/Ixochole/Eprog 10.9s after every P1 Twister. Not entered: 'utilize Dyskrasia/Toxikon while moving to maximize Kardia'."
+  },
+  {
+   "id": "p4-megaflare-1",
+   "phase": "P4",
+   "name": "Megaflare #1 - Kerachole + (Zoe-)Eprog late in the castbar",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Kerachole + (Zoe-)Eprog for Megaflare #1; *time it as late as possible to the castbar of Megaflare to ensure that Kerachole covers the 2nd Set of Tankbusters*'. Lead 2: late in the 5s castbar. The Death Sentence/Ravensbeak swap lands 8.2s after Megaflare, and Plummet/Claw 4.1s after that. '*only one Megaflare can be covered with Zoe since on LVL 70 it has a 120s cooldown*'. Occurrence 1."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-2",
+   "phase": "P4",
+   "name": "Adds 2nd triple quote - Physis, Ixochole and/or Eprog if needed",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 45.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Ixochole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Physis will be ready during both Quotes, Ixochole and/or Eprog if needed'. Physis (60s) is back about 63s after the 1st quote. The row is timed on the stack of quote 6504 (2nd slot). On 6505/6506 the stack is 3.1s later, and 6507 has none. ANCHOR: Megaflare #1 (9914, occurrence 1) + 45.5s, from the fixed P4 timeline in BossMod States. The catalogue's Twister + 10.9s anchor has an unknown occurrence (see quote 1)."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-2",
+   "phase": "P4",
+   "name": "3rd set of tankbusters (Death Sentence + Ravensbeak #2) and Megaflare #2 - Kerachole + (Zoe-)Eprog",
+   "trigger": {
+    "cast": [
+     9897,
+     9910
+    ],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 65.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'Kerachole + (Zoe-)Eprog after the --4TH SET OF TWISTERS-- (just right after resolving the 2nd Triple-Quote) for the 3rd Set of Tankbusters and Megaflare #2'. The 4th twisters come about 13s before this tank swap. No castbar with a fixed count marks them, so the row comes up 5s before the swap instead. Kerachole then covers the swap. It covers Megaflare #2 (12.1s later) only if pressed in the last 2.9s before the swap. Eprog covers both. Zoe is usually still on cooldown from Megaflare #1 (120s), and the plugin then skips it. ANCHOR: Megaflare #1 (9914, occurrence 1) + 65.0s, from the fixed P4 timeline in BossMod States. The Death Sentence/Ravensbeak castbar ids are kept in 'cast' but are not used for timing. They are also cast in P1 and P2, an unknown number of times, so they cannot pick out this one."
+  },
+  {
+   "id": "p5-morn-afah-1",
+   "phase": "P5",
+   "name": "Morn Afah #1 - Physis + Kerachole, shield",
+   "time": "0:06",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'0:06 Morn Afah #1: Physis + Kerachole' and '*be nice, shield each Morn Afah :)*' (Eprog). Times may vary slightly. Not entered: Kardia swaps and 'Haima + Soteria as needed'. Occurrence 1."
+  },
+  {
+   "id": "p5-morn-afah-2",
+   "phase": "P5",
+   "name": "Morn Afah #2 - Physis + Zoe-Eprog + Kerachole",
+   "time": "1:01",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'1:01 Morn Afah #2: Physis + Zoe-Eprog + Kerachole'. Physis II has a 60s recast and Morn Afah #2 lands about 55s after #1, so Physis may only be back late in the castbar. Occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-3",
+   "phase": "P5",
+   "name": "Morn Afah #3 - (Tank LB3) Kerachole, shield",
+   "time": "1:35",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'1:35 Morn Afah #3: Tank LB3 (+ Kerachole)' and 'shield each Morn Afah' (Eprog). The tank Limit Break is not entered. Occurrence 3."
+  },
+  {
+   "id": "p5-morn-afah-4",
+   "phase": "P5",
+   "name": "Morn Afah #4 - Physis + early Kerachole, shield",
+   "time": "2:25",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "lead": 6,
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Physis",
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "'2:25 Morn Afah #4: Physis + early Kerachole' and 'shield each Morn Afah' (Eprog). Lead 6 = as the 6s castbar starts. Occurrence 4."
+  },
+  {
+   "id": "p5-morn-afah-5",
+   "phase": "P5",
+   "name": "Morn Afah #5 - Zoe-Eprog + Kerachole",
+   "time": "3:17",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "'3:17 Morn Afah #5: Zoe Eprog + Kerachole'. The enrage follows. Occurrence 5."
+  }
+ ]
+}

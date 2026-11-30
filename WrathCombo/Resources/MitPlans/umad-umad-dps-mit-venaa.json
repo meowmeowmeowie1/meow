@@ -1,0 +1,1519 @@
+{
+ "schema": 1,
+ "name": "UMAD DPS Mit (venaa)",
+ "source": "https://pastebin.com/LZxyyvPC",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-graven-image-1",
+   "phase": "P1",
+   "name": "Graven Image 1 (Mystery Magic 1)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Graven Image"
+    ],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 14.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1: 'graven image 1 cast'; Addle 1, Phys Ranged 1: 'graven image 1 (during castbar)'. Covers Mystery Magic 1 (Pulse Wave knockback 0:35, Flagrant Fire III stack/spread 0:38). Lead 3.0 = the whole 3.0s castbar. Untick if you hold Feint 2 / Addle 2 / Phys Ranged 2. UNMATCHED: Graven Image (BossP1, 3.0s castbar, 26.2-29.2s, cast 3x in P1) is not in the catalogue; castName matches it (occurrence 1 = the 1st Graven Image); fallback anchor: 14.0s after the 1st Revolting Ruin castbar ends (occurrence 1 of 50179)."
+  },
+  {
+   "id": "p1-light-of-judgment-1",
+   "phase": "P1",
+   "name": "Light of Judgment 1",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster), Phys Ranged 2 (if double phys ranged): 'light of judgement 1'. Occurrence 1 of the Light of Judgment castbar. Untick if you hold Feint 1 / Addle 1 / Phys Ranged 1 (Addle 2 and Phys Ranged 2 only exist with two casters / two phys ranged)."
+  },
+  {
+   "id": "p1-puddle-soaks",
+   "phase": "P1",
+   "name": "Puddle soaks (Gravitas, with Double-Trouble Trap 2)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Gravity III"
+    ],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 20.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 1, Phys Ranged 1: 'puddle soaks'. The Gravitas puddles become soakable as the 2nd Double-Trouble Trap confetti resolves (1:58) and are gone by 2:03. Untick if you hold Feint 2 / Addle 2 / Phys Ranged 2. UNMATCHED: the puddle soaks (Gravity III puddle explosions, no castbar) are not in the catalogue; timed from the BossMod States: soaks open with Confetti 2 at 118.0s, 20.9s after the 2nd Revolting Ruin castbar ends (occurrence 2 of 50179)."
+  },
+  {
+   "id": "p1-knockback-before-arrows",
+   "phase": "P1",
+   "name": "Knockback before arrows (Double-Trouble Trap 3)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Double-Trouble Trap"
+    ],
+    "after": {
+     "cast": [
+      50722
+     ],
+     "delay": 35.4
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster), Phys Ranged 2 (if double phys ranged): 'kb before arrows' = the 3rd confetti (Double-Trouble Trap stacks + knockback) during Tele-Trouncing, before the arrows resolve. Untick if you hold Feint 1 / Addle 1 / Phys Ranged 1 (Addle 2 and Phys Ranged 2 only exist with two casters / two phys ranged). UNMATCHED: Double-Trouble Trap 3 (no castbar) is not in the catalogue; timed from the BossMod States: Confetti 3 at 167.5s, 35.4s after the 2nd P1 Light of Judgment castbar ends (occurrence 2 of 50722; the only Double-Trouble Trap castbar is at 0:41, occurrence 1, so the castName cannot fire here)."
+  },
+  {
+   "id": "p2-forsaken",
+   "phase": "P2",
+   "name": "Forsaken",
+   "trigger": {
+    "cast": [
+     47804
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 1, Phys Ranged 1: 'forsaken cast' (handed out during the 7.0s castbar). Untick if you hold Feint 2 / Addle 2 / Phys Ranged 2."
+  },
+  {
+   "id": "p2-forsaken-set-3",
+   "phase": "P2",
+   "name": "Forsaken set 3 (shapes 3)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Spelldriver",
+     "Spellscatter",
+     "Spellwave"
+    ],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 34.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster), Phys Ranged 2 (if double phys ranged): 'forsaken set 3' = the 3rd tower/shape resolution (light-party stacks / spreads / cones, ~4:31). Untick if you hold Feint 1 / Addle 1 / Phys Ranged 1 (Addle 2 and Phys Ranged 2 only exist with two casters / two phys ranged). UNMATCHED: the Forsaken tower sets are not in the catalogue; timed from the BossMod States: shapes 3 resolve 34.9s after the Forsaken castbar ends (47804, cast once)."
+  },
+  {
+   "id": "p2-light-of-judgment",
+   "phase": "P2",
+   "name": "Light of Judgment",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 1, Phys Ranged 1: 'light of judgment'. Untick if you hold Feint 2 / Addle 2 / Phys Ranged 2."
+  },
+  {
+   "id": "p2-wings-of-destruction-ultimate-embrace-2",
+   "phase": "P2",
+   "name": "Wings of Destruction + Ultimate Embrace 2",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster), Phys Ranged 2 (if double phys ranged): 'wings of destruction + ultimate embrace 2'. One press on the Wings of Destruction buster castbar (4.0s) covers both: the 15s buff still runs at Ultimate Embrace 2, 7.1s after the Wings busters. Untick if you hold Feint 1 / Addle 1 / Phys Ranged 1 (Addle 2 and Phys Ranged 2 only exist with two casters / two phys ranged)."
+  },
+  {
+   "id": "p3-exdeath-autos-before-bowels",
+   "phase": "P3",
+   "name": "Exdeath autos before Bowels of Agony",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Decisive Battle"
+    ],
+    "after": {
+     "cast": [
+      50167
+     ],
+     "delay": 44.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 1: 'exdeath autos before bowels'. Handed out as the bosses appear (1st Decisive Battle / Firewall castbar, 46.4-49.4s), so it covers Exdeath's autos until the Bowels of Agony castbar (63.9s). Addle must land on Exdeath: target him. Lead 3.0 = from the start of that 3.0s castbar (bosses targetable). UNMATCHED: auto-attacks are not in the catalogue; castName is the 1st Decisive Battle castbar (Chaos 49890 / Exdeath 49891, occurrence 1); fallback anchor: 44.0s after the Aero III Assault castbar ends (50167, cast once)."
+  },
+  {
+   "id": "p3-bowels-of-agony",
+   "phase": "P3",
+   "name": "Bowels of Agony",
+   "trigger": {
+    "cast": [
+     47858
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 2 (if double phys ranged): 'bowels of agony cast'. Cooldown note: Wings of Destruction + Ultimate Embrace 2 (same slot) is only ~80s earlier on the BossMod timeline, so the 90s cooldown may not be back in time; the row simply expires if it is not. Untick if you hold Phys Ranged 1."
+  },
+  {
+   "id": "p3-autos-after-bowels",
+   "phase": "P3",
+   "name": "Autos after Bowels of Agony",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 8.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster, if on Chaos): 'autos after bowels cast'. Timed from the Bowels of Agony castbar (catalogue umad-p3-bowels-of-agony): nominal hit 8.0s after the cast ends with lead 8.0, so it is handed out from the moment the cast ends until 9s later (the boss autos are not catalogued). Untick if you hold Feint 2 / Addle 1, or Addle 2 on Exdeath."
+  },
+  {
+   "id": "p3-chariot-cast",
+   "phase": "P3",
+   "name": "Thunder III chariot cast (after Feint 1 runs out)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Thunder III"
+    ],
+    "after": {
+     "cast": [
+      47858
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Feint 2: 'after feint 1 runs out (chariot cast)' = Exdeath's Thunder III point-blank circle (7.0s castbar, 81.1-88.1s), which resolves with the 1st elements (Entropy/Fluid expirations) and is followed by the 1st Thunder III buster. Lead 2.0 = late on the castbar, after Feint 1 (from the end of Bowels) has run out. Untick if you hold Feint 1. UNMATCHED: the Thunder III chariot (ThunderIIICircle 47890) is not a catalogue mechanic; castName matches it (occurrence 1: the first 'Thunder III' castbar of the pull); fallback anchor: 19.2s after the Bowels of Agony castbar ends (47858, occurrence 1)."
+  },
+  {
+   "id": "p3-thunder-iii-buster-1",
+   "phase": "P3",
+   "name": "Thunder III tankbuster 1 (after first elements)",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 2 (if double caster), if on Exdeath: 'tb after first elements'. Occurrence 1 of 5 Thunder III buster castbars. Addle must land on Exdeath. Untick if you hold Addle 1, or Addle 2 on Chaos."
+  },
+  {
+   "id": "p3-vacuum-wave",
+   "phase": "P3",
+   "name": "Vacuum Wave",
+   "trigger": {
+    "cast": [
+     47891
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 1: 'vacuum wave'. Untick if you hold Phys Ranged 2."
+  },
+  {
+   "id": "p3-decisive-battle-2",
+   "phase": "P3",
+   "name": "Decisive Battle cast (2nd Firewall)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Decisive Battle"
+    ],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 7.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 1: 'decisive battle cast' = the 2nd Decisive Battle castbar (160.6-163.6s, before the 3rd Thunder III buster and Earthquake): the 1st one (46.4s) is the Exdeath autos row, 90s cooldown. Lead 3.0 = during the 3.0s castbar. Untick if you hold Addle 2. UNMATCHED: the Decisive Battle (Firewall) castbar is not in the catalogue; castName matches it (occurrence 2); fallback anchor: 7.9s after the 2nd Thunder III buster castbar ends (47881, occurrence 2)."
+  },
+  {
+   "id": "p3-autos-after-earthquake",
+   "phase": "P3",
+   "name": "Autos after Earthquake",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50545,
+      50546
+     ],
+     "delay": 8.0
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster, if on Chaos): 'autos after earthquake cast'. Timed from the Earthquake castbar (catalogue umad-p3-earthquake): nominal hit 8.0s after the cast ends with lead 8.0, so it is handed out from the moment the cast ends until 9s later. Untick if you hold Feint 2 / Addle 1, or Addle 2 on Exdeath."
+  },
+  {
+   "id": "p3-black-hole-set-1",
+   "phase": "P3",
+   "name": "Black hole set 1",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Nothingness"
+    ],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 10.9
+    },
+    "hits": 2,
+    "interval": 7.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Feint 2: 'black hole set 1' (laser 1 at 204.2s, lasers 2 at 211.3s; Chaos autos in between). Untick if you hold Feint 1. UNMATCHED: the black hole lasers (Nothingness, no castbar) are not in the catalogue; timed from the BossMod States: laser 1 10.9s after the 1st Slap Happy castbar ends (47846/47847, occurrence 1)."
+  },
+  {
+   "id": "p3-slap-happy-2",
+   "phase": "P3",
+   "name": "Slap Happy 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 2 (if double phys ranged): 'slap happy 2'. Stack/spread 3.5s after the 2nd Slap Happy castbar (occurrence 2). Untick if you hold Phys Ranged 1."
+  },
+  {
+   "id": "p3-thunder-iii-buster-5",
+   "phase": "P3",
+   "name": "Thunder III tankbuster after Kefka's body slam",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 1: 'tb after kefka slam (after 2nd blackhole set)' = the 5th Thunder III buster, right after Look Upon Me and Despair. Occurrence 5 of 5. Addle must land on Exdeath. Untick if you hold Addle 2."
+  },
+  {
+   "id": "p3-autos-after-black-hole-3",
+   "phase": "P3",
+   "name": "Autos after black hole set 3",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Nothingness"
+    ],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 31.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "lead": 8.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster, on Chaos or Exdeath): 'autos after black hole 3' = after the 3rd black hole set (lasers 6/7/8, last at 279.7s). Nominal hit 8.0s after the last laser with lead 8.0: handed out from that laser until 9s later. Untick if you hold Feint 2 / Addle 1. UNMATCHED: the black hole lasers (Nothingness, no castbar) are not in the catalogue; timed from the BossMod States: the 8th laser lands 23.5s after the 5th Thunder III buster castbar ends (47881, occurrence 5)."
+  },
+  {
+   "id": "p3-slap-happy-3",
+   "phase": "P3",
+   "name": "Slap Happy 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 1: 'slap happy 3'. Stack/spread 3.5s after the 3rd Slap Happy castbar (occurrence 3). Untick if you hold Phys Ranged 2."
+  },
+  {
+   "id": "p3-stomp-a-mole",
+   "phase": "P3",
+   "name": "Stomp-a-Mole",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      47887
+     ],
+     "delay": 5.6
+    },
+    "hits": 4,
+    "interval": 1.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ]
+   },
+   "note": "Feint 2: 'stomp-a-mole' (Knock Down stack 1 + 4 stomp towers 1.3s apart, Knock Down stack 2 after). Untick if you hold Feint 1. UNMATCHED: Stomp-a-Mole is not in the catalogue; castName matches its castbars; fallback anchor: 33.8s after the White Hole castbar ends (48486, cast once). Anchored on Blizzard III puddle cast #1 +5.6s (no castbar of its own: castName 'Stomp-a-Mole' matches no game action; Exdeath's 3s puddle castbar 47887, cast once, ends 5.6s before Knock Down stack 1 / Stomp 1 in the BossMod States; replaces the White Hole +33.8s anchor)."
+  },
+  {
+   "id": "p4-chaos-1-grand-cross-2",
+   "phase": "P4",
+   "name": "Chaos 1 (Inferno/Tsunami) + Grand Cross 2",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 2 (if double phys ranged): 'chaos 1 + grand cross 2 (anytime AFTER grand cross 1)'. Lead 3.0: handed out 2.1s after Grand Cross 1 lands (28.6s), so the 15s buff covers Inferno/Tsunami 1 (33.7s) and Grand Cross 2 (43.6s). Occurrence 1 of the Inferno/Tsunami castbars. Untick if you hold Phys Ranged 1."
+  },
+  {
+   "id": "p4-chaos-2-grand-cross-3",
+   "phase": "P4",
+   "name": "Chaos 2 (Inferno/Tsunami) + Grand Cross 3",
+   "trigger": {
+    "cast": [
+     47902,
+     47903,
+     47904,
+     47905
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 1: 'chaos 2 + grand cross 3 (anytime AFTER second grand cross)'. Lead 3.0: handed out 2.1s after Grand Cross 2 lands (43.6s), so the 15s buff covers Inferno/Tsunami 2 (48.7s) and Grand Cross 3 (58.6s). Occurrence 2 of the Inferno/Tsunami castbars. Untick if you hold Phys Ranged 2."
+  },
+  {
+   "id": "p4-ultima-upsurge-1",
+   "phase": "P4",
+   "name": "Ultima Upsurge 1",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 1: 'ultima upsurge 1'. Occurrence 1 of the Ultima Upsurge castbar. Untick if you hold Feint 2 / Addle 2."
+  },
+  {
+   "id": "p4-ultima-upsurge-2",
+   "phase": "P4",
+   "name": "Ultima Upsurge 2",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster): 'ultima upsurge 2'. Occurrence 2. Addle 2 is also listed on P5 Ultima Repeater 1, which lands only ~39s later: with Addle's 90s recast only this one fires (untick this row on a caster to keep Addle for Repeater 1 instead). Untick if you hold Feint 1 / Addle 1."
+  },
+  {
+   "id": "p5-ultima-repeater-1-prepop",
+   "phase": "P5",
+   "name": "Ultima Repeater 1 (prepop in the P5 intro)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 39.2
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 12.0,
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 1: 'ultima upsurge 1 (prepop when 3rd voiceline disappears) (after he says \"smile\" in english)'. P5 has no Ultima Upsurge: read as Ultima Repeater 1 (the 4-hit P5 opener raidwide), which fits the slot's 90s chain (Repeater 2 'on cd', Forsaken stack 3 'on cd'). The Repeater castbar starts 3.1s after Kefka appears, too late for that chain (the cooldown would miss Repeater 2), so this row is timed from the end of P4's 2nd Ultima Upsurge castbar (catalogue: P5 starts as Kefka disappears there; Repeater 1 lands 39.2s later, occurrence 2 of 49738) and handed out 12s before the 1st hit, ~4s before Kefka appears. Keep pressing buttons in the downtime. Untick if you hold Phys Ranged 2."
+  },
+  {
+   "id": "p5-ultima-repeater-1",
+   "phase": "P5",
+   "name": "Ultima Repeater 1",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 2 (if double caster): 'ultima repeater 1'. Occurrence 1 of the Ultima Repeater castbar. Addle 2 is also listed on P4 Ultima Upsurge 2 ~39s earlier, so its 90s recast is normally not back here. Untick if you hold Addle 1."
+  },
+  {
+   "id": "p5-maddening-orchestra-1",
+   "phase": "P5",
+   "name": "Maddening Orchestra 1",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Phys Ranged 2 (if double phys ranged): 'maddening orchestra 1'. Handed out on the castbar (5.0s): the 15s buff covers the Flare/Holy spreads (+0.9s), Chaotic Flare (+4.0s) and Chaotic Holy / Flare Diffusion (+7.5s). Occurrence 1. Untick if you hold Feint 2 / Phys Ranged 1."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5",
+   "name": "Ultima Repeater 2",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Phys Ranged 1: 'ultima upsurge 2 (on cd)' (P5, read as Ultima Repeater 2); Addle 1: 'ultima repeater 2 (right after tower 3)'; Feint 2: 'ultima repeater 2'. Lead 4.0 = as the 4.0s castbar starts, the earliest the plugin can see it (Celestriad tower 3 resolves 4.3s before). Occurrence 2. Untick if you hold Phys Ranged 2 / Addle 2 / Feint 1."
+  },
+  {
+   "id": "p5-forsaken",
+   "phase": "P5",
+   "name": "Forsaken",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster), Phys Ranged 2 (if double phys ranged): 'forsaken cast' (10.0s castbar; handed out at the global lead, so the buff also covers the 1st Forsaken Bonds stack and the 1st instant raidwide). Untick if you hold Feint 2 / Addle 1 / Phys Ranged 1."
+  },
+  {
+   "id": "p5-forsaken-bonds-3",
+   "phase": "P5",
+   "name": "Forsaken stack 3",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Phys Ranged 1, Addle 1: 'forsaken enrage stack 3 (on cd)'; Feint 2: 'forsaken stack 3 (off cd)'. Forsaken Bonds stack 3 of 4: 5.1s after the Forsaken castbar, then every 8.2s (hit 3). Untick if you hold Phys Ranged 2 / Addle 2 / Feint 1."
+  }
+ ]
+}

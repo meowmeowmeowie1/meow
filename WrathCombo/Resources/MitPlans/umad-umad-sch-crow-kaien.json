@@ -1,0 +1,1860 @@
+{
+ "schema": 1,
+ "name": "UMAD SCH (Crow Kaien)",
+ "source": "https://pastebin.com/5295etbj",
+ "fight": "UMAD",
+ "territory": [
+  1363
+ ],
+ "jobs": [
+  "SCH"
+ ],
+ "entries": [
+  {
+   "id": "p1-graven-image-1-mystery-magic",
+   "phase": "P1",
+   "name": "Graven 1 - Spreadlo + Seraphism + Expedient (1 GCD after the tethers)",
+   "trigger": {
+    "cast": [
+     47764
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Seraphism",
+     "Expedient"
+    ]
+   },
+   "note": "Source: Spreadlo + Seraphism + expedient (press 1 gcd after tethers spawn / as Dissipation fades). UNMATCHED: the Mystery Magic stack/spread is not in the catalogue; triggered on the 1st Mystery Magic castbar (47764, id from BossMod UMADEnums, 0:32.4-0:37.4, ~2.5s after the Pulse Wave tethers), lead 5 = from the cast start. Covers the Flagrant Fire stack/spread (0:38.1), lasers (0:42.3), towers (0:45.9), confetti (0:49.6). Occurrence 1 (Mystery Magic is cast 3x in P1, 3x in P4)."
+  },
+  {
+   "id": "p1-graven-image-1-towers",
+   "phase": "P1",
+   "name": "Graven 1 - Fey Blessing + Indom after tower soaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 19.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Fey blessing after tower soaks + Indom if necessary (toggle off if not needed). UNMATCHED: the Double Trouble Trap towers are not in the catalogue; timed from the BossMod States: towers 0:45.9 = 1st Graven Image castbar (48370, id from BossMod UMADEnums) end 0:29.2 + 16.7s; handed out 0.5-3.5s after (+19.2s, lead 2). Occurrence 1 of the Graven Image castbar."
+  },
+  {
+   "id": "p1-graven-image-1-confetti",
+   "phase": "P1",
+   "name": "Graven 1 - Soil for confetti (lasts for the raidwide)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 20.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil for confetti (lasts for raidwide). UNMATCHED: confetti 1 is not in the catalogue; timed from the BossMod States: confetti 0:49.6 = 1st Graven Image castbar end + 20.4s. Lead 2 so the 15s Soil goes down no earlier than 0:47.6 and still covers Light of Judgment (1:02.6)."
+  },
+  {
+   "id": "p1-light-of-judgment-1",
+   "phase": "P1",
+   "name": "Light of Judgment 1 - Succor + Whispering Dawn",
+   "trigger": {
+    "cast": [
+     50722
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: Succor raidwide + Whispering dawn during cast. Catalogue umad-p1-light-of-judgment-1; occurrence 1 (the castbar returns for Light of Judgment 2)."
+  },
+  {
+   "id": "p1-gravitas-1-puddle",
+   "phase": "P1",
+   "name": "Graven 2 - Soil late on the first puddle",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 7.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil late on first puddle. UNMATCHED: the Gravitas stacks/puddles are not in the catalogue; timed from the BossMod States: 1st Gravitas stack + puddle 1:27.3 = 2nd Graven Image castbar end (1:20.1) + 7.2s; lead 2 = late. The Soil then covers the spreads (1:31.3) and the Revolting Ruin cleaves (1:37.2 / 1:40.3). Occurrence 2 of the Graven Image castbar."
+  },
+  {
+   "id": "p1-gravitas-1-spreads",
+   "phase": "P1",
+   "name": "Graven 2 - Seraph after the rocks hit everyone",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 13.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "Source: Seraph After rocks hit everyone. UNMATCHED: the Vitrophyre spreads ('rocks') are not in the catalogue; timed from the BossMod States: spreads 1:31.3 = 2nd Graven Image castbar end + 11.2s; handed out 0.5-3.5s after (+13.7s, lead 2)."
+  },
+  {
+   "id": "p1-gravitas-2-stack",
+   "phase": "P1",
+   "name": "Graven 2 - Succor + Consolation for the next gravity",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 8.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Consolation"
+    ]
+   },
+   "note": "Source: succor + seraph shield the next gravity hits. UNMATCHED: the 2nd Gravitas stack is not in the catalogue; timed from the BossMod States: 1:45.7 = 2nd Revolting Ruin castbar (50179) end 1:37.1 + 8.6s. Occurrence 2 of the Revolting Ruin castbar."
+  },
+  {
+   "id": "p1-gravitas-2-illumination",
+   "phase": "P1",
+   "name": "Graven 2 - Fey Illumination 2 GCDs after the tethers",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 9.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ]
+   },
+   "note": "Source: Illum 2 gcds after tethers appear so it lasts for gravity drop + Puddle soaks. UNMATCHED: the tethers / puddle soaks are not in the catalogue; timed from the BossMod States: 2nd Gravitas tethers ~1:41.1, + 2 GCDs = 1:46.1 (2nd Revolting Ruin castbar end + 9.0s), lead 2. Illumination at ~1:44-1:47 lasts through the 2nd gravity drop (1:45.7), confetti 2 (1:58.0) and the puddle soaks (until 2:03.5)."
+  },
+  {
+   "id": "p1-gravitas-2-after-stack",
+   "phase": "P1",
+   "name": "Graven 2 - 2nd Consolation after the 2nd gravity stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 11.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "Source: 2nd seraph usage after 2nd gravity stack. UNMATCHED: timed from the BossMod States: 2nd Gravitas stack 1:45.7 (2nd Revolting Ruin castbar end + 8.6s); handed out 0.5-3.5s after (+11.1s, lead 2)."
+  },
+  {
+   "id": "p1-confetti-2",
+   "phase": "P1",
+   "name": "Graven 2 - Soil + Spreadlo for confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 17.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 4.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: Soil + Spreadlo confetti | make sure to soil with at least 3 seconds before confetti debuff expires so it persists for the raidwide. UNMATCHED: confetti 2 is not in the catalogue; timed from the BossMod States: confetti 2 at 1:58.0 = 2nd Revolting Ruin castbar end + 20.9s; the row's hit is set 3s earlier (+17.9s) with lead 4, so it goes out 1:51-1:56 (at least 2s before the confetti). NB: Deployment Tactics (90s) from Graven 1 (~0:33) is only back ~2:03; while it recharges this row gives Soil + Recitation + Adloquium only."
+  },
+  {
+   "id": "p1-puddle-soaks",
+   "phase": "P1",
+   "name": "Graven 2 - Fey Blessing + Indom after the puddle soaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50179
+     ],
+     "delay": 26.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Fey blessing after Puddle soaks + Indom if Necessary (toggle off if not needed). UNMATCHED: the Gravity III puddle soaks are not in the catalogue; timed from the BossMod States: soaks after confetti 2 (1:58.0), puddles gone by 2:03.5 = 2nd Revolting Ruin castbar end + 26.4s; lead 2 (handed out 2:01.5-2:04.5)."
+  },
+  {
+   "id": "p1-confetti-3",
+   "phase": "P1",
+   "name": "Graven 3 - Whispering Dawn + Soil for confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 4.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Whispering dawn + soil confetti. UNMATCHED: confetti 3 is not in the catalogue; timed from the BossMod States: confetti 3 at 2:47.5 = 3rd Graven Image castbar end (2:43.3) + 4.2s. Occurrence 3 of the Graven Image castbar."
+  },
+  {
+   "id": "p1-confetti-3-after",
+   "phase": "P1",
+   "name": "Graven 3 - Expedient after confetti",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48370
+     ],
+     "delay": 6.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Source: Expedient after confetti so it lasts for stack/spread after. UNMATCHED: timed from the BossMod States: confetti 3 at 2:47.5; handed out 0.5-3.5s after (+6.7s from the 3rd Graven Image castbar end, lead 2); the 20s mitigation lasts for the Mystery Magic lightning/gaze + stack/spread (3:06.2-3:06.9)."
+  },
+  {
+   "id": "p1-end",
+   "phase": "P1",
+   "name": "P1 boss dies - Recitation ASAP",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47764
+     ],
+     "delay": 11.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation"
+    ]
+   },
+   "note": "Source: As p1 boss dies, ET succor (if low) and recitation ASAP so you can gain a free usage during forsaken. UNMATCHED: the end of P1 is not a catalogue mechanic; timed from the BossMod States: boss disappears 3:17.2 = 3rd Mystery Magic castbar (47764) end 3:06.0 + 11.2s. The 15s Recitation is spent by the P2 downtime Spreadlo and is back off cooldown during Forsaken. Not automated: Emergency Tactics + Succor '(if low)' (HP-dependent)."
+  },
+  {
+   "id": "p2-downtime-spreadlo",
+   "phase": "P2",
+   "name": "P2 downtime - Spreadlo off a tank (before he descends)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47764
+     ],
+     "delay": 21.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: Spreadlo downtime (as the glow appears in the center / before he descends) or before TB | off of tank always to make one healthy for the buster + utilizing rampart to buff the shield. UNMATCHED: the P2 boss appearing is not a catalogue mechanic; timed from the BossMod States (P1 ends 3:17.2, the P2 boss appears 10.3s later = 3rd Mystery Magic castbar end + 21.5s), so it assumes P1 ends on schedule. Target mt: with no boss in view the plugin's mt is the first tank in the party list. Recitation is skipped if still recharging (the P1-end Recitation buff then makes this Adloquium free). The galvanize covers Ultimate Embrace 1 and the Forsaken raidwide."
+  },
+  {
+   "id": "p2-ultimate-embrace-1-soil",
+   "phase": "P2",
+   "name": "Ultimate Embrace 1 - Soil at 60% of the castbar",
+   "trigger": {
+    "cast": [
+     49740
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil raidwide (60% of Ultimate embrace castbar). Catalogue umad-p2-ultimate-embrace-1 (5s castbar, occurrence 1); lead 2 = 60% into the castbar. NB: a Soil placed there (P2 0:20.5) ends at 0:35.5, before the Forsaken raidwide hit (0:37.8), although the source calls it the raidwide soil."
+  },
+  {
+   "id": "p2-forsaken-set-1",
+   "phase": "P2",
+   "name": "Forsaken set 1 - Soil off cd",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 13.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: After the first soil on forsaken raidwide, press 2 more soils off cd, hold the third for Light Of Judgement (soil 2 of 4). UNMATCHED: the Forsaken tower/shape sets are not in the catalogue; timed from the BossMod States: set 1 (towers 1 + shapes 1) resolves 13.8s after the Forsaken castbar (47804) end (P2 0:51.6); the Soil is back ~0:50.5."
+  },
+  {
+   "id": "p2-forsaken-set-1-after",
+   "phase": "P2",
+   "name": "Forsaken set 1 - Fey Blessing after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 16.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "Source: Fey blessing after 1st set. UNMATCHED: timed from the BossMod States: set 1 resolves Forsaken castbar end + 13.8s; handed out 0.5-3.5s after (+16.3s, lead 2)."
+  },
+  {
+   "id": "p2-pasts-futures-end-1",
+   "phase": "P2",
+   "name": "Forsaken - Seraphism on the first Future's/Past's End cast",
+   "trigger": {
+    "cast": [
+     47826,
+     47827
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.4,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism"
+    ]
+   },
+   "note": "Source: Use seraphism on the first future's/past's cast for movement. UNMATCHED: Future's End / Past's End (BossP2 6.4s castbars 47826/47827, ids from BossMod UMADEnums) are not in the catalogue; lead 6.4 = as the cast starts (P2 ~0:53.9). Occurrence 1 of 4."
+  },
+  {
+   "id": "p2-forsaken-set-2",
+   "phase": "P2",
+   "name": "Forsaken set 2 - Fey Illumination + Recitation + Indom",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 23.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "Recitation",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Fey illum 2nd/3rd set; recitation OFF CD and use indom as Necessary. UNMATCHED: timed from the BossMod States: set 2 resolves Forsaken castbar end + 23.8s (P2 1:01.6). The Recitation from the P1 end is back ~P2 0:55-1:01; Indomitability is its free use (toggle off if not needed)."
+  },
+  {
+   "id": "p2-forsaken-set-3",
+   "phase": "P2",
+   "name": "Forsaken set 3 - Seraph",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 34.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "Source: Seraph on 3rd/4th (utilize stacks as necessary). UNMATCHED: timed from the BossMod States: set 3 resolves Forsaken castbar end + 34.9s (P2 1:12.7); the Seraph lasts through set 4. Consolation 'as necessary' is not automated."
+  },
+  {
+   "id": "p2-forsaken-set-4",
+   "phase": "P2",
+   "name": "Forsaken set 4 - Soil off cd",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 44.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: press 2 more soils off cd (soil 3 of 4; the next one is held for Light of Judgement). UNMATCHED: timed from the BossMod States: set 4 resolves Forsaken castbar end + 44.9s (P2 1:22.7)."
+  },
+  {
+   "id": "p2-forsaken-set-5",
+   "phase": "P2",
+   "name": "Forsaken set 5 - Expedient",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47804
+     ],
+     "delay": 56.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Source: Use Expedient on 5th/6th set. UNMATCHED: timed from the BossMod States: set 5 resolves Forsaken castbar end + 56.0s (P2 1:33.8); Expedient lasts through set 6."
+  },
+  {
+   "id": "p2-light-of-judgment",
+   "phase": "P2",
+   "name": "Light of Judgment (after Forsaken) - Spreadlo + Soil",
+   "trigger": {
+    "cast": [
+     47805
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Spreadlo + Soil raidwide after Forsaken (the held soil). Catalogue umad-p2-light-of-judgment (5s castbar)."
+  },
+  {
+   "id": "p2-trine-mt",
+   "phase": "P2",
+   "name": "Trine - Excog + fairy tether on MT before buffs",
+   "trigger": {
+    "cast": [
+     47839
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation",
+     "Aetherpact"
+    ]
+   },
+   "note": "Source: Excog + fairy tether MT before buffs (can skip excog but it's nice in case regen sleeps). UNMATCHED: the Trine castbar (47839, 3s, id from BossMod UMADEnums) is not in the catalogue; used as 'before buffs' (P2 2:32.4, ahead of the Wings of Destruction busters and Ultimate Embrace 2)."
+  },
+  {
+   "id": "p2-wings-of-destruction",
+   "phase": "P2",
+   "name": "Wings of Destruction - Soil TB",
+   "trigger": {
+    "cast": [
+     50311
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil TB. Catalogue umad-p2-wings-of-destruction-buster (4s castbar); the 15s Soil also covers Ultimate Embrace 2 (7.1s later). Not automated: 'PLEASE CAST ADLO ON A TANK IF BOSS IS 0%! DRK > WAR > PLD > GNB' (boss-HP condition and job-priority tank target are not expressible)."
+  },
+  {
+   "id": "p3-aero-iii-assault-mt",
+   "phase": "P3",
+   "name": "P3 start - Excog Chaos tank",
+   "trigger": {
+    "cast": [
+     50167
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: Excog chaos tank as phase starts + skip succor! save your mana. Catalogue umad-p3-aero-iii-assault (the 3s P3 opener castbar) used as the phase start; lead 3 = as the cast starts. Chaos tank = mt: with no boss attacking yet the plugin's mt is the first tank in the party list (P3 has two bosses); toggle off if wrong."
+  },
+  {
+   "id": "p3-bowels-of-agony",
+   "phase": "P3",
+   "name": "Bowels of Agony - Whispering Dawn on castbar",
+   "trigger": {
+    "cast": [
+     47858
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: BoA: Whispering dawn on castbar. Catalogue umad-p3-bowels-of-agony."
+  },
+  {
+   "id": "p3-debuffs-1-mt",
+   "phase": "P3",
+   "name": "1st debuffs - Spreadlo off a tank + fairy tether",
+   "trigger": {
+    "cast": [
+     47890
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "Aetherpact"
+    ]
+   },
+   "note": "Source: Spreadlo off of a tank for 1st debuffs + Fairy tether chaos tank OR fire debuff tank. UNMATCHED: the 1st element debuffs are not in the catalogue; triggered on the Thunder III circle castbar (47890, 7s, id from BossMod UMADEnums) that ends as they resolve (P3 1:28.1). Target mt for both (P3 has two bosses: mt is the tank the plugin sees a boss attacking; the fire-debuff tank is not expressible)."
+  },
+  {
+   "id": "p3-thunder-iii-buster-1",
+   "phase": "P3",
+   "name": "Thunder III TB 1 - Expedient at 80% of the castbar",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 1.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Source: Expedient on 80% of thunder TB cast for 2nd debuffs. Catalogue umad-p3-thunder-iii-buster-1 (5s castbar, occurrence 1 of 5); lead 1 = 80% into the castbar. Lasts until the 2nd debuffs (1:55.1)."
+  },
+  {
+   "id": "p3-thunder-iii-buster-1-after",
+   "phase": "P3",
+   "name": "Thunder III TB 1 - Seraph + Illum + Consolation after the busters",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination",
+     "Consolation"
+    ]
+   },
+   "note": "Source: Summon seraph + Illum after tankbusters resolve + use seraph stack 1. Catalogue umad-p3-thunder-iii-buster-1; hit 3 = after the 2nd buster hit (P3 1:40.4), lead 2."
+  },
+  {
+   "id": "p3-debuffs-2",
+   "phase": "P3",
+   "name": "2nd debuffs resolve - Consolation + Soil",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 20.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: (seraph stack) 2nd after debuffs resolve; Soil after debuffs resolve. UNMATCHED: the 2nd element debuffs are not in the catalogue; timed from the BossMod States: elements 2 at P3 1:55.1 = 1st Thunder III buster castbar (47881) end + 17.8s; handed out 0.5-3.5s after (+20.3s, lead 2). The Soil lasts into the limit cut (Ultima Blaster raidwides from 2:06.2)."
+  },
+  {
+   "id": "p3-ultima-blaster",
+   "phase": "P3",
+   "name": "Limit cut (Ultima Blaster) start - Seraphism",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47869,
+      47870
+     ],
+     "delay": 16.0
+    },
+    "hits": 8,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism"
+    ]
+   },
+   "note": "Source: Seraphism for LC start. Catalogue umad-p3-ultima-blaster-raidwides (8 clone raidwides 16.0s after the 1st Implosion castbar end); occurrence 1 (the Implosion castbars return at White Hole with no Ultima Blaster)."
+  },
+  {
+   "id": "p3-wind-stacks",
+   "phase": "P3",
+   "name": "Wind stacks - Fey Blessing after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47891
+     ],
+     "delay": 6.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "Source: Fey blessing after wind stacks. UNMATCHED: the Cyclone wind stacks are not in the catalogue; timed from the BossMod States: final cyclones 3.9s after the Vacuum Wave castbar (47891, catalogue umad-p3-vacuum-wave) end; handed out 0.5-3.5s after (+6.4s, lead 2)."
+  },
+  {
+   "id": "p3-thunder-iii-buster-2",
+   "phase": "P3",
+   "name": "Thunder III TB 2 - Soil if not invulned",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil TB if not invulned (toggle off when this buster is invulned). Catalogue umad-p3-thunder-iii-buster-2; occurrence 2 of 5."
+  },
+  {
+   "id": "p3-thunder-iii-buster-3-after-mt",
+   "phase": "P3",
+   "name": "EQ/BH start - Spreadlo off one tank (after the TBs resolve)",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: EQ/BH: Spreadlo off of 1 tank, excog the other for start (after TBS resolve). Catalogue umad-p3-thunder-iii-buster-3 (occurrence 3 of 5); hit 3 = after the 2nd buster hit (P3 2:56.0), lead 2. Not automated: 'Lustrate healer accretion' (target not expressible). 'Indom AFTER 1st accretion resolves' is in p3-accretion-1."
+  },
+  {
+   "id": "p3-thunder-iii-buster-3-after-ot",
+   "phase": "P3",
+   "name": "EQ/BH start - Excog the other tank",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "ot",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: excog the other (tank) for start (after TBS resolve). Catalogue umad-p3-thunder-iii-buster-3, hit 3; target ot = the tank that is not the Spreadlo tank."
+  },
+  {
+   "id": "p3-slap-happy-1",
+   "phase": "P3",
+   "name": "Slap Happy 1 stack/spread - Soil + Whispering Dawn",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: Soil Stack/Spread + Whispering Dawn. Catalogue umad-p3-slap-happy-1 (stack/spread 3.5s after the Slap Happy castbar); occurrence 1 of 3."
+  },
+  {
+   "id": "p3-slap-happy-1-mt",
+   "phase": "P3",
+   "name": "Slap Happy 1 - fairy tether Chaos tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Aetherpact"
+    ]
+   },
+   "note": "Source: Fairy tether chaos tank. Catalogue umad-p3-slap-happy-1; target mt (P3 has two bosses: mt is the tank the plugin sees a boss attacking; toggle off if wrong)."
+  },
+  {
+   "id": "p3-damning-edict-1",
+   "phase": "P3",
+   "name": "BH set 2 - Expedient when dodging the Chaos frontal",
+   "trigger": {
+    "cast": [
+     47873
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Source: Expedient 2nd BH set off cd / when dodging chaos frontal. UNMATCHED: Damning Edict (Chaos half-room frontal, 5s castbar 47873, id from BossMod UMADEnums) is avoidable and not in the catalogue; lead 5 = as the cast starts (P3 3:37.8). Occurrence 1 of 2."
+  },
+  {
+   "id": "p3-accretion-1",
+   "phase": "P3",
+   "name": "BH set 2 - Soil + Recitation + Indom after the 1st accretion cleanse",
+   "trigger": {
+    "cast": [
+     47873
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Soil after 1st earthquake cleanse (lasts for TB) + press recitation here and either cast a free succor or indom; Indom AFTER 1st accretion resolves (EQ/BH line). UNMATCHED: the accretion cleanse (black-hole tether sets 3-5, last laser P3 4:05.1) is not in the catalogue; triggered on the 2nd Damning Edict castbar (47873, 4:05.3-4:10.3), lead 5 = as it starts, so the Soil lasts for Thunder III TB 5 (4:16.3 / 4:19.4) and is back for the BH3 Soil. Indomitability chosen over Succor (the source allows either). Occurrence 2 of 2."
+  },
+  {
+   "id": "p3-thunder-iii-buster-5-after",
+   "phase": "P3",
+   "name": "BH set 3 - Seraph + Illum + Whispering Dawn",
+   "trigger": {
+    "cast": [
+     47881
+    ],
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 3,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "FeyIllumination",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: Seraph + Illum 3rd set + Whispering dawn. NOTE: if you are castlocking p3, you need to press seraph + illum no later than after the 1st tank buster resolves for p4. Timed at the start of BH set 3 = after the last Thunder III buster (catalogue umad-p3-thunder-iii-buster-5, occurrence 5; hit 3 = after its 2nd hit, P3 4:19.4), lead 2."
+  },
+  {
+   "id": "p3-blackhole-3-tether-3",
+   "phase": "P3",
+   "name": "BH set 3 - Soil before the 3rd tether resolves",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47881
+     ],
+     "delay": 23.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil Before 3rd tether resolve. UNMATCHED: the black-hole tether sets are not in the catalogue; timed from the BossMod States: BH3 3rd tether set (lasers 8) at P3 4:39.7 = 5th Thunder III buster castbar end (4:16.2) + 23.5s; lead 2 so the Soil still covers White Hole (4:50.8)."
+  },
+  {
+   "id": "p3-white-hole",
+   "phase": "P3",
+   "name": "White Hole - Indom",
+   "trigger": {
+    "cast": [
+     48486
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Indom for white hole. Catalogue umad-p3-white-hole (5s castbar, HP check)."
+  },
+  {
+   "id": "p3-slap-happy-3-mt",
+   "phase": "P3",
+   "name": "Slap Happy 3 - Excog the third-in-line tank after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "mt",
+   "actions": {
+    "SCH": [
+     "Excogitation"
+    ]
+   },
+   "note": "Source: After spread/stack Excog third in line tank. Catalogue umad-p3-slap-happy-3 (3.5s after the Slap Happy castbar, occurrence 3); handed out 0.5-3.5s after (+6.0s, lead 2). The third-in-line tank is not expressible: target mt is the plugin's main tank; toggle off if your 3rd-in-line tank is the other one."
+  },
+  {
+   "id": "p3-slap-happy-3",
+   "phase": "P3",
+   "name": "Slap Happy 3 - Fey Blessing after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47846,
+      47847
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "Source: Fey blessing after stack/spread, succor if needed ('succor if needed' is not automated). Catalogue umad-p3-slap-happy-3, occurrence 3; handed out 0.5-3.5s after."
+  },
+  {
+   "id": "p3-stomp-a-mole-stack-1",
+   "phase": "P3",
+   "name": "Stompies - Seraphism + Soil + Indom after the 1st stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47887
+     ],
+     "delay": 8.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SacredSoil",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Stompies: Seraphism + Soil + Indom after 1st stack hit. UNMATCHED: the Knock Down light-party stacks are not in the catalogue; timed from the BossMod States: stack 1 lands 5.6s after the Blizzard III puddle castbar (47887, Exdeath 3s, id from BossMod UMADEnums) end; handed out 0.5-3.5s after (+8.1s, lead 2)."
+  },
+  {
+   "id": "p4-grand-cross-1",
+   "phase": "P4",
+   "name": "Grand Cross 1 - Spreadlo",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: GC1: Spreadlo + LATE soil - 60-80% of GC1 castbar. Catalogue umad-p4-grand-cross-1 (9s castbar, occurrence 1 of 3); the late Soil is the next row."
+  },
+  {
+   "id": "p4-grand-cross-1-soil",
+   "phase": "P4",
+   "name": "Grand Cross 1 - late Soil (60-80% of the castbar)",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.6,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: LATE soil - 60-80% of GC1 castbar. Catalogue umad-p4-grand-cross-1; lead 3.6 = from 60% of the 9s castbar. Also covers Fire/Water 1 (5.1s later)."
+  },
+  {
+   "id": "p4-grand-cross-2",
+   "phase": "P4",
+   "name": "Grand Cross 2 - Expedient + Illum + Seraph (60-80% of the castbar)",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 3.6,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "FeyIllumination",
+     "SummonSeraph"
+    ]
+   },
+   "note": "Source: GC2: Expedient + Illum + Seraph summon (use both illum + Expedient 60-80% of GC2 castbar). Catalogue umad-p4-grand-cross-2 (occurrence 2); lead 3.6 = from 60% of the 9s castbar."
+  },
+  {
+   "id": "p4-grand-cross-2-after",
+   "phase": "P4",
+   "name": "Grand Cross 2 - Consolation after the raidwide",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "Source: Use 1 seraph stack after raidwide to help heal. Catalogue umad-p4-grand-cross-2 (castbar 47892, occurrence 2); handed out 0.5-3.5s after the hit (+2.5s, lead 2)."
+  },
+  {
+   "id": "p4-grand-cross-3",
+   "phase": "P4",
+   "name": "Grand Cross 3 - Consolation for the cast",
+   "trigger": {
+    "cast": [
+     47892
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "Source: 2nd stack for GC3 raidwide / GC3: Seraph (use 1 for cast ...). Catalogue umad-p4-grand-cross-3 (occurrence 3)."
+  },
+  {
+   "id": "p4-grand-cross-3-after",
+   "phase": "P4",
+   "name": "Grand Cross 3 - Consolation to top the party after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47892
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Consolation"
+    ]
+   },
+   "note": "Source: ... and the second to help top party after. I think you can use after allagan field deals dmg after antilight. Catalogue umad-p4-grand-cross-3; handed out 0.5-3.5s after the hit while the Seraph (summoned at GC2) is still out, only if a Consolation charge is left (the two rows above use both otherwise). The author's later timing (Allagan Field after Antilight, ~P4 1:12) is past the Seraph's 22s."
+  },
+  {
+   "id": "p4-antilight",
+   "phase": "P4",
+   "name": "Exdeath disappears from the wall - Soil",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      50066,
+      50067,
+      50081,
+      50082
+     ],
+     "delay": 0.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Soil as Exdeath disappears from wall so it lasts for 1st debuffs and is back for Ultima Upsurge. UNMATCHED: Flood of Naught / Antilight is avoidable and not in the catalogue; timed from the BossMod States: Antilight 0.5s after the Flood of Naught castbar (50066/50067/50081/50082, ids from BossMod UMADEnums) end (P4 1:11.2). The Soil covers stack/spread/bombs 1 (1:19.9) and is back for the post-Upsurge row (1:40.7)."
+  },
+  {
+   "id": "p4-ultima-upsurge-1-after",
+   "phase": "P4",
+   "name": "Ultima Upsurge 1 - Soil + Recitation + Indom after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 2.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Recitation",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Soil + recitation indom/succor for after Ultima Upsurge. Catalogue umad-p4-ultima-upsurge-1 (castbar 49738, occurrence 1 of 2); handed out 0.5-3.5s after the raidwide (+2.5s, lead 2). Indomitability chosen (the source allows Indom or Succor)."
+  },
+  {
+   "id": "p4-ultima-upsurge-2",
+   "phase": "P4",
+   "name": "Ultima Upsurge 2 - Soil + Succor",
+   "trigger": {
+    "cast": [
+     49738
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor"
+    ]
+   },
+   "note": "Source: Soil + succor final ultima upsurge. Catalogue umad-p4-ultima-upsurge-2 (occurrence 2)."
+  },
+  {
+   "id": "p5-kefka-appears",
+   "phase": "P5",
+   "name": "Kefka comes up from the hole - Recitation + Spreadlo",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      49738
+     ],
+     "delay": 31.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Source: P5, Recitation + Spreadlo as kefka comes up from the hole (= the UR1 Spreadlo). UNMATCHED: Kefka appearing is not a catalogue mechanic; timed from the BossMod States: P5 starts as the final Ultima Upsurge (castbar 49738, occurrence 2) ends, and Kefka appears 31.0s later."
+  },
+  {
+   "id": "p5-ultima-repeater-1",
+   "phase": "P5",
+   "name": "Ultima Repeater 1 - Soil + Illum + Whispering Dawn on castbar",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "FeyIllumination",
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: UR1: Spreadlo + Soil + Illum | Whispering dawn on castbar. Catalogue umad-p5-ultima-repeater-1 (4 hits from 1.1s after the castbar; occurrence 1 of 2). The Spreadlo is the previous row."
+  },
+  {
+   "id": "p5-ultima-repeater-1-hits",
+   "phase": "P5",
+   "name": "Ultima Repeater 1 - Succor + Indom as the raidwide is hitting",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: Succor + Indom as raidwide is hitting. Catalogue umad-p5-ultima-repeater-1; hit 2 = during the 4 hits."
+  },
+  {
+   "id": "p5-chaotic-flood",
+   "phase": "P5",
+   "name": "Chaotic Flood - Expedient + Succor",
+   "trigger": {
+    "cast": [
+     49471
+    ],
+    "after": {
+     "cast": [
+      49471
+     ],
+     "delay": 1.0
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "Succor"
+    ]
+   },
+   "note": "Source: Chaotic Flood: Expedient + Succor | SWIFTCAST SUCCOR IF NEEDED (Swiftcast 'if needed' is not automated). Catalogue umad-p5-chaotic-flood."
+  },
+  {
+   "id": "p5-maddening-orchestra-1",
+   "phase": "P5",
+   "name": "Maddening Orchestra 1 - Soil",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: MO1: Soil. Catalogue umad-p5-maddening-orchestra-1-flare (castbar, first hit 0.9s after; occurrence 1 of 2); the Soil covers the flares, Chaotic Flare and Chaotic Holy (until P5 1:16.2)."
+  },
+  {
+   "id": "p5-fell-forces-2",
+   "phase": "P5",
+   "name": "Celestriad - Seraph as the autos are about to end",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 2,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "Source: Celestriad: Seraph (use as autos are about to end so you have it earlier on enrage). Catalogue umad-p5-fell-forces-2 (2 autos from 12.2s after the 1st Maddening Orchestra castbar end); hit 2 = the last auto (P5 1:24.0)."
+  },
+  {
+   "id": "p5-celestriad-towers-1",
+   "phase": "P5",
+   "name": "Celestriad - Whispering Dawn off cd + Recitation Succor",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47938
+     ],
+     "delay": 9.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn",
+     "Recitation",
+     "Succor"
+    ]
+   },
+   "note": "Source: + Whispering dawn off cd + Recitation succor. UNMATCHED: the Celestriad towers are not in the catalogue; timed from the BossMod States: towers 1 at P5 1:39.6 = Celestriad castbar (47938, id from BossMod UMADEnums) end + 9.1s; Whispering Dawn (from UR1) is back ~1:34-1:38."
+  },
+  {
+   "id": "p5-celestriad-towers-3",
+   "phase": "P5",
+   "name": "Celestriad - Fey Blessing after the 3rd tower",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47938
+     ],
+     "delay": 23.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "Source: Fey blessing after 3rd tower. UNMATCHED: timed from the BossMod States: towers 3 at P5 1:51.7 = Celestriad castbar end + 21.2s; handed out 0.5-3.5s after (+23.7s, lead 2)."
+  },
+  {
+   "id": "p5-ultima-repeater-2",
+   "phase": "P5",
+   "name": "Ultima Repeater 2 - Soil + Succor + Indom as it hits",
+   "trigger": {
+    "cast": [
+     47936
+    ],
+    "after": {
+     "cast": [
+      47936
+     ],
+     "delay": 1.1
+    },
+    "hits": 4,
+    "interval": 0.7,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil",
+     "Succor",
+     "Indomitability"
+    ]
+   },
+   "note": "Source: UR2: Soil + Succor + Indom as raidwide hits | watch tanks after, use excog if needed (Excog 'if needed' is not automated). Catalogue umad-p5-ultima-repeater-2 (occurrence 2); hit 2 = during the 4 hits."
+  },
+  {
+   "id": "p5-stray-entropy",
+   "phase": "P5",
+   "name": "MO2 - early Soil right after the exa spreads",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47934
+     ],
+     "delay": 3.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: MO2: Early Soil (right after exa spreads). Catalogue umad-p5-stray-entropy (spreads 1.0s after the Stray Entropy castbar end); handed out 0.5-3.5s after (+3.5s, lead 2); the Soil lasts into Maddening Orchestra 2 (flares 2:41.8, Chaotic Flare 2:44.9, Holy 2:48.4)."
+  },
+  {
+   "id": "p5-maddening-orchestra-2",
+   "phase": "P5",
+   "name": "Maddening Orchestra 2 - Whispering Dawn off cd",
+   "trigger": {
+    "cast": [
+     47952
+    ],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn"
+    ]
+   },
+   "note": "Source: + Whispering dawn off cd | WATCH TANKS. Catalogue umad-p5-maddening-orchestra-2-flare (castbar, occurrence 2)."
+  },
+  {
+   "id": "p5-fell-forces-4",
+   "phase": "P5",
+   "name": "MO2 - Fey Blessing for the autos after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47952
+     ],
+     "delay": 12.2
+    },
+    "hits": 3,
+    "interval": 3.1,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyBlessing"
+    ]
+   },
+   "note": "Source: Fey blessing for autos after. Catalogue umad-p5-fell-forces-4 (3 autos from 12.2s after the 2nd Maddening Orchestra castbar end; occurrence 2); hit 2 so it waits for the 1st auto, by when Fey Blessing (Celestriad, ~1:52) is back."
+  },
+  {
+   "id": "p5-forsaken",
+   "phase": "P5",
+   "name": "Forsaken - Spreadlo + Soil + Illum",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil",
+     "FeyIllumination"
+    ]
+   },
+   "note": "Source: Forsaken: Spreadlo + Soil + Illum + Expedient at 80% castbar. Catalogue umad-p5-forsaken-cast (10s castbar); the Expedient at 80% is the next row."
+  },
+  {
+   "id": "p5-forsaken-expedient",
+   "phase": "P5",
+   "name": "Forsaken - Expedient at 80% of the castbar",
+   "trigger": {
+    "cast": [
+     47925
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Source: Expedient at 80% castbar. Catalogue umad-p5-forsaken-cast; lead 2 = 80% of the 10s castbar."
+  },
+  {
+   "id": "p5-forsaken-bonds-1",
+   "phase": "P5",
+   "name": "Forsaken - Seraphism after the 1st stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 7.0,
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism"
+    ]
+   },
+   "note": "Source: Seraphism after 1st stack, indom as needed during forsaken, do not waste it (Indom 'as needed' is not automated). Catalogue umad-p5-forsaken-bonds (4 stacks 8.2s apart from 5.1s after the castbar); hit 2 = after the 1st stack, lead 7 so it is handed out from ~1.2s after the 1st stack (before the 1st instant raidwide)."
+  },
+  {
+   "id": "p5-forsaken-instant-2",
+   "phase": "P5",
+   "name": "Forsaken - Seraph as it's off CD",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 8.2
+    },
+    "hits": 3,
+    "interval": 8.2,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph"
+    ]
+   },
+   "note": "Source: Seraph as it's off CD. Catalogue umad-p5-forsaken-instant (3 instant raidwides 8.2s apart); hit 2 (P5 3:27.1): the Seraph from Celestriad (~1:24) is back ~3:24."
+  },
+  {
+   "id": "p5-forsaken-bonds-4",
+   "phase": "P5",
+   "name": "Forsaken - Whispering Dawn + Soil off cd",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47925
+     ],
+     "delay": 5.1
+    },
+    "hits": 4,
+    "interval": 8.2,
+    "hit": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "WhisperingDawn",
+     "SacredSoil"
+    ]
+   },
+   "note": "Source: Whispering dawn off cd (line after MO2); Soil as soon as it's off CD. Catalogue umad-p5-forsaken-bonds; hit 4 = the last stack (P5 3:40.4): Whispering Dawn (MO2) and the Soil (Forsaken castbar) come back ~3:36-3:41."
+  }
+ ]
+}

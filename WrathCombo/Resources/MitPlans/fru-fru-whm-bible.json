@@ -1,0 +1,1416 @@
+{
+ "schema": 1,
+ "name": "FRU WHM Bible",
+ "source": "https://pastebin.com/t12k0DtZ",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "WHM"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "Cyclonic Break > 'Asylum'."
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Utopian Sky: after the first cleaves (Cyclonic Break 2)",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Utopian Sky > 'Medica III + Lily after the first cleaves resolve': read as the first protean set of the image's Cyclonic Break after Utopian Sky (hit 2 = after the first cleaves). 'spam Lilies' afterwards is heal-as-needed advice and is not handed out."
+  },
+  {
+   "id": "p1-bound-of-faith",
+   "phase": "P1",
+   "name": "Utopian Sky: stack tethers (Bound of Faith)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40152,
+      40153
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "'Medica III right after the stack tethers resolve' (Turn of the Heavens fire-tether stacks). No castbar: 4.0 s after the Brightfire casts end. The plugin hands out before a hit, not after: lead 2 keeps it as close to the stacks as it goes."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40170
+     ],
+     "delay": 5.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "'Lilybell 1-2 gcds after the cast finishes (check with party members' HPs)'. Occurrence 1: Burnished Glory 2 shares the castbar. Anchored on Burnished Glory #1 +5.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 3-6 s after the cast, 1-2 GCDs after the raidwide."
+  },
+  {
+   "id": "p1-fall-of-faith",
+   "phase": "P1",
+   "name": "Fall of Faith (1st tether)",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "Temperance"
+    ]
+   },
+   "note": "Under Burnished Glory 1: 'Asylum around 5-6 seconds left of 1st bleed (can be swapped out for 2nd burnished depending on ur co-healer)' + 'Temperance right before 1st tether resolves'. The bleed end has no catalogue event; its last seconds fall on the Fall of Faith castbar (1:33-1:42, 1st tether 1:46), which is also when the Cyclonic Break Asylum is back. Untick Asylum here if it goes on Burnished Glory 2 with your co-healer."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "'Divine Caress before the cast finishes'. Occurrence 2 (the 2nd Burnished Glory castbar)."
+  },
+  {
+   "id": "p1-burnished-glory-2-bleed",
+   "phase": "P1",
+   "name": "Burnished Glory 2 bleed end (before the Explosion towers)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40168
+     ],
+     "delay": 16.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Under Burnished Glory 2: 'Prep Plenary + Lily at around 4-3 seconds left of bleed'. The bleed end has no catalogue event; matched to the next hit, the Explosion towers + Burn Mark tankbusters, 16.1 s after the 2nd Powder Mark Trail cast ends (occurrence 2: the 1st Powder Mark Trail is at 0:19-0:24). Default lead (~5 s before the towers)."
+  },
+  {
+   "id": "p2-quadruple-slap-1",
+   "phase": "P2",
+   "name": "Quadruple Slap",
+   "trigger": {
+    "cast": [
+     40191
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ]
+   },
+   "note": "'Mitigate MT & Esuna if needed'. The sheet names no action: WHM single-target mitigation = Aquaveil + Divine Benison (Aquaveil's 8 s also covers the 2nd slap if the MT keeps it). Esuna is not supported."
+  },
+  {
+   "id": "p2-quadruple-slap-2",
+   "phase": "P2",
+   "name": "Quadruple Slap 2 (invuln)",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40192
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "'Tetras if/after invuln': only when the tank taking the 2nd slap invulns (Holmgang / Living Dead / Superbolide need heals); untick otherwise. Target: the tank the boss attacks at the 2nd slap. One press is handed out (the 2nd charge is yours). Anchored on Quadruple Slap 2 #1 +3.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 1-4 s after the cast."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40197
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "'Medica III after cast finishes'. Anchored on Diamond Dust #1 +3.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 1-4 s after the cast."
+  },
+  {
+   "id": "p2-sinbound-holy",
+   "phase": "P2",
+   "name": "Diamond Dust knockback / light party stacks (Sinbound Holy)",
+   "trigger": {
+    "cast": [
+     40208
+    ],
+    "after": {
+     "cast": [
+      40208
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'Plenary once you're back middle to prep for the kb' + 'Lilies spam' (heal-as-needed, not handed out). The knockback (Heavenly Strike) has no castbar; the Sinbound Holy castbar (0:50-0:55) runs across it (kb ~0:52), so the default lead hands Plenary out as you get back middle, before the kb and the stacks."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 5.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'Instantly weave Asylum with your re-dot' (boss reappears just before the cast). lead = cast time (5.0): as the cast starts. 'Benison people that miss shields' is skipped (no fixed target)."
+  },
+  {
+   "id": "p2-mirror-mirror-1",
+   "phase": "P2",
+   "name": "Mirror, Mirror (Scythe Kick)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 24.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "Mirrors > 'Temperance mid cast' (the boss's Scythe Kick castbar, 1:41.5-1:47.5; first proteans 1:48.2). Anchored on the Hallowed Ray cast end + 24.6 s (Mirror 1 proteans, catalogue States times) instead of the Scythe Kick castbar: in Diamond Dust the Oracle's Reflection casts Axe Kick or Scythe Kick at random, so the Scythe Kick castbar's occurrence is unknown and the row could come up in Diamond Dust."
+  },
+  {
+   "id": "p2-mirror-mirror-2",
+   "phase": "P2",
+   "name": "Mirror, Mirror (red mirrors' proteans)",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "'Divine Caress after first proteans go off': the first proteans are the boss + blue mirror cones; handed out before the red mirrors' proteans (10 s later)."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Mirror, Mirror stacks/spread (Banish)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "'move towards the middle inbetween both groups and Assize before stacks/spread resolve' (positioning is yours). Occurrence 1: the Light Rampant Banish shares the castbar."
+  },
+  {
+   "id": "p2-light-rampant",
+   "phase": "P2",
+   "name": "Light Rampant",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "'Lilybell middle' (place it in the middle) + 'Spam Lilies' (heal-as-needed, not handed out)."
+  },
+  {
+   "id": "p2-house-of-light",
+   "phase": "P2",
+   "name": "House of Light",
+   "trigger": {
+    "cast": [
+     40189
+    ],
+    "after": {
+     "cast": [
+      40189
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'Asylum off cd'."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Pop 2 lilies right after cast finishes'. One press per row is handed out (the 2nd Lily is yours); lead 2 = as late as the plugin goes (raidwide 0.9 s after the cast ends). Intermission lines ('Pot into immediate Lily', 'Assize the moment the crystals are targetable', 'Downtime > Spam Lilies') are not handed out: potion / damage timing on the crystals and heal-as-needed, no catalogue hit."
+  },
+  {
+   "id": "p3-hells-judgment",
+   "phase": "P3",
+   "name": "Hell's Judgement (heals after the 1 HP)",
+   "trigger": {
+    "cast": [
+     40265
+    ],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Asylum once cast finishes' + 'Plenary + Lily'. Hell's Judgement sets everyone to 1 HP, so heals before it are wasted: timed from the Hell's Judgement cast end (delay 4.0, lead 3.0 = handed out from 1 s to 5 s after the 1 HP, before the Ultimate Relativity castbar starts 4.3 s after it). There is no hit at +4 s; the anchor only places the window after the cast."
+  },
+  {
+   "id": "p3-ur-set-1",
+   "phase": "P3",
+   "name": "Ultimate Relativity 1st set",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "UR > 'Temperance 2 gcds after the cast finishes' + 1st set 'Lily (optional)'. Sets read as the 5 UR resolutions ~5 s apart: spread/stack 1, lasers 1, spread/stack 2, lasers 2, spread/stack 3. The Speed castbar with the default lead puts Temperance ~2 GCDs after the UR cast ends. Occurrence 1: Crystallize Time reuses the Speed cast."
+  },
+  {
+   "id": "p3-ur-set-2",
+   "phase": "P3",
+   "name": "Ultimate Relativity 2nd set (lasers 1)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 7.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "2nd set: 'Divine Caress'. UNMATCHED: the hourglass lasers are not a catalogue mechanic; timed from the catalogue's UR States times (Lasers 1 = Speed cast end + 7.4 s). No castName: a Sinbound Meltdown castbar match would count the laser sets on their own and break the occurrence."
+  },
+  {
+   "id": "p3-ur-set-3",
+   "phase": "P3",
+   "name": "Ultimate Relativity 3rd set",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "3rd set: 'Lily' (spread/stack 2 = hit 2)."
+  },
+  {
+   "id": "p3-ur-set-4",
+   "phase": "P3",
+   "name": "Ultimate Relativity 4th set (lasers 2)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 17.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "4th set: 'Lily'. UNMATCHED: lasers 2 is not a catalogue mechanic; timed from the catalogue's UR States times (Speed cast end + 17.4 s). No castName (see the 2nd set)."
+  },
+  {
+   "id": "p3-ur-set-5",
+   "phase": "P3",
+   "name": "Ultimate Relativity 5th set",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "5th set: 'Lilybell (can be put on 3rd set if u want a bit more healing coverage, this one heals up the last set nicely and covers gaia stack and the raidwide)' = spread/stack 3 (hit 3). The sheet's 'Shell Crusher > Lilybell resolves after the hit' is this bell expiring after the Shell Crusher stack: lead 2 places the 20 s bell no earlier than ~2 s before spread/stack 3 (77.8), so it expires after Shell Crusher (94.0); with the default 5 s lead it could expire just before it."
+  },
+  {
+   "id": "p3-shockwave-pulsar-1",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 1",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40282
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Lily after the cast finishes (optional)'. Anchored on Shockwave Pulsar #1 +3.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 1-4 s after the cast. Occurrence 1 (Pulsar 2 shares the castbar)."
+  },
+  {
+   "id": "p3-black-halo",
+   "phase": "P3",
+   "name": "Black Halo",
+   "trigger": {
+    "cast": [
+     40290
+    ],
+    "after": {
+     "cast": [
+      40290
+     ],
+     "delay": 0.2
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ]
+   },
+   "note": "'Mitigate MT' (shared tankbuster on the MT). The sheet names no action: Aquaveil + Divine Benison."
+  },
+  {
+   "id": "p3-dark-water-1",
+   "phase": "P3",
+   "name": "Dark Water III (1st waters)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Asylum off cd' + 'Lily after the waters resolve'. No castbar: 3.5 s after the Apocalypse cast ends. lead 2 = as close to the waters as the plugin goes."
+  },
+  {
+   "id": "p3-dark-water-2",
+   "phase": "P3",
+   "name": "Apocalypse 2nd waters",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40273
+     ],
+     "delay": 6.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Sex Apoc > 'Lily in the middle before 2nd waters resolve'. No castbar: 6.9 s after the Apocalypse spread cast ends."
+  },
+  {
+   "id": "p3-darkest-dance",
+   "phase": "P3",
+   "name": "Darkest Dance (Apocalypse bonk)",
+   "trigger": {
+    "cast": [
+     40181
+    ],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "Sex Apoc > 'toss a Tetra to the bonked target if you are in range': the bonk is Darkest Dance, the Oracle's jump on the farthest player (a tank; baited tankbuster, 0.4 s after the cast ends), as in P4 'Somber Dance > Tetra whoever gets bonked'. Target: the tank taking the buster (MT); press it yourself if your other tank baits it, untick if out of range. lead 2 = as late as the plugin goes."
+  },
+  {
+   "id": "p3-dark-water-3",
+   "phase": "P3",
+   "name": "Apocalypse 3rd waters",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 7.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Lily before 3rd waters resolve'. No castbar: 7.3 s after the Darkest Dance cast ends."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar 2",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "Sex Apoc 'Prep Plenary after 3rd waters resolve' + Shockwave Pulsar 2 'Lily with plenary'. The Pulsar castbar starts 0.3 s after the 3rd waters, so the default lead hands both out right after them. Occurrence 2."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "Asylum"
+    ]
+   },
+   "note": "'Temperance mid cast' + 'Asylum after cast finishes'. lead 2 = the last 2 s of the castbar."
+  },
+  {
+   "id": "p4-darklit-dark-water",
+   "phase": "P4",
+   "name": "The Path of Light: after the spreads (Darklit stacks)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40288
+     ],
+     "delay": 4.9
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "The Path of Light > 'Divine Caress after the spreads resolve' + 'Lily (optional)': handed out ~5 s before the Darklit Dark Water stacks, after the Path of Light proteans and the Spirit Taker spread. No castbar: the Oracle's Spirit Taker cast end + 4.9 s; occurrence 2 (Apocalypse has the 1st Spirit Taker, Crystallize Time the 3rd)."
+  },
+  {
+   "id": "p4-somber-dance-1",
+   "phase": "P4",
+   "name": "Somber Dance 1",
+   "trigger": {
+    "cast": [
+     40283
+    ],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "'Tetra whoever gets bonked': 1st bonk on the farthest player (OT bait by default). With two bosses, check that the plugin's OT is the bonked tank. lead 2 = as late as the plugin goes."
+  },
+  {
+   "id": "p4-somber-dance-2",
+   "phase": "P4",
+   "name": "Somber Dance 2",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40283
+     ],
+     "delay": 3.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Tetragrammaton"
+    ]
+   },
+   "note": "'Tetra whoever gets bonked': 2nd bonk on the closest player (the other tank). No castbar: 3.6 s after the Somber Dance cast ends. lead 2."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 1",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence",
+     "MedicaIII"
+    ]
+   },
+   "note": "'Prep Plenary' + 'Medica III' + 'Lily Spam' (heal-as-needed, not handed out). Occurrence 1 (Akh Morn 2 shares the castbar)."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40298,
+      40240
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "'Lilybell after cast finishes'. Anchored on Crystallize Time #1 +3.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 1-4 s after the cast. 'Mitigate out of position rewinds/Gaia bonked players' is skipped (no fixed target)."
+  },
+  {
+   "id": "p4-quietus",
+   "phase": "P4",
+   "name": "Crystallize Time: Medica III in the middle (Quietus)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40251
+     ],
+     "delay": 4.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaIII"
+    ]
+   },
+   "note": "'Medica III in the middle': read as before the Quietus raidwide, when the party is back in the middle to place rewinds. No castbar: 4.1 s after the 2nd Tidal Light cast ends (occurrence 2)."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Akh Morns & Morn Afah 2",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress",
+     "PlenaryIndulgence",
+     "Asylum",
+     "MedicaIII"
+    ]
+   },
+   "note": "'Temperance + Divine Caress', 'Prep Plenary', 'Asylum', 'Medica III', 'Lily spam' (not handed out). 'NB!! Make sure people are topped up for the final stack' (Morn Afah 2) is advice. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'Asylum'. Occurrence 1 (all three Fulgent Blades share the castbar)."
+  },
+  {
+   "id": "p5-fulgent-blade-1-mt",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - Benison MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "'Benision the tanks': one Divine Benison charge on each tank (this row: the boss's target). Occurrence 1."
+  },
+  {
+   "id": "p5-fulgent-blade-1-ot",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - Benison OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "'Benision the tanks': one Divine Benison charge on each tank (this row: the other tank). Occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Lily after hit'. lead 2 = as late as the plugin goes. Occurrence 1."
+  },
+  {
+   "id": "p5-wings-dark-and-light-1",
+   "phase": "P5",
+   "name": "Wings Dark and Light 1",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison",
+     "AfflatusSolace"
+    ]
+   },
+   "note": "'Full mit the non-invulning tank' + 'Lily that same tank if needed' (single-target Lily = Afflatus Solace). The sheet names no mit actions: Aquaveil + Divine Benison. Target: the tank the boss attacks ~5 s before the 1st cleave; if that tank invulns and the other takes the 2nd cleave, untick this row and mit that tank yourself. Occurrence 1."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.5,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "'pre-pop Temperance a bit before cast begins (so it comes back comfortably for Polarizing Strikes 2)'. The plugin can only start at the castbar: lead = cast time (6.5). Used at the cast start it is back ~1 s after Polarizing Strikes 2's first hit, so pre-pop it yourself if you want it during that cast. Occurrence 1."
+  },
+  {
+   "id": "p5-polarizing-strikes-1-hit-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - after the 1st hit",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress",
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Divince Caress after 1st hit' + 'Plenary + Lilies' (no timing given; handed out with Divine Caress, one Lily press). Occurrence 1."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40326
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'Asylum after hit'. Anchored on Pandora's Box #1 +3.0s (after the hit, which lands as the 12 s castbar ends): lead 2 hands it out 1-4 s after the cast."
+  },
+  {
+   "id": "p5-fulgent-blade-2-mt",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - Benison MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "'Benison tanks': one Divine Benison charge on each tank (this row: the boss's target). Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-2-ot",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - Benison OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "'Benison tanks': one Divine Benison charge on each tank (this row: the other tank). Occurrence 2."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Lily after hit'. lead 2 = as late as the plugin goes. Occurrence 2."
+  },
+  {
+   "id": "p5-wings-dark-and-light-2",
+   "phase": "P5",
+   "name": "Wings Dark and Light 2",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison",
+     "AfflatusSolace"
+    ]
+   },
+   "note": "'Full mit non-invulning tank' + 'Lily that same tank if needed' (Afflatus Solace). Aquaveil + Divine Benison. Target: the tank the boss attacks ~5 s before the 1st cleave; untick if that tank invulns. Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 6.5,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "'Temperance ASAP'. lead = cast time (6.5): from the cast start. Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-hit-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - after the 1st hit",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 2,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress",
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence",
+     "AfflatusRapture"
+    ]
+   },
+   "note": "'Divine Caress after 1st hit' + 'Lilybell' + 'Plenary + Lilies' (no timing given for the last two; handed out with Divine Caress, one Lily press). Temperance here is not a 2nd use: it is the same 'Temperance ASAP', for when it was still on cooldown during the cast (used at Polarizing Strikes 1's cast start it is back ~1 s after the 1st hit, just after the cast row's window); Divine Caress needs it. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      40306
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'Asylum after cast finishes'. Anchored on Fulgent Blade #3 +3.0s (after the hit, which lands as the castbar ends): lead 2 hands it out 1-4 s after the cast. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-mt",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - tank mits MT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "Aquaveil",
+     "DivineBenison"
+    ]
+   },
+   "note": "'all mits on tanks': Aquaveil (one charge) + a Divine Benison charge on the boss's target. Occurrence 3."
+  },
+  {
+   "id": "p5-fulgent-blade-3-ot",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - tank mits OT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "ot",
+   "actions": {
+    "WHM": [
+     "DivineBenison"
+    ]
+   },
+   "note": "'all mits on tanks': the other Divine Benison charge on the other tank. Occurrence 3."
+  }
+ ]
+}

@@ -1,0 +1,2975 @@
+{
+ "schema": 1,
+ "name": "UCoB Tank Mit (sheet T5re)",
+ "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5ren8Cc_8KYn5s2j7lC-opsGGu-TZ869Hw6RHr2UXWU2oWEVGFozpCL-BoOKaee4ojSaWrAF1xGEM/pubhtml",
+ "fight": "UCOB",
+ "territory": [
+  733
+ ],
+ "jobs": [
+  "WAR",
+  "PLD",
+  "DRK",
+  "GNB"
+ ],
+ "entries": [
+  {
+   "id": "p1a-plummet-1-mt",
+   "phase": "P1a",
+   "name": "Plummet (pull) - MT",
+   "time": "0:07",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Plummet"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "MT: '90s' ('90s' = Rampart: the 90s cooldown all four tanks share; Dark Mind is 60s and the sheet uses '90s' 10-14s before busters, which only Rampart's 20s covers). UNMATCHED: catalogue ucob-p1a-plummet-1 is the first hit of the pull, with no castbar and no anchor (Plummet 9896 has no cast), so this row cannot fire: use it yourself. Plan-wide: the MT / OT columns are players, so set the tank role to 'I am MT' or 'I am OT'; rows on a castbar aimed at a tank use that castbar's target instead (role MT = the tank it is aimed at). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p1a-fireball-1-mt",
+   "phase": "P1a",
+   "name": "Fireball 1 - MT aoe mit (pre-pull)",
+   "time": "0:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'aoe mit on first gcd' (Notes/Pre-pull row), for the first Fireball stack. The plugin cannot act at the pull, so it is handed out on the first Twister castbar (~0:10); a 15s aoe mit still covers the stack. Catalogue ucob-p1a-fireball-1 (Twister 9898 cast end + 3.1s); occurrence 1 = the first Twister of the pull."
+  },
+  {
+   "id": "p1a-fireball-1-ot",
+   "phase": "P1a",
+   "name": "Fireball 1 - OT aoe mit (pre-pull)",
+   "time": "0:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 3.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'aoe mit on first gcd' (Notes/Pre-pull row), for the first Fireball stack. The plugin cannot act at the pull, so it is handed out on the first Twister castbar (~0:10); a 15s aoe mit still covers the stack. Catalogue ucob-p1a-fireball-1 (Twister 9898 cast end + 3.1s); occurrence 1 = the first Twister of the pull."
+  },
+  {
+   "id": "p1a-death-sentence-1-mt",
+   "phase": "P1a",
+   "name": "Death Sentence 1 - MT invuln (WAR/DRK)",
+   "time": "0:24",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "DRK": [
+     "LivingDead"
+    ]
+   },
+   "note": "MT: 'invuln if war or drk' (Holmgang / Living Dead; nothing for PLD/GNB). Next sheet row, Plummet 0:27 MT 'if invuln': the invulned MT also takes that Plummet. Catalogue ucob-p1a-death-sentence-1 (4.0s castbar, aimed at the MT); occurrence 1 (first Death Sentence of the pull)."
+  },
+  {
+   "id": "p1a-death-sentence-1-ot",
+   "phase": "P1a",
+   "name": "Death Sentence 1 - OT",
+   "time": "0:24",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: '90s' ('90s' = Rampart); the OT takes Twintania after the swap (Plummet 0:27). Castbar aimed at the MT, so role OT = the tank it is not aimed at. Catalogue ucob-p1a-death-sentence-1; occurrence 1."
+  },
+  {
+   "id": "p1b-death-sentence-1-ot",
+   "phase": "P1b",
+   "name": "Death Sentence 2 - OT (takes it)",
+   "time": "1:02",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '2m' (at the 0:51 Liquid Hell) + '25s cd'. The OT holds Twintania after the first swap. This castbar is aimed at the OT, so role MT = the tank it is aimed at (the OT column). Catalogue ucob-p1b-death-sentence-1. OCCURRENCE ASSUMED 2: P1 loops until HP pushes, so the count is the sheet's timeline (one Death Sentence each in P1a, P1b and P1c); a pull with a 2nd Death Sentence before 74% or 44% shifts it by one."
+  },
+  {
+   "id": "p1b-death-sentence-1-mt",
+   "phase": "P1b",
+   "name": "Death Sentence 2 - MT (Reprisal, 25s on OT)",
+   "time": "1:02",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Intervention"
+    ],
+    "DRK": [
+     "Reprisal",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'rep' (at the 0:53 Liquid Hell) + '25s cd on OT' (Nascent Flash / Intervention / TBN / Heart of Stone on the OT; Reprisal goes on yourself). This castbar is aimed at the OT, so role OT = the tank it is not aimed at (the MT column). Catalogue ucob-p1b-death-sentence-1. OCCURRENCE ASSUMED 2: P1 loops until HP pushes, so the count is the sheet's timeline (one Death Sentence each in P1a, P1b and P1c); a pull with a 2nd Death Sentence before 74% or 44% shifts it by one."
+  },
+  {
+   "id": "p1b-plummet-1-mt",
+   "phase": "P1b",
+   "name": "Plummet (after Death Sentence 2) - MT",
+   "time": "1:18",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 6.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1,
+    "phaseAfter": [
+     9901
+    ],
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "PLD": [
+     "Sentinel"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT: '2m' at the 1:12 Twister: the MT takes Twintania back after Death Sentence 2 and takes this Plummet. Catalogue ucob-p1b-plummet-1 (Twister 9898 cast end + 6.1s). PHASE MARKER: phaseAfter Liquid Hell (9901), whose first cast opens P1b (P1b +9.3; P1a has none), and occurrence 1 = the first Twister after it, P1b's Generate + Twister (sheet 1:12; Plummet P1b +50.0). Was occurrence 2 of the pull, which assumed one Twister in P1a: the sheet's 74% push (~0:28) came only ~1.5s before P1a's 2nd Twister cast (P1a +29.9), and with that Twister the row landed at P1a +38.0, on no Plummet. phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones) added in review: if neither P1b (under ~42s) nor P1c (under ~49s) reaches its Generate + Twister, the first Twister after Liquid Hell is the first P4 one (P3-4 +382.2, +6.1 lands on no Plummet); the row now stops once P2 starts. A P1b under ~42s with a longer P1c still puts it on P1c's Generate + Twister Plummet (P1c +56.4, the p1c-plummet-2 hit): nothing marks the start of P1c."
+  },
+  {
+   "id": "p1c-fireball-1-mt",
+   "phase": "P1c",
+   "name": "Fireball (with Liquid Hell) - MT",
+   "time": "1:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "Rampart",
+     "DivineVeil"
+    ],
+    "DRK": [
+     "Rampart",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'ramp + aoe mit' at the 1:43 Liquid Hell, for this Fireball stack; the Rampart also lasts through Death Sentence 3 (1:57). Catalogue ucob-p1c-fireball-1 (Generate 9902 cast end + 10.3s). OCCURRENCE ASSUMED 3: two Generates in P1b (0:47, 1:09) per the sheet timeline; a longer P1b shifts it."
+  },
+  {
+   "id": "p1c-fireball-1-ot",
+   "phase": "P1c",
+   "name": "Fireball (with Liquid Hell) - OT",
+   "time": "1:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'aoe mit' at the 1:43 Liquid Hell, for this Fireball stack. Catalogue ucob-p1c-fireball-1 (Generate 9902 cast end + 10.3s). OCCURRENCE ASSUMED 3 (see the MT row)."
+  },
+  {
+   "id": "p1c-death-sentence-1-mt",
+   "phase": "P1c",
+   "name": "Death Sentence 3 - MT",
+   "time": "1:57",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd' (the MT holds Twintania again; castbar aimed at the MT). Catalogue ucob-p1c-death-sentence-1. OCCURRENCE ASSUMED 3: P1 loops until HP pushes, so the count is the sheet's timeline (one Death Sentence each in P1a, P1b and P1c); a pull with a 2nd Death Sentence before 74% or 44% shifts it by one."
+  },
+  {
+   "id": "p1c-death-sentence-1-ot",
+   "phase": "P1c",
+   "name": "Death Sentence 3 - OT Reprisal",
+   "time": "1:57",
+   "trigger": {
+    "cast": [
+     9897
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'rep'. Castbar aimed at the MT, so role OT = the tank it is not aimed at. Catalogue ucob-p1c-death-sentence-1. OCCURRENCE ASSUMED 3: P1 loops until HP pushes, so the count is the sheet's timeline (one Death Sentence each in P1a, P1b and P1c); a pull with a 2nd Death Sentence before 74% or 44% shifts it by one."
+  },
+  {
+   "id": "p1c-plummet-1-ot",
+   "phase": "P1c",
+   "name": "Plummet (after Death Sentence 3) - OT",
+   "time": "2:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9897
+     ],
+     "delay": 3.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: '90s' ('90s' = Rampart); the OT takes Twintania after the swap. Catalogue ucob-p1c-plummet-1 (Death Sentence 9897 cast end + 3.2s). OCCURRENCE ASSUMED 3: P1 loops until HP pushes, so the count is the sheet's timeline (one Death Sentence each in P1a, P1b and P1c); a pull with a 2nd Death Sentence before 74% or 44% shifts it by one. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p1c-plummet-2-mt",
+   "phase": "P1c",
+   "name": "Plummet - MT Reprisal",
+   "time": "2:15",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 5.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2,
+    "phaseAfter": [
+     9901
+    ],
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'rep' at the 2:07 Generate, for this Plummet (the OT takes it). Catalogue ucob-p1c-plummet-2 (Twister 9898 cast end + 5.2s). PHASE MARKER: phaseAfter Liquid Hell (9901; first cast at P1b +9.3, P1a has none) and occurrence 2 = the 2nd Twister after it: P1c's Generate + Twister when P1b has one Twister (P1b lasting ~42-88s; sheet 1:12, 2:10). Was occurrence 3 of the pull, which also needed a single P1a Twister (the sheet's 74% push came only ~1.5s before P1a's 2nd). phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones): if P1b ends before its Twister (~42s) and P1c has only one, the 2nd Twister would be the first P4 one (P3-4 +382.2), with no Plummet; the row now stops once P2 starts. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p1c-plummet-2-ot",
+   "phase": "P1c",
+   "name": "Plummet - OT",
+   "time": "2:15",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9898
+     ],
+     "delay": 5.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2,
+    "phaseAfter": [
+     9901
+    ],
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd'. Catalogue ucob-p1c-plummet-2 (Twister 9898 cast end + 5.2s). PHASE MARKER: phaseAfter Liquid Hell (9901), occurrence 2, phaseBefore [9912, 9913] (see the MT row; was occurrence 3 of the pull). Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-dalamud-dive-1-ot",
+   "phase": "P2",
+   "name": "Dalamud Dive - OT invuln",
+   "time": "0:12",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9913
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "OT: 'Invuln'. The dive hits Twintania's last target (the OT ends P1 on her); the invuln also has to cover Bahamut's Claw right after (0:17, nothing on the sheet). Catalogue ucob-p2-dalamud-dive-1 (2nd Thermionic Burst set 9913 cast end + 0.4s); occurrence 2 = that 2nd set. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-bahamuts-favor-ot",
+   "phase": "P2",
+   "name": "Bahamut's Favor - OT 25s during the cast",
+   "time": "0:23",
+   "trigger": {
+    "cast": [
+     9922
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "lead": 3.0,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd during cast' (the OT holds Nael). UNMATCHED: Bahamut's Favor (9922, 3.0s visual cast, no damage) is not a catalogue mechanic; the row uses its castbar (id from the catalogue anchors), lead 3.0 = from the start of the cast. Occurrence 1 (only cast in P2). Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-bahamuts-claw-2-mt",
+   "phase": "P2",
+   "name": "Bahamut's Claw - MT (Reprisal, 25s on OT)",
+   "time": "0:54",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 3.3
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Intervention"
+    ],
+    "DRK": [
+     "Reprisal",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'rep + 25s on OT' (the OT holds Nael; Reprisal goes on yourself). Catalogue ucob-p2-bahamuts-claw-2 (Wings of Salvation 9930 cast end + 3.3s, 5 hits); occurrence 2 = the 2nd Wings of Salvation of the pull. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-bahamuts-claw-2-ot",
+   "phase": "P2",
+   "name": "Bahamut's Claw - OT",
+   "time": "0:54",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 3.3
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '2m + 25s cd'. Catalogue ucob-p2-bahamuts-claw-2 (Wings of Salvation 9930 cast end + 3.3s, 5 hits); occurrence 2. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2-mt",
+   "phase": "P2",
+   "name": "Thermionic Beam - MT aoe mit",
+   "time": "1:04",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'aoe mit'. Catalogue ucob-p2-thermionic-beam-quote-2 (the 2nd quote always starts with the stack; Wings of Salvation 9930 cast end + 17.4s); occurrence 2."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2-ot",
+   "phase": "P2",
+   "name": "Thermionic Beam - OT aoe mit",
+   "time": "1:04",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'aoe mit'. Catalogue ucob-p2-thermionic-beam-quote-2 (the 2nd quote always starts with the stack; Wings of Salvation 9930 cast end + 17.4s); occurrence 2."
+  },
+  {
+   "id": "p2-fireball-3-ot",
+   "phase": "P2",
+   "name": "Fireball - OT",
+   "time": "1:23",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 3.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: '90s' ('90s' = Rampart); it lasts through Bahamut's Claw (1:30). Catalogue ucob-p2-fireball-3 (3rd Wings of Salvation of set 2 = 5th of the pull, cast end + 3.8s); occurrence 5. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-bahamuts-claw-3-mt",
+   "phase": "P2",
+   "name": "Bahamut's Claw - MT 25s on OT",
+   "time": "1:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 7.2
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 5
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s on OT' (the OT holds Nael). Catalogue ucob-p2-bahamuts-claw-3 (5th Wings of Salvation 9930 cast end + 7.2s, 5 hits); occurrence 5. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-bahamuts-claw-3-ot",
+   "phase": "P2",
+   "name": "Bahamut's Claw - OT (Reprisal, 25s)",
+   "time": "1:30",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 7.2
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 5
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Reprisal",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'rep + 25s cd'. Catalogue ucob-p2-bahamuts-claw-3 (5th Wings of Salvation 9930 cast end + 7.2s, 5 hits); occurrence 5. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p2-ravensbeak-1-mt",
+   "phase": "P2",
+   "name": "Ravensbeak - MT (Reprisal, 25s, Provoke)",
+   "time": "2:06",
+   "trigger": {
+    "cast": [
+     9910
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "RawIntuition",
+     "Provoke"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Sheltron",
+     "Provoke"
+    ],
+    "DRK": [
+     "Reprisal",
+     "TheBlackestNight",
+     "Provoke"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfStone",
+     "Provoke"
+    ]
+   },
+   "note": "MT: 'rep + 25s cd + voke'. This castbar is aimed at the OT, so role OT = the tank it is not aimed at (the MT column). The Provoke goes out during the castbar: Ravensbeak stays on its cast target (BossMod says 'Taunt!' from the cast start) and the MT then holds Nael. Catalogue ucob-p2-ravensbeak-1 (4.0s castbar); occurrence 1."
+  },
+  {
+   "id": "p2-ravensbeak-1-ot",
+   "phase": "P2",
+   "name": "Ravensbeak - OT (takes it)",
+   "time": "2:06",
+   "trigger": {
+    "cast": [
+     9910
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd'. This castbar is aimed at the OT, so role MT = the tank it is aimed at (the OT column). Catalogue ucob-p2-ravensbeak-1; occurrence 1."
+  },
+  {
+   "id": "p2-dalamud-dive-2-mt",
+   "phase": "P2",
+   "name": "Dive/Stream - MT",
+   "time": "2:26",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9910
+     ],
+     "delay": 19.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "MT: '90s' ('90s' = Rampart) on the divebomb quote: Dalamud Dive hits Nael's target (the MT after the Ravensbeak swap) at 2:26 or 2:29 depending on the quote; the Rampart covers both and Bahamut's Claw (2:36). Catalogue ucob-p2-dalamud-dive-2 (Ravensbeak 9910 cast end + 19.9s, dive-first variant); occurrence 1."
+  },
+  {
+   "id": "p2-bahamuts-claw-4-mt",
+   "phase": "P2",
+   "name": "Bahamut's Claw - MT",
+   "time": "2:36",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 2.7
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd'. Catalogue ucob-p2-bahamuts-claw-4 (last Cauterize pair cast end + 2.7s, 5 hits); occurrence 3 = the 3rd Cauterize wave (2 + 1 + 2 drakes)."
+  },
+  {
+   "id": "p2-bahamuts-claw-4-ot",
+   "phase": "P2",
+   "name": "Bahamut's Claw - OT 25s on MT",
+   "time": "2:36",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 2.7
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd on MT'. Catalogue ucob-p2-bahamuts-claw-4; occurrence 3."
+  },
+  {
+   "id": "p3-seventh-umbral-era-ot",
+   "phase": "P3",
+   "name": "Transition - OT aoe mit",
+   "time": "0:00",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Seventh Umbral Era"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'Aoe mit right before nael dies' (Notes row), for the transition raidwides (Seventh Umbral Era, Calamitous Flame x3, Calamitous Blaze). UNMATCHED: catalogue ucob-p3-seventh-umbral-era has no castbar and no anchor (P2 ends on Nael's HP), so this row cannot fire: use it yourself just before Nael dies. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-flare-breath-1-mt",
+   "phase": "P3",
+   "name": "Flare Breath - MT",
+   "time": "0:17",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9939
+     ],
+     "delay": 9.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "PLD": [
+     "Sentinel"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT: '2m'. UNMATCHED: catalogue ucob-p3-flare-breath-1 has no castbar and no anchor (first cleave after the transition; Flare Breath 9940 has no cast and no castbar comes before it in P3). BossMod States: it lands 9.2s after the transition's last raidwide, Calamitous Blaze (9939, no cast, once per pull; Bahamut reappears +3.0s, Flare Breath +6.2s). Anchored on Calamitous Blaze #1 +9.2s (no castbar of its own)."
+  },
+  {
+   "id": "p3-flare-breath-1-ot",
+   "phase": "P3",
+   "name": "Flare Breath - OT (25s on MT, Reprisal)",
+   "time": "0:17",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9939
+     ],
+     "delay": 9.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash",
+     "Reprisal"
+    ],
+    "PLD": [
+     "Intervention",
+     "Reprisal"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfStone",
+     "Reprisal"
+    ]
+   },
+   "note": "OT: '25s cd on MT + rep'. UNMATCHED: as for the MT row (no castbar; timed from the Calamitous Blaze raidwide, 9.2s before the cleave). Anchored on Calamitous Blaze #1 +9.2s (no castbar of its own)."
+  },
+  {
+   "id": "p3-quickmarch-trio-mt",
+   "phase": "P3",
+   "name": "Quickmarch Trio - MT aoe mit",
+   "time": "0:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9953
+     ],
+     "delay": 4.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'Aoe mit' at the Quickmarch Trio cast, for the trio's Megaflare spreads (0:44), puddles and stack (0:48). UNMATCHED: these Megaflares are not catalogue mechanics; timed from BossMod States: Megaflare Dive (9953) cast end + 4.1s = the spreads, occurrence 1 = the Quickmarch dive. Handed out ~1s before the dive lands (the sheet has it ~7s earlier, at the trio cast) so a 15s aoe mit lasts through the stack."
+  },
+  {
+   "id": "p3-quickmarch-megaflare-stack-mt",
+   "phase": "P3",
+   "name": "Megaflare (Stack) - MT Reprisal",
+   "time": "0:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 2.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'rep'. UNMATCHED: the Quickmarch enumeration stack is not a catalogue mechanic; timed from BossMod States: Megaflare puddle (9949) cast end + 2.0s; occurrence 1 = the Quickmarch puddles (2 = Heavensfall Trio)."
+  },
+  {
+   "id": "p3-flare-breath-2-mt",
+   "phase": "P3",
+   "name": "Flare Breath - MT invuln",
+   "time": "0:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 10.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: 'invuln'; handed out up to 5s early, so it also covers the Tempest Wing tether (0:53). Catalogue ucob-p3-flare-breath-2 (Megaflare puddle 9949 cast end + 10.4s); occurrence 1."
+  },
+  {
+   "id": "p3-flatten-2-mt",
+   "phase": "P3",
+   "name": "Flatten - MT",
+   "time": "1:08",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd' (castbar aimed at the MT). Catalogue ucob-p3-flatten-2 (4.0s castbar); occurrence 2."
+  },
+  {
+   "id": "p3-flatten-2-ot",
+   "phase": "P3",
+   "name": "Flatten - OT 25s on MT",
+   "time": "1:08",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd on MT'. Castbar aimed at the MT, so role OT = the tank it is not aimed at. Catalogue ucob-p3-flatten-2; occurrence 2."
+  },
+  {
+   "id": "p3-blackfire-megaflare-stack-ot",
+   "phase": "P3",
+   "name": "Liquid Hell (Blackfire Trio) - OT aoe mit",
+   "time": "1:24",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9953
+     ],
+     "delay": 8.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'Aoe mit' at the last Liquid Hell, for the Blackfire Megaflare stack (1:30) and towers (1:32); a 15s one used then lasts to the Gigaflare (1:38). UNMATCHED: these Megaflares are not catalogue mechanics; timed from BossMod States: Megaflare Dive (9953) cast end + 8.0s = the stack; occurrence 2 = the Blackfire dive (1 = Quickmarch). Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-gigaflare-1-ot",
+   "phase": "P3",
+   "name": "Gigaflare - OT (Rampart, 2m, Reprisal)",
+   "time": "1:38",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "Reprisal"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Reprisal"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "Reprisal"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Reprisal"
+    ]
+   },
+   "note": "OT: '90s + 2m + rep' ('90s' = Rampart). The OT then takes the three Flare Breaths (1:48-1:52); a 2m used up to 5s before the Gigaflare can run out before the last one. Catalogue ucob-p3-gigaflare-1 (6.0s castbar); occurrence 1. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-flare-breath-3-mt",
+   "phase": "P3",
+   "name": "Flare Breath x3 - MT 25s on OT",
+   "time": "1:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd on OT' (the OT takes the three cleaves). Catalogue ucob-p3-flare-breath-3 (Gigaflare 9942 cast end + 9.2s, 3 hits); occurrence 1. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-flare-breath-3-ot",
+   "phase": "P3",
+   "name": "Flare Breath x3 - OT",
+   "time": "1:48",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd'. Catalogue ucob-p3-flare-breath-3 (Gigaflare 9942 cast end + 9.2s, 3 hits); occurrence 1. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-aetheric-profusion-mt",
+   "phase": "P3",
+   "name": "Aetheric Profusion - MT",
+   "time": "2:21",
+   "trigger": {
+    "cast": [
+     9905
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd', for the neurolink raidwide and the Tempest Wing tether 0.4s later (2:22). Catalogue ucob-p3-aetheric-profusion (5.0s castbar); occurrence 1."
+  },
+  {
+   "id": "p3-aetheric-profusion-ot",
+   "phase": "P3",
+   "name": "Aetheric Profusion - OT",
+   "time": "2:21",
+   "trigger": {
+    "cast": [
+     9905
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd', for the neurolink raidwide and the Tempest Wing tether 0.4s later (2:22). Catalogue ucob-p3-aetheric-profusion (5.0s castbar); occurrence 1."
+  },
+  {
+   "id": "p3-gigaflare-2-mt",
+   "phase": "P3",
+   "name": "Gigaflare - MT (Reprisal, aoe mit, Rampart)",
+   "time": "2:30",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff",
+     "Rampart"
+    ],
+    "PLD": [
+     "Reprisal",
+     "DivineVeil",
+     "Rampart"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary",
+     "Rampart"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight",
+     "Rampart"
+    ]
+   },
+   "note": "MT: 'Rep + aoe mit + 90s' ('90s' = Rampart; it lasts through the Flare Breath at 2:35). Catalogue ucob-p3-gigaflare-2; occurrence 2."
+  },
+  {
+   "id": "p3-flare-breath-4-mt",
+   "phase": "P3",
+   "name": "Flare Breath - MT",
+   "time": "2:35",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 5.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance"
+    ],
+    "PLD": [
+     "Sentinel"
+    ],
+    "DRK": [
+     "ShadowWall"
+    ],
+    "GNB": [
+     "Nebula"
+    ]
+   },
+   "note": "MT: '2m cds'. Catalogue ucob-p3-flare-breath-4 (Gigaflare 9942 cast end + 5.4s); occurrence 2."
+  },
+  {
+   "id": "p3-flatten-3-mt",
+   "phase": "P3",
+   "name": "Flatten - MT",
+   "time": "2:44",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd' (castbar aimed at the MT). Catalogue ucob-p3-flatten-3; occurrence 3."
+  },
+  {
+   "id": "p3-flatten-3-ot",
+   "phase": "P3",
+   "name": "Flatten - OT (Reprisal, 25s on MT)",
+   "time": "2:44",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Intervention"
+    ],
+    "DRK": [
+     "Reprisal",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'Rep + 25s on MT' (Reprisal goes on yourself). Castbar aimed at the MT, so role OT = the tank it is not aimed at. Catalogue ucob-p3-flatten-3; occurrence 3."
+  },
+  {
+   "id": "p3-fireball-hft-ot",
+   "phase": "P3",
+   "name": "Fireball (Heavensfall Trio) - OT aoe mit",
+   "time": "3:29",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 12.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'Aoe mit'. Catalogue ucob-p3-fireball-hft, timed from the Heavensfall towers instead of its Thermionic Burst anchor: the plugin times an anchor from the first cast of the set to resolve, and the pizza bursts (9913) resolve over ~5s (the catalogue delay is from the last one). BossMod States: Megaflare tower (9951) cast end + 12.5s = the stack; occurrence 2 = the Heavensfall towers (1 = Blackfire). Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-gigaflare-3-mt",
+   "phase": "P3",
+   "name": "Gigaflare - MT Reprisal",
+   "time": "3:33",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'Rep'. Catalogue ucob-p3-gigaflare-3; occurrence 3. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-gigaflare-3-ot",
+   "phase": "P3",
+   "name": "Gigaflare - OT Rampart",
+   "time": "3:33",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: '90s' ('90s' = Rampart); it lasts through the three Flare Breaths the OT takes next (3:43-3:47). Catalogue ucob-p3-gigaflare-3; occurrence 3. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-flare-breath-6-mt",
+   "phase": "P3",
+   "name": "Flare Breath x3 - MT 25s on OT",
+   "time": "3:43",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash"
+    ],
+    "PLD": [
+     "Intervention"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd on OT' (the OT takes the three cleaves). Catalogue ucob-p3-flare-breath-6 (Gigaflare 9942 cast end + 9.2s, 3 hits); occurrence 3. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-flare-breath-6-ot",
+   "phase": "P3",
+   "name": "Flare Breath x3 - OT (Reprisal, 2m, 25s)",
+   "time": "3:43",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9942
+     ],
+     "delay": 9.2
+    },
+    "hits": 3,
+    "interval": 2.1,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Reprisal",
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Reprisal",
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'Rep + 2m + 25s'. Catalogue ucob-p3-flare-breath-6 (Gigaflare 9942 cast end + 9.2s, 3 hits); occurrence 3. Sheet-column row while the OT holds the boss: with the 'Automatic' tank role it would go to the wrong tank, so set 'I am MT' / 'I am OT'."
+  },
+  {
+   "id": "p3-gigaflare-4-mt",
+   "phase": "P3",
+   "name": "Gigaflare - MT (aoe mit, Reprisal)",
+   "time": "4:33",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Reprisal"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Reprisal"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'Aoe mit + rep'. Catalogue ucob-p3-gigaflare-4; occurrence 4."
+  },
+  {
+   "id": "p3-flatten-4-mt",
+   "phase": "P3",
+   "name": "Flatten - MT (2m, 25s)",
+   "time": "4:45",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '2m + 25s cd' (castbar aimed at the MT). Catalogue ucob-p3-flatten-4; occurrence 4."
+  },
+  {
+   "id": "p3-flatten-4-ot",
+   "phase": "P3",
+   "name": "Flatten - OT (25s on MT, Reprisal)",
+   "time": "4:45",
+   "trigger": {
+    "cast": [
+     9941
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "target": "cotank",
+   "actions": {
+    "WAR": [
+     "NascentFlash",
+     "Reprisal"
+    ],
+    "PLD": [
+     "Intervention",
+     "Reprisal"
+    ],
+    "DRK": [
+     "TheBlackestNight",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfStone",
+     "Reprisal"
+    ]
+   },
+   "note": "OT: '25s cd on MT + Rep' (Reprisal goes on yourself). Castbar aimed at the MT, so role OT = the tank it is not aimed at. Catalogue ucob-p3-flatten-4; occurrence 4."
+  },
+  {
+   "id": "p4-plummet-1-mt",
+   "phase": "P4",
+   "name": "Plummet - MT (on Twintania)",
+   "time": "0:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 24.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition",
+     "Reprisal"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron",
+     "Reprisal"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight",
+     "Reprisal"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone",
+     "Reprisal"
+    ]
+   },
+   "note": "MT: '90s cd + 25s + rep' ('90s' = Rampart); the MT starts on Twintania ('Start twin'). Catalogue ucob-p4-plummet-1 (Grand Octet Megaflare tower 9951 cast end + 24.6s); occurrence 3 = the Grand Octet towers (1 Blackfire, 2 Heavensfall). P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-plummet-1-ot",
+   "phase": "P4",
+   "name": "Plummet - OT (Bahamut's Claw on Nael)",
+   "time": "0:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 24.6
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '90s cd + 25s' ('90s' = Rampart); the OT starts on Nael ('Start nael'), whose 5-hit Bahamut's Claw lands with the Plummet. Catalogue ucob-p4-bahamuts-claw-1 (same anchor, 5 hits); occurrence 3. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-1-mt",
+   "phase": "P4",
+   "name": "Quote #2 - MT aoe mit if stack",
+   "time": "0:35",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9951
+     ],
+     "delay": 52.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'Aoe mit if stack': only when the quote's 2nd mechanic is the Thermionic Beam stack. The plugin cannot read the quote, so it hands the aoe mit out every time: untick this row to press it yourself. Catalogue ucob-p4-thermionic-beam-quote-1, but its anchor (Twister 9898) also loops in P1, so it is timed from the Grand Octet towers (9951, occurrence 3) + 52.0s (BossMod States). P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-megaflare-1-ot",
+   "phase": "P4",
+   "name": "Megaflare - OT (aoe mit, Reprisal)",
+   "time": "0:52",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Reprisal"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Reprisal"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'Aoe mit' at the 0:41 Twister + 'Rep' at the Megaflare; its '2m (after cast)' is on the Death Sentence / Ravensbeak row. Catalogue ucob-p4-megaflare-1 (Nael 5.0s castbar); occurrence 1. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-1-mt",
+   "phase": "P4",
+   "name": "Death Sentence / Ravensbeak - MT",
+   "time": "1:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '2m (after cast)' (Megaflare line, so used after the Megaflare) + '25s cd'. Both bosses bust their own tank, then the tanks swap. Catalogue ucob-p4-death-sentence-ravensbeak-1, but timed from Nael's Megaflare castbar (9914, occurrence 1) + 8.2s (BossMod States): the catalogue anchor (castbars 9897/9910) also comes in P1/P2 an HP-dependent number of times. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-1-ot",
+   "phase": "P4",
+   "name": "Death Sentence / Ravensbeak - OT",
+   "time": "1:01",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 8.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '2m (after cast)' (Megaflare line, so used after the Megaflare) + '25s cd'. Both bosses bust their own tank, then the tanks swap. Catalogue ucob-p4-death-sentence-ravensbeak-1, but timed from Nael's Megaflare castbar (9914, occurrence 1) + 8.2s (BossMod States): the catalogue anchor (castbars 9897/9910) also comes in P1/P2 an HP-dependent number of times. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-bahamuts-claw-2-mt",
+   "phase": "P4",
+   "name": "Bahamut's Claw (post-swap) - MT Reprisal",
+   "time": "1:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 12.3
+    },
+    "hits": 5,
+    "interval": 0.8,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'rep' (the MT is on Nael after the swap). Catalogue ucob-p4-bahamuts-claw-2, but timed from Nael's Megaflare castbar (9914, occurrence 1) + 12.3s (BossMod States): the catalogue anchor (Death Sentence/Ravensbeak 9897/9910) also comes in P1/P2 an HP-dependent number of times. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-2-mt",
+   "phase": "P4",
+   "name": "Quote #2 - MT aoe mit if stack",
+   "time": "1:38",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 45.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'Aoe mit if stack': only when the quote's 2nd mechanic is the stack; the plugin cannot read the quote. Only 63s after the first quote row, so if that one went out this one waits for the cooldown. Catalogue ucob-p4-thermionic-beam-quote-2, timed from Nael's Megaflare castbar (9914, occurrence 1) + 45.5s (BossMod States) because its Twister anchor also loops in P1. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-2-mt",
+   "phase": "P4",
+   "name": "Death Sentence / Ravensbeak - MT",
+   "time": "1:57",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 65.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '90s' at the 1:44 Twister ('90s' = Rampart) + '25s'. In this cycle the busters come before the Megaflare. Catalogue ucob-p4-death-sentence-ravensbeak-2, but timed from Nael's Megaflare castbar (9914, occurrence 1) + 65.0s (BossMod States): the catalogue anchor (castbars 9897/9910) also comes in P1/P2 an HP-dependent number of times. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-death-sentence-ravensbeak-2-ot",
+   "phase": "P4",
+   "name": "Death Sentence / Ravensbeak - OT",
+   "time": "1:57",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 65.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Rampart",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '90s' at the 1:44 Twister ('90s' = Rampart) + '25s'. In this cycle the busters come before the Megaflare. Catalogue ucob-p4-death-sentence-ravensbeak-2, but timed from Nael's Megaflare castbar (9914, occurrence 1) + 65.0s (BossMod States): the catalogue anchor (castbars 9897/9910) also comes in P1/P2 an HP-dependent number of times. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p4-megaflare-2-ot",
+   "phase": "P4",
+   "name": "Megaflare - OT (aoe mit, Reprisal)",
+   "time": "2:10",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Reprisal"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Reprisal"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'Aoe mit' at the 1:57 Ravensbeak + 'Rep' at the Megaflare. The OT's aoe mit on Megaflare 1 is 77s earlier, so a 90s aoe mit is not back yet (the sheet's own two OT aoe mits are 76s apart). Catalogue ucob-p4-megaflare-2; occurrence 2. P4 has a boss on each tank: set 'I am MT' (starts on Twintania) / 'I am OT' (starts on Nael) so the rows follow the sheet columns."
+  },
+  {
+   "id": "p5-morn-afah-1-mt",
+   "phase": "P5",
+   "name": "Morn Afah 1 - MT (Reprisal, Rampart)",
+   "time": "0:06",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "Rampart"
+    ],
+    "PLD": [
+     "Reprisal",
+     "Rampart"
+    ],
+    "DRK": [
+     "Reprisal",
+     "Rampart"
+    ],
+    "GNB": [
+     "Reprisal",
+     "Rampart"
+    ]
+   },
+   "note": "MT: 'Rep + 90s' ('90s' = Rampart; it lasts through Akh Morn 1). Morn Afah is a party stack on the tank Bahamut is attacking (the MT here). Catalogue ucob-p5-morn-afah-1 (6.0s castbar); occurrence 1."
+  },
+  {
+   "id": "p5-morn-afah-1-ot",
+   "phase": "P5",
+   "name": "Morn Afah 1 - OT Rampart",
+   "time": "0:06",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart"
+    ],
+    "PLD": [
+     "Rampart"
+    ],
+    "DRK": [
+     "Rampart"
+    ],
+    "GNB": [
+     "Rampart"
+    ]
+   },
+   "note": "OT: '90s' ('90s' = Rampart; it lasts through Akh Morn 1). Catalogue ucob-p5-morn-afah-1; occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1-mt",
+   "phase": "P5",
+   "name": "Akh Morn 1 (shared) - MT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '2m + 25s'; both tanks share this one. Catalogue ucob-p5-akh-morn-1 (4.0s castbar aimed at the MT, 3 hits); occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-1-ot",
+   "phase": "P5",
+   "name": "Akh Morn 1 (shared) - OT",
+   "time": "0:16",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Vengeance",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sentinel",
+     "Sheltron"
+    ],
+    "DRK": [
+     "ShadowWall",
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "Nebula",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '2m + 25s'; both tanks share this one. Catalogue ucob-p5-akh-morn-1 (4.0s castbar aimed at the MT, 3 hits); occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-2-mt",
+   "phase": "P5",
+   "name": "Akh Morn 2 - MT invuln",
+   "time": "0:48",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "MT: 'Invuln'. Catalogue ucob-p5-akh-morn-2 (4.0s castbar aimed at the MT, 4 hits); occurrence 2."
+  },
+  {
+   "id": "p5-akh-morn-2-ot",
+   "phase": "P5",
+   "name": "Akh Morn 2 - OT Provoke after the 4th hit",
+   "time": "0:48",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 4,
+    "interval": 1.1,
+    "hit": 5,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "lead": 0,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Provoke"
+    ],
+    "PLD": [
+     "Provoke"
+    ],
+    "DRK": [
+     "Provoke"
+    ],
+    "GNB": [
+     "Provoke"
+    ]
+   },
+   "note": "OT: 'Voke after 4th hit'. hit 5 with lead 0 = right after the last (4th) hit: the plugin puts later hits on a 1.1s grid from the first, so this is 4.4s after hit 1 (the real 4th hit is ~4.3s after it); if it does not go out in that second, press it yourself. Later-hit rows follow the sheet column (set 'I am OT'). Catalogue ucob-p5-akh-morn-2; occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-2-mt",
+   "phase": "P5",
+   "name": "Morn Afah 2 - MT aoe mit",
+   "time": "1:02",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "MT: 'aoe mit'. The OT holds Bahamut after the Akh Morn 2 swap. Morn Afah is a party stack on the tank Bahamut is attacking: This castbar is aimed at the OT, so role OT = the tank it is not aimed at (the MT column). Catalogue ucob-p5-morn-afah-2; occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-2-ot",
+   "phase": "P5",
+   "name": "Morn Afah 2 - OT (Reprisal, aoe mit)",
+   "time": "1:02",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal",
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "Reprisal",
+     "DivineVeil"
+    ],
+    "DRK": [
+     "Reprisal",
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "Reprisal",
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'Rep + aoe mit'. Morn Afah is a party stack on the tank Bahamut is attacking: This castbar is aimed at the OT, so role MT = the tank it is aimed at (the OT column). Catalogue ucob-p5-morn-afah-2; occurrence 2."
+  },
+  {
+   "id": "p5-exaflare-2-ot",
+   "phase": "P5",
+   "name": "Exaflare - OT 25s",
+   "time": "1:14",
+   "trigger": {
+    "cast": [
+     9967
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: '25s cd' (the OT holds Bahamut). UNMATCHED: Exaflare (9967, Bahamut's 4.0s castbar on himself) is not a catalogue mechanic (no tank hit); occurrence 2 = the 2nd Exaflare. No castName on purpose: the name also matches the Exaflare helper casts, which would change the count. The role follows the sheet column (set 'I am OT')."
+  },
+  {
+   "id": "p5-morn-afah-3-mt",
+   "phase": "P5",
+   "name": "Morn Afah 3 - MT (aoe mit, Reprisal)",
+   "time": "1:35",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Reprisal"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Reprisal"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'Aoe mit + rep + tank lb3' (Limit Break is not a plan action). The MT's aoe mit was also on Morn Afah 2, 33s earlier, so a 90s aoe mit is not back yet. Morn Afah is a party stack on the tank Bahamut is attacking (the OT): This castbar is aimed at the OT, so role OT = the tank it is not aimed at (the MT column). Catalogue ucob-p5-morn-afah-3; occurrence 3."
+  },
+  {
+   "id": "p5-akh-morn-3-ot",
+   "phase": "P5",
+   "name": "Akh Morn 3 - OT invuln",
+   "time": "1:52",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Holmgang"
+    ],
+    "PLD": [
+     "HallowedGround"
+    ],
+    "DRK": [
+     "LivingDead"
+    ],
+    "GNB": [
+     "Superbolide"
+    ]
+   },
+   "note": "OT: 'Invuln'. This castbar is aimed at the OT, so role MT = the tank it is aimed at (the OT column). Catalogue ucob-p5-akh-morn-3 (5 hits); occurrence 3."
+  },
+  {
+   "id": "p5-akh-morn-3-mt",
+   "phase": "P5",
+   "name": "Akh Morn 3 - MT Provoke after the 5th hit",
+   "time": "1:52",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "hit": 6,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "lead": 0,
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Provoke"
+    ],
+    "PLD": [
+     "Provoke"
+    ],
+    "DRK": [
+     "Provoke"
+    ],
+    "GNB": [
+     "Provoke"
+    ]
+   },
+   "note": "MT: 'Voke after 5th hit'. hit 6 with lead 0 = right after the last (5th) hit (5.5s after hit 1 on the plugin's 1.1s grid; the real 5th hit is ~5.4s after it); if it does not go out in that second, press it yourself. Later-hit rows follow the sheet column (set 'I am MT'). Catalogue ucob-p5-akh-morn-3; occurrence 3."
+  },
+  {
+   "id": "p5-exaflare-3-mt",
+   "phase": "P5",
+   "name": "Exaflare - MT 25s",
+   "time": "2:03",
+   "trigger": {
+    "cast": [
+     9967
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Sheltron"
+    ],
+    "DRK": [
+     "TheBlackestNight"
+    ],
+    "GNB": [
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: '25s cd' (the MT holds Bahamut again). UNMATCHED: Exaflare (9967) is not a catalogue mechanic; occurrence 3 = the 3rd Exaflare. The role follows the sheet column (set 'I am MT')."
+  },
+  {
+   "id": "p5-morn-afah-4-ot",
+   "phase": "P5",
+   "name": "Morn Afah 4 - OT Reprisal",
+   "time": "2:24",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Reprisal"
+    ],
+    "PLD": [
+     "Reprisal"
+    ],
+    "DRK": [
+     "Reprisal"
+    ],
+    "GNB": [
+     "Reprisal"
+    ]
+   },
+   "note": "OT: 'rep'. Morn Afah is a party stack on the tank Bahamut is attacking (the MT again). Catalogue ucob-p5-morn-afah-4; occurrence 4."
+  },
+  {
+   "id": "p5-akh-morn-4-mt",
+   "phase": "P5",
+   "name": "Akh Morn 4 (shared) - MT all mit",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 4
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "MT: 'all mit' = every personal cooldown (Rampart, the 2m, the job's 90s, the short one; DRK also Oblation); both tanks share this one. Catalogue ucob-p5-akh-morn-4 (6 hits); occurrence 4."
+  },
+  {
+   "id": "p5-akh-morn-4-ot",
+   "phase": "P5",
+   "name": "Akh Morn 4 (shared) - OT all mit",
+   "time": "2:43",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 4
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "Rampart",
+     "Vengeance",
+     "ThrillOfBattle",
+     "RawIntuition"
+    ],
+    "PLD": [
+     "Rampart",
+     "Sentinel",
+     "Bulwark",
+     "Sheltron"
+    ],
+    "DRK": [
+     "Rampart",
+     "ShadowWall",
+     "DarkMind",
+     "TheBlackestNight",
+     "Oblation"
+    ],
+    "GNB": [
+     "Rampart",
+     "Nebula",
+     "Camouflage",
+     "HeartOfStone"
+    ]
+   },
+   "note": "OT: 'all mit' = every personal cooldown (Rampart, the 2m, the job's 90s, the short one; DRK also Oblation); both tanks share this one. Catalogue ucob-p5-akh-morn-4 (6 hits); occurrence 4."
+  },
+  {
+   "id": "p5-morn-afah-5-mt",
+   "phase": "P5",
+   "name": "Morn Afah 5 - MT (aoe mit, Reprisal)",
+   "time": "3:15",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "MT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff",
+     "Reprisal"
+    ],
+    "PLD": [
+     "DivineVeil",
+     "Reprisal"
+    ],
+    "DRK": [
+     "DarkMissionary",
+     "Reprisal"
+    ],
+    "GNB": [
+     "HeartOfLight",
+     "Reprisal"
+    ]
+   },
+   "note": "MT: 'Aoe mit + rep'. Catalogue ucob-p5-morn-afah-5; occurrence 5."
+  },
+  {
+   "id": "p5-morn-afah-5-ot",
+   "phase": "P5",
+   "name": "Morn Afah 5 - OT aoe mit",
+   "time": "3:15",
+   "trigger": {
+    "cast": [
+     9964
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "OT",
+   "target": "self",
+   "actions": {
+    "WAR": [
+     "ShakeItOff"
+    ],
+    "PLD": [
+     "DivineVeil"
+    ],
+    "DRK": [
+     "DarkMissionary"
+    ],
+    "GNB": [
+     "HeartOfLight"
+    ]
+   },
+   "note": "OT: 'aoe mit'. Catalogue ucob-p5-morn-afah-5; occurrence 5."
+  }
+ ]
+}

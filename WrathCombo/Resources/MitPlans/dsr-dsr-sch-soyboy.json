@@ -1,0 +1,865 @@
+{
+ "schema": 1,
+ "name": "DSR SCH (soyboy)",
+ "source": "https://i.imgur.com/WSv8LMQ.png",
+ "fight": "DSR",
+ "territory": [
+  968
+ ],
+ "jobs": [
+  "SCH"
+ ],
+ "entries": [
+  {
+   "id": "p1-holiest-of-holy-1",
+   "phase": "P1",
+   "name": "Holiest of Holy 1",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything' (every raidwide). Holiest of Holy 1-4 share the castbar (occurrences 1-4)."
+  },
+  {
+   "id": "p1-heavensblaze",
+   "phase": "P1",
+   "name": "Heavensblaze stack",
+   "trigger": {
+    "cast": [
+     25309
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Goes out only if Soil is back from Holiest of Holy 1 (18s earlier)."
+  },
+  {
+   "id": "p1-holiest-of-holy-2",
+   "phase": "P1",
+   "name": "Holiest of Holy 2",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Holiest of Holy 1-4 share the castbar (occurrences 1-4)."
+  },
+  {
+   "id": "p1-heavensflame",
+   "phase": "P1",
+   "name": "Heavensflame (playstation)",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseBefore": [
+     25544
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Same castbar as the P5 Death of the Heavens playstation. PHASE: Heavensflame (25310) comes back in P5 Death of the Heavens and pulls from the P2 checkpoint skip P1, so the row stops at King Thordan's first P2 cast (Ascalon's Mercy Concealed 25544): phaseBefore [25544], occurrence 1 = the P1 playstation, counted within P1."
+  },
+  {
+   "id": "p1-holiest-of-holy-3",
+   "phase": "P1",
+   "name": "Holiest of Holy 3",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Holiest of Holy 1-4 share the castbar (occurrences 1-4)."
+  },
+  {
+   "id": "p1-holiest-of-holy-4",
+   "phase": "P1",
+   "name": "Holiest of Holy 4",
+   "trigger": {
+    "cast": [
+     25300
+    ],
+    "hits": 1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Holiest of Holy 1-4 share the castbar (occurrences 1-4)."
+  },
+  {
+   "id": "p2-dragons-rage",
+   "phase": "P2",
+   "name": "Strength (Strength of the Ward)",
+   "trigger": {
+    "cast": [
+     25550
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "SacredSoil"
+    ]
+   },
+   "note": "Expedient, seraph, Fey Illumination: 'Strength'; Soil: 'soil everything'. Matched to the Dragon's Rage stack (charges, leaps and stack resolve together). 'seraph' = Summon Seraph, then a Consolation (not Seraphism: WB1 and WB2 are 120s apart, inside Seraphism's 180s recast)."
+  },
+  {
+   "id": "p2-ancient-quaga",
+   "phase": "P2",
+   "name": "Ancient Quaga",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Same castbar as both P5 Quagas (occurrences 2 and 3)."
+  },
+  {
+   "id": "p2-sacred-sever",
+   "phase": "P2",
+   "name": "Sanctity (Sanctity of the Ward stacks)",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      25552
+     ],
+     "delay": 1.2
+    },
+    "hits": 4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo: 'Sanctity'; Soil: 'soil everything'. UNMATCHED: the Sacred Sever stacks (dsr-p2-sacred-sever) have no castbar or anchor in the catalogue. Thordan's Sanctity of the Ward castbar (BossMod 25569, 4.0s), used before, ends about 14-20s before the stacks, too early for Soil. Anchored on Dragon's Gaze #1 +1.2s (no castbar of its own): Thordan's 4.0s Dragon's Gaze (25552) ends 1.2s before the gazes, and BossMod has the four severs between the gazes and the charges 6.1s later (no state gives each sever); #2 is the P5 Dragon's Gaze."
+  },
+  {
+   "id": "p2-ultimate-end",
+   "phase": "P2",
+   "name": "Ultimate End",
+   "trigger": {
+    "after": {
+     "cast": [
+      28651
+     ],
+     "delay": 18.0
+    },
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. No castbar: 18.0s after the 2nd Conviction towers cast ends."
+  },
+  {
+   "id": "p3-final-chorus",
+   "phase": "P3",
+   "name": "Transition (P2 -> P3, Final Chorus)",
+   "trigger": {
+    "castName": [
+     "Final Chorus"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "FeyIllumination",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo + Fey Illumination: 'Transition'; Soil: 'soil everything'. UNMATCHED: Final Chorus (dsr-p3-final-chorus, 9.2s into P3) has no castbar and no anchor, so this row cannot trigger: use it by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-1",
+   "phase": "P3",
+   "name": "Stack 1 (Eye of the Tyrant 1)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ]
+   },
+   "note": "Expedient: 'Stack 1'; Soil: 'soil everything'. Stacks 1 and 2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p3-eye-of-the-tyrant-2",
+   "phase": "P3",
+   "name": "2nd stack (Eye of the Tyrant 2)",
+   "trigger": {
+    "cast": [
+     26386,
+     26387
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ]
+   },
+   "note": "Seraph: '2nd stack'; Soil: 'soil everything'. Same castbar as stack 1 (occurrences 1 / 2)."
+  },
+  {
+   "id": "p4-resentment",
+   "phase": "P4",
+   "name": "P4 downtime (Resentment)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo: 'P4 downtime', for the Resentment bleed raidwide that ends it; Soil: 'soil everything'. UNMATCHED: Resentment (dsr-p4-resentment, 24.6s into P4) has no castbar and no anchor, so this row cannot trigger: use it by hand. Resentment occurrences: P4 = 1, P7 transition = 2. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p4-hatebound",
+   "phase": "P4",
+   "name": "Hatebound (orbs)",
+   "trigger": {
+    "castName": [
+     "Hatebound"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ]
+   },
+   "note": "Fey Illumination: 'Hatebound'. UNMATCHED: not in the catalogue. castName is the eyes' 3.0s Hatebound castbar (BossMod 26814); the orbs pop 6.9s and 12.9s after it ends, inside Fey Illumination's 20s."
+  },
+  {
+   "id": "p4-mirage-dive",
+   "phase": "P4",
+   "name": "Mirage Dives",
+   "trigger": {
+    "castName": [
+     "Mirage Dive"
+    ],
+    "hits": 4,
+    "interval": 5.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "Seraph: 'Mirage Dives'. UNMATCHED: not in the catalogue. castName is the eyes' 3.0s Mirage Dive castbar (BossMod 26819); per BossMod the 4 dives start 0.8s after it ends, 5.1s apart."
+  },
+  {
+   "id": "p4-steep-in-rage",
+   "phase": "P4",
+   "name": "Steep in Rage",
+   "trigger": {
+    "cast": [
+     26813
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'."
+  },
+  {
+   "id": "p4-intermission-shockwave",
+   "phase": "P4 Intermission",
+   "name": "Shockwave (Spear of the Fury, tank LB3)",
+   "trigger": {
+    "castName": [
+     "Shockwave"
+    ],
+    "interval": 1.1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. UNMATCHED: the rewind's Spear of the Fury shockwaves (dsr-p4i-shockwave, around the tank LB3, ~29s before the Pure of Heart raidwide) have no castbar and no anchor, and their count is not derivable, so this row cannot trigger: use it by hand. MANUAL: no castbar or fixed anchor; press it yourself. PHASE: the Spear of the Fury Shockwave also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind shockwaves."
+  },
+  {
+   "id": "p4-intermission-pure-of-heart",
+   "phase": "P4 Intermission",
+   "name": "Rewind (Pure of Heart)",
+   "trigger": {
+    "cast": [
+     25316
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     26814
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "Expedient",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Expedient + Spreadlo: 'Rewind'; Soil: 'soil everything'. Matched to the Pure of Heart raidwide at the end of Ser Charibert's 35.5s cast. PHASE: Pure of Heart (25316) also comes at the end of P1, which pulls from the P2 checkpoint skip, so the row waits for Hatebound (26814, P4, cast once) and counts from it: phaseAfter [26814], occurrence 1 = the rewind cast."
+  },
+  {
+   "id": "p5-ascalons-mercy-revealed",
+   "phase": "P5",
+   "name": "WotH (Wrath of the Heavens)",
+   "trigger": {
+    "cast": [
+     25546
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Seraph + Spreadlo + Fey Illumination: 'WotH'. Matched to the Wrath proteans (Ascalon's Mercy Revealed, the catalogue's only Wrath of the Heavens hit, 14s before Quaga 1). Soil is left for the Quaga 1 row. The castbar is only 3.3s, so prepare the shield in the Wrath downtime or raise the lead."
+  },
+  {
+   "id": "p5-ancient-quaga-1",
+   "phase": "P5",
+   "name": "Ancient Quaga 1 (after Wrath)",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Same castbar as the P2 Quaga (1) and Quaga 2 (3)."
+  },
+  {
+   "id": "p5-heavensflame",
+   "phase": "P5",
+   "name": "DotH (Death of the Heavens)",
+   "trigger": {
+    "cast": [
+     25310
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ]
+   },
+   "note": "Expedient: 'DotH'; Soil: 'soil everything'. Matched to the Heavensflame playstation, the Death of the Heavens raidwide (the Lightning Storm spreads are 15.7s earlier). Same castbar as the P1 Heavensflame. PHASE: Heavensflame (25310) is also the P1 playstation, which pulls from the P2 checkpoint skip, so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = the Death of the Heavens playstation."
+  },
+  {
+   "id": "p5-ancient-quaga-2",
+   "phase": "P5",
+   "name": "Quaga after DotH",
+   "trigger": {
+    "cast": [
+     25542
+    ],
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo: 'Quaga after DotH'; Soil: 'soil everything'. Same castbar as the P2 Quaga (1) and Quaga 1 (2)."
+  },
+  {
+   "id": "p6-wyrmsbreath-1",
+   "phase": "P6",
+   "name": "WB1 (Wyrmsbreath 1)",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "Seraph: 'WB1'. WB1 and WB2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p6-akh-afah-1",
+   "phase": "P6",
+   "name": "Akh Afah 1",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Akh Afah 1 and 2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p6-akh-morn",
+   "phase": "P6",
+   "name": "Wroth (Wroth Flames)",
+   "trigger": {
+    "cast": [
+     27974
+    ],
+    "hits": 4,
+    "interval": 1.6,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "Expedient",
+     "FeyIllumination",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Expedient + Spreadlo + Fey Illumination: 'Wroth'; Soil: 'soil everything'. Matched to the Akh Morn stacks, the first party damage of Wroth Flames (8.0s castbar)."
+  },
+  {
+   "id": "p6-akh-afah-2",
+   "phase": "P6",
+   "name": "Akh Afah 2",
+   "trigger": {
+    "cast": [
+     27971,
+     27969
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. Akh Afah 1 and 2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p6-wyrmsbreath-2",
+   "phase": "P6",
+   "name": "WB2 (Wyrmsbreath 2)",
+   "trigger": {
+    "cast": [
+     27954,
+     27955,
+     27956,
+     27957
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "Seraph: 'WB2'. WB1 and WB2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p6-touchdown",
+   "phase": "P6",
+   "name": "Touchdown",
+   "trigger": {
+    "after": {
+     "cast": [
+      27966,
+      27967
+     ],
+     "delay": 7.0
+    },
+    "hits": 1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. No castbar: 7.0s after the Cauterize wild charges cast ends. The same Cauterize ids are also cast in Hallowed Wings 1 and Wroth Flames, so this is occurrence 3."
+  },
+  {
+   "id": "p7-resentment",
+   "phase": "P7",
+   "name": "Transition (P6 -> P7)",
+   "trigger": {
+    "castName": [
+     "Resentment"
+    ],
+    "hits": 1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo: 'Transition'; Soil: 'soil everything'. Put on the first transition raidwide (Resentment bleed, 10.3s into P7); Shockwave and Alternative End follow 17s and 33s later. UNMATCHED: no castbar and no anchor (downtime), so this row cannot trigger: use it by hand. Resentment occurrence 2 (the P4 start is 1). MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-shockwave",
+   "phase": "P7",
+   "name": "Shockwave (P7 transition)",
+   "trigger": {
+    "castName": [
+     "Shockwave"
+    ],
+    "hits": 1,
+    "phaseAfter": [
+     27526
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. UNMATCHED: Shockwave (dsr-p7-shockwave, 27.3s into P7) has no castbar and no anchor, so this row cannot trigger. Soil is usually still on cooldown from Resentment. MANUAL: no castbar or fixed anchor; press it yourself. PHASE: Shockwave also names the Spear of the Fury shockwaves at the end of P1 (skipped by pulls from the P2 checkpoint) and in the rewind (cluster count not derivable), so the row waits for Incarnation (27526, King Thordan's first P5 cast, once per pull) and counts from it: phaseAfter [27526], occurrence 1 = this P7 Shockwave."
+  },
+  {
+   "id": "p7-alternative-end",
+   "phase": "P7",
+   "name": "Alternative End (P7 transition)",
+   "trigger": {
+    "castName": [
+     "Alternative End"
+    ],
+    "hits": 1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. UNMATCHED: Alternative End (dsr-p7-alternative-end, 43.0s into P7) has no castbar and no anchor, so this row cannot trigger: use it by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p7-akh-morns-edge-1",
+   "phase": "P7",
+   "name": "AM1 (Akh Morn's Edge 1)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 5,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ]
+   },
+   "note": "Fey Illumination: 'AM1'; Soil: 'soil everything'. AM1-AM3 share the castbar (occurrences 1-3)."
+  },
+  {
+   "id": "p7-gigaflares-edge-1",
+   "phase": "P7",
+   "name": "Giga 1 (Gigaflare's Edge 1)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ]
+   },
+   "note": "Expedient + seraph: 'Giga 1'; Soil: 'soil everything'. Giga 1 and 2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p7-akh-morns-edge-2",
+   "phase": "P7",
+   "name": "AM2 (Akh Morn's Edge 2)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Soil: 'soil everything'. AM1-AM3 share the castbar (occurrences 1-3)."
+  },
+  {
+   "id": "p7-gigaflares-edge-2",
+   "phase": "P7",
+   "name": "Giga 2 (Gigaflare's Edge 2)",
+   "trigger": {
+    "cast": [
+     28057,
+     28058,
+     28114,
+     28115
+    ],
+    "hits": 3,
+    "interval": 4.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Adloquium",
+     "SacredSoil",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Spreadlo: 'Giga 2'; Soil: 'soil everything'. Giga 1 and 2 share the castbar (occurrences 1 / 2)."
+  },
+  {
+   "id": "p7-akh-morns-edge-3",
+   "phase": "P7",
+   "name": "AM3 (Akh Morn's Edge 3)",
+   "trigger": {
+    "cast": [
+     28051,
+     29452,
+     29453,
+     29454
+    ],
+    "hits": 7,
+    "interval": 1.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "SacredSoil"
+    ]
+   },
+   "note": "Expedient + seraph + Fey Illumination: 'AM3'; Soil: 'soil everything'. AM1-AM3 share the castbar (occurrences 1-3)."
+  }
+ ]
+}

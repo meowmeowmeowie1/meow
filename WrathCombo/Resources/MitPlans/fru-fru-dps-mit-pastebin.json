@@ -1,0 +1,1659 @@
+{
+ "schema": 1,
+ "name": "FRU DPS Mit (pastebin)",
+ "source": "https://pastebin.com/JTwWXAJJ",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "MNK",
+  "DRG",
+  "NIN",
+  "SAM",
+  "RPR",
+  "VPR",
+  "BRD",
+  "MCH",
+  "DNC",
+  "BLM",
+  "SMN",
+  "RDM",
+  "PCT"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1",
+   "phase": "P1",
+   "name": "Cyclonic Break 1",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster), Phys Ranged 2 (if double pranged): 'Cyclonic Break'. Read as the boss-targetable CB1 (the DLC lines call CB2 'downtime Cyclonic'). Untick if you hold the other slot (Feint 2 / Addle 1 / Phys Ranged 1)."
+  },
+  {
+   "id": "p1-utopian-sky",
+   "phase": "P1",
+   "name": "Utopian Sky stack/spread (Improvisation while waiting)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40154,
+      40155
+     ],
+     "delay": 15.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "DNC": [
+     "Improvisation"
+    ]
+   },
+   "note": "Improvisation: 'Utopian while waiting for add to raise hand'. Dance in your Utopian Sky spot while waiting for the clones to signal (about 10 s before the stack/spread, which lands 15.1 s after the Utopian Sky cast ends). No timing word for a lead: default lead, so start it yourself if that is too late. Improvised Finish is manual."
+  },
+  {
+   "id": "p1-cyclonic-break-2",
+   "phase": "P1",
+   "name": "Cyclonic Break 2 (downtime)",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Tempera Grassa, Magick Barrier, Nature's Minne, Mantra: 'downtime Cyclonic' (Fatebreaker's Image Cyclonic Break during Utopian Sky, boss untargetable). Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "MCH": [
+     "Dismantle"
+    ]
+   },
+   "note": "Feint 2, Addle (1), Dismantle: 'Burnished 1'. Phys Ranged 1 belongs here only 'if fast KT' (not encoded: see Burnished Glory 2). Occurrence 1: Burnished Glory 2 shares the castbar."
+  },
+  {
+   "id": "p1-burnished-glory-2",
+   "phase": "P1",
+   "name": "Burnished Glory 2",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster): 'Burnished 2'. Phys Ranged (1): 'Burnished 1/2 (put on 1 if fast KT)', placed on 2; with a fast kill time untick this and use it on Burnished Glory 1 by hand. Occurrence 2."
+  },
+  {
+   "id": "p2-diamond-dust",
+   "phase": "P2",
+   "name": "Diamond Dust",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle",
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 2, Addle (1): 'DD'; Phys Ranged 2 (if double pranged): 'Diamond Dust'; Tempera Grassa: 'DD'; Magick Barrier: 'DD cast'. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p2-diamond-dust-after",
+   "phase": "P2",
+   "name": "After Diamond Dust",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "hits": 1,
+    "interval": 0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Nature's Minne, Mantra: 'after DD cast'. hit 2 = handed out once the Diamond Dust raidwide has landed."
+  },
+  {
+   "id": "p2-diamond-dust-knockback",
+   "phase": "P2",
+   "name": "Diamond Dust knockback (Heavenly Strike)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavenly Strike"
+    ],
+    "after": {
+     "cast": [
+      40202,
+      40203
+     ],
+     "delay": 6.7
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "Phys Ranged (1), Improvisation: 'DD knockback' (covers the knockback and the Sinbound Holy stacks from 55.9). UNMATCHED: no catalogue row for the Heavenly Strike knockback (40207, no castbar); anchor derived from the catalogue's Diamond Dust notes: Axe/Scythe Kick cast end (45.1) + 6.7 s = knockback (51.8). Occurrence 1: Scythe Kick is cast again in Mirror, Mirror."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster), Phys Ranged 2 (if double pranged), Dismantle: 'Hallowed Ray'. Phys Ranged 2's 90 s cooldown from Diamond Dust (48 s earlier) is not back yet, so that use only fires if Diamond Dust was skipped."
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Banish + Light Rampant",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle (1): 'Banish + LR'. '+' = late on the first castbar (Mirror, Mirror Banish) to also catch the Light Rampant raidwide 9.4 s later. Occurrence 1: the Light Rampant Banish shares the castbar."
+  },
+  {
+   "id": "p2-light-rampant",
+   "phase": "P2",
+   "name": "Light Rampant",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Tempera Grassa: 'LR'; Mantra: 'during or after LR' (handed out during the castbar). Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p2-powerful-light",
+   "phase": "P2",
+   "name": "Light Rampant stacks (Powerful Light)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 16.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged (1): 'LR'. Placed on the LR stacks (16.9 s after the Light Rampant cast): the same player's 90 s cooldown from the DD knockback (~81 s before) is not back for the raidwide itself."
+  },
+  {
+   "id": "p2-banish-2",
+   "phase": "P2",
+   "name": "End of Light Rampant (final tower, Banish)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 5,
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "BRD": [
+     "NaturesMinne"
+    ]
+   },
+   "note": "Magick Barrier, Nature's Minne: 'end of LR during final tower'. The central tower resolves 1.9 s into the Light Rampant Banish castbar, 3.2 s before the Banish stack/spread: lead 5 (= the castbar) so both are up for the tower. Occurrence 2: the Mirror, Mirror Banish shares the castbar."
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Addle 2 (if double caster), Phys Ranged 2 (if double pranged): 'Absolute Zero'."
+  },
+  {
+   "id": "p3-junction",
+   "phase": "P3",
+   "name": "P3 transition (Junction)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "DNC": [
+     "Improvisation"
+    ]
+   },
+   "note": "Improvisation: 'p3 transition' (Junction raidwide, 13.3 s after the Ice Veil dies). No castbar and no anchor in the catalogue: this row cannot trigger on its own, dance by hand. MANUAL: no castbar or fixed anchor; press it yourself."
+  },
+  {
+   "id": "p3-ultimate-relativity",
+   "phase": "P3",
+   "name": "Ultimate Relativity",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle",
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Addle (1), Phys Ranged 2 (if double pranged), Dismantle: 'UR'; Magick Barrier: 'UR cast'."
+  },
+  {
+   "id": "p3-ultimate-relativity-after",
+   "phase": "P3",
+   "name": "After Ultimate Relativity",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "hits": 1,
+    "interval": 0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Nature's Minne, Mantra: 'after UR cast'. hit 2 = handed out once the raidwide has landed."
+  },
+  {
+   "id": "p3-ur-fire-1",
+   "phase": "P3",
+   "name": "Ultimate Relativity 10s Fire (set 1)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "Tempera Grassa: '10s fire (or whenever you use your hammer)', the first spread/stack set. Occurrence 1: the Crystallize Time speed cast shares the castbar. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p3-ur-fire-2",
+   "phase": "P3",
+   "name": "Ultimate Relativity 20s Fire (set 2)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged (1): '20s Fire', the second spread/stack set (hit 2, 10 s after the first). Occurrence 1."
+  },
+  {
+   "id": "p3-shell-crusher",
+   "phase": "P3",
+   "name": "Shell Crusher + Shockwave Pulsar",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster): 'Shell Crusher + Shockwave Pulsar'. Late on the Shell Crusher castbar to also catch Shockwave Pulsar 1 (8.5 s later)."
+  },
+  {
+   "id": "p3-shockwave-pulsar-2",
+   "phase": "P3",
+   "name": "Shockwave Pulsar + Memory's End",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint",
+     "Mantra"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "BRD": [
+     "Troubadour",
+     "NaturesMinne"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "Feint 1, Addle (1), Phys Ranged 2 (if double pranged), Nature's Minne, Mantra, Improvisation: 'Shockwave Pulsar + Memory's End', late on the Pulsar castbar to also catch Memory's End (13.7 s later). Tempera Grassa: 'end of p3 Shockwave Pulsar'. Occurrence 2: Shockwave Pulsar 1 shares the castbar. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p4-darklit-dragonsong",
+   "phase": "P4",
+   "name": "Darklit Dragonsong",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 2, Addle 2 (if double caster): 'Darklit cast on Ryne' (target the Usurper of Frost); Phys Ranged (1), Dismantle: 'Darklit'."
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morn 1 + Morn Afah",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Phys Ranged 2 (if double pranged): 'both P4 AMs + Morn Afah'. Late on the Akh Morn castbar to also catch Morn Afah 1 (11.2 s after the castbar). Occurrence 1: the post-CT Akh Morn shares the castbar."
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallize Time",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle",
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "DNC": [
+     "Improvisation"
+    ]
+   },
+   "note": "Feint 1, Addle (1): 'CT cast on Gaia' (target the Oracle of Darkness); Magick Barrier: 'CT cast'; Improvisation: 'CT'."
+  },
+  {
+   "id": "p4-crystallize-time-after",
+   "phase": "P4",
+   "name": "After Crystallize Time",
+   "trigger": {
+    "cast": [
+     40298,
+     40240
+    ],
+    "hits": 1,
+    "interval": 0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Nature's Minne, Mantra: 'after CT cast'. hit 2 = handed out once the Crystallize Time raidwide has landed."
+  },
+  {
+   "id": "p4-hallowed-wings-1",
+   "phase": "P4",
+   "name": "CT rewind (Hallowed Wings knockbacks)",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40229
+     ],
+     "delay": 1.9
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ],
+    "PCT": [
+     "TemperaCoat",
+     "TemperaGrassa"
+    ]
+   },
+   "note": "Phys Ranged (1), Tempera Grassa: 'CT rewind'. Read as the Hallowed Wings knockbacks after the rewind (other FRU sheets put phys ranged mit and Grassa there, 'as soon as rewinds are placed'); the second knockback follows 4.5 s later. Timed from the anchor (Hallowed Wings 1 visual, 40229, cast once in the pull): occurrence 1. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Post-CT Akh Morn + Morn Afah",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 2,
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 2: 'post-CT AM on Ryne + Morn Afah'; Phys Ranged 2 (if double pranged): 'both P4 AMs + Morn Afah'; Dismantle: 'Akh Morn on Ryne'. Late on the Akh Morn castbar to also catch Morn Afah 2; Feint / Dismantle the Usurper of Frost. Phys Ranged 2's 90 s cooldown from Akh Morn 1 (83 s before) may not be back yet. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Phys Ranged (1): 'all Fulgent Blades'. Occurrence 1 (the three Fulgent Blades share the castbar)."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1 (Pandora)",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "Feint 2, Addle (1), Phys Ranged 2 (if double pranged), Tempera Grassa: 'all p5 AMs'; Dismantle: 'p5 AM1 and 3'; Improvisation: 'p5 AM1 and AM3'. Occurrence 1. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p5-polarizing-strikes-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 3.25,
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle",
+     "MagickBarrier"
+    ],
+    "PCT": [
+     "Addle"
+    ],
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Magick Barrier, Nature's Minne, Mantra: 'Polarizing Strikes 1 halfway through cast' (lead 3.25 = half of the 6.5 s castbar). Addle 2 (if double caster): 'Polarizing Strikes' (no number in the source: on both). Occurrence 1."
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Phys Ranged (1): 'all Fulgent Blades'. Occurrence 2."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2 (Pandora)",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 2, Addle (1), Phys Ranged 2 (if double pranged), Tempera Grassa: 'all p5 AMs'. Occurrence 2. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  },
+  {
+   "id": "p5-polarizing-strikes-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle"
+    ]
+   },
+   "note": "Addle 2 (if double caster): 'Polarizing Strikes' (no number in the source: on both; untick one if you only use it once). Occurrence 2."
+  },
+  {
+   "id": "p5-polarizing-strikes-2-off-cd",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 (off cooldown)",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 6,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "lead": 10,
+   "target": "self",
+   "actions": {
+    "RDM": [
+     "MagickBarrier"
+    ],
+    "BRD": [
+     "NaturesMinne"
+    ],
+    "MNK": [
+     "Mantra"
+    ]
+   },
+   "note": "Magick Barrier, Nature's Minne, Mantra: 'off cd Polarizing Strikes 2'. Used at Polarizing Strikes 1 (lead 3.25), the 120 s cooldowns come back about 5 s into Polarizing Strikes 2: hit 6 with lead 10 keeps the row open from the first PS2 hit until 1 s after hit 6 (about 11 s), so they go out as soon as they are ready. Occurrence 2."
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician"
+    ],
+    "DNC": [
+     "ShieldSamba"
+    ]
+   },
+   "note": "Feint 1, Phys Ranged (1): 'all Fulgent Blades'. Occurrence 3."
+  },
+  {
+   "id": "p5-akh-morn-3",
+   "phase": "P5",
+   "name": "Akh Morn 3 (Pandora)",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "MNK": [
+     "Feint"
+    ],
+    "DRG": [
+     "Feint"
+    ],
+    "NIN": [
+     "Feint"
+    ],
+    "SAM": [
+     "Feint"
+    ],
+    "RPR": [
+     "Feint"
+    ],
+    "VPR": [
+     "Feint"
+    ],
+    "BLM": [
+     "Addle"
+    ],
+    "SMN": [
+     "Addle"
+    ],
+    "RDM": [
+     "Addle"
+    ],
+    "PCT": [
+     "Addle",
+     "TemperaCoat",
+     "TemperaGrassa"
+    ],
+    "BRD": [
+     "Troubadour"
+    ],
+    "MCH": [
+     "Tactician",
+     "Dismantle"
+    ],
+    "DNC": [
+     "ShieldSamba",
+     "Improvisation"
+    ]
+   },
+   "note": "Feint 2, Addle (1), Phys Ranged 2 (if double pranged), Tempera Grassa: 'all p5 AMs'; Dismantle: 'p5 AM1 and 3'; Improvisation: 'p5 AM1 and AM3'. Occurrence 3. Press: PCT TemperaCoat added before TemperaGrassa (Grassa only exists while Coat is up)."
+  }
+ ]
+}

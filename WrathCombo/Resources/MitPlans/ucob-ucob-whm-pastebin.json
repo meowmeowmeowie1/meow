@@ -1,0 +1,689 @@
+{
+ "schema": 1,
+ "name": "UCoB WHM (pastebin)",
+ "source": "https://pastebin.com/4XvZvM9p",
+ "fight": "UCOB",
+ "territory": [
+  733
+ ],
+ "jobs": [
+  "WHM"
+ ],
+ "entries": [
+  {
+   "id": "p1b-plummet-1",
+   "phase": "P1b",
+   "name": "2nd Hatch (Generate + Twister) - Asylum",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 9.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Asylum"
+    ]
+   },
+   "note": "'put down Asylum during 2nd Hatch'. The 2nd hatch of P1 is the P1b Generate + Twister. This row uses the Plummet that follows it, so Asylum goes out during the hatch soak. ANCHOR: Generate (9902, 3.0s) occurrence 2 + 9.2s (BossMod States: that Generate ends P1b +40.8, Twister +3.1, Plummet P1b +50.0). P1a has no Generate, so occurrence 2 is the 2nd Hatch however long P1a lasts. The earlier anchor, Twister (9898) + 6.1s at occurrence 0, fired after every Twister (the P1a count depends on the 74% push), so Asylum (90s) went out after P1a's first Twister and was still on cooldown for this hatch."
+  },
+  {
+   "id": "p1c-fireball-1",
+   "phase": "P1c",
+   "name": "Fireball #2 (with Liquid Hells) - Medica II + Plenary + Assize",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9902
+     ],
+     "delay": 10.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3,
+    "phaseBefore": [
+     9912,
+     9913
+    ]
+   },
+   "enabled": false,
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence",
+     "Assize"
+    ]
+   },
+   "note": "'Use Swiftcast Medica I/II + Plenary Indulgence and/or Assize (if not used before) to heal up before Fireball #2 hits'. Keep an eye on the ranged players baiting the Liquid Hells, who will have much lower HP. Fireball #2 is the stack with the 44% Liquid Hells. Swiftcast is not in the plugin vocabulary. Medica II stands for 'Medica I/II'. Press Plenary before the Medica. OFF BY DEFAULT (tick it to use it): nothing marks the start of P1c (the 44% push spawns a neurolink, not an action), and the Generate (9902) count before it depends on how long P1b lasts (two Generates per ~46s cycle). The row was occurrence 0, so it came up 10.3s after EVERY Generate (P1b x2, P1c x2, P3 Tenstrike x2, P4 x2); it is now occurrence 3 = P1c's first hatch when P1b has exactly two Generates (P1b lasting ~38-61s, as in a normal pull, P1b +18.3/+40.8 in the BossMod States). A longer or shorter P1b puts it 10.3s after a Generate with no Fireball. PHASE MARKER (review): phaseBefore [9912, 9913] (P2's opening Heavensfall knockback and cones), so even when ticked it never comes up after the P3 Tenstrike or P4 Generates: with a single Generate in both P1b (under ~38s) and P1c (under ~45s), occurrence 3 would be Tenstrike hatch 1 (P3 +251.8) and the row would come up in the Tenstrike Trio, before Gigaflare 4."
+  },
+  {
+   "id": "p2-heavensfall",
+   "phase": "P2",
+   "name": "Heavensfall knockback - Medica II (optional)",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Heavensfall"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'optional Swiftcast Medica II just as the Heavensfall knockback happens, or pre-cast it so it snapshots before the knockback'. Swiftcast is not in the plugin vocabulary. UNMATCHED: the catalogue's P2 Heavensfall (9912) has no castbar and no anchor because it comes at the start of the phase. This row falls back to the cast name, which matches Nael's 3.0s Heavensfall visual cast (9911), but that cast may not show a castbar. Occurrence 1: the P3 Heavensfall Trio knockback is the 2nd."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-1",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 1, if stack) - Medica II + Plenary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9922
+     ],
+     "delay": 16.3
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'heal up possible Thermionic Beams (Stack Quotes) with (Swiftcast) Medica I/II + Plenary Indulgence' and 'do not hold them; if you don't get a Stack Quote, use them in between to heal the Party'. Quote 1 has the stack in only one of its random variants. The row goes out either way, as the source wants. Swiftcast is not in the plugin vocabulary. Medica II stands for 'Medica I/II'."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-2",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 2) - Medica II + Plenary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9930
+     ],
+     "delay": 17.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'heal up possible Thermionic Beams (Stack Quotes) with (Swiftcast) Medica I/II + Plenary Indulgence'. Quote 2 always resolves the stack first. Swiftcast is not in the plugin vocabulary. Medica II stands for 'Medica I/II'. Occurrence 2: this is the 2nd Wings of Salvation of set 1."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-4",
+   "phase": "P2",
+   "name": "Thermionic Beam (divebombs quote, if stack) - Medica II + Plenary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9910
+     ],
+     "delay": 22.2
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'heal up possible Thermionic Beams (Stack Quotes) with (Swiftcast) Medica I/II + Plenary Indulgence; do not hold them'. The divebombs quote has the stack in only one of its random variants, and the row goes out either way. Medica II stands for 'Medica I/II'. Occurrence 1: the anchor is Ravensbeak 1."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-5",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 5, if stack) - Medica II + Plenary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 19.8
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'heal up possible Thermionic Beams (Stack Quotes) with (Swiftcast) Medica I/II + Plenary Indulgence; do not hold them'. The random quote 5 may have no stack, or have it 3.1s later. Medica II stands for 'Medica I/II'. Occurrence 3: the 5 Cauterizes resolve in 3 groups (2, then 1, then 2), and the anchor is the last group."
+  },
+  {
+   "id": "p2-thermionic-beam-quote-6",
+   "phase": "P2",
+   "name": "Thermionic Beam (quote 6, if stack) - Medica II + Plenary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9931,
+      9932,
+      9933,
+      9934,
+      9935
+     ],
+     "delay": 31.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'heal up possible Thermionic Beams (Stack Quotes) with (Swiftcast) Medica I/II + Plenary Indulgence; do not hold them'. The random quote 6 may have no stack, or have it 3.1s later. Plenary is usually still on cooldown from quote 5. Medica II stands for 'Medica I/II'. Occurrence 3: the anchor is the last Cauterize group."
+  },
+  {
+   "id": "p3-tempest-wing-1",
+   "phase": "P3",
+   "name": "Quickmarch tethers / Earthshakers - Assize after they resolve",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9949
+     ],
+     "delay": 7.6
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "'Assize asap once Bahamut is targetable to heal up the Tanks and Party after Tethers/Earthshakers resolve'. The source wants it once the tethers have resolved, but the row is handed out in the lead window before the tether hit and drops 1s after it. Not entered: the HP-dependent alternative 'or use Assize before DPS Flare-Stack if DPS are low health and squeeze in a Medica I/II/Cure III', because the Megaflare stack is not in the catalogue. Occurrence 1: the first Megaflare Puddle set, with the Heavensfall Trio puddles later."
+  },
+  {
+   "id": "p3-thermionic-beam-bft",
+   "phase": "P3",
+   "name": "Blackfire Trio stack - Medica II + Plenary right after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9955
+     ],
+     "delay": 7.4
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'hold your Swiftcast for a Swiftcast Medica II/Cure III + Plenary Indulgence right after Thermionic Beam'. The source wants it right after the stack lands, but the row is handed out in the lead window before the stack and drops 1s after it. Swiftcast is not in the plugin vocabulary. Medica II stands for 'Medica II/Cure III'."
+  },
+  {
+   "id": "p3-gigaflare-1",
+   "phase": "P3",
+   "name": "Gigaflare (Blackfire Trio) - Medica II + Assize + Asylum once Bahamut is targetable",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "Assize",
+     "Asylum"
+    ]
+   },
+   "note": "'Medica I/II/Cure III + Assize + Asylum once Bahamut is targetable to heal up just before Gigaflare'. Bahamut reappears 0.1s before the cast starts, so lead = cast time (6.0). Medica II stands for 'Medica I/II/Cure III'. Occurrence 1: Gigaflare 1-4 share the castbar."
+  },
+  {
+   "id": "p3-aetheric-profusion",
+   "phase": "P3",
+   "name": "Aetheric Profusion (Fellruin Trio) - Medica II + Plenary after it",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9905
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'have Swiftcast and Plenary Indulgence ready again for strong burst healing to cover Meteor Stream spread-hits and Aetheric Profusion ... Swiftcast Medica I/II/Cure III + Plenary Indulgence after Aetheric Profusion'. The source wants it right after the hit, so the row's hit is set 6.0s after the Aetheric Profusion cast (9905, 5.0s, cast once) ends: with the default 5s lead it comes up 1s after Aetheric Profusion lands (Meteor Stream spread +3.9s, Gigaflare cast +2.7s to +8.7s; BossMod States). The neurolink reduces healing by about 15%, so step out towards the middle first. Swiftcast is not in the plugin vocabulary. Medica II stands for 'Medica I/II/Cure III'. Anchored on Aetheric Profusion #1 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p3-gigaflare-2",
+   "phase": "P3",
+   "name": "Gigaflare (Fellruin Trio) - Assize if needed",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "'Assize just before Gigaflare if needed, else hold for Raidbuffs'. Untick this row if you hold Assize for raid buffs. The Meteor Stream spread lands 1.2s into the cast. Occurrence 2."
+  },
+  {
+   "id": "p3-gigaflare-3",
+   "phase": "P3",
+   "name": "Gigaflare (Heavensfall Trio) - Assize asap + Medica II",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "lead": 6.0,
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize",
+     "MedicaII"
+    ]
+   },
+   "note": "'Assize asap when Bahamut is targetable, Medica I/II/Cure III to heal up before Gigaflare'. Bahamut reappears 0.1s before the cast starts, so lead = cast time (6.0). The Heavensfall Trio fireball stack lands 1.2s into the cast. Medica II stands for 'Medica I/II/Cure III'. Occurrence 3."
+  },
+  {
+   "id": "p3-tenstrike-trio",
+   "phase": "P3",
+   "name": "Tenstrike Trio - Medica II as Bahamut disappears",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Tenstrike Trio"
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica II as Bahamut disappears to get a few free heals during Hatches'. UNMATCHED: the Tenstrike Trio cast (9958, 4.0s; Bahamut disappears 2.1s after it ends) is not a catalogue mechanic. This row falls back to the cast name, so it is handed out in the lead window before that cast ends and ends with the castbar. Not entered: 'if you are initial Hatch, pop Sprint as the 2nd Hatch gets soaked, quickly run to the middle (Swiftcast) + Medica I/II the Party', because it depends on your Hatch assignment, which no plan condition covers; Sprint and Swiftcast are not in the plugin vocabulary."
+  },
+  {
+   "id": "p3-tenstrike-earth-shaker-1",
+   "phase": "P3",
+   "name": "Tenstrike 1st Earthshaker/puddle combo - Assize + Asylum after it",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9958
+     ],
+     "delay": 26.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize",
+     "Asylum"
+    ]
+   },
+   "note": "'Assize + Asylum after 1st Earthshaker/Puddle Combo'. UNMATCHED: the Tenstrike baited cones (Earth Shaker 9945, no cast) are not in the catalogue and have no castbar. BossMod States: cones 1 land 21.5s after the Tenstrike Trio cast (9958, 4.0s, cast once) ends, cones 2 5.0s later and 7.1s before the Gigaflare 4 cast starts. The row's hit is cones 2, so with the default 5s lead it comes up as cones 1 land and lasts until cones 2. Anchored on Tenstrike Trio #1 +26.5s (no castbar of its own)."
+  },
+  {
+   "id": "p3-gigaflare-4",
+   "phase": "P3",
+   "name": "Gigaflare (Tenstrike Trio) - Medica II + Plenary",
+   "trigger": {
+    "cast": [
+     9942
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence"
+    ]
+   },
+   "note": "'Medica I/II/Cure III + Plenary Indulgence to heal up before Gigaflare'. Medica II stands for 'Medica I/II/Cure III'. Press Plenary before the Medica. Occurrence 4."
+  },
+  {
+   "id": "p4-megaflare-1",
+   "phase": "P4",
+   "name": "Megaflare #1 (between the quote sets) - Medica II + Plenary + Assize",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII",
+     "PlenaryIndulgence",
+     "Assize"
+    ]
+   },
+   "note": "'Medica I/II/Cure III + Plenary Indulgence to keep Party and Tanks healthy in between both Sets of Quotes' and 'Assize on cooldown, this will cover Megaflare #1'. Megaflare 1 is the raidwide between the two quote sets. Medica II stands for 'Medica I/II/Cure III'. Occurrence 1."
+  },
+  {
+   "id": "p4-thermionic-beam-quote-2",
+   "phase": "P4",
+   "name": "2nd quotes (stack) - Assize",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      9914
+     ],
+     "delay": 45.5
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "'Assize on cooldown, this will cover ... 2nd Quotes'. This row uses the stack of the 2nd P4 quote; on 6505/6506 the stack is 3.1s later, and 6507 has none. ANCHOR: Nael's Megaflare (9914, 5.0s) occurrence 1 + 45.5s (BossMod States: cast end P3-4 +410.6, quote 2 stack +456.1), as in the SGE and tank plans. Megaflare is cast only in P4, so the count is fixed. The earlier anchor, Twister (9898) + 10.9s at occurrence 0, also fired after every P1 Twister (an HP-dependent count) and after the 2nd Twister of each P4 cycle."
+  },
+  {
+   "id": "p4-megaflare-2",
+   "phase": "P4",
+   "name": "3rd set tankbusters / Megaflare #2 - Assize",
+   "trigger": {
+    "cast": [
+     9914
+    ],
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "Assize"
+    ]
+   },
+   "note": "'Assize on cooldown, this will cover ... 3rd Set Tankbusters/Megaflare #2'. One Assize covers the Death Sentence/Ravensbeak 2 tank swap and Megaflare 2, which comes 12.1s later. This row uses Megaflare 2 because the DS/RB castbar ids are also cast in P1 and P2, an unknown number of times. Occurrence 2."
+  },
+  {
+   "id": "p5-morn-afah-1",
+   "phase": "P5",
+   "name": "Morn Afah 1 - Medica II after",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica I/II to heal up after Morn Afah's'. The source wants it right after the stack lands. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack (Akh Morn 1 hits +6.2s). Medica II stands for 'Medica I/II'. 'use Assize/Asylum on cooldown' is not tied to a mechanic and is not entered. Occurrence 1. Anchored on Morn Afah #1 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-morn-afah-2",
+   "phase": "P5",
+   "name": "Morn Afah 2 - Medica II after",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica I/II to heal up after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack. Occurrence 2. Anchored on Morn Afah #2 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-morn-afah-3",
+   "phase": "P5",
+   "name": "Morn Afah 3 - Medica II after",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica I/II to heal up after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack. Occurrence 3. Anchored on Morn Afah #3 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-morn-afah-4",
+   "phase": "P5",
+   "name": "Morn Afah 4 - Medica II after",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica I/II to heal up after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack. Occurrence 4. Anchored on Morn Afah #4 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-morn-afah-5",
+   "phase": "P5",
+   "name": "Morn Afah 5 - Medica II after",
+   "trigger": {
+    "cast": [],
+    "castName": [],
+    "after": {
+     "cast": [
+      9964
+     ],
+     "delay": 6.0
+    },
+    "hits": 1,
+    "interval": 0,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "MedicaII"
+    ]
+   },
+   "note": "'cast Medica I/II to heal up after Morn Afah's'. The row's hit is set 6.0s after the Morn Afah cast (9964, 6.0s) ends, so with the default 5s lead it comes up 1s after the stack; the enrage follows. Occurrence 5. Anchored on Morn Afah #5 +6.0s (after its own castbar, so it comes up after the hit)."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1 (shared) - Cure III on the tanks",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 3,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "CureIII"
+    ]
+   },
+   "note": "'Cure III for shared Akh Morn's to heal Tanks'. Akh Morn 1 and 4 are the shared ones (BossMod: Shared on iterations 1 and 4). Cure III goes on the tank the boss targets, with both tanks stacked there. Occurrence 1."
+  },
+  {
+   "id": "p5-akh-morn-4",
+   "phase": "P5",
+   "name": "Akh Morn 4 (shared) - Cure III on the tanks",
+   "trigger": {
+    "cast": [
+     9962
+    ],
+    "hits": 6,
+    "interval": 1.1,
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "WHM": [
+     "CureIII"
+    ]
+   },
+   "note": "'Cure III for shared Akh Morn's to heal Tanks'. Akh Morn 4 is shared by both tanks. Akh Morn 2 and 3 are taken solo or with an invuln in BossMod, so they are not entered. Occurrence 4."
+  }
+ ]
+}
