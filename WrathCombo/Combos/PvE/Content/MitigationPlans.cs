@@ -1005,6 +1005,7 @@ internal static class MitigationPlans
         var laterHit = trigger.Hit > 1;
         var hitOffset = laterHit ? (long)((trigger.Hit - 1) * trigger.Interval * 1000) : 0;
         const long grace = 1000; // a hit that landed less than this ago is still "due"
+        const long LaterHitWindowMs = 2500;
 
         if (trigger.After is null)
         {
@@ -1036,7 +1037,8 @@ internal static class MitigationPlans
             if (cast.Completed == 0 || (want != 0 && cast.Completed != want) || now < cast.FirstEffect)
                 return false;
             hitTick = cast.FirstEffect + hitOffset;
-            return hitTick - now >= -grace;
+            // "Just after hit N" rows: due for at least one GCD after the first hit.
+            return hitTick - now >= -grace || now - cast.FirstEffect <= LaterHitWindowMs;
         }
 
         if (anchor is null)
@@ -1056,7 +1058,8 @@ internal static class MitigationPlans
         if (laterHit && now < firstHit)
             return false;
         var eta = hitTick - now;
-        return eta >= -grace && eta <= (long)(MaxLookahead * 1000);
+        return (eta >= -grace || (laterHit && now - firstHit <= LaterHitWindowMs)) &&
+               eta <= (long)(MaxLookahead * 1000);
     }
     // </timing>
 
@@ -1449,6 +1452,11 @@ internal static class MitigationPlans
         ["EarthlyStar"] = AST.EarthlyStar,
         ["StellarDetonation"] = AST.StellarDetonation,
         ["Horoscope"] = AST.Horoscope,
+        // Resolving presses (the button's follow-up form): plans name them explicitly
+        ["HoroscopeHeal"] = AST.HoroscopeHeal,
+        ["HoroscopeActivation"] = AST.HoroscopeHeal,
+        ["Microcosmos"] = 25875,
+        ["LiturgyOfTheBellBurst"] = WHM.LiturgyOfTheBellRecast,
         ["Synastry"] = AST.Synastry,
         ["SunSign"] = AST.SunSign,
         ["LadyOfCrowns"] = AST.LadyOfCrown,
