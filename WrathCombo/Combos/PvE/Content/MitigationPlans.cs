@@ -94,6 +94,13 @@ internal sealed class MitPlanEntry
 
     public string Note = "";
 
+    /// <summary>
+    ///     False for rows that are off unless the player turns them on (their hit
+    ///     cannot be told apart from other casts of the same mechanic, so they
+    ///     would also fire at the wrong moments).
+    /// </summary>
+    public bool Enabled = true;
+
     // Built once at load
     internal Dictionary<Job, MitigationPlans.PlannedAction[]> ByJob = [];
     internal Dictionary<Job, int> BudgetByJob = [];
@@ -134,6 +141,17 @@ internal sealed class MitTrigger
     ///     0 = every occurrence.
     /// </summary>
     public int Occurrence;
+
+    /// <summary>
+    ///     Phase markers (action ids): the row only applies once one of these has
+    ///     resolved in this pull, and <see cref="Occurrence" /> counts from that
+    ///     moment. For mechanics that also happen in an earlier phase that is not
+    ///     always part of the pull (DSR's P1 is skipped once cleared).
+    /// </summary>
+    public uint[] PhaseAfter = [];
+
+    /// <summary>Phase markers: the row no longer applies once one of these has resolved in this pull.</summary>
+    public uint[] PhaseBefore = [];
 }
 
 internal sealed class MitAfter
@@ -369,6 +387,8 @@ internal static class MitigationPlans
             var trigger = entry.Trigger;
             trigger.Cast ??= [];
             trigger.CastName ??= [];
+            trigger.PhaseAfter ??= [];
+            trigger.PhaseBefore ??= [];
             if (trigger.After is { } after)
             {
                 after.Cast ??= [];
@@ -659,16 +679,34 @@ internal static class MitigationPlans
     /// <summary>Trigger groups each action id belongs to.</summary>
     private static readonly Dictionary<uint, List<TriggerGroup>> GroupsById = [];
 
+    /// <summary>Phase marker ids of the active plan, and when each first resolved this pull.</summary>
+    private static readonly HashSet<uint> MarkerIds = [];
+
+    private static readonly Dictionary<uint, long> MarkerTicks = [];
+
+    private static bool TryGetMarkerTick(uint[] ids, out long tick)
+    {
+        tick = long.MaxValue;
+        foreach (var id in ids)
+            if (MarkerTicks.TryGetValue(id, out var t) && t < tick)
+                tick = t;
+        return tick != long.MaxValue;
+    }
+
     private static void IndexPlan()
     {
         Groups.Clear();
         GroupsById.Clear();
+        MarkerIds.Clear();
+        MarkerTicks.Clear();
         ResetState();
         if (ActivePlan is null)
             return;
 
         foreach (var entry in ActivePlan.Entries)
         {
+            MarkerIds.UnionWith(entry.Trigger.PhaseAfter);
+            MarkerIds.UnionWith(entry.Trigger.PhaseBefore);
             entry.CastGroup = GetGroup(entry.CastKey, entry.CastIds);
             entry.AnchorGroup = entry.Trigger.After is null ? null : GetGroup(entry.AnchorKey, entry.AnchorIds);
         }
@@ -768,7 +806,11 @@ internal static class MitigationPlans
     /// </summary>
     internal static void OnActionEffect(uint actionId, bool fromPlayer)
     {
-        if (GroupsById.Count == 0 || fromPlayer || !GroupsById.TryGetValue(actionId, out var groups))
+        if (fromPlayer)
+            return;
+        if (MarkerIds.Count > 0 && MarkerIds.Contains(actionId))
+            MarkerTicks.TryAdd(actionId, Environment.TickCount64);
+        if (GroupsById.Count == 0 || !GroupsById.TryGetValue(actionId, out var groups))
             return;
 
         var now = Environment.TickCount64;
@@ -831,6 +873,7 @@ internal static class MitigationPlans
         foreach (var group in Groups.Values)
             group.Reset();
         ResetState();
+        MarkerTicks.Clear();
         _stickyMainTank = 0;
         _joinedMidPull = false;
         _planTerritory = 0; // a plan change waiting for the pull to end applies from the next scan
@@ -890,6 +933,20 @@ internal static class MitigationPlans
         /// <summary>The action ids of the set.</summary>
         public uint[] Ids = [];
 
+        /// <summary>When each occurrence of this pull started (in order; reused).</summary>
+        public readonly List<long> Starts = new(8);
+
+        /// <summary>Occurrences that started after <paramref name="tick" /> (all of them for long.MinValue).</summary>
+        public int CountSince(long tick)
+        {
+            if (tick == long.MinValue)
+                return Completed;
+            var n = 0;
+            for (var i = Starts.Count - 1; i >= 0 && Starts[i] > tick; i--)
+                n++;
+            return n;
+        }
+
         public void BeginScan() => Visible.Clear();
 
         public void ObserveCast(long start, long end, ulong caster, ulong target) =>
@@ -910,6 +967,7 @@ internal static class MitigationPlans
             if (!InLatestOccurrence(now))
             {
                 Completed++;
+                Starts.Add(now);
                 FirstEffect = now;
                 AnchorTick = SeenEndNear(now);
                 WaveEnd = WaveEndAt(now, resolvedStart);
@@ -979,6 +1037,7 @@ internal static class MitigationPlans
         public void Reset()
         {
             Completed = 0;
+            Starts.Clear();
             FirstEffect = LastEffect = WaveEnd = AnchorTick = long.MinValue;
             Visible.Clear();
         }
@@ -997,7 +1056,7 @@ internal static class MitigationPlans
     ///     tank is the one taking it.
     /// </param>
     internal static bool TryGetHitTick(MitTrigger trigger, TriggerGroup? cast, TriggerGroup? anchor, long now,
-        ulong playerId, out long hitTick, out ulong aimedAt)
+        ulong playerId, long phaseStart, out long hitTick, out ulong aimedAt)
     {
         hitTick = 0;
         aimedAt = 0;
@@ -1015,7 +1074,7 @@ internal static class MitigationPlans
             // 1. The castbar of this row's occurrence is up
             if (!laterHit)
             {
-                if (!cast.TryGetPendingCast(out var pending) || (want != 0 && cast.Completed + 1 != want))
+                if (!cast.TryGetPendingCast(out var pending) || (want != 0 && cast.CountSince(phaseStart) + 1 != want))
                     return false;
                 hitTick = pending.End;
                 // Several castbars of one hit (a buster on each tank): the one
@@ -1034,7 +1093,8 @@ internal static class MitigationPlans
             }
 
             // 2. A later hit of a multi-hit mechanic whose first hit landed
-            if (cast.Completed == 0 || (want != 0 && cast.Completed != want) || now < cast.FirstEffect)
+            var done = cast.CountSince(phaseStart);
+            if (done == 0 || (want != 0 && done != want) || now < cast.FirstEffect)
                 return false;
             hitTick = cast.FirstEffect + hitOffset;
             // "Just after hit N" rows: due for at least one GCD after the first hit.
@@ -1046,9 +1106,10 @@ internal static class MitigationPlans
 
         // 3. A fixed delay after the anchor cast of this row's occurrence
         long anchorEnd;
-        if (anchor.TryGetPendingCast(out var next) && (want == 0 || anchor.Completed + 1 == want))
+        var anchorDone = anchor.CountSince(phaseStart);
+        if (anchor.TryGetPendingCast(out var next) && (want == 0 || anchorDone + 1 == want))
             anchorEnd = next.End;
-        else if (anchor.Completed > 0 && (want == 0 || anchor.Completed == want))
+        else if (anchorDone > 0 && (want == 0 || anchorDone == want))
             anchorEnd = anchor.AnchorTick;
         else
             return false;
@@ -1129,14 +1190,19 @@ internal static class MitigationPlans
         {
             if (!entry.ByJob.ContainsKey(job))
                 continue;
-            if (disabled is not null && disabled.Contains(entry.Id))
+            if (!IsEntryEnabled(disabled, entry))
+                continue;
+            var phaseStart = long.MinValue;
+            if (entry.Trigger.PhaseAfter.Length > 0 && !TryGetMarkerTick(entry.Trigger.PhaseAfter, out phaseStart))
+                continue;
+            if (entry.Trigger.PhaseBefore.Length > 0 && TryGetMarkerTick(entry.Trigger.PhaseBefore, out _))
                 continue;
             if (!ConditionsMet(entry))
                 continue;
             if (_joinedMidPull && entry.Trigger.Occurrence > 0)
                 continue;
-            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, out var hitTick,
-                    out var aimedAt))
+            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, phaseStart,
+                    out var hitTick, out var aimedAt))
                 continue;
 
             // A castbar aimed at a party member lands on them; anything else
@@ -1698,18 +1764,35 @@ internal static class MitigationPlans
 
     #region Toggles
 
+    // The stored set holds, per plan, the ids the player turned off, plus
+    // "+id" for rows that are off by default and the player turned on.
     internal static bool IsEntryEnabled(MitPlan plan, MitPlanEntry entry) =>
-        !(Service.Configuration.AutoMitPlanDisabledEntries.TryGetValue(plan.Name, out var set) && set.Contains(entry.Id));
+        IsEntryEnabled(Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(plan.Name), entry);
+
+    private static bool IsEntryEnabled(HashSet<string>? stored, MitPlanEntry entry) =>
+        entry.Enabled
+            ? stored is null || !stored.Contains(entry.Id)
+            : stored is not null && stored.Contains(OnKey(entry));
+
+    private static string OnKey(MitPlanEntry entry) => "+" + entry.Id;
 
     internal static void SetEntryEnabled(MitPlan plan, MitPlanEntry entry, bool enabled)
     {
         var all = Service.Configuration.AutoMitPlanDisabledEntries;
         if (!all.TryGetValue(plan.Name, out var set))
             all[plan.Name] = set = [];
-        if (enabled)
-            set.Remove(entry.Id);
+        if (entry.Enabled)
+        {
+            if (enabled)
+                set.Remove(entry.Id);
+            else
+                set.Add(entry.Id);
+        }
+        else if (enabled)
+            set.Add(OnKey(entry));
         else
-            set.Add(entry.Id);
+            set.Remove(OnKey(entry));
+
         if (set.Count == 0)
             all.Remove(plan.Name);
         Service.Configuration.Save();
@@ -1718,10 +1801,20 @@ internal static class MitigationPlans
     internal static void SetAllEntries(MitPlan plan, bool enabled)
     {
         var all = Service.Configuration.AutoMitPlanDisabledEntries;
-        if (enabled)
+        var set = enabled
+            ? plan.Entries.Where(e => !e.Enabled).Select(OnKey).ToHashSet()
+            : plan.Entries.Where(e => e.Enabled).Select(e => e.Id).ToHashSet();
+        if (set.Count == 0)
             all.Remove(plan.Name);
         else
-            all[plan.Name] = plan.Entries.Select(e => e.Id).ToHashSet();
+            all[plan.Name] = set;
+        Service.Configuration.Save();
+    }
+
+    /// <summary>Back to the plan's defaults (rows that are off by default stay off).</summary>
+    internal static void ResetEntries(MitPlan plan)
+    {
+        Service.Configuration.AutoMitPlanDisabledEntries.Remove(plan.Name);
         Service.Configuration.Save();
     }
 
@@ -1837,7 +1930,10 @@ internal static class MitigationPlans
         if (ImGui.SmallButton("Disable all"))
             SetAllEntries(plan, false);
         ImGui.SameLine();
-        ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, "Untick a hit to skip it (e.g. the co-tank invulns it).");
+        if (ImGui.SmallButton("Defaults"))
+            ResetEntries(plan);
+        ImGui.SameLine();
+        ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, "Untick a hit to skip it (e.g. the co-tank invulns it). Rows marked (off by default) cannot be timed reliably; tick them only if you know when they fire.");
 
         var jobName = job.ToString();
         foreach (var phase in plan.Entries.GroupBy(e => e.Phase))
@@ -1855,7 +1951,8 @@ internal static class MitigationPlans
                 var text = (entry.Time.Length > 0 ? $"{entry.Time}  " : "") + entry.Name +
                            (entry.Role != "ANY" ? $" ({entry.Role})" : "") +
                            (mine ? $"  →  {string.Join(" + ", actions!)}" : "") +
-                           (entry.Target switch { "cotank" => "  [on co-tank]", "mt" => "  [on MT]", "ot" => "  [on OT]", _ => "" });
+                           (entry.Target switch { "cotank" => "  [on co-tank]", "mt" => "  [on MT]", "ot" => "  [on OT]", _ => "" }) +
+                           (entry.Enabled ? "" : "  (off by default)");
                 if (!mine)
                     ImGui.BeginDisabled();
                 if (ImGui.Checkbox($"{text}##{plan.Name}/{entry.Id}", ref enabled))
@@ -1868,7 +1965,8 @@ internal static class MitigationPlans
                     var tip = new StringBuilder();
                     tip.AppendLine($"Row id: {entry.Id}");
                     if (entry.Trigger.Occurrence > 0)
-                        tip.AppendLine($"Occurrence: {entry.Trigger.Occurrence}");
+                        tip.AppendLine($"Occurrence: {entry.Trigger.Occurrence}" +
+                                       (entry.Trigger.PhaseAfter.Length > 0 ? " (counted from its phase)" : ""));
                     foreach (var (j, a) in entry.Actions)
                         tip.AppendLine($"{j}: {string.Join(" + ", a)}");
                     if (entry.Conditions.Length > 0)

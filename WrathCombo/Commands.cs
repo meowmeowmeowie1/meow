@@ -1195,8 +1195,8 @@ public partial class WrathCombo
 
             case "reset":
                 if (plan is not null)
-                    MitigationPlans.SetAllEntries(plan, true);
-                DuoLog.Information("[MitPlans] All rows enabled.");
+                    MitigationPlans.ResetEntries(plan);
+                DuoLog.Information("[MitPlans] Rows back to the plan's defaults.");
                 break;
 
             case "reload":
