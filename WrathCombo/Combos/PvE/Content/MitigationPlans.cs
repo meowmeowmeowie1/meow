@@ -583,7 +583,18 @@ internal static class MitigationPlans
         if (!_switchPending && ActivePlan is { } active && active.Territory.Contains(territory) && _planJob == job &&
             _planLoadVersion == _loadVersion && _planSelectionVersion == _selectionVersion)
             return active;
-        return ResolvePlan(territory, job, _partyMask);
+        return ResolvePlan(territory, job, PartyMaskNow());
+    }
+
+    /// <summary>Whether this pull already counted or handed out something for the plan in use.</summary>
+    private static bool PullInProgress()
+    {
+        if (Live.Count > 0)
+            return true;
+        foreach (var group in Groups.Values)
+            if (group.Completed > 0 || group.Visible.Count > 0)
+                return true;
+        return false;
     }
 
     private static bool _switchPending;
@@ -611,7 +622,7 @@ internal static class MitigationPlans
         // the pull's occurrence counts and hand-outs belong to the plan in use.
         // The new plan takes over when combat ends.
         if (!ReferenceEquals(_pendingPlan, ActivePlan) && ActivePlan is not null &&
-            ActivePlan.Territory.Contains(territory) && InCombat())
+            ActivePlan.Territory.Contains(territory) && InCombat() && PullInProgress())
             return;
 
         _switchPending = false;
@@ -671,13 +682,40 @@ internal static class MitigationPlans
     internal static int ScanSerial { get; private set; }
 
     /// <summary>Called at the start of every castbar scan.</summary>
-    internal static void BeginScan(long now, uint territory, Job job)
+    internal static void BeginScan(long now, uint territory, Job job, ulong playerId)
     {
         _scanTick = now;
         BossTargets.Clear();
+
+        // The party picks between composition plans, so it is read before the
+        // plan is resolved, in duties that have plans (and only there).
+        if (TerritoryHasPlans(territory))
+            RefreshParty(playerId);
+        else
+            _partyMask = 0;
+
         ResolveActivePlan(territory, job);
         foreach (var group in Groups.Values)
             group.BeginScan();
+    }
+
+    private static uint _hasPlansTerritory = uint.MaxValue;
+    private static int _hasPlansVersion = -1;
+    private static bool _hasPlans;
+
+    private static bool TerritoryHasPlans(uint territory)
+    {
+        if (_hasPlansTerritory != territory || _hasPlansVersion != _loadVersion)
+        {
+            _hasPlansTerritory = territory;
+            _hasPlansVersion = _loadVersion;
+            _hasPlans = false;
+            foreach (var plan in Plans)
+                if (plan.Territory.Contains(territory))
+                    _hasPlans = true;
+        }
+
+        return _hasPlans;
     }
 
     /// <summary>Who the bosses are attacking this scan.</summary>
@@ -725,6 +763,7 @@ internal static class MitigationPlans
             group.Reset();
         ResetState();
         _stickyMainTank = 0;
+        _planTerritory = 0; // a plan change waiting for the pull to end applies from the next scan
     }
 
     #endregion
@@ -955,16 +994,13 @@ internal static class MitigationPlans
         ScanSerial++;
         Due.Clear();
 
-        // Party composition also picks the plan, so it is read in any duty
-        // that has plans (and only there).
-        if (ActivePlan is not null || _pendingPlan is not null)
-            RefreshParty(playerId, job);
-
         if (ActivePlan is not { } plan || !plan.JobSet.Contains(job))
         {
             LiveKeys.Clear();
             return;
         }
+
+        ResolveMainTank(job);
 
         var isTank = job.IsTank();
         var mainTankIsMe = _mainTank is not null && _mainTank.GameObjectId == playerId;
@@ -1030,13 +1066,23 @@ internal static class MitigationPlans
             Due.Sort(BySoonest);
     }
 
-    private static void RefreshParty(ulong playerId, Job myJob)
+    private static IGameObject? _meAsTank;
+
+    /// <summary>Whether one of this job's plan rows is inside its lead window right now.</summary>
+    internal static bool AnyDue(float lead)
+    {
+        foreach (var due in Due)
+            if (due.Eta <= (due.Entry.Lead ?? lead))
+                return true;
+        return false;
+    }
+
+    private static void RefreshParty(ulong playerId)
     {
         PartyJobs.Clear();
         PartyIds.Clear();
         Tanks.Clear();
-        _coTank = _mainTank = _offTank = null;
-        IGameObject? meAsTank = null;
+        _coTank = _meAsTank = null;
         ulong mask = 0;
         foreach (var member in GetPartyMembers())
         {
@@ -1051,13 +1097,26 @@ internal static class MitigationPlans
                 continue;
             Tanks.Add(tank);
             if (member.GameObjectId == playerId)
-                meAsTank = tank;
+                _meAsTank = tank;
             else
                 _coTank ??= tank;
         }
 
         _partyMask = mask;
+    }
 
+    /// <summary>Jobs in the party right now (for the config window and commands, outside the scan).</summary>
+    private static ulong PartyMaskNow()
+    {
+        ulong mask = 0;
+        foreach (var member in GetPartyMembers())
+            if ((member.RealJob?.RowId ?? 0) is var row and not 0)
+                mask |= JobBit(((Job)row).GetUpgradedJob());
+        return mask;
+    }
+
+    private static void ResolveMainTank(Job myJob)
+    {
         // Main tank: the tank the boss is attacking. With two bosses on the two
         // tanks (split phases) or none (boss untargetable), the last clear
         // answer stands, so the MT stays the MT through those phases.
@@ -1074,10 +1133,11 @@ internal static class MitigationPlans
             _stickyMainTank = targeted;
 
         // A tank can fix their role instead (sheets say MT / OT for the whole fight).
+        _mainTank = _offTank = null;
         var role = myJob.IsTank() ? All.Config.AllAutoMitPlanTankRole.Value : TankRoleAuto;
-        if (role == TankRoleMain && meAsTank is not null)
-            _mainTank = meAsTank;
-        else if (role == TankRoleOff && meAsTank is not null)
+        if (role == TankRoleMain && _meAsTank is not null)
+            _mainTank = _meAsTank;
+        else if (role == TankRoleOff && _meAsTank is not null)
             _mainTank = _coTank;
         else
             foreach (var tank in Tanks)

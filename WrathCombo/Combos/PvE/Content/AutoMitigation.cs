@@ -254,7 +254,7 @@ internal static class AutoMitigation
         var inDuty = InDuty() && !ContentCheck.IsInFieldOperations;
         var bossTargetingMe = false;
         var job = Player.Job.GetUpgradedJob();
-        MitigationPlans.BeginScan(now, (uint)Svc.ClientState.TerritoryType, job);
+        MitigationPlans.BeginScan(now, (uint)Svc.ClientState.TerritoryType, job, playerId);
         foreach (var obj in Svc.Objects)
         {
             if (obj is not IBattleChara caster || !caster.IsHostile())
@@ -487,7 +487,12 @@ internal static class AutoMitigation
             if (TryGetPlanned(job, action, ref action))
                 return true;
             if (All.Config.AllAutoMitPlanOnly)
+            {
+                // The plan is handling the hit coming up right now: leave it to the plan.
+                if (MitigationPlans.AnyDue(All.Config.AllAutoMitPlanLead))
+                    return false;
                 _reserved = plan.ActionIds.GetValueOrDefault(job);
+            }
         }
 
         var raidwideDue = All.Config.AllAutoMitRaidwide &&
