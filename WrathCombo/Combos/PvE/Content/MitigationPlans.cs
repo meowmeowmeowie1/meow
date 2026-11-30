@@ -48,6 +48,12 @@ internal sealed class MitPlan
     // Built once at load (never on the game thread's hot path)
     internal HashSet<Job> JobSet = [];
     internal string[] UnknownNames = [];
+
+    /// <summary>Rows per job (a plan made for one job has many; a party overview has few).</summary>
+    internal Dictionary<Job, int> RowCount = [];
+
+    /// <summary>Base ids of every action the plan assigns to each job.</summary>
+    internal Dictionary<Job, HashSet<uint>> ActionIds = [];
 }
 
 /// <summary>One row of a plan: a hit and the actions to use for it.</summary>
@@ -372,8 +378,15 @@ internal static class MitigationPlans
                 trigger.Hit = 0;
             if (trigger.Occurrence < 0)
                 trigger.Occurrence = 0;
-            if (trigger.Interval < 0)
+            if (!(trigger.Interval >= 0)) // also NaN
                 trigger.Interval = 0;
+            trigger.Interval = MathF.Min(trigger.Interval, 30f);
+            if (trigger.After is { } a && !float.IsFinite(a.Delay))
+                trigger.After = null;
+            // A lead is "seconds before the hit"; a negative or absurd one would
+            // never fire or would fire long before the hit.
+            if (entry.Lead is { } lead)
+                entry.Lead = float.IsFinite(lead) ? Math.Clamp(lead, 0f, 30f) : null;
         }
 
         if (plan.Jobs.Length == 0)
@@ -386,6 +399,8 @@ internal static class MitigationPlans
     {
         var unknown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         plan.JobSet = [];
+        plan.RowCount = [];
+        plan.ActionIds = [];
 
         foreach (var entry in plan.Entries)
         {
@@ -415,6 +430,11 @@ internal static class MitigationPlans
                 // A Eukrasian shield is two presses (Eukrasia, then the shield).
                 entry.BudgetByJob[job] = planned.Count + planned.Count(p => p.Eukrasian);
                 plan.JobSet.Add(job);
+                plan.RowCount[job] = plan.RowCount.GetValueOrDefault(job) + 1;
+                if (!plan.ActionIds.TryGetValue(job, out var ids))
+                    plan.ActionIds[job] = ids = [];
+                foreach (var p in planned)
+                    ids.Add(p.BaseId);
             }
 
             var conditions = new List<(Job, bool)>();
@@ -459,9 +479,11 @@ internal static class MitigationPlans
     internal static MitPlan? ActivePlan { get; private set; }
 
     private static uint _planTerritory;
-    private static string _planChoice = "";
     private static Job _planJob;
     private static int _planLoadVersion = -1;
+    private static int _planSelectionVersion = -1;
+    private static ulong _planPartyMask;
+    private static int _selectionVersion;
 
     /// <summary>Plans that apply to a territory.</summary>
     internal static IEnumerable<MitPlan> PlansFor(uint territory) =>
@@ -470,35 +492,133 @@ internal static class MitigationPlans
     /// <summary>Whether the plan has rows for this job.</summary>
     internal static bool CoversJob(MitPlan plan, Job job) => plan.JobSet.Contains(job);
 
-    private static void ResolveActivePlan(uint territory, Job job)
+    /// <summary>Key of the stored plan choice: per duty and per job.</summary>
+    internal static string ChoiceKey(uint territory, Job job) => $"{territory}/{job}";
+
+    /// <summary>The plan the player picked for this duty and job, if it still exists and covers the job.</summary>
+    private static MitPlan? ChosenPlan(uint territory, Job job)
     {
-        var choice = Service.Configuration.AutoMitPlanSelection.GetValueOrDefault(territory, "");
-        var version = _loadVersion;
-        if (_planTerritory == territory && _planChoice == choice && _planJob == job && _planLoadVersion == version)
-            return;
+        var choice = Service.Configuration.AutoMitPlanSelection.GetValueOrDefault(ChoiceKey(territory, job));
+        if (string.IsNullOrEmpty(choice))
+            return null;
+        foreach (var plan in Plans)
+            if (plan.Territory.Contains(territory) && plan.JobSet.Contains(job) &&
+                plan.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
+                return plan;
+        return null;
+    }
 
-        _planTerritory = territory;
-        _planChoice = choice;
-        _planJob = job;
-        _planLoadVersion = version;
+    /// <summary>
+    ///     The plan to follow in this duty on this job: the player's choice, else
+    ///     the best automatic match: plans written for a specific composition
+    ///     ("WAR+DRK") only when the party has those jobs, then the plan with the
+    ///     most rows for this job (a SCH sheet over a party overview).
+    /// </summary>
+    /// <param name="partyMask">Jobs in the party (bit per job id), 0 if unknown.</param>
+    internal static MitPlan? ResolvePlan(uint territory, Job job, ulong partyMask)
+    {
+        if (ChosenPlan(territory, job) is { } chosen)
+            return chosen;
 
-        MitPlan? chosen = null, covering = null, any = null;
+        MitPlan? best = null;
+        var bestFits = false;
+        var bestRows = -1;
         foreach (var plan in Plans)
         {
-            if (!plan.Territory.Contains(territory))
+            if (!plan.Territory.Contains(territory) || !plan.JobSet.Contains(job))
                 continue;
-            any ??= plan;
-            if (covering is null && plan.JobSet.Contains(job))
-                covering = plan;
-            if (chosen is null && plan.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
-                chosen = plan;
+            var fits = partyMask == 0 || FitsParty(plan, partyMask);
+            var rows = plan.RowCount.GetValueOrDefault(job);
+            if (best is null || (fits && !bestFits) || (fits == bestFits && rows > bestRows))
+            {
+                best = plan;
+                bestFits = fits;
+                bestRows = rows;
+            }
         }
 
-        var next = chosen ?? covering ?? any;
-        if (ReferenceEquals(next, ActivePlan) && Groups.Count > 0)
+        return best;
+    }
+
+    /// <summary>
+    ///     A plan naming at most two tanks (or two healers) is for that
+    ///     composition: it fits only if the party has them.
+    /// </summary>
+    private static bool FitsParty(MitPlan plan, ulong partyMask)
+    {
+        int tanks = 0, healers = 0, missingTanks = 0, missingHealers = 0;
+        foreach (var job in plan.JobSet)
+        {
+            var inParty = (partyMask & JobBit(job)) != 0;
+            if (job.IsTank())
+            {
+                tanks++;
+                if (!inParty)
+                    missingTanks++;
+            }
+            else if (job.IsHealer())
+            {
+                healers++;
+                if (!inParty)
+                    missingHealers++;
+            }
+        }
+
+        return !(tanks <= 2 && missingTanks > 0) && !(healers <= 2 && missingHealers > 0);
+    }
+
+    private static ulong JobBit(Job job) => (byte)job < 64 ? 1UL << (byte)job : 0;
+
+    /// <summary>
+    ///     The plan that applies here and now on the current job (what the config
+    ///     window and the commands show and edit): the one in use, or the one
+    ///     that will be used at the next pull.
+    /// </summary>
+    internal static MitPlan? CurrentDutyPlan()
+    {
+        var territory = (uint)Svc.ClientState.TerritoryType;
+        if (!Player.Available)
+            return PlansFor(territory).FirstOrDefault();
+        var job = Player.Job.GetUpgradedJob();
+        if (!_switchPending && ActivePlan is { } active && active.Territory.Contains(territory) && _planJob == job &&
+            _planLoadVersion == _loadVersion && _planSelectionVersion == _selectionVersion)
+            return active;
+        return ResolvePlan(territory, job, _partyMask);
+    }
+
+    private static bool _switchPending;
+    private static MitPlan? _pendingPlan;
+
+    private static void ResolveActivePlan(uint territory, Job job)
+    {
+        var version = _loadVersion;
+        if (_planTerritory != territory || _planJob != job || _planLoadVersion != version ||
+            _planSelectionVersion != _selectionVersion || _planPartyMask != _partyMask)
+        {
+            _planTerritory = territory;
+            _planJob = job;
+            _planLoadVersion = version;
+            _planSelectionVersion = _selectionVersion;
+            _planPartyMask = _partyMask;
+            _pendingPlan = ResolvePlan(territory, job, _partyMask);
+            _switchPending = true;
+        }
+
+        if (!_switchPending)
+            return;
+
+        // Never swap plans mid-pull (a reload, a new choice, a party change):
+        // the pull's occurrence counts and hand-outs belong to the plan in use.
+        // The new plan takes over when combat ends.
+        if (!ReferenceEquals(_pendingPlan, ActivePlan) && ActivePlan is not null &&
+            ActivePlan.Territory.Contains(territory) && InCombat())
+            return;
+
+        _switchPending = false;
+        if (ReferenceEquals(_pendingPlan, ActivePlan))
             return; // same plan (e.g. a job swap between pulls): keep the pull's counts
 
-        ActivePlan = next;
+        ActivePlan = _pendingPlan;
         IndexPlan();
     }
 
@@ -554,9 +674,20 @@ internal static class MitigationPlans
     internal static void BeginScan(long now, uint territory, Job job)
     {
         _scanTick = now;
+        BossTargets.Clear();
         ResolveActivePlan(territory, job);
         foreach (var group in Groups.Values)
             group.BeginScan();
+    }
+
+    /// <summary>Who the bosses are attacking this scan.</summary>
+    private static readonly List<ulong> BossTargets = new(4);
+
+    /// <summary>Called for every boss that has a target during the scan.</summary>
+    internal static void ObserveBossTarget(ulong targetId)
+    {
+        if (BossTargets.Count < 8 && !BossTargets.Contains(targetId))
+            BossTargets.Add(targetId);
     }
 
     /// <summary>Called for every casting hostile during the scan.</summary>
@@ -593,6 +724,7 @@ internal static class MitigationPlans
         foreach (var group in Groups.Values)
             group.Reset();
         ResetState();
+        _stickyMainTank = 0;
     }
 
     #endregion
@@ -600,15 +732,29 @@ internal static class MitigationPlans
     #region Timing (pure: no game state, covered by the plan simulation)
 
     // <timing>
+    /// <summary>A castbar of a trigger group seen in the latest scan.</summary>
+    internal readonly record struct SeenCast(long Start, long End, ulong Caster, ulong Target);
+
     /// <summary>
     ///     A set of action ids that announce one mechanic (the boss's visual cast
     ///     and its helpers' casts). Counts how many times the mechanic resolved in
-    ///     this pull and remembers the castbar seen in the latest scan.
+    ///     this pull and keeps the castbars seen in the latest scan.
     /// </summary>
+    /// <remarks>
+    ///     One occurrence = everything of the set that lands close together:
+    ///     effects less than <see cref="ResolveGapMs" /> apart, plus the hits of
+    ///     castbars that started together with the first one (helpers with longer
+    ///     casts, e.g. Gigaflare's Edge's 9 / 13 / 17 s helpers). A castbar is
+    ///     attributed with the very same rule, applied to the moment it will land,
+    ///     so the castbar and the count always agree on the occurrence number.
+    /// </remarks>
     internal sealed class TriggerGroup
     {
         /// <summary>Resolutions closer together than this belong to the same occurrence.</summary>
         public const long ResolveGapMs = 2000;
+
+        /// <summary>Castbars that started within this of each other were cast together.</summary>
+        public const long TogetherMs = 1000;
 
         /// <summary>Occurrences that resolved this pull.</summary>
         public int Completed;
@@ -619,106 +765,143 @@ internal static class MitigationPlans
         /// <summary>Latest resolution.</summary>
         public long LastEffect = long.MinValue;
 
-        public bool Casting;
-        public long CastStart;
-        public long CastEnd;
-        public ulong Caster;
-        public ulong Target;
+        /// <summary>When the last castbar cast together with the latest occurrence's first one ends.</summary>
+        public long WaveEnd = long.MinValue;
 
-        public void BeginScan() => Casting = false;
+        /// <summary>Castbars of this group seen in the latest scan (reused, never reallocated).</summary>
+        public readonly List<SeenCast> Visible = new(4);
 
-        public void ObserveCast(long start, long end, ulong caster, ulong target)
-        {
-            // Several helpers may cast the same mechanic: keep the soonest hit.
-            if (Casting && end >= CastEnd)
-                return;
-            Casting = true;
-            CastStart = start;
-            CastEnd = end;
-            Caster = caster;
-            Target = target;
-        }
+        public void BeginScan() => Visible.Clear();
+
+        public void ObserveCast(long start, long end, ulong caster, ulong target) =>
+            Visible.Add(new SeenCast(start, end, caster, target));
+
+        /// <summary>Whether something landing at <paramref name="tick" /> is part of the latest occurrence.</summary>
+        public bool InLatestOccurrence(long tick) =>
+            LastEffect != long.MinValue &&
+            (tick - LastEffect <= ResolveGapMs || tick <= WaveEnd + ResolveGapMs);
 
         public void OnResolved(long now)
         {
-            if (LastEffect == long.MinValue || now - LastEffect > ResolveGapMs)
+            if (!InLatestOccurrence(now))
             {
                 Completed++;
                 FirstEffect = now;
+                WaveEnd = WaveEndAt(now);
             }
 
             LastEffect = now;
         }
 
+        /// <summary>The end of the castbars that started together with the earliest one still up.</summary>
+        private long WaveEndAt(long now)
+        {
+            var firstStart = long.MaxValue;
+            foreach (var cast in Visible)
+                if (cast.Start <= now && cast.Start < firstStart)
+                    firstStart = cast.Start;
+
+            var end = now;
+            foreach (var cast in Visible)
+                if (cast.Start <= now && cast.Start - firstStart <= TogetherMs && cast.End > end)
+                    end = cast.End;
+            return end;
+        }
+
         /// <summary>
-        ///     The occurrence the visible castbar belongs to: a cast that started
-        ///     after the latest resolution is the next occurrence; one that started
-        ///     before it is a sibling of the occurrence that just resolved.
+        ///     The soonest castbar of an occurrence that has not resolved yet (the
+        ///     next one, <see cref="Completed" /> + 1). Castbars that will land
+        ///     inside the occurrence that just resolved are its stragglers.
         /// </summary>
-        public int CastOccurrence => CastStart > LastEffect ? Completed + 1 : Completed;
+        public bool TryGetPendingCast(out SeenCast pending)
+        {
+            pending = default;
+            var found = false;
+            foreach (var cast in Visible)
+            {
+                if (InLatestOccurrence(cast.End))
+                    continue;
+                if (!found || cast.End < pending.End)
+                {
+                    pending = cast;
+                    found = true;
+                }
+            }
+
+            return found;
+        }
 
         public void Reset()
         {
             Completed = 0;
-            FirstEffect = LastEffect = long.MinValue;
-            Casting = false;
+            FirstEffect = LastEffect = WaveEnd = long.MinValue;
+            Visible.Clear();
         }
     }
 
     /// <summary>
-    ///     When a row's hit lands, if it is coming up (or just landed). Castbar
-    ///     rows use the castbar of their occurrence; "after" rows a fixed delay
-    ///     after their anchor; rows for a later hit of a multi-hit mechanic wait
-    ///     until the first hit actually landed.
+    ///     When a row's hit lands, if it is coming up (or landed less than a
+    ///     second ago). Castbar rows use the castbar of their occurrence; "after"
+    ///     rows (whatever ids they also list in "cast") a fixed delay after their
+    ///     anchor; rows for a later hit of a multi-hit mechanic count from the
+    ///     moment the first hit actually landed.
     /// </summary>
+    /// <param name="aimedAt">
+    ///     The object the castbar is aimed at, or 0 when the hit is not aimed at
+    ///     anyone in particular (self / ground casts, "after" rows): then the main
+    ///     tank is the one taking it.
+    /// </param>
     internal static bool TryGetHitTick(MitTrigger trigger, TriggerGroup? cast, TriggerGroup? anchor, long now,
-        ulong playerId, bool bossTargetingMe, out long hitTick, out bool aimedAtMe)
+        out long hitTick, out ulong aimedAt)
     {
         hitTick = 0;
-        aimedAtMe = bossTargetingMe;
+        aimedAt = 0;
         var want = trigger.Occurrence;
         var laterHit = trigger.Hit > 1;
         var hitOffset = laterHit ? (long)((trigger.Hit - 1) * trigger.Interval * 1000) : 0;
-        const long expiry = (long)(HitExpiry * 1000);
+        const long grace = 1000; // a hit that landed less than this ago is still "due"
 
-        if (cast is not null)
+        if (trigger.After is null)
         {
+            if (cast is null)
+                return false;
+
             // 1. The castbar of this row's occurrence is up
-            if (!laterHit && cast.Casting && (want == 0 || cast.CastOccurrence == want))
+            if (!laterHit)
             {
-                hitTick = cast.CastEnd;
-                var castAtSomeone = cast.Target != 0 && cast.Target != NoObject && cast.Target != cast.Caster;
-                aimedAtMe = castAtSomeone ? cast.Target == playerId : bossTargetingMe;
+                if (!cast.TryGetPendingCast(out var pending) || (want != 0 && cast.Completed + 1 != want))
+                    return false;
+                hitTick = pending.End;
+                var castAtSomeone = pending.Target != 0 && pending.Target != NoObject && pending.Target != pending.Caster;
+                aimedAt = castAtSomeone ? pending.Target : 0;
                 return true;
             }
 
             // 2. A later hit of a multi-hit mechanic whose first hit landed
-            if (laterHit && cast.Completed > 0 && (want == 0 || cast.Completed == want) &&
-                now >= cast.FirstEffect && now - (cast.FirstEffect + hitOffset) <= expiry)
-            {
-                hitTick = cast.FirstEffect + hitOffset;
-                return true;
-            }
+            if (cast.Completed == 0 || (want != 0 && cast.Completed != want) || now < cast.FirstEffect)
+                return false;
+            hitTick = cast.FirstEffect + hitOffset;
+            return hitTick - now >= -grace;
         }
 
-        if (anchor is null || trigger.After is not { } after)
+        if (anchor is null)
             return false;
 
         // 3. A fixed delay after the anchor cast of this row's occurrence
         long anchorEnd;
-        if (anchor.Casting && (want == 0 || anchor.CastOccurrence == want))
-            anchorEnd = anchor.CastEnd;
+        if (anchor.TryGetPendingCast(out var next) && (want == 0 || anchor.Completed + 1 == want))
+            anchorEnd = next.End;
         else if (anchor.Completed > 0 && (want == 0 || anchor.Completed == want))
             anchorEnd = anchor.FirstEffect;
         else
             return false;
 
-        var firstHit = anchorEnd + (long)(after.Delay * 1000);
+        var firstHit = anchorEnd + (long)(trigger.After.Delay * 1000);
         hitTick = firstHit + hitOffset;
         if (laterHit && now < firstHit)
             return false;
-        var eta = (hitTick - now) / 1000f;
-        return eta >= -1f && eta <= MaxLookahead;
+        var eta = hitTick - now;
+        return eta >= -grace && eta <= (long)(MaxLookahead * 1000);
     }
     // </timing>
 
@@ -746,10 +929,16 @@ internal static class MitigationPlans
     internal static readonly HashSet<string> LiveKeys = [];
 
     private static readonly HashSet<Job> PartyJobs = [];
+    private static readonly List<ulong> PartyIds = new(8);
     private static readonly List<IGameObject> Tanks = new(2);
     private static IGameObject? _coTank;
     private static IGameObject? _mainTank;
     private static IGameObject? _offTank;
+    private static ulong _partyMask;
+    private static ulong _stickyMainTank;
+
+    /// <summary><see cref="All.Config.AllAutoMitPlanTankRole" /> values.</summary>
+    internal const int TankRoleAuto = 0, TankRoleMain = 1, TankRoleOff = 2;
 
     private static readonly Comparison<PlanDue> BySoonest = (a, b) => a.Eta.CompareTo(b.Eta);
 
@@ -761,19 +950,24 @@ internal static class MitigationPlans
     }
 
     /// <summary>Called at the end of every scan: turns the casts seen into due rows.</summary>
-    /// <param name="bossTargetId">Who a boss is attacking (0 if no boss was seen).</param>
-    internal static void EndScan(long now, ulong playerId, Job job, bool bossTargetingMe, ulong bossTargetId)
+    internal static void EndScan(long now, ulong playerId, Job job)
     {
         ScanSerial++;
         Due.Clear();
+
+        // Party composition also picks the plan, so it is read in any duty
+        // that has plans (and only there).
+        if (ActivePlan is not null || _pendingPlan is not null)
+            RefreshParty(playerId, job);
+
         if (ActivePlan is not { } plan || !plan.JobSet.Contains(job))
         {
             LiveKeys.Clear();
             return;
         }
 
-        RefreshParty(playerId, bossTargetId);
         var isTank = job.IsTank();
+        var mainTankIsMe = _mainTank is not null && _mainTank.GameObjectId == playerId;
         var disabled = Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(plan.Name);
 
         foreach (var entry in plan.Entries)
@@ -784,10 +978,12 @@ internal static class MitigationPlans
                 continue;
             if (!ConditionsMet(entry))
                 continue;
-            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, bossTargetingMe,
-                    out var hitTick, out var aimedAtMe))
+            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, out var hitTick, out var aimedAt))
                 continue;
 
+            // A castbar aimed at a party member lands on them; anything else
+            // (self / ground casts, helpers, "after" rows) on the main tank.
+            var aimedAtMe = aimedAt != 0 && PartyIds.Contains(aimedAt) ? aimedAt == playerId : mainTankIsMe;
             if (entry.Role == "MT" && !aimedAtMe)
                 continue;
             if (entry.Role == "OT" && (aimedAtMe || !isTank))
@@ -834,11 +1030,14 @@ internal static class MitigationPlans
             Due.Sort(BySoonest);
     }
 
-    private static void RefreshParty(ulong playerId, ulong bossTargetId)
+    private static void RefreshParty(ulong playerId, Job myJob)
     {
         PartyJobs.Clear();
+        PartyIds.Clear();
         Tanks.Clear();
         _coTank = _mainTank = _offTank = null;
+        IGameObject? meAsTank = null;
+        ulong mask = 0;
         foreach (var member in GetPartyMembers())
         {
             var row = member.RealJob?.RowId ?? 0;
@@ -846,18 +1045,45 @@ internal static class MitigationPlans
                 continue;
             var job = ((Job)row).GetUpgradedJob();
             PartyJobs.Add(job);
+            mask |= JobBit(job);
+            PartyIds.Add(member.GameObjectId);
             if (!job.IsTank() || member.GameObject is not { } tank)
                 continue;
             Tanks.Add(tank);
-            if (member.GameObjectId != playerId)
+            if (member.GameObjectId == playerId)
+                meAsTank = tank;
+            else
                 _coTank ??= tank;
         }
 
-        // Main tank = the tank a boss is attacking; without one in view, the
-        // first tank in the party list.
+        _partyMask = mask;
+
+        // Main tank: the tank the boss is attacking. With two bosses on the two
+        // tanks (split phases) or none (boss untargetable), the last clear
+        // answer stands, so the MT stays the MT through those phases.
+        ulong targeted = 0;
+        var targetedCount = 0;
         foreach (var tank in Tanks)
-            if (tank.GameObjectId == bossTargetId)
-                _mainTank = tank;
+            if (BossTargets.Contains(tank.GameObjectId))
+            {
+                targeted = tank.GameObjectId;
+                targetedCount++;
+            }
+
+        if (targetedCount == 1)
+            _stickyMainTank = targeted;
+
+        // A tank can fix their role instead (sheets say MT / OT for the whole fight).
+        var role = myJob.IsTank() ? All.Config.AllAutoMitPlanTankRole.Value : TankRoleAuto;
+        if (role == TankRoleMain && meAsTank is not null)
+            _mainTank = meAsTank;
+        else if (role == TankRoleOff && meAsTank is not null)
+            _mainTank = _coTank;
+        else
+            foreach (var tank in Tanks)
+                if (tank.GameObjectId == _stickyMainTank)
+                    _mainTank = tank;
+
         _mainTank ??= Tanks.Count > 0 ? Tanks[0] : null;
         foreach (var tank in Tanks)
             if (!ReferenceEquals(tank, _mainTank))
@@ -1044,7 +1270,6 @@ internal static class MitigationPlans
         ["Synastry"] = AST.Synastry,
         ["SunSign"] = AST.SunSign,
         ["LadyOfCrowns"] = AST.LadyOfCrown,
-        ["MinorArcana"] = AST.MinorArcana,
     };
 
     /// <summary>Eukrasian shields: Eukrasia first, then the shield (two presses).</summary>
@@ -1092,19 +1317,62 @@ internal static class MitigationPlans
     };
 
     /// <summary>
+    ///     Actions with a short layer that should land close to the hit: handed
+    ///     out at most this many seconds before it, whatever the plan lead.
+    ///     Collective Unconscious' 10% lasts 5 s; Holy Sheltron's Knight's
+    ///     Resolve, Bloodwhetting's / Nascent Flash's Stem the Flow and Heart of
+    ///     Corundum's Clarity of Corundum last 4 s.
+    /// </summary>
+    private static readonly Dictionary<uint, float> MaxLead = new()
+    {
+        [AST.CollectiveUnconscious] = 4f,
+        [PLD.Sheltron] = 4f,
+        [WAR.RawIntuition] = 4f,
+        [WAR.NascentFlash] = 4f,
+        [GNB.HeartOfStone] = 4f,
+    };
+
+    /// <summary>The shields a Eukrasian row's base action turns into under Eukrasia.</summary>
+    private static bool IsEukrasianShieldOf(uint baseId, uint fired) =>
+        baseId == SGE.Prognosis ? fired is SGE.EukrasianPrognosis or SGE.EukrasianPrognosis2
+        : baseId == SGE.Diagnosis && fired == SGE.EukrasianDiagnosis;
+
+    /// <summary>Whether a row's target (co-tank / MT / OT) applies to this action, or it is used on me.</summary>
+    internal static bool UsesRowTarget(Lumina.Excel.Sheets.Action sheet) =>
+        sheet.TargetArea || sheet.CanTargetParty || sheet.CanTargetAlly;
+
+    /// <summary>
+    ///     Party mitigation somebody else already put up: a second one would not
+    ///     stack and would waste the cooldown (two melee both told to Feint).
+    /// </summary>
+    private static bool AlreadyCovered(uint baseId, IGameObject me)
+    {
+        var enemy = CurrentTarget;
+        return baseId switch
+        {
+            RoleActions.Melee.Feint => enemy.HasStatus(RoleActions.Melee.Debuffs.Feint, true),
+            RoleActions.Caster.Addle => enemy.HasStatus(RoleActions.Caster.Debuffs.Addle, true),
+            RoleActions.Tank.Reprisal => enemy.HasStatus(RoleActions.Tank.Debuffs.Reprisal, true),
+            MCH.Dismantle => enemy.HasStatus(MCH.Debuffs.Dismantled, true),
+            BRD.Troubadour or MCH.Tactician or DNC.ShieldSamba =>
+                me.HasStatusEffects([BRD.Buffs.Troubadour, MCH.Buffs.Tactician, DNC.Buffs.ShieldSamba], anyOwner: true),
+            _ => false,
+        };
+    }
+
+    /// <summary>
     ///     The row's actions for this job that can be pressed right now and would
     ///     work, in plan order: learned, off cooldown, the right kind for this
-    ///     moment (oGCD in a weave window, GCD in the GCD slot), castable (no
-    ///     cast-time spell while moving), with a living target in range (or an
-    ///     enemy in reach for Reprisal / Feint / Addle / Dismantle), and not
-    ///     already running on whoever it is for.
+    ///     moment, castable (no cast-time spell while moving), close enough to the
+    ///     hit, with a living target in range (or an enemy in reach for actions
+    ///     used on one), and not already running on whoever it is for.
     /// </summary>
-    /// <param name="weaveWindow">
-    ///     True in a weave window (only oGCDs are offered), false when the GCD is
-    ///     coming up (only GCD heals / shields are offered), so GCDs are never
-    ///     delayed and a GCD is never clipped.
-    /// </param>
-    internal static void AddReadyActions(MitPlanEntry entry, Job job, IGameObject? target, List<uint> list, bool weaveWindow)
+    /// <param name="eta">Seconds until the row's hit.</param>
+    /// <param name="allowOgcd">oGCDs may be offered (a weave window, or the GCD is not in use).</param>
+    /// <param name="allowGcd">GCD heals / shields may be offered (the GCD slot).</param>
+    /// <param name="fired">What this row's hit already handed out (null: nothing yet).</param>
+    internal static void AddReadyActions(MitPlanEntry entry, Job job, IGameObject? target, float eta, List<uint> list,
+        bool allowOgcd, bool allowGcd, ICollection<uint>? fired)
     {
         if (!entry.ByJob.TryGetValue(job, out var planned))
             return;
@@ -1115,42 +1383,82 @@ internal static class MitigationPlans
         if (target is IBattleChara { IsDead: true })
             return;
 
-        var statusHolder = (target as IBattleChara) ?? me;
         bool? moving = null;
         foreach (var plannedAction in planned)
         {
-            var action = plannedAction.Eukrasian && !me.HasStatus(SGE.Buffs.Eukrasia)
-                ? SGE.Eukrasia
-                : OriginalHook(plannedAction.BaseId);
+            var baseId = plannedAction.BaseId;
+            uint action;
+            if (plannedAction.Eukrasian && !me.HasStatus(SGE.Buffs.Eukrasia))
+            {
+                // The shield already went out (on an Eukrasia that was up): no stray Eukrasia after it.
+                var shieldDone = false;
+                if (fired is not null)
+                    foreach (var f in fired)
+                        if (IsEukrasianShieldOf(baseId, f))
+                            shieldDone = true;
+                if (shieldDone)
+                    continue;
+                action = SGE.Eukrasia;
+            }
+            else
+                action = OriginalHook(baseId);
+
             if (action == 0 || !action.LevelChecked() || !ActionReady(action))
                 continue;
+
+            // The button shows the action's follow-up (Earthly Star -> Stellar
+            // Detonation, Macrocosmos -> Microcosmos, Liturgy -> the bell,
+            // Neutral Sect -> Sun Sign, Temperance -> Divine Caress, ...): the
+            // planned action itself was already used. Upgrades share the base's
+            // recast, so they are never ready while it is on cooldown.
+            if (action != baseId && !plannedAction.Eukrasian &&
+                GetAttackType(baseId) == ActionAttackType.Ability && IsOnCooldown(baseId))
+                continue;
+
+            if (MaxLead.TryGetValue(baseId, out var maxLead) && eta > maxLead)
+                continue;
+
             if (!ActionSheet.TryGetValue(action, out var sheet))
                 continue;
 
             // Eukrasia does not use the GCD, so it goes in a weave window.
             var isGcd = action != SGE.Eukrasia &&
                         GetAttackType(action) is ActionAttackType.Spell or ActionAttackType.Weaponskill;
-            if (isGcd == weaveWindow)
+            if (isGcd ? !allowGcd : !allowOgcd)
                 continue;
 
             // A cast-time spell cannot be cast while moving (Wrath may also block it).
             if (isGcd && (moving ??= IsMoving()) && CastTimeMs(action) > 0)
                 continue;
 
+            // Self-only actions on a co-tank / MT row are still used on me.
+            var actionTarget = target is not null && UsesRowTarget(sheet) ? target : null;
             if (!sheet.TargetArea)
             {
-                if (target is not null)
+                if (actionTarget is not null)
                 {
-                    if (!InActionRange(action, target))
+                    if (!InActionRange(action, actionTarget))
                         continue;
                 }
-                else if (NeedsEnemyInRange.Contains(plannedAction.BaseId) &&
-                         (!HasBattleTarget() || !InActionRange(action)))
+                else if (!sheet.CanTargetSelf)
+                {
+                    // Needs another player (Nascent Flash, Intervention, Cover,
+                    // Shirk on a self row): there is nobody to put it on.
+                    if (!sheet.CanTargetHostile)
+                        continue;
+                    // Used on an enemy (Feint, Addle, Pneuma, Provoke).
+                    if (!HasBattleTarget() || !InActionRange(action))
+                        continue;
+                }
+                else if (NeedsEnemyInRange.Contains(baseId) && (!HasBattleTarget() || !InActionRange(action)))
                     continue;
             }
 
-            if (ActiveStatuses.TryGetValue(plannedAction.BaseId, out var statuses) &&
+            var statusHolder = (actionTarget as IBattleChara) ?? me;
+            if (ActiveStatuses.TryGetValue(baseId, out var statuses) &&
                 statusHolder.HasStatusEffects(statuses, anyOwner: true))
+                continue;
+            if (AlreadyCovered(baseId, me))
                 continue;
 
             if (!list.Contains(action))
@@ -1197,14 +1505,15 @@ internal static class MitigationPlans
         Service.Configuration.Save();
     }
 
-    internal static void SelectPlan(uint territory, string? planName)
+    internal static void SelectPlan(uint territory, Job job, string? planName)
     {
+        var key = ChoiceKey(territory, job);
         if (string.IsNullOrEmpty(planName))
-            Service.Configuration.AutoMitPlanSelection.Remove(territory);
+            Service.Configuration.AutoMitPlanSelection.Remove(key);
         else
-            Service.Configuration.AutoMitPlanSelection[territory] = planName;
+            Service.Configuration.AutoMitPlanSelection[key] = planName;
         Service.Configuration.Save();
-        _planTerritory = 0; // re-resolve on the next scan
+        _selectionVersion++; // re-resolved on the next scan (after the pull, if in one)
     }
 
     #endregion
@@ -1236,23 +1545,28 @@ internal static class MitigationPlans
         ImGui.SameLine();
         if (ImGui.SmallButton("Reload"))
             Reload();
-        ImGuiEx.Tooltip($"Re-reads the shipped plans and your own from:\n{UserPlanDirectory}");
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip($"Re-reads the shipped plans and your own from:\n{UserPlanDirectory}");
         if (LoadError.Length > 0)
             ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, LoadError);
 
         MitPlan? shown;
         if (here.Count > 0)
         {
-            var choice = Service.Configuration.AutoMitPlanSelection.GetValueOrDefault(territory, "");
-            var current = here.FirstOrDefault(p => p.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
-                          ?? here.FirstOrDefault(p => CoversJob(p, job)) ?? here[0];
+            var current = CurrentDutyPlan();
+            var chosen = Service.Configuration.AutoMitPlanSelection.ContainsKey(ChoiceKey(territory, job));
             ImGui.SetNextItemWidth(320f);
-            if (ImGui.BeginCombo("Plan for this duty", current.Name))
+            if (ImGui.BeginCombo($"Plan for this duty ({job})", current is null ? "none for this job" :
+                    chosen ? current.Name : $"Automatic: {current.Name}"))
             {
+                if (ImGui.Selectable("Automatic (best match for your job and party)", !chosen))
+                    SelectPlan(territory, job, null);
                 foreach (var plan in here)
                 {
-                    if (ImGui.Selectable(plan.Name, ReferenceEquals(plan, current)))
-                        SelectPlan(territory, plan.Name);
+                    if (!CoversJob(plan, job))
+                        continue;
+                    if (ImGui.Selectable(plan.Name, chosen && ReferenceEquals(plan, current)))
+                        SelectPlan(territory, job, plan.Name);
                     if (ImGui.IsItemHovered() && plan.Source.Length > 0)
                         ImGui.SetTooltip(plan.Source);
                 }
@@ -1260,7 +1574,9 @@ internal static class MitigationPlans
                 ImGui.EndCombo();
             }
 
-            shown = current;
+            if (InCombat() && _switchPending)
+                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, "The new plan takes over after this pull.");
+            shown = current ?? here[0];
         }
         else
         {

@@ -116,8 +116,9 @@ public partial class WrathCombo
             $"{Command} gapexclude on | off → Exclude ALL gap closers from the rotation (every job).\n" +
             $"{Command} potion on | off → Toggle automatic potions in openers (default off).\n" +
             $"{Command} mit on | off → Toggle castbar / timeline auto-mitigation (every job).\n" +
-            $"{Command} mit plan list | use <name> | skip <id> | unskip <id> | reset | reload → Fight mitigation plans (ultimates).\n" +
+            $"{Command} mit plan list | use <name|auto> | skip <id> | unskip <id> | reset | reload → Fight mitigation plans (ultimates).\n" +
             $"{Command} mit ground me | boss → Place plan ground-targeted actions (Soil, Asylum, Star) on you or on the boss.\n" +
+            $"{Command} mit role auto | mt | ot → Which tank you are for plan rows marked MT / OT (auto: whoever the boss attacks).\n" +
             $"{Command} tracker show | hide → Toggle the next-action tracker window.\n" +
             $"{Command} tracker reset → Un-hide and re-center it if you lost it.\n" +
             $"{Command} auto → Toggle Auto-rotation on/off.\n" +
@@ -1079,6 +1080,28 @@ public partial class WrathCombo
             return;
         }
 
+        if (argument.Length > 1 && argument[1].Equals("role", StringComparison.OrdinalIgnoreCase))
+        {
+            var role = argument.Length > 2 ? argument[2].ToLowerInvariant() : "";
+            var value = role switch
+            {
+                "mt" or "main" => MitigationPlans.TankRoleMain,
+                "ot" or "off" => MitigationPlans.TankRoleOff,
+                "auto" => MitigationPlans.TankRoleAuto,
+                _ => -1,
+            };
+            if (value < 0)
+            {
+                DuoLog.Error("[AutoMit] Usage: /mytweak mit role auto | mt | ot");
+                return;
+            }
+
+            Combos.PvE.All.Config.AllAutoMitPlanTankRole.Value = value;
+            Service.Configuration.Save();
+            DuoLog.Information($"[AutoMit] Plan tank role: {(value == MitigationPlans.TankRoleMain ? "main tank" : value == MitigationPlans.TankRoleOff ? "off-tank" : "automatic")}");
+            return;
+        }
+
         if (argument.Length > 1 && argument[1].Equals("ground", StringComparison.OrdinalIgnoreCase))
         {
             var onBoss = argument.Length > 2
@@ -1111,7 +1134,7 @@ public partial class WrathCombo
         var territory = (uint)Svc.ClientState.TerritoryType;
         var sub = argument.Length > 2 ? argument[2].ToLowerInvariant() : "list";
         var rest = argument.Length > 3 ? string.Join(' ', argument.Skip(3)).Trim() : "";
-        var plan = MitigationPlans.ActivePlan ?? MitigationPlans.PlansFor(territory).FirstOrDefault();
+        var plan = MitigationPlans.CurrentDutyPlan();
 
         switch (sub)
         {
@@ -1126,9 +1149,30 @@ public partial class WrathCombo
                 break;
 
             case "use":
-                MitigationPlans.SelectPlan(territory, rest);
-                DuoLog.Information($"[MitPlans] Plan for this duty: {(rest.Length == 0 ? "automatic" : rest)}");
+            {
+                var job = Player.Job.GetUpgradedJob();
+                if (rest.Length > 0 && !rest.Equals("auto", StringComparison.OrdinalIgnoreCase))
+                {
+                    var match = MitigationPlans.PlansFor(territory)
+                        .FirstOrDefault(p => p.Name.Equals(rest, StringComparison.OrdinalIgnoreCase));
+                    if (match is null || !MitigationPlans.CoversJob(match, job))
+                    {
+                        DuoLog.Error(match is null
+                            ? $"[MitPlans] No plan named '{rest}' for this duty. Use '/mytweak mit plan list'."
+                            : $"[MitPlans] {match.Name} has no rows for {job}.");
+                        break;
+                    }
+
+                    rest = match.Name;
+                }
+                else
+                    rest = "";
+
+                MitigationPlans.SelectPlan(territory, job, rest);
+                DuoLog.Information($"[MitPlans] Plan for this duty on {job}: {(rest.Length == 0 ? "automatic" : rest)}" +
+                                   (CustomComboNS.Functions.CustomComboFunctions.InCombat() ? " (from the next pull)" : ""));
                 break;
+            }
 
             case "skip":
             case "unskip":
@@ -1162,7 +1206,7 @@ public partial class WrathCombo
                 break;
 
             default:
-                DuoLog.Error("[MitPlans] Usage: /mytweak mit plan list | use <name> | skip <id> | unskip <id> | reset | reload");
+                DuoLog.Error("[MitPlans] Usage: /mytweak mit plan list | use <name|auto> | skip <id> | unskip <id> | reset | reload");
                 break;
         }
     }

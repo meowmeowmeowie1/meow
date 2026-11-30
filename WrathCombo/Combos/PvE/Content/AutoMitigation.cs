@@ -253,7 +253,6 @@ internal static class AutoMitigation
         //    or a far-away pack never spends cooldowns.
         var inDuty = InDuty() && !ContentCheck.IsInFieldOperations;
         var bossTargetingMe = false;
-        ulong bossTargetId = 0;
         var job = Player.Job.GetUpgradedJob();
         MitigationPlans.BeginScan(now, (uint)Svc.ClientState.TerritoryType, job);
         foreach (var obj in Svc.Objects)
@@ -262,10 +261,11 @@ internal static class AutoMitigation
                 continue;
 
             var targetingMe = caster.TargetObjectId == playerId;
-            if (!bossTargetingMe && targetingMe && TargetIsBoss(caster))
-                bossTargetingMe = true;
-            if (bossTargetId == 0 && caster.TargetObjectId is not (0 or InvalidObjectId) && TargetIsBoss(caster))
-                bossTargetId = caster.TargetObjectId;
+            if (caster.TargetObjectId is not (0 or InvalidObjectId) && TargetIsBoss(caster))
+            {
+                bossTargetingMe |= targetingMe;
+                MitigationPlans.ObserveBossTarget(caster.TargetObjectId);
+            }
 
             if (!caster.IsCasting)
                 continue;
@@ -324,7 +324,7 @@ internal static class AutoMitigation
         }
 
         BossTargetingMe = bossTargetingMe;
-        MitigationPlans.EndScan(now, playerId, job, bossTargetingMe, bossTargetId);
+        MitigationPlans.EndScan(now, playerId, job);
 
         // Whether a castbar backed each reading: the only countdown that is
         // authoritative about when the hit lands.
@@ -469,15 +469,25 @@ internal static class AutoMitigation
         // Base classes (GLA, PGL, ...) use their job's kit
         var job = Player.Job.GetUpgradedJob();
 
+        // Passage of Arms is a channel: any other action ends it. While a
+        // planned one is up and its hit is still coming, hold every button.
+        if (job == Job.PLD && Environment.TickCount64 < _wingsHoldUntil &&
+            (LocalPlayer!.HasStatus(PLD.Buffs.PassageOfArms) || JustUsed(PLD.PassageOfArms, 0.5f)))
+        {
+            action = All.Cease;
+            return true;
+        }
+
         // 0. A fight plan for this duty (ultimates): the sheet decides which
-        //    cooldown goes on which hit; the generic reaction only fills in when
-        //    the plan does not cover this job (or "plan only" is off).
+        //    cooldown goes on which hit; the generic reaction fills in the rest,
+        //    without the cooldowns the plan assigns ("plan only").
+        _reserved = null;
         if (All.Config.AllAutoMitPlans && MitigationPlans.ActivePlan is { } plan && MitigationPlans.CoversJob(plan, job))
         {
             if (TryGetPlanned(job, action, ref action))
                 return true;
             if (All.Config.AllAutoMitPlanOnly)
-                return false;
+                _reserved = plan.ActionIds.GetValueOrDefault(job);
         }
 
         var raidwideDue = All.Config.AllAutoMitRaidwide &&
@@ -498,6 +508,7 @@ internal static class AutoMitigation
         {
             Candidates.Clear();
             AddTankbusterCandidates(job, Candidates);
+            RemoveReserved(Candidates);
             if (TrySelect(Tankbuster, TankbusterBudget, Candidates, out action))
                 return true;
         }
@@ -506,6 +517,7 @@ internal static class AutoMitigation
         {
             Candidates.Clear();
             AddRaidwideCandidates(job, Candidates);
+            RemoveReserved(Candidates);
             if (TrySelect(Raidwide, All.Config.AllAutoMitRaidwideBudget, Candidates, out action))
                 return true;
 
@@ -529,11 +541,72 @@ internal static class AutoMitigation
         return false;
     }
 
+    /// <summary>
+    ///     With "plan only": the actions the active plan assigns to this job.
+    ///     The generic reaction does not spend them, so they are there for the
+    ///     hits the plan put them on; everything else (other cooldowns, the
+    ///     self-heals) still reacts as usual.
+    /// </summary>
+    private static HashSet<uint>? _reserved;
+
+    private static void RemoveReserved(List<uint> candidates)
+    {
+        if (_reserved is not { Count: > 0 } reserved)
+            return;
+        for (var i = candidates.Count - 1; i >= 0; i--)
+        {
+            var candidate = candidates[i];
+            var isReserved = reserved.Contains(candidate);
+            if (!isReserved)
+                foreach (var baseId in reserved)
+                    if (OriginalHook(baseId) == candidate)
+                    {
+                        isReserved = true;
+                        break;
+                    }
+
+            if (isReserved)
+                candidates.RemoveAt(i);
+        }
+    }
+
     /// <summary>Hand-outs per plan row occurrence (see <see cref="MitigationPlans.PlanDue.Key" />).</summary>
     private static readonly Dictionary<string, Channel> PlanChannels = [];
 
     private static readonly List<string> StaleKeys = [];
     private static int _planCleanupScan = -1;
+
+    /// <summary>Until when a planned Passage of Arms is held (its hit, plus a moment).</summary>
+    private static long _wingsHoldUntil;
+
+    /// <summary>Since when the GCD has not been rolling (0 = it is rolling).</summary>
+    private static long _gcdIdleSince;
+
+    /// <summary>
+    ///     Live plan retargets: the action, who it goes on and until when. A
+    ///     retarget registered for a hand-out that is no longer shown (pressed
+    ///     on another button, the hit passed, the co-tank left range) must not
+    ///     redirect a later use of the same action, so the resolver only answers
+    ///     while the hand-out is still being shown.
+    /// </summary>
+    private static readonly Dictionary<uint, (ulong Target, long Until)> PlanRetargets = [];
+
+    private static readonly Dictionary<uint, Func<IGameObject?>> PlanResolvers = [];
+
+    /// <summary>How long a shown retarget stays valid without being shown again.</summary>
+    private const long RetargetLiveMs = 500;
+
+    private static Func<IGameObject?> PlanResolver(uint action)
+    {
+        if (!PlanResolvers.TryGetValue(action, out var resolver))
+            PlanResolvers[action] = resolver = [ActionRetargeting.TargetResolver] () =>
+            {
+                if (!PlanRetargets.TryGetValue(action, out var live) || Environment.TickCount64 > live.Until)
+                    return null; // stale: the press keeps its normal target
+                return Svc.Objects.SearchById(live.Target);
+            };
+        return resolver;
+    }
 
     /// <summary>
     ///     Hands out the active plan's rows that are due, soonest first, each
@@ -542,6 +615,8 @@ internal static class AutoMitigation
     /// <param name="pressed">The combo action that was pressed (for retargeting).</param>
     private static bool TryGetPlanned(Job job, uint pressed, ref uint action)
     {
+        var now = Environment.TickCount64;
+
         // Drop the records of hits that are over (once per scan, not per press).
         if (_planCleanupScan != MitigationPlans.ScanSerial)
         {
@@ -555,6 +630,12 @@ internal static class AutoMitigation
                 foreach (var key in StaleKeys)
                     PlanChannels.Remove(key);
             }
+
+            // GCD idle for a while = downtime / nothing to hit (or not pressing).
+            if (RemainingGCD > 0f)
+                _gcdIdleSince = 0;
+            else if (_gcdIdleSince == 0)
+                _gcdIdleSince = now;
         }
 
         if (MitigationPlans.Due.Count == 0)
@@ -562,33 +643,66 @@ internal static class AutoMitigation
 
         var lead = All.Config.AllAutoMitPlanLead;
         bool? weaveWindow = null;
+        var allowGcd = false;
+        var allowOgcd = false;
         foreach (var due in MitigationPlans.Due)
         {
             if (due.Eta > (due.Entry.Lead ?? lead))
                 continue;
 
             // oGCDs only in weave windows, GCD heals / shields only in the GCD
-            // slot: GCDs are never delayed and never clipped.
-            weaveWindow ??= CanWeave();
+            // slot: GCDs are never delayed and never clipped. When the GCD is
+            // not in use (boss untargetable, nothing in reach), there is no GCD
+            // to delay, so oGCDs go out too.
+            if (weaveWindow is null)
+            {
+                weaveWindow = CanWeave();
+                var gcdUnused = _gcdIdleSince != 0 && (!HasBattleTarget() || now - _gcdIdleSince > 1500);
+                allowOgcd = weaveWindow.Value || gcdUnused;
+                allowGcd = !weaveWindow.Value;
+            }
 
+            PlanChannels.TryGetValue(due.Key, out var channel);
             Candidates.Clear();
-            MitigationPlans.AddReadyActions(due.Entry, job, due.Target, Candidates, weaveWindow.Value);
-            if (Candidates.Count == 0 && !PlanChannels.ContainsKey(due.Key))
+            MitigationPlans.AddReadyActions(due.Entry, job, due.Target, due.Eta, Candidates, allowOgcd, allowGcd,
+                channel?.Fired.Keys);
+            if (Candidates.Count == 0 && channel is null)
                 continue;
 
-            if (!PlanChannels.TryGetValue(due.Key, out var channel))
+            if (channel is null)
                 PlanChannels[due.Key] = channel = new Channel();
             if (!TrySelect(channel, MitigationPlans.Budget(due.Entry, job), Candidates, out var planned))
                 continue;
 
-            // Co-tank / MT / OT rows go on that tank; ground-targeted actions
-            // (Sacred Soil, Asylum, Earthly Star, ...) are placed on the row's
-            // target, else on me or on the boss as configured (Wrath clamps the
-            // spot to the action's range).
+            // Co-tank / MT / OT rows go on that tank (actions that can only be
+            // used on oneself stay on me); ground-targeted actions (Sacred
+            // Soil, Asylum, Earthly Star, ...) are placed on the row's target,
+            // else on me or on the boss as configured (Wrath clamps the spot to
+            // the action's range).
             var target = due.Target;
-            if (target is null && ActionSheet.TryGetValue(planned, out var sheet) && sheet.TargetArea)
-                target = (All.Config.AllAutoMitGroundTarget == GroundOnBoss ? GroundBoss() : null) ?? LocalPlayer;
-            action = target is not null ? planned.Retarget([pressed], target) : planned;
+            if (ActionSheet.TryGetValue(planned, out var sheet))
+            {
+                if (target is not null && !MitigationPlans.UsesRowTarget(sheet))
+                    target = null;
+                if (target is null && sheet.TargetArea)
+                    target = (All.Config.AllAutoMitGroundTarget == GroundOnBoss ? GroundBoss() : null) ?? LocalPlayer;
+            }
+
+            if (target is not null)
+            {
+                PlanRetargets[planned] = (target.GameObjectId, now + RetargetLiveMs);
+                action = planned.Retarget([pressed], PlanResolver(planned));
+            }
+            else
+            {
+                // Used on me: a leftover retarget of the same action must not redirect it.
+                PlanRetargets.Remove(planned);
+                action = planned;
+            }
+
+            // Hold the buttons while a planned Passage of Arms channels (until just after its hit).
+            if (planned == PLD.PassageOfArms)
+                _wingsHoldUntil = now + (long)((MathF.Max(0f, due.Eta) + 1f) * 1000);
             return true;
         }
 

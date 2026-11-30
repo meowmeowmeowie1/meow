@@ -476,8 +476,8 @@ public partial class Configuration : IPluginConfiguration
 
     public Dictionary<uint, uint> IgnoredNPCs { get; set; } = new();
 
-    /// Auto-mitigation: the fight plan chosen per territory (plan name); absent = automatic.
-    public Dictionary<uint, string> AutoMitPlanSelection { get; set; } = [];
+    /// Auto-mitigation: the fight plan chosen per territory and job ("territory/JOB" -> plan name); absent = automatic.
+    public Dictionary<string, string> AutoMitPlanSelection { get; set; } = [];
 
     /// Auto-mitigation: plan rows (hits) the player turned off, by plan name.
     public Dictionary<string, HashSet<string>> AutoMitPlanDisabledEntries { get; set; } = [];

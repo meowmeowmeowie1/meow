@@ -64,8 +64,15 @@ internal partial class All
                         ImGui.Indent();
                         UserConfig.DrawSliderFloat(1f, 10f, AllAutoMitPlanLead,
                             "Plan lead time: start a row's actions this many seconds before its hit", decimals: 1);
-                        UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Plan only",
-                            "While a plan covers your job, do not also react generically to castbars, markers or the timeline, so cooldowns are not spent on hits the plan assigns elsewhere.");
+                        UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Keep the plan's cooldowns for the plan",
+                            "While a plan covers your job, the generic reaction to castbars, markers and the timeline still runs, but never spends a cooldown the plan assigns to you, so it is there for the hit the plan put it on. Off: the generic reaction may use any cooldown.");
+                        ImGui.TextUnformatted("Tanks: rows marked MT / OT are for");
+                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "Automatic",
+                            "Whoever the boss is attacking is the MT. In phases where two bosses are on the two tanks (or the boss is untargetable), the last tank that held the boss alone stays the MT.", Content.MitigationPlans.TankRoleAuto);
+                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am MT",
+                            "You follow the sheet's MT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleMain);
+                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am OT",
+                            "You follow the sheet's OT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleOff);
                         ImGui.TextUnformatted("Ground-targeted actions (Sacred Soil, Asylum, Liturgy of the Bell, Earthly Star):");
                         UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On me",
                             "Placed where you stand.", 0);
@@ -116,7 +123,8 @@ internal partial class All
         public static readonly UserInt
             AllAutoMitRaidwideBudget = new("AllAutoMitRaidwideBudget", 1),
             AllAutoMitHealHP = new("AllAutoMitHealHP", 60),
-            AllAutoMitGroundTarget = new("AllAutoMitGroundTarget", 0);
+            AllAutoMitGroundTarget = new("AllAutoMitGroundTarget", 0),
+            AllAutoMitPlanTankRole = new("AllAutoMitPlanTankRole", 0);
 
         #endregion
     }
