@@ -487,12 +487,7 @@ internal static class AutoMitigation
             if (TryGetPlanned(job, action, ref action))
                 return true;
             if (All.Config.AllAutoMitPlanOnly)
-            {
-                // The plan is handling the hit coming up right now: leave it to the plan.
-                if (MitigationPlans.AnyDue(All.Config.AllAutoMitPlanLead))
-                    return false;
                 _reserved = plan.ActionIds.GetValueOrDefault(job);
-            }
         }
 
         var raidwideDue = All.Config.AllAutoMitRaidwide &&
@@ -538,6 +533,7 @@ internal static class AutoMitigation
 
                 Candidates.Clear();
                 AddSelfHeals(Candidates, melee: job.IsMeleeDps());
+                RemoveReserved(Candidates);
                 if (TrySelect(Heals, HealBudget, Candidates, out action))
                     return true;
             }
@@ -584,8 +580,23 @@ internal static class AutoMitigation
     /// <summary>Until when a planned Passage of Arms is held (its hit, plus a moment).</summary>
     private static long _wingsHoldUntil;
 
-    /// <summary>Since when the GCD has not been rolling (0 = it is rolling).</summary>
-    private static long _gcdIdleSince;
+    /// <summary>
+    ///     The GCD is ready but this button has no GCD to press now (no enemy
+    ///     targeted, the boss is untargetable, or it is out of reach): an oGCD
+    ///     delays nothing.
+    /// </summary>
+    private static bool GcdUnusable(uint pressed)
+    {
+        if (RemainingGCD > 0f)
+            return false;
+        var gcd = OriginalHook(pressed);
+        if (GetAttackType(gcd) is not (ActionAttackType.Weaponskill or ActionAttackType.Spell))
+            return true; // this button has no GCD
+        // An attack needs an enemy in reach; a heal / self GCD can always be pressed.
+        if (ActionSheet.TryGetValue(gcd, out var sheet) && sheet.CanTargetHostile && !sheet.CanTargetSelf)
+            return !HasBattleTarget() || !InActionRange(gcd);
+        return false;
+    }
 
     /// <summary>
     ///     Live plan retargets: the action, who it goes on and until when. A
@@ -636,11 +647,6 @@ internal static class AutoMitigation
                     PlanChannels.Remove(key);
             }
 
-            // GCD idle for a while = downtime / nothing to hit (or not pressing).
-            if (RemainingGCD > 0f)
-                _gcdIdleSince = 0;
-            else if (_gcdIdleSince == 0)
-                _gcdIdleSince = now;
         }
 
         if (MitigationPlans.Due.Count == 0)
@@ -662,8 +668,7 @@ internal static class AutoMitigation
             if (weaveWindow is null)
             {
                 weaveWindow = CanWeave();
-                var gcdUnused = _gcdIdleSince != 0 && (!HasBattleTarget() || now - _gcdIdleSince > 1500);
-                allowOgcd = weaveWindow.Value || gcdUnused;
+                allowOgcd = weaveWindow.Value || GcdUnusable(pressed);
                 allowGcd = !weaveWindow.Value;
             }
 

@@ -232,7 +232,9 @@ public static class ActionWatching
 
             // Fight plans count how often each planned mechanic resolved.
             if (actionType == ActionType.Action)
-                Combos.PvE.Content.MitigationPlans.OnActionEffect(actionId);
+                Combos.PvE.Content.MitigationPlans.OnActionEffect(actionId,
+                    fromPlayer: casterPtr != null &&
+                                casterPtr->GameObject.ObjectKind != FFXIVClientStructs.FFXIV.Client.Game.Object.ObjectKind.BattleNpc);
             var currentTick = Environment.TickCount64;
             var playerObjectId = LocalPlayer.GameObjectId;
             var partyMembers = GetPartyMembers().ToDictionary(x => x.GameObjectId);

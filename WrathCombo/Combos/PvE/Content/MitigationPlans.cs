@@ -280,6 +280,10 @@ internal static class MitigationPlans
         if (wanted.Count > 0)
             foreach (var (id, sheet) in ActionSheet)
             {
+                // Only enemy actions: a player action of the same name (Holy,
+                // Flare, ...) must not count as the boss's mechanic.
+                if (sheet.IsPlayerAction || sheet.ClassJobCategory.RowId != 0)
+                    continue;
                 var name = sheet.Name.ToString();
                 if (name.Length == 0 || !wanted.Contains(name))
                     continue;
@@ -670,7 +674,7 @@ internal static class MitigationPlans
         if (Groups.TryGetValue(key, out var group))
             return group;
 
-        Groups[key] = group = new TriggerGroup();
+        Groups[key] = group = new TriggerGroup { Ids = ids };
         foreach (var id in ids)
         {
             if (!GroupsById.TryGetValue(id, out var list))
@@ -755,14 +759,36 @@ internal static class MitigationPlans
     ///     the combos are evaluated (Performance Mode), since it does not depend
     ///     on a scan having seen the castbar.
     /// </summary>
-    internal static void OnActionEffect(uint actionId)
+    internal static void OnActionEffect(uint actionId, bool fromPlayer)
     {
-        if (GroupsById.Count == 0 || !GroupsById.TryGetValue(actionId, out var groups))
+        if (GroupsById.Count == 0 || fromPlayer || !GroupsById.TryGetValue(actionId, out var groups))
             return;
 
         var now = Environment.TickCount64;
+        var castMs = ActionSheet.TryGetValue(actionId, out var sheet) ? sheet.Cast100ms * 100L : 0;
         foreach (var group in groups)
-            group.OnResolved(now);
+        {
+            // A new occurrence: read the group's castbars now, so helpers cast
+            // together with this one count with it even if no scan saw them
+            // (Performance Mode, dead).
+            if (!group.InLatestOccurrence(now))
+                RescanGroup(group, now);
+            group.OnResolved(now, now - castMs);
+        }
+    }
+
+    /// <summary>Replaces a group's castbars with the ones up right now (rare: once per occurrence).</summary>
+    private static void RescanGroup(TriggerGroup group, long now)
+    {
+        group.Visible.Clear();
+        foreach (var obj in Svc.Objects)
+        {
+            if (obj is not IBattleChara { IsCasting: true } caster || !group.Ids.Contains(caster.CastActionId))
+                continue;
+            group.ObserveCast(now - (long)(caster.CurrentCastTime * 1000),
+                now + (long)(MathF.Max(0f, caster.TotalCastTime - caster.CurrentCastTime) * 1000),
+                caster.GameObjectId, caster.CastTargetObjectId);
+        }
     }
 
     /// <summary>Called when combat ends (wipe / kill): occurrences restart next pull.</summary>
@@ -819,6 +845,9 @@ internal static class MitigationPlans
         /// <summary>Castbars of this group seen in the latest scan (reused, never reallocated).</summary>
         public readonly List<SeenCast> Visible = new(4);
 
+        /// <summary>The action ids of the set.</summary>
+        public uint[] Ids = [];
+
         public void BeginScan() => Visible.Clear();
 
         public void ObserveCast(long start, long end, ulong caster, ulong target) =>
@@ -829,22 +858,29 @@ internal static class MitigationPlans
             LastEffect != long.MinValue &&
             (tick - LastEffect <= ResolveGapMs || tick <= WaveEnd + ResolveGapMs);
 
-        public void OnResolved(long now)
+        /// <param name="now">When the effect landed.</param>
+        /// <param name="resolvedStart">
+        ///     When the resolving action's cast started (its effect time minus its
+        ///     cast time; <paramref name="now" /> for an instant one).
+        /// </param>
+        public void OnResolved(long now, long resolvedStart)
         {
             if (!InLatestOccurrence(now))
             {
                 Completed++;
                 FirstEffect = now;
-                WaveEnd = WaveEndAt(now);
+                WaveEnd = WaveEndAt(now, resolvedStart);
             }
 
             LastEffect = now;
         }
 
-        /// <summary>The end of the castbars that started together with the earliest one still up.</summary>
-        private long WaveEndAt(long now)
+        public void OnResolved(long now) => OnResolved(now, now);
+
+        /// <summary>The end of the castbars that started together with the one resolving now.</summary>
+        private long WaveEndAt(long now, long resolvedStart)
         {
-            var firstStart = long.MaxValue;
+            var firstStart = resolvedStart;
             foreach (var cast in Visible)
                 if (cast.Start <= now && cast.Start < firstStart)
                     firstStart = cast.Start;
@@ -900,7 +936,7 @@ internal static class MitigationPlans
     ///     tank is the one taking it.
     /// </param>
     internal static bool TryGetHitTick(MitTrigger trigger, TriggerGroup? cast, TriggerGroup? anchor, long now,
-        out long hitTick, out ulong aimedAt)
+        ulong playerId, out long hitTick, out ulong aimedAt)
     {
         hitTick = 0;
         aimedAt = 0;
@@ -920,6 +956,16 @@ internal static class MitigationPlans
                 if (!cast.TryGetPendingCast(out var pending) || (want != 0 && cast.Completed + 1 != want))
                     return false;
                 hitTick = pending.End;
+                // Several castbars of one hit (a buster on each tank): the one
+                // aimed at me, if any, decides; else the soonest one.
+                foreach (var other in cast.Visible)
+                    if (other.Target == playerId && other.Target != other.Caster &&
+                        Math.Abs(other.End - pending.End) <= TriggerGroup.TogetherMs && !cast.InLatestOccurrence(other.End))
+                    {
+                        aimedAt = playerId;
+                        return true;
+                    }
+
                 var castAtSomeone = pending.Target != 0 && pending.Target != NoObject && pending.Target != pending.Caster;
                 aimedAt = castAtSomeone ? pending.Target : 0;
                 return true;
@@ -1023,7 +1069,8 @@ internal static class MitigationPlans
                 continue;
             if (!ConditionsMet(entry))
                 continue;
-            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, out var hitTick, out var aimedAt))
+            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, out var hitTick,
+                    out var aimedAt))
                 continue;
 
             // A castbar aimed at a party member lands on them; anything else
@@ -1076,15 +1123,6 @@ internal static class MitigationPlans
     }
 
     private static IGameObject? _meAsTank;
-
-    /// <summary>Whether one of this job's plan rows is inside its lead window right now.</summary>
-    internal static bool AnyDue(float lead)
-    {
-        foreach (var due in Due)
-            if (due.Eta <= (due.Entry.Lead ?? lead))
-                return true;
-        return false;
-    }
 
     private static void RefreshParty(ulong playerId)
     {
@@ -1140,6 +1178,18 @@ internal static class MitigationPlans
 
         if (targetedCount == 1)
             _stickyMainTank = targeted;
+        else if (targetedCount > 1 && _stickyMainTank == 0)
+        {
+            // Two bosses on the two tanks from the pull on (DSR P1): no history to
+            // go by. Pick the same tank on both tanks' clients (the lower object
+            // id), so one follows the MT rows and the other the OT rows. A tank
+            // can fix their role in the settings instead.
+            var lowest = ulong.MaxValue;
+            foreach (var tank in Tanks)
+                if (BossTargets.Contains(tank.GameObjectId) && tank.GameObjectId < lowest)
+                    lowest = tank.GameObjectId;
+            _stickyMainTank = lowest;
+        }
 
         // A tank can fix their role instead (sheets say MT / OT for the whole fight).
         _mainTank = _offTank = null;
@@ -1414,20 +1464,26 @@ internal static class MitigationPlans
     ///     Party mitigation somebody else already put up: a second one would not
     ///     stack and would waste the cooldown (two melee both told to Feint).
     /// </summary>
-    private static bool AlreadyCovered(uint baseId, IGameObject me)
+    private static bool AlreadyCovered(uint baseId, IBattleChara me, float eta)
     {
-        var enemy = CurrentTarget;
+        var enemy = CurrentTarget as IBattleChara;
         return baseId switch
         {
-            RoleActions.Melee.Feint => enemy.HasStatus(RoleActions.Melee.Debuffs.Feint, true),
-            RoleActions.Caster.Addle => enemy.HasStatus(RoleActions.Caster.Debuffs.Addle, true),
-            RoleActions.Tank.Reprisal => enemy.HasStatus(RoleActions.Tank.Debuffs.Reprisal, true),
-            MCH.Dismantle => enemy.HasStatus(MCH.Debuffs.Dismantled, true),
+            RoleActions.Melee.Feint => Lasts(enemy, RoleActions.Melee.Debuffs.Feint, eta),
+            RoleActions.Caster.Addle => Lasts(enemy, RoleActions.Caster.Debuffs.Addle, eta),
+            RoleActions.Tank.Reprisal => Lasts(enemy, RoleActions.Tank.Debuffs.Reprisal, eta),
+            MCH.Dismantle => Lasts(enemy, MCH.Debuffs.Dismantled, eta),
             BRD.Troubadour or MCH.Tactician or DNC.ShieldSamba =>
-                me.HasStatusEffects([BRD.Buffs.Troubadour, MCH.Buffs.Tactician, DNC.Buffs.ShieldSamba], anyOwner: true),
+                Lasts(me, BRD.Buffs.Troubadour, eta) || Lasts(me, MCH.Buffs.Tactician, eta) ||
+                Lasts(me, DNC.Buffs.ShieldSamba, eta),
             _ => false,
         };
     }
+
+    /// <summary>Whether a status (from anyone) is up and still will be when the hit lands.</summary>
+    private static bool Lasts(IBattleChara? holder, uint status, float eta) =>
+        holder is not null && holder.HasStatus(status, out var st, anyOwner: true) &&
+        (st.RemainingTime <= 0f || st.RemainingTime > MathF.Max(0f, eta) + 0.5f);
 
     /// <summary>
     ///     The row's actions for this job that can be pressed right now and would
@@ -1453,6 +1509,7 @@ internal static class MitigationPlans
             return;
 
         bool? moving = null;
+        uint wings = 0;
         foreach (var plannedAction in planned)
         {
             var baseId = plannedAction.BaseId;
@@ -1527,12 +1584,23 @@ internal static class MitigationPlans
             if (ActiveStatuses.TryGetValue(baseId, out var statuses) &&
                 statusHolder.HasStatusEffects(statuses, anyOwner: true))
                 continue;
-            if (AlreadyCovered(baseId, me))
+            if (AlreadyCovered(baseId, me, eta))
                 continue;
+
+            // Passage of Arms channels (any other action ends it): the row's
+            // other actions go first.
+            if (baseId == PLD.PassageOfArms)
+            {
+                wings = action;
+                continue;
+            }
 
             if (!list.Contains(action))
                 list.Add(action);
         }
+
+        if (wings != 0 && !list.Contains(wings))
+            list.Add(wings);
     }
 
     /// <summary>Cast time after haste / Swiftcast, in ms (0 = instant).</summary>
