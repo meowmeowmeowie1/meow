@@ -478,6 +478,17 @@ internal static class AutoMitigation
             return true;
         }
 
+        // Improvisation also channels: hold the buttons while dancing and
+        // finish (the party barrier) just before the hit it was planned for.
+        if (job == Job.DNC && Environment.TickCount64 < _improvHoldUntil &&
+            OriginalHook(DNC.Improvisation) == ImprovisedFinish)
+        {
+            action = Environment.TickCount64 >= _improvFinishAt && ActionReady(ImprovisedFinish)
+                ? ImprovisedFinish
+                : All.Cease;
+            return true;
+        }
+
         // 0. A fight plan for this duty (ultimates): the sheet decides which
         //    cooldown goes on which hit; the generic reaction fills in the rest,
         //    without the cooldowns the plan assigns ("plan only").
@@ -579,6 +590,11 @@ internal static class AutoMitigation
 
     /// <summary>Until when a planned Passage of Arms is held (its hit, plus a moment).</summary>
     private static long _wingsHoldUntil;
+
+    /// <summary>A planned Improvisation: hold until, and finish from (just before its hit).</summary>
+    private static long _improvHoldUntil, _improvFinishAt;
+
+    private const uint ImprovisedFinish = 25789;
 
     /// <summary>
     ///     The GCD is ready but this button has no GCD to press now (no enemy
@@ -713,6 +729,11 @@ internal static class AutoMitigation
             // Hold the buttons while a planned Passage of Arms channels (until just after its hit).
             if (planned == PLD.PassageOfArms)
                 _wingsHoldUntil = now + (long)((MathF.Max(0f, due.Eta) + 1f) * 1000);
+            if (planned == DNC.Improvisation)
+            {
+                _improvFinishAt = now + (long)((due.Eta - 1.5f) * 1000);
+                _improvHoldUntil = now + (long)((MathF.Max(0f, due.Eta) + 1f) * 1000);
+            }
             return true;
         }
 

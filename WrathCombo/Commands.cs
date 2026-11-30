@@ -1201,8 +1201,7 @@ public partial class WrathCombo
 
             case "reload":
                 MitigationPlans.Reload();
-                DuoLog.Information($"[MitPlans] Reloaded {MitigationPlans.Plans.Count} plan(s)." +
-                                   (MitigationPlans.LoadError.Length > 0 ? $" Problems: {MitigationPlans.LoadError}" : ""));
+                DuoLog.Information("[MitPlans] Reloading plans in the background; the result shows in the Auto-Mitigation options (and the log).");
                 break;
 
             default:

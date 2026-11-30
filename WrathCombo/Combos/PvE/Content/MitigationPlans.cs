@@ -506,7 +506,7 @@ internal static class MitigationPlans
     /// <summary>The plan the player picked for this duty and job, if it still exists and covers the job.</summary>
     private static MitPlan? ChosenPlan(uint territory, Job job)
     {
-        var choice = Service.Configuration.AutoMitPlanSelection.GetValueOrDefault(ChoiceKey(territory, job));
+        var choice = Service.Configuration.AutoMitPlanChoice.GetValueOrDefault(ChoiceKey(territory, job));
         if (string.IsNullOrEmpty(choice))
             return null;
         foreach (var plan in Plans)
@@ -592,11 +592,10 @@ internal static class MitigationPlans
         var territory = (uint)Svc.ClientState.TerritoryType;
         if (!Player.Available)
             return PlansFor(territory).FirstOrDefault();
-        var job = Player.Job.GetUpgradedJob();
-        if (!_switchPending && ActivePlan is { } active && active.Territory.Contains(territory) && _planJob == job &&
-            _planLoadVersion == _loadVersion && _planSelectionVersion == _selectionVersion)
+        // In a pull the plan in use stays until it ends; otherwise what the next pull will pick.
+        if (InCombat() && ActivePlan is { } active && active.Territory.Contains(territory))
             return active;
-        return ResolvePlan(territory, job, PartyMaskNow());
+        return ResolvePlan(territory, Player.Job.GetUpgradedJob(), PartyMaskNow());
     }
 
     /// <summary>Whether this pull already counted or handed out something for the plan in use.</summary>
@@ -1451,6 +1450,14 @@ internal static class MitigationPlans
         [GNB.HeartOfStone] = 4f,
     };
 
+    /// <summary>Follow-up forms a planned action's button turns into: never the planned action itself.</summary>
+    private static readonly HashSet<uint> FollowUps =
+    [
+        AST.StellarDetonation, 25875 /* Microcosmos */, AST.SunSign, AST.HoroscopeHeal, WHM.DivineCaress,
+        WHM.LiturgyOfTheBellRecast, SCH.DissolveUnion, SCH.Consolation, PCT.TemperaGrassa, MNK.EarthsReply,
+        25789 /* Improvised Finish: pressed by the Improvisation hold, at the right moment */,
+    ];
+
     /// <summary>The shields a Eukrasian row's base action turns into under Eukrasia.</summary>
     private static bool IsEukrasianShieldOf(uint baseId, uint fired) =>
         baseId == SGE.Prognosis ? fired is SGE.EukrasianPrognosis or SGE.EukrasianPrognosis2
@@ -1538,7 +1545,8 @@ internal static class MitigationPlans
             // planned action itself was already used. Upgrades share the base's
             // recast, so they are never ready while it is on cooldown.
             if (action != baseId && !plannedAction.Eukrasian &&
-                GetAttackType(baseId) == ActionAttackType.Ability && IsOnCooldown(baseId))
+                (FollowUps.Contains(action) ||
+                 (GetAttackType(baseId) == ActionAttackType.Ability && IsOnCooldown(baseId))))
                 continue;
 
             if (MaxLead.TryGetValue(baseId, out var maxLead) && eta > maxLead)
@@ -1559,6 +1567,9 @@ internal static class MitigationPlans
 
             // Self-only actions on a co-tank / MT row are still used on me.
             var actionTarget = target is not null && UsesRowTarget(sheet) ? target : null;
+            // The row's MT / OT is me: the action is used on me.
+            if (actionTarget is not null && actionTarget.GameObjectId == me.GameObjectId && !sheet.TargetArea)
+                actionTarget = null;
             if (!sheet.TargetArea)
             {
                 if (actionTarget is not null)
@@ -1646,9 +1657,9 @@ internal static class MitigationPlans
     {
         var key = ChoiceKey(territory, job);
         if (string.IsNullOrEmpty(planName))
-            Service.Configuration.AutoMitPlanSelection.Remove(key);
+            Service.Configuration.AutoMitPlanChoice.Remove(key);
         else
-            Service.Configuration.AutoMitPlanSelection[key] = planName;
+            Service.Configuration.AutoMitPlanChoice[key] = planName;
         Service.Configuration.Save();
         _selectionVersion++; // re-resolved on the next scan (after the pull, if in one)
     }
@@ -1691,7 +1702,7 @@ internal static class MitigationPlans
         if (here.Count > 0)
         {
             var current = CurrentDutyPlan();
-            var chosen = Service.Configuration.AutoMitPlanSelection.ContainsKey(ChoiceKey(territory, job));
+            var chosen = ChosenPlan(territory, job) is not null;
             ImGui.SetNextItemWidth(320f);
             if (ImGui.BeginCombo($"Plan for this duty ({job})", current is null ? "none for this job" :
                     chosen ? current.Name : $"Automatic: {current.Name}"))
