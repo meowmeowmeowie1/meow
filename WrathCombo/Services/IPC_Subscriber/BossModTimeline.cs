@@ -2,9 +2,10 @@
 
 using ECommons;
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
+using ECommons.DalamudServices;
 using ECommons.Throttlers;
 using System;
+using System.Linq;
 
 #endregion
 
@@ -40,7 +41,8 @@ internal static class BossModTimelineIPC
 
             if (EzThrottler.Throttle("BossModTimelineIPC.Available", 2000))
             {
-                _available = DalamudReflector.TryGetDalamudPlugin(PluginName, out _, true, true);
+                // Cheap installed-plugins check (no reflection on the hot path).
+                _available = Svc.PluginInterface.InstalledPlugins.Any(p => p.IsLoaded && p.InternalName == PluginName);
                 if (_available)
                     // No safe wrapper: failures are caught (and remembered) by the callers below
                     _disposalTokens ??= EzIPC.Init(typeof(BossModTimelineIPC), Prefix);

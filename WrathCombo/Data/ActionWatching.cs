@@ -229,6 +229,10 @@ public static class ActionWatching
             var dateNow = DateTime.Now;
             var actionId = header->ActionId;
             var actionType = (ActionType)header->ActionType;
+
+            // Fight plans count how often each planned mechanic resolved.
+            if (actionType == ActionType.Action)
+                Combos.PvE.Content.MitigationPlans.OnActionEffect(actionId);
             var currentTick = Environment.TickCount64;
             var playerObjectId = LocalPlayer.GameObjectId;
             var partyMembers = GetPartyMembers().ToDictionary(x => x.GameObjectId);
@@ -785,6 +789,7 @@ public static class ActionWatching
     {
         if (flag == ConditionFlag.InCombat && !value)
         {
+            Combos.PvE.Content.MitigationPlans.OnCombatEnd();
             CombatActions.Clear();
             WeaveActions.Clear();
             ActionTimestamps.Clear();

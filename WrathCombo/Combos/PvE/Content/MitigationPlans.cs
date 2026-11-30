@@ -6,12 +6,15 @@ using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using WrathCombo.Extensions;
 using WrathCombo.Services;
 using static WrathCombo.CustomComboNS.Functions.CustomComboFunctions;
@@ -41,6 +44,10 @@ internal sealed class MitPlan
 
     [JsonIgnore] public string FileName = "";
     [JsonIgnore] public bool UserPlan;
+
+    // Built once at load (never on the game thread's hot path)
+    internal HashSet<Job> JobSet = [];
+    internal string[] UnknownNames = [];
 }
 
 /// <summary>One row of a plan: a hit and the actions to use for it.</summary>
@@ -68,7 +75,7 @@ internal sealed class MitPlanEntry
     ///     Night / Heart of Stone / Nascent Flash); mt (the tank the boss is
     ///     attacking) or ot (the other tank), for healers' single-target cooldowns.
     ///     Ground-targeted actions (Sacred Soil, Asylum, Earthly Star, ...) are
-    ///     placed on this target, or on me for self.
+    ///     placed on this target, or on me / the boss for self.
     /// </summary>
     public string Target = "self";
 
@@ -76,6 +83,19 @@ internal sealed class MitPlanEntry
     public Dictionary<string, string[]> Actions = new(StringComparer.OrdinalIgnoreCase);
 
     public string Note = "";
+
+    // Built once at load
+    internal Dictionary<Job, MitigationPlans.PlannedAction[]> ByJob = [];
+    internal Dictionary<Job, int> BudgetByJob = [];
+    internal (Job Job, bool Want)[] ParsedConditions = [];
+    internal uint[] CastIds = [];
+    internal string CastKey = "";
+    internal uint[] AnchorIds = [];
+    internal string AnchorKey = "";
+
+    // Bound to the active plan's trigger groups
+    internal MitigationPlans.TriggerGroup? CastGroup;
+    internal MitigationPlans.TriggerGroup? AnchorGroup;
 }
 
 internal sealed class MitTrigger
@@ -95,8 +115,15 @@ internal sealed class MitTrigger
     /// <summary>Seconds between hits.</summary>
     public float Interval;
 
-    /// <summary>Hand out for this hit number only (1-based); 0 = the first hit.</summary>
+    /// <summary>Hand out for this hit number only (1-based); 0 or 1 = the first hit.</summary>
     public int Hit;
+
+    /// <summary>
+    ///     Which occurrence in the pull this row is for (1-based): the Nth time the
+    ///     castbar (or, for <see cref="After" /> rows, the anchor cast) resolves.
+    ///     0 = every occurrence.
+    /// </summary>
+    public int Occurrence;
 }
 
 internal sealed class MitAfter
@@ -117,14 +144,17 @@ internal sealed class MitAfter
 ///     turns the castbars it is shown into "this plan row is due in N seconds".
 ///     <see cref="AutoMitigation" /> hands out the row's actions.
 /// </summary>
+/// <remarks>
+///     Cost: nothing at all outside a duty that has a plan. Inside one, one
+///     dictionary lookup per casting enemy and per resolved action, plus a pass
+///     over the plan's rows every 100ms scan; no strings are built and no LINQ
+///     runs on that path. Plans are parsed on a background thread.
+/// </remarks>
 internal static class MitigationPlans
 {
     #region Constants
 
     private const string ResourceMarker = ".MitPlans.";
-
-    /// <summary>Seconds an anchor cast is remembered for "after" rows.</summary>
-    private const float AnchorMemory = 150f;
 
     /// <summary>A hit expected within this many seconds of a known one is the same hit.</summary>
     private const float SameHitTolerance = 2.5f;
@@ -135,21 +165,30 @@ internal static class MitigationPlans
     /// <summary>"After" rows are only scheduled this far ahead (sheets are per mechanic, not per pull).</summary>
     private const float MaxLookahead = 90f;
 
+    /// <summary>The game's "no object" id (ground-targeted casts).</summary>
+    private const ulong NoObject = 0xE0000000;
+
     #endregion
 
     #region Loading
 
-    private static List<MitPlan> _plans = [];
-    private static bool _loaded;
+    private static volatile List<MitPlan> _plans = [];
+    private static int _loading;
+    private static bool _loadRequested;
+
+    /// <summary>Bumped after every completed load, so the active plan is re-resolved.</summary>
+    private static volatile int _loadVersion;
 
     /// <summary>Problems from the last load, for the UI / Debug tab.</summary>
     internal static string LoadError { get; private set; } = "";
 
+    /// <summary>All loaded plans (empty until the first background load finishes).</summary>
     internal static IReadOnlyList<MitPlan> Plans
     {
         get
         {
-            EnsureLoaded();
+            if (!_loadRequested)
+                Reload();
             return _plans;
         }
     }
@@ -157,22 +196,33 @@ internal static class MitigationPlans
     internal static string UserPlanDirectory =>
         Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "MitPlans");
 
-    /// <summary>Re-reads the embedded and user plan files.</summary>
+    /// <summary>Re-reads the embedded and user plan files on a background thread.</summary>
     internal static void Reload()
     {
-        _loaded = false;
-        EnsureLoaded();
-        _planTerritory = 0;
-        ActivePlan = null;
-        ResetState();
+        _loadRequested = true;
+        if (Interlocked.Exchange(ref _loading, 1) != 0)
+            return;
+
+        Task.Run(() =>
+        {
+            try
+            {
+                LoadAll();
+            }
+            catch (Exception ex)
+            {
+                LoadError = ex.Message;
+                Svc.Log.Error(ex, "[MitPlans] Load failed");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _loading, 0);
+            }
+        });
     }
 
-    private static void EnsureLoaded()
+    private static void LoadAll()
     {
-        if (_loaded)
-            return;
-        _loaded = true;
-
         var list = new List<MitPlan>();
         var errors = new StringBuilder();
 
@@ -209,9 +259,32 @@ internal static class MitigationPlans
             errors.AppendLine($"user plans: {ex.Message}");
         }
 
+        // Castbar names -> ids, only for the names plans actually use (one pass).
+        var wanted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var plan in list)
+        foreach (var entry in plan.Entries)
+        foreach (var name in entry.Trigger.CastName)
+            if (!string.IsNullOrWhiteSpace(name))
+                wanted.Add(name.Trim());
+        var byName = new Dictionary<string, List<uint>>(StringComparer.OrdinalIgnoreCase);
+        if (wanted.Count > 0)
+            foreach (var (id, sheet) in ActionSheet)
+            {
+                var name = sheet.Name.ToString();
+                if (name.Length == 0 || !wanted.Contains(name))
+                    continue;
+                if (!byName.TryGetValue(name, out var ids))
+                    byName[name] = ids = [];
+                ids.Add(id);
+            }
+
+        foreach (var plan in list)
+            Precompute(plan, byName);
+
         _plans = list.OrderBy(p => p.Fight, StringComparer.OrdinalIgnoreCase)
             .ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
         LoadError = errors.ToString().TrimEnd();
+        Interlocked.Increment(ref _loadVersion);
         if (LoadError.Length > 0)
             Svc.Log.Warning($"[MitPlans] {LoadError}");
         Svc.Log.Information($"[MitPlans] Loaded {_plans.Count} mitigation plan(s)");
@@ -222,7 +295,7 @@ internal static class MitigationPlans
         try
         {
             var plan = JsonConvert.DeserializeObject<MitPlan>(json);
-            if (plan is null || plan.Entries.Count == 0 || plan.Territory.Length == 0)
+            if (plan?.Entries is null || plan.Entries.Count == 0 || plan.Territory is null || plan.Territory.Length == 0)
             {
                 errors.AppendLine($"{fileName}: no entries or no territory");
                 return;
@@ -246,6 +319,12 @@ internal static class MitigationPlans
 
     private static void Normalise(MitPlan plan)
     {
+        plan.Name ??= "";
+        plan.Source ??= "";
+        plan.Fight ??= "";
+        plan.Jobs ??= [];
+        plan.Entries.RemoveAll(e => e is null);
+
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (var i = 0; i < plan.Entries.Count; i++)
         {
@@ -255,6 +334,10 @@ internal static class MitigationPlans
             while (!seen.Add(entry.Id))
                 entry.Id += "-dup";
 
+            entry.Phase ??= "";
+            entry.Name ??= "";
+            entry.Time ??= "";
+            entry.Note ??= "";
             entry.Role = (entry.Role ?? "ANY").Trim().ToUpperInvariant();
             if (entry.Role is not ("MT" or "OT" or "ANY"))
                 entry.Role = "ANY";
@@ -266,6 +349,8 @@ internal static class MitigationPlans
             entry.Actions ??= new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
             if (!ReferenceEquals(entry.Actions.Comparer, StringComparer.OrdinalIgnoreCase))
                 entry.Actions = new Dictionary<string, string[]>(entry.Actions, StringComparer.OrdinalIgnoreCase);
+            foreach (var key in entry.Actions.Keys.ToList())
+                entry.Actions[key] ??= [];
 
             var trigger = entry.Trigger;
             trigger.Cast ??= [];
@@ -285,11 +370,85 @@ internal static class MitigationPlans
                 trigger.Hits = 1;
             if (trigger.Hit < 0)
                 trigger.Hit = 0;
+            if (trigger.Occurrence < 0)
+                trigger.Occurrence = 0;
+            if (trigger.Interval < 0)
+                trigger.Interval = 0;
         }
 
         if (plan.Jobs.Length == 0)
             plan.Jobs = plan.Entries.SelectMany(e => e.Actions.Keys)
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    /// <summary>Turns every string in the plan into ids / enums once, at load.</summary>
+    private static void Precompute(MitPlan plan, Dictionary<string, List<uint>> castNames)
+    {
+        var unknown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        plan.JobSet = [];
+
+        foreach (var entry in plan.Entries)
+        {
+            entry.ByJob = [];
+            entry.BudgetByJob = [];
+            foreach (var (jobText, names) in entry.Actions)
+            {
+                if (!Enum.TryParse<Job>(jobText.Trim(), true, out var job))
+                {
+                    unknown.Add($"job '{jobText}'");
+                    continue;
+                }
+
+                var planned = new List<PlannedAction>(names.Length);
+                foreach (var name in names)
+                {
+                    var key = Key(name ?? "");
+                    if (Vocabulary.TryGetValue(key, out var baseId))
+                        planned.Add(new PlannedAction(baseId, EukrasianNames.Contains(key)));
+                    else
+                        unknown.Add(name ?? "");
+                }
+
+                if (planned.Count == 0)
+                    continue;
+                entry.ByJob[job] = planned.ToArray();
+                // A Eukrasian shield is two presses (Eukrasia, then the shield).
+                entry.BudgetByJob[job] = planned.Count + planned.Count(p => p.Eukrasian);
+                plan.JobSet.Add(job);
+            }
+
+            var conditions = new List<(Job, bool)>();
+            foreach (var raw in entry.Conditions)
+            {
+                var condition = (raw ?? "").Trim();
+                bool want;
+                string jobText;
+                if (condition.StartsWith("no", StringComparison.OrdinalIgnoreCase))
+                    (want, jobText) = (false, condition[2..]);
+                else if (condition.StartsWith("has", StringComparison.OrdinalIgnoreCase))
+                    (want, jobText) = (true, condition[3..]);
+                else
+                    continue; // unknown condition: ignore rather than block the row
+                if (Enum.TryParse<Job>(jobText, true, out var condJob))
+                    conditions.Add((condJob, want));
+            }
+
+            entry.ParsedConditions = conditions.ToArray();
+
+            var castIds = new SortedSet<uint>(entry.Trigger.Cast);
+            foreach (var name in entry.Trigger.CastName)
+                if (name is not null && castNames.TryGetValue(name.Trim(), out var ids))
+                    castIds.UnionWith(ids);
+            entry.CastIds = castIds.ToArray();
+            entry.CastKey = string.Join(",", entry.CastIds);
+
+            entry.AnchorIds = entry.Trigger.After is { } after
+                ? new SortedSet<uint>(after.Cast).ToArray()
+                : [];
+            entry.AnchorKey = string.Join(",", entry.AnchorIds);
+        }
+
+        plan.UnknownNames = unknown.Where(n => n.Length > 0).OrderBy(n => n).ToArray();
     }
 
     #endregion
@@ -302,119 +461,266 @@ internal static class MitigationPlans
     private static uint _planTerritory;
     private static string _planChoice = "";
     private static Job _planJob;
+    private static int _planLoadVersion = -1;
 
     /// <summary>Plans that apply to a territory.</summary>
     internal static IEnumerable<MitPlan> PlansFor(uint territory) =>
         Plans.Where(p => p.Territory.Contains(territory));
 
     /// <summary>Whether the plan has rows for this job.</summary>
-    internal static bool CoversJob(MitPlan plan, Job job)
-    {
-        var name = job.ToString();
-        return plan.Entries.Any(e => e.Actions.TryGetValue(name, out var actions) && actions.Length > 0);
-    }
+    internal static bool CoversJob(MitPlan plan, Job job) => plan.JobSet.Contains(job);
 
     private static void ResolveActivePlan(uint territory, Job job)
     {
         var choice = Service.Configuration.AutoMitPlanSelection.GetValueOrDefault(territory, "");
-        if (_planTerritory == territory && _planChoice == choice && _planJob == job)
+        var version = _loadVersion;
+        if (_planTerritory == territory && _planChoice == choice && _planJob == job && _planLoadVersion == version)
             return;
 
         _planTerritory = territory;
         _planChoice = choice;
         _planJob = job;
+        _planLoadVersion = version;
 
-        var candidates = PlansFor(territory).ToList();
-        ActivePlan = candidates.FirstOrDefault(p => p.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
-                     ?? candidates.FirstOrDefault(p => CoversJob(p, job))
-                     ?? candidates.FirstOrDefault();
-        ResetState();
+        MitPlan? chosen = null, covering = null, any = null;
+        foreach (var plan in Plans)
+        {
+            if (!plan.Territory.Contains(territory))
+                continue;
+            any ??= plan;
+            if (covering is null && plan.JobSet.Contains(job))
+                covering = plan;
+            if (chosen is null && plan.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
+                chosen = plan;
+        }
+
+        var next = chosen ?? covering ?? any;
+        if (ReferenceEquals(next, ActivePlan) && Groups.Count > 0)
+            return; // same plan (e.g. a job swap between pulls): keep the pull's counts
+
+        ActivePlan = next;
         IndexPlan();
     }
 
-    /// <summary>Castbar ids (direct or anchor) the active plan cares about.</summary>
-    private static readonly HashSet<uint> RelevantCasts = [];
+    /// <summary>Trigger groups of the active plan, by their id set.</summary>
+    private static readonly Dictionary<string, TriggerGroup> Groups = [];
 
-    /// <summary>Castbar ids per entry after name resolution.</summary>
-    private static readonly Dictionary<MitPlanEntry, uint[]> EntryCasts = [];
+    /// <summary>Trigger groups each action id belongs to.</summary>
+    private static readonly Dictionary<uint, List<TriggerGroup>> GroupsById = [];
 
     private static void IndexPlan()
     {
-        RelevantCasts.Clear();
-        EntryCasts.Clear();
+        Groups.Clear();
+        GroupsById.Clear();
+        ResetState();
         if (ActivePlan is null)
             return;
 
-        // Resolve castbar names once per plan (the sheet lookup is ~40k rows).
-        var wanted = new HashSet<string>(
-            ActivePlan.Entries.SelectMany(e => e.Trigger.CastName).Where(n => !string.IsNullOrWhiteSpace(n)),
-            StringComparer.OrdinalIgnoreCase);
-        var byName = new Dictionary<string, List<uint>>(StringComparer.OrdinalIgnoreCase);
-        if (wanted.Count > 0)
-            foreach (var (id, sheet) in ActionSheet)
-            {
-                var name = sheet.Name.ToString();
-                if (name.Length == 0 || !wanted.Contains(name))
-                    continue;
-                if (!byName.TryGetValue(name, out var ids))
-                    byName[name] = ids = [];
-                ids.Add(id);
-            }
-
         foreach (var entry in ActivePlan.Entries)
         {
-            var ids = new HashSet<uint>(entry.Trigger.Cast);
-            foreach (var name in entry.Trigger.CastName)
-                if (byName.TryGetValue(name, out var resolved))
-                    ids.UnionWith(resolved);
-            EntryCasts[entry] = ids.ToArray();
-            RelevantCasts.UnionWith(ids);
-            if (entry.Trigger.After is { } after)
-                RelevantCasts.UnionWith(after.Cast);
+            entry.CastGroup = GetGroup(entry.CastKey, entry.CastIds);
+            entry.AnchorGroup = entry.Trigger.After is null ? null : GetGroup(entry.AnchorKey, entry.AnchorIds);
         }
+    }
+
+    private static TriggerGroup? GetGroup(string key, uint[] ids)
+    {
+        if (ids.Length == 0)
+            return null;
+        if (Groups.TryGetValue(key, out var group))
+            return group;
+
+        Groups[key] = group = new TriggerGroup();
+        foreach (var id in ids)
+        {
+            if (!GroupsById.TryGetValue(id, out var list))
+                GroupsById[id] = list = new List<TriggerGroup>(1);
+            list.Add(group);
+        }
+
+        return group;
     }
 
     #endregion
 
     #region Observation
 
-    private sealed class SeenCast
-    {
-        public ulong Caster;
-        public ulong Target;
-        public float Remaining;
-    }
-
-    /// <summary>Relevant casts seen in the current scan.</summary>
-    private static readonly Dictionary<uint, SeenCast> Casting = [];
-
-    /// <summary>Tick at which a relevant cast ended (or will end), by cast id.</summary>
-    private static readonly Dictionary<uint, long> AnchorEnds = [];
-
     private static long _scanTick;
+
+    /// <summary>Scans completed since load; lets callers do per-scan work once.</summary>
+    internal static int ScanSerial { get; private set; }
 
     /// <summary>Called at the start of every castbar scan.</summary>
     internal static void BeginScan(long now, uint territory, Job job)
     {
         _scanTick = now;
-        Casting.Clear();
         ResolveActivePlan(territory, job);
+        foreach (var group in Groups.Values)
+            group.BeginScan();
     }
 
     /// <summary>Called for every casting hostile during the scan.</summary>
     internal static void ObserveCast(IBattleChara caster, uint castId, float remaining)
     {
-        if (ActivePlan is null || !RelevantCasts.Contains(castId))
+        if (GroupsById.Count == 0 || !GroupsById.TryGetValue(castId, out var groups))
             return;
 
-        Casting[castId] = new SeenCast
-        {
-            Caster = caster.GameObjectId,
-            Target = caster.CastTargetObjectId,
-            Remaining = remaining,
-        };
-        AnchorEnds[castId] = _scanTick + (long)(remaining * 1000);
+        var start = _scanTick - (long)(caster.CurrentCastTime * 1000);
+        var end = _scanTick + (long)(remaining * 1000);
+        foreach (var group in groups)
+            group.ObserveCast(start, end, caster.GameObjectId, caster.CastTargetObjectId);
     }
+
+    /// <summary>
+    ///     Called from the action-effect hook for every resolved action (any
+    ///     caster): counts occurrences of the plan's casts. Works however rarely
+    ///     the combos are evaluated (Performance Mode), since it does not depend
+    ///     on a scan having seen the castbar.
+    /// </summary>
+    internal static void OnActionEffect(uint actionId)
+    {
+        if (GroupsById.Count == 0 || !GroupsById.TryGetValue(actionId, out var groups))
+            return;
+
+        var now = Environment.TickCount64;
+        foreach (var group in groups)
+            group.OnResolved(now);
+    }
+
+    /// <summary>Called when combat ends (wipe / kill): occurrences restart next pull.</summary>
+    internal static void OnCombatEnd()
+    {
+        foreach (var group in Groups.Values)
+            group.Reset();
+        ResetState();
+    }
+
+    #endregion
+
+    #region Timing (pure: no game state, covered by the plan simulation)
+
+    // <timing>
+    /// <summary>
+    ///     A set of action ids that announce one mechanic (the boss's visual cast
+    ///     and its helpers' casts). Counts how many times the mechanic resolved in
+    ///     this pull and remembers the castbar seen in the latest scan.
+    /// </summary>
+    internal sealed class TriggerGroup
+    {
+        /// <summary>Resolutions closer together than this belong to the same occurrence.</summary>
+        public const long ResolveGapMs = 2000;
+
+        /// <summary>Occurrences that resolved this pull.</summary>
+        public int Completed;
+
+        /// <summary>First resolution of the latest occurrence.</summary>
+        public long FirstEffect = long.MinValue;
+
+        /// <summary>Latest resolution.</summary>
+        public long LastEffect = long.MinValue;
+
+        public bool Casting;
+        public long CastStart;
+        public long CastEnd;
+        public ulong Caster;
+        public ulong Target;
+
+        public void BeginScan() => Casting = false;
+
+        public void ObserveCast(long start, long end, ulong caster, ulong target)
+        {
+            // Several helpers may cast the same mechanic: keep the soonest hit.
+            if (Casting && end >= CastEnd)
+                return;
+            Casting = true;
+            CastStart = start;
+            CastEnd = end;
+            Caster = caster;
+            Target = target;
+        }
+
+        public void OnResolved(long now)
+        {
+            if (LastEffect == long.MinValue || now - LastEffect > ResolveGapMs)
+            {
+                Completed++;
+                FirstEffect = now;
+            }
+
+            LastEffect = now;
+        }
+
+        /// <summary>
+        ///     The occurrence the visible castbar belongs to: a cast that started
+        ///     after the latest resolution is the next occurrence; one that started
+        ///     before it is a sibling of the occurrence that just resolved.
+        /// </summary>
+        public int CastOccurrence => CastStart > LastEffect ? Completed + 1 : Completed;
+
+        public void Reset()
+        {
+            Completed = 0;
+            FirstEffect = LastEffect = long.MinValue;
+            Casting = false;
+        }
+    }
+
+    /// <summary>
+    ///     When a row's hit lands, if it is coming up (or just landed). Castbar
+    ///     rows use the castbar of their occurrence; "after" rows a fixed delay
+    ///     after their anchor; rows for a later hit of a multi-hit mechanic wait
+    ///     until the first hit actually landed.
+    /// </summary>
+    internal static bool TryGetHitTick(MitTrigger trigger, TriggerGroup? cast, TriggerGroup? anchor, long now,
+        ulong playerId, bool bossTargetingMe, out long hitTick, out bool aimedAtMe)
+    {
+        hitTick = 0;
+        aimedAtMe = bossTargetingMe;
+        var want = trigger.Occurrence;
+        var laterHit = trigger.Hit > 1;
+        var hitOffset = laterHit ? (long)((trigger.Hit - 1) * trigger.Interval * 1000) : 0;
+        const long expiry = (long)(HitExpiry * 1000);
+
+        if (cast is not null)
+        {
+            // 1. The castbar of this row's occurrence is up
+            if (!laterHit && cast.Casting && (want == 0 || cast.CastOccurrence == want))
+            {
+                hitTick = cast.CastEnd;
+                var castAtSomeone = cast.Target != 0 && cast.Target != NoObject && cast.Target != cast.Caster;
+                aimedAtMe = castAtSomeone ? cast.Target == playerId : bossTargetingMe;
+                return true;
+            }
+
+            // 2. A later hit of a multi-hit mechanic whose first hit landed
+            if (laterHit && cast.Completed > 0 && (want == 0 || cast.Completed == want) &&
+                now >= cast.FirstEffect && now - (cast.FirstEffect + hitOffset) <= expiry)
+            {
+                hitTick = cast.FirstEffect + hitOffset;
+                return true;
+            }
+        }
+
+        if (anchor is null || trigger.After is not { } after)
+            return false;
+
+        // 3. A fixed delay after the anchor cast of this row's occurrence
+        long anchorEnd;
+        if (anchor.Casting && (want == 0 || anchor.CastOccurrence == want))
+            anchorEnd = anchor.CastEnd;
+        else if (anchor.Completed > 0 && (want == 0 || anchor.Completed == want))
+            anchorEnd = anchor.FirstEffect;
+        else
+            return false;
+
+        var firstHit = anchorEnd + (long)(after.Delay * 1000);
+        hitTick = firstHit + hitOffset;
+        if (laterHit && now < firstHit)
+            return false;
+        var eta = (hitTick - now) / 1000f;
+        return eta >= -1f && eta <= MaxLookahead;
+    }
+    // </timing>
 
     #endregion
 
@@ -425,12 +731,12 @@ internal static class MitigationPlans
 
     private sealed class LiveHit
     {
-        public required MitPlanEntry Entry;
-        public int Serial;
+        public required string Key;
         public long HitTick;
     }
 
-    private static readonly Dictionary<string, LiveHit> Live = [];
+    private static readonly Dictionary<MitPlanEntry, LiveHit> Live = [];
+    private static readonly List<MitPlanEntry> Expired = [];
     private static int _serial;
 
     /// <summary>Rows due now, soonest first. Rebuilt every scan.</summary>
@@ -440,14 +746,15 @@ internal static class MitigationPlans
     internal static readonly HashSet<string> LiveKeys = [];
 
     private static readonly HashSet<Job> PartyJobs = [];
+    private static readonly List<IGameObject> Tanks = new(2);
     private static IGameObject? _coTank;
     private static IGameObject? _mainTank;
     private static IGameObject? _offTank;
 
+    private static readonly Comparison<PlanDue> BySoonest = (a, b) => a.Eta.CompareTo(b.Eta);
+
     private static void ResetState()
     {
-        Casting.Clear();
-        AnchorEnds.Clear();
         Live.Clear();
         Due.Clear();
         LiveKeys.Clear();
@@ -457,54 +764,28 @@ internal static class MitigationPlans
     /// <param name="bossTargetId">Who a boss is attacking (0 if no boss was seen).</param>
     internal static void EndScan(long now, ulong playerId, Job job, bool bossTargetingMe, ulong bossTargetId)
     {
+        ScanSerial++;
         Due.Clear();
-        LiveKeys.Clear();
-        if (ActivePlan is null)
+        if (ActivePlan is not { } plan || !plan.JobSet.Contains(job))
+        {
+            LiveKeys.Clear();
             return;
-
-        // Forget anchors nobody can still use.
-        if (AnchorEnds.Count > 0)
-            foreach (var (castId, end) in AnchorEnds.ToArray())
-                if (now - end > AnchorMemory * 1000)
-                    AnchorEnds.Remove(castId);
+        }
 
         RefreshParty(playerId, bossTargetId);
-        var jobName = job.ToString();
         var isTank = job.IsTank();
-        var disabled = Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(ActivePlan.Name);
+        var disabled = Service.Configuration.AutoMitPlanDisabledEntries.GetValueOrDefault(plan.Name);
 
-        foreach (var entry in ActivePlan.Entries)
+        foreach (var entry in plan.Entries)
         {
-            if (!entry.Actions.TryGetValue(jobName, out var actions) || actions.Length == 0)
+            if (!entry.ByJob.ContainsKey(job))
                 continue;
             if (disabled is not null && disabled.Contains(entry.Id))
                 continue;
             if (!ConditionsMet(entry))
                 continue;
-
-            var trigger = entry.Trigger;
-            var hitOffset = trigger.Hit > 1 ? (trigger.Hit - 1) * trigger.Interval : 0f;
-            long hitTick;
-            bool aimedAtMe;
-
-            // 1. A castbar announcing the hit
-            if (EntryCasts.TryGetValue(entry, out var castIds) && TryFindCasting(castIds, out var seen))
-            {
-                hitTick = now + (long)((seen.Remaining + hitOffset) * 1000);
-                var castAtSomeone = seen.Target != 0 && seen.Target != AutoMitigation.InvalidObjectId &&
-                                    seen.Target != seen.Caster;
-                aimedAtMe = castAtSomeone ? seen.Target == playerId : bossTargetingMe;
-            }
-            // 2. A fixed delay after an anchor cast of the same script
-            else if (trigger.After is { } after && TryFindAnchor(after.Cast, out var anchorEnd))
-            {
-                hitTick = anchorEnd + (long)((after.Delay + hitOffset) * 1000);
-                var eta = (hitTick - now) / 1000f;
-                if (eta < -1f || eta > MaxLookahead)
-                    continue;
-                aimedAtMe = bossTargetingMe;
-            }
-            else
+            if (!TryGetHitTick(entry.Trigger, entry.CastGroup, entry.AnchorGroup, now, playerId, bossTargetingMe,
+                    out var hitTick, out var aimedAtMe))
                 continue;
 
             if (entry.Role == "MT" && !aimedAtMe)
@@ -523,52 +804,35 @@ internal static class MitigationPlans
                 continue;
 
             // Same hit as before, or a new occurrence of this row?
-            if (!Live.TryGetValue(entry.Id, out var live) ||
+            if (!Live.TryGetValue(entry, out var live) ||
                 Math.Abs(live.HitTick - hitTick) > SameHitTolerance * 1000)
             {
-                live = new LiveHit { Entry = entry, Serial = ++_serial, HitTick = hitTick };
-                Live[entry.Id] = live;
+                live = new LiveHit { Key = $"{entry.Id}#{++_serial}", HitTick = hitTick };
+                Live[entry] = live;
             }
             else
                 live.HitTick = hitTick;
 
-            var key = $"{entry.Id}#{live.Serial}";
-            LiveKeys.Add(key);
-            Due.Add(new PlanDue(entry, (hitTick - now) / 1000f, key, target));
+            Due.Add(new PlanDue(entry, (hitTick - now) / 1000f, live.Key, target));
         }
 
         // Rows whose hit is over
-        foreach (var (id, live) in Live.ToArray())
+        Expired.Clear();
+        LiveKeys.Clear();
+        foreach (var (entry, live) in Live)
         {
-            var key = $"{live.Entry.Id}#{live.Serial}";
             if (now - live.HitTick > HitExpiry * 1000)
-                Live.Remove(id);
+                Expired.Add(entry);
             else
-                LiveKeys.Add(key);
+                LiveKeys.Add(live.Key);
         }
 
-        Due.Sort((a, b) => a.Eta.CompareTo(b.Eta));
-    }
+        foreach (var entry in Expired)
+            Live.Remove(entry);
 
-    private static bool TryFindCasting(uint[] castIds, out SeenCast seen)
-    {
-        foreach (var id in castIds)
-            if (Casting.TryGetValue(id, out seen!))
-                return true;
-        seen = null!;
-        return false;
+        if (Due.Count > 1)
+            Due.Sort(BySoonest);
     }
-
-    private static bool TryFindAnchor(uint[] castIds, out long anchorEnd)
-    {
-        anchorEnd = long.MinValue;
-        foreach (var id in castIds)
-            if (AnchorEnds.TryGetValue(id, out var end) && end > anchorEnd)
-                anchorEnd = end;
-        return anchorEnd != long.MinValue;
-    }
-
-    private static readonly List<IGameObject> Tanks = new(2);
 
     private static void RefreshParty(ulong playerId, ulong bossTargetId)
     {
@@ -591,45 +855,32 @@ internal static class MitigationPlans
 
         // Main tank = the tank a boss is attacking; without one in view, the
         // first tank in the party list.
-        _mainTank = Tanks.FirstOrDefault(t => t.GameObjectId == bossTargetId) ?? Tanks.FirstOrDefault();
-        _offTank = Tanks.FirstOrDefault(t => !ReferenceEquals(t, _mainTank));
+        foreach (var tank in Tanks)
+            if (tank.GameObjectId == bossTargetId)
+                _mainTank = tank;
+        _mainTank ??= Tanks.Count > 0 ? Tanks[0] : null;
+        foreach (var tank in Tanks)
+            if (!ReferenceEquals(tank, _mainTank))
+            {
+                _offTank = tank;
+                break;
+            }
     }
 
     private static bool ConditionsMet(MitPlanEntry entry)
     {
-        foreach (var raw in entry.Conditions)
-        {
-            var condition = raw.Trim();
-            if (condition.Length == 0)
-                continue;
-
-            bool want;
-            string jobText;
-            if (condition.StartsWith("no", StringComparison.OrdinalIgnoreCase))
-            {
-                want = false;
-                jobText = condition[2..];
-            }
-            else if (condition.StartsWith("has", StringComparison.OrdinalIgnoreCase))
-            {
-                want = true;
-                jobText = condition[3..];
-            }
-            else
-                continue; // unknown condition: ignore rather than block the row
-
-            if (!Enum.TryParse<Job>(jobText, true, out var job))
-                continue;
+        foreach (var (job, want) in entry.ParsedConditions)
             if (PartyJobs.Contains(job) != want)
                 return false;
-        }
-
         return true;
     }
 
     #endregion
 
     #region Action vocabulary
+
+    /// <summary>A plan action, resolved at load.</summary>
+    internal readonly record struct PlannedAction(uint BaseId, bool Eukrasian);
 
     /// <summary>Maps the names used in plan files to action ids (base action; upgrades resolve at runtime).</summary>
     private static readonly Dictionary<string, uint> Vocabulary = new(StringComparer.OrdinalIgnoreCase)
@@ -764,7 +1015,7 @@ internal static class MitigationPlans
         ["Recitation"] = SCH.Recitation,
         ["DeploymentTactics"] = SCH.DeploymentTactics,
         ["EmergencyTactics"] = SCH.EmergencyTactics,
-        // SGE (Eukrasian shields resolve to Eukrasia first, see Resolve)
+        // SGE (Eukrasian shields resolve to Eukrasia first, see AddReadyActions)
         ["Diagnosis"] = SGE.Diagnosis,
         ["Prognosis"] = SGE.Prognosis,
         ["EukrasianDiagnosis"] = SGE.Diagnosis,
@@ -804,7 +1055,13 @@ internal static class MitigationPlans
 
     private static string Key(string name) => name.Replace(" ", "").Replace("'", "").Replace("-", "");
 
-    /// <summary>Self-buffs an action applies: it is not handed out while one is already running.</summary>
+    /// <summary>Debuffs on enemies: useless (and a wasted press) without an enemy in reach.</summary>
+    private static readonly HashSet<uint> NeedsEnemyInRange =
+    [
+        RoleActions.Tank.Reprisal, RoleActions.Melee.Feint, RoleActions.Caster.Addle, MCH.Dismantle,
+    ];
+
+    /// <summary>Buffs an action applies: it is not handed out while one is already running.</summary>
     private static readonly Dictionary<uint, uint[]> ActiveStatuses = new()
     {
         [RoleActions.Tank.Rampart] = [RoleActions.Tank.Buffs.Rampart],
@@ -834,24 +1091,13 @@ internal static class MitigationPlans
         [GNB.Aurora] = [GNB.Buffs.Aurora],
     };
 
-    /// <summary>Resolves a plan action name to the action to press now (upgraded form), 0 if unknown.</summary>
-    internal static uint Resolve(string name)
-    {
-        var key = Key(name);
-        if (!Vocabulary.TryGetValue(key, out var baseId))
-            return 0;
-
-        // E. Prognosis / E. Diagnosis: press Eukrasia, then the (upgraded) spell.
-        if (EukrasianNames.Contains(key) && LocalPlayer is { } me && !me.HasStatus(SGE.Buffs.Eukrasia))
-            return SGE.Eukrasia;
-
-        return OriginalHook(baseId);
-    }
-
     /// <summary>
-    ///     The row's actions for this job that can be pressed right now, in plan
-    ///     order: known, learned, off cooldown, and not already running (on me,
-    ///     or on the co-tank for co-tank rows).
+    ///     The row's actions for this job that can be pressed right now and would
+    ///     work, in plan order: learned, off cooldown, the right kind for this
+    ///     moment (oGCD in a weave window, GCD in the GCD slot), castable (no
+    ///     cast-time spell while moving), with a living target in range (or an
+    ///     enemy in reach for Reprisal / Feint / Addle / Dismantle), and not
+    ///     already running on whoever it is for.
     /// </summary>
     /// <param name="weaveWindow">
     ///     True in a weave window (only oGCDs are offered), false when the GCD is
@@ -860,25 +1106,50 @@ internal static class MitigationPlans
     /// </param>
     internal static void AddReadyActions(MitPlanEntry entry, Job job, IGameObject? target, List<uint> list, bool weaveWindow)
     {
-        if (!entry.Actions.TryGetValue(job.ToString(), out var names))
+        if (!entry.ByJob.TryGetValue(job, out var planned))
             return;
 
         var me = LocalPlayer;
+        if (me is null)
+            return;
+        if (target is IBattleChara { IsDead: true })
+            return;
+
         var statusHolder = (target as IBattleChara) ?? me;
-        foreach (var name in names)
+        bool? moving = null;
+        foreach (var plannedAction in planned)
         {
-            var action = Resolve(name);
+            var action = plannedAction.Eukrasian && !me.HasStatus(SGE.Buffs.Eukrasia)
+                ? SGE.Eukrasia
+                : OriginalHook(plannedAction.BaseId);
             if (action == 0 || !action.LevelChecked() || !ActionReady(action))
                 continue;
+            if (!ActionSheet.TryGetValue(action, out var sheet))
+                continue;
 
-            var isGcd = GetAttackType(action) is ActionAttackType.Spell or ActionAttackType.Weaponskill &&
-                        action != SGE.Eukrasia;
+            // Eukrasia does not use the GCD, so it goes in a weave window.
+            var isGcd = action != SGE.Eukrasia &&
+                        GetAttackType(action) is ActionAttackType.Spell or ActionAttackType.Weaponskill;
             if (isGcd == weaveWindow)
                 continue;
 
-            if (statusHolder is not null &&
-                Vocabulary.TryGetValue(Key(name), out var baseId) &&
-                ActiveStatuses.TryGetValue(baseId, out var statuses) &&
+            // A cast-time spell cannot be cast while moving (Wrath may also block it).
+            if (isGcd && (moving ??= IsMoving()) && CastTimeMs(action) > 0)
+                continue;
+
+            if (!sheet.TargetArea)
+            {
+                if (target is not null)
+                {
+                    if (!InActionRange(action, target))
+                        continue;
+                }
+                else if (NeedsEnemyInRange.Contains(plannedAction.BaseId) &&
+                         (!HasBattleTarget() || !InActionRange(action)))
+                    continue;
+            }
+
+            if (ActiveStatuses.TryGetValue(plannedAction.BaseId, out var statuses) &&
                 statusHolder.HasStatusEffects(statuses, anyOwner: true))
                 continue;
 
@@ -887,17 +1158,13 @@ internal static class MitigationPlans
         }
     }
 
-    /// <summary>Number of actions the row lists for this job (the hand-out budget).</summary>
-    internal static int Budget(MitPlanEntry entry, Job job) =>
-        entry.Actions.TryGetValue(job.ToString(), out var names)
-            ? names.Length + names.Count(n => EukrasianNames.Contains(Key(n))) // Eukrasia is its own press
-            : 0;
+    /// <summary>Cast time after haste / Swiftcast, in ms (0 = instant).</summary>
+    private static unsafe int CastTimeMs(uint action) =>
+        ActionManager.GetAdjustedCastTime(ActionType.Action, action);
 
-    /// <summary>Names that no vocabulary entry matches, for the UI.</summary>
-    internal static IEnumerable<string> UnknownActionNames(MitPlan plan) =>
-        plan.Entries.SelectMany(e => e.Actions.Values).SelectMany(a => a)
-            .Where(n => !Vocabulary.ContainsKey(Key(n)))
-            .Distinct(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Number of presses the row lists for this job (the hand-out budget).</summary>
+    internal static int Budget(MitPlanEntry entry, Job job) =>
+        entry.BudgetByJob.GetValueOrDefault(job);
 
     #endregion
 
@@ -965,7 +1232,7 @@ internal static class MitigationPlans
         var here = PlansFor(territory).ToList();
 
         ImGui.Spacing();
-        ImGui.TextUnformatted($"Plans loaded: {Plans.Count}");
+        ImGui.TextUnformatted(_loading != 0 ? "Loading plans..." : $"Plans loaded: {Plans.Count}");
         ImGui.SameLine();
         if (ImGui.SmallButton("Reload"))
             Reload();
@@ -1025,9 +1292,8 @@ internal static class MitigationPlans
         if (plan.Source.Length > 0)
             ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, $"Source: {plan.Source}");
         ImGui.TextUnformatted($"Jobs: {string.Join(", ", plan.Jobs)}" + (CoversJob(plan, job) ? "" : $"  (no rows for {job})"));
-        var unknown = UnknownActionNames(plan).ToList();
-        if (unknown.Count > 0)
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudOrange, $"Unknown action names (skipped): {string.Join(", ", unknown)}");
+        if (plan.UnknownNames.Length > 0)
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudOrange, $"Unknown names (skipped): {string.Join(", ", plan.UnknownNames)}");
 
         if (ImGui.SmallButton("Enable all"))
             SetAllEntries(plan, true);
@@ -1065,6 +1331,8 @@ internal static class MitigationPlans
                 {
                     var tip = new StringBuilder();
                     tip.AppendLine($"Row id: {entry.Id}");
+                    if (entry.Trigger.Occurrence > 0)
+                        tip.AppendLine($"Occurrence: {entry.Trigger.Occurrence}");
                     foreach (var (j, a) in entry.Actions)
                         tip.AppendLine($"{j}: {string.Join(" + ", a)}");
                     if (entry.Conditions.Length > 0)

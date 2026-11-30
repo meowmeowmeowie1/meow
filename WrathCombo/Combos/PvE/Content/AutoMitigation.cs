@@ -443,6 +443,24 @@ internal static class AutoMitigation
         if (!IsEnabled(Preset.ALL_AutoMitigation))
             return false;
 
+        // Never let a mitigation problem cost the rotation: an exception here
+        // would make Wrath fall back to the plain button (and log every frame).
+        var original = action;
+        try
+        {
+            return TryGetCore(ref action);
+        }
+        catch (Exception ex)
+        {
+            action = original;
+            if (EzThrottler.Throttle("AutoMitigation.Error", 10000))
+                Svc.Log.Error(ex, "[AutoMit] Mitigation skipped after an error; the rotation continues");
+            return false;
+        }
+    }
+
+    private static bool TryGetCore(ref uint action)
+    {
         if (!Player.Available || InPvP() || !InCombat())
             return false;
 
@@ -514,6 +532,9 @@ internal static class AutoMitigation
     /// <summary>Hand-outs per plan row occurrence (see <see cref="MitigationPlans.PlanDue.Key" />).</summary>
     private static readonly Dictionary<string, Channel> PlanChannels = [];
 
+    private static readonly List<string> StaleKeys = [];
+    private static int _planCleanupScan = -1;
+
     /// <summary>
     ///     Hands out the active plan's rows that are due, soonest first, each
     ///     row's actions in the order the sheet lists them.
@@ -521,11 +542,23 @@ internal static class AutoMitigation
     /// <param name="pressed">The combo action that was pressed (for retargeting).</param>
     private static bool TryGetPlanned(Job job, uint pressed, ref uint action)
     {
-        // Drop the records of hits that are over.
-        if (PlanChannels.Count > 0)
-            foreach (var key in PlanChannels.Keys.ToArray())
-                if (!MitigationPlans.LiveKeys.Contains(key))
+        // Drop the records of hits that are over (once per scan, not per press).
+        if (_planCleanupScan != MitigationPlans.ScanSerial)
+        {
+            _planCleanupScan = MitigationPlans.ScanSerial;
+            if (PlanChannels.Count > 0)
+            {
+                StaleKeys.Clear();
+                foreach (var key in PlanChannels.Keys)
+                    if (!MitigationPlans.LiveKeys.Contains(key))
+                        StaleKeys.Add(key);
+                foreach (var key in StaleKeys)
                     PlanChannels.Remove(key);
+            }
+        }
+
+        if (MitigationPlans.Due.Count == 0)
+            return false;
 
         var lead = All.Config.AllAutoMitPlanLead;
         bool? weaveWindow = null;
