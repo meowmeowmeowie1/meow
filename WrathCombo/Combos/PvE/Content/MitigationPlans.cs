@@ -40,6 +40,10 @@ internal sealed class MitPlan
     public string Fight = "";
     public uint[] Territory = [];
     public string[] Jobs = [];
+
+    /// <summary>A variant of another plan for the same fight (alternative strategy): never picked automatically over the main one.</summary>
+    public bool Alternative;
+
     public List<MitPlanEntry> Entries = [];
 
     [JsonIgnore] public string FileName = "";
@@ -522,17 +526,22 @@ internal static class MitigationPlans
 
         MitPlan? best = null;
         var bestFits = false;
+        var bestMain = false;
         var bestRows = -1;
         foreach (var plan in Plans)
         {
             if (!plan.Territory.Contains(territory) || !plan.JobSet.Contains(job))
                 continue;
             var fits = partyMask == 0 || FitsParty(plan, partyMask);
+            var main = !plan.Alternative;
             var rows = plan.RowCount.GetValueOrDefault(job);
-            if (best is null || (fits && !bestFits) || (fits == bestFits && rows > bestRows))
+            var better = best is null ||
+                         (fits != bestFits ? fits : main != bestMain ? main : rows > bestRows);
+            if (better)
             {
                 best = plan;
                 bestFits = fits;
+                bestMain = main;
                 bestRows = rows;
             }
         }
