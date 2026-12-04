@@ -27,7 +27,7 @@ namespace WrathCombo.Window.Tabs;
 /// </summary>
 internal static class MitigationTab
 {
-    private static readonly (string Fight, uint Territory, string Label)[] Fights =
+    private static readonly (string Fight, uint Territory, string Label)[] Ultimates =
     [
         ("UCOB", 733, "UCoB: The Unending Coil of Bahamut"),
         ("UWU", 777, "UWU: The Weapon's Refrain"),
@@ -46,6 +46,30 @@ internal static class MitigationTab
         Job.BRD, Job.MCH, Job.DNC,
         Job.BLM, Job.SMN, Job.RDM, Job.PCT,
     ];
+
+    // The ultimates, plus any other duty one of the loaded plans (your own) covers.
+    private static (string Fight, uint Territory, string Label)[] Fights = Ultimates;
+    private static IReadOnlyList<MitPlan>? _fightsFor;
+
+    private static void RefreshFights()
+    {
+        var plans = MitigationPlans.Plans;
+        if (ReferenceEquals(plans, _fightsFor))
+            return;
+        _fightsFor = plans;
+        var list = Ultimates.ToList();
+        foreach (var plan in plans)
+        foreach (var territory in plan.Territory)
+            if (list.FindIndex(f => f.Territory == territory) < 0)
+            {
+                var name = plan.Fight.Length > 0 ? plan.Fight : $"Duty {territory}";
+                list.Add((name, territory, $"{name} (your plan, territory {territory})"));
+            }
+
+        Fights = list.ToArray();
+        if (_fight >= Fights.Length)
+            _fight = -1;
+    }
 
     private static int _fight = -1;
     private static Job _job = Job.ADV;
@@ -71,6 +95,7 @@ internal static class MitigationTab
 
     internal static void Draw()
     {
+        RefreshFights();
         ImGuiEx.TextWrapped("Auto-mitigation queues your mitigation into your rotation's weave slots shortly before a hit. " +
                             "In the ultimates it can follow a fight plan (a community mitigation sheet): which cooldown goes on which hit, per job. " +
                             "Pick your plan and role here, turn hits off (for example when your co-tank invulns them) and change the actions you use on each hit.");
@@ -116,7 +141,7 @@ internal static class MitigationTab
         var here = Array.FindIndex(Fights, f => f.Territory == territory);
         if (here < 0)
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, "Not in an ultimate: the plans below are shown for preview and set-up.");
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, "Not in a duty with a plan: the plans below are shown for preview and set-up.");
             return;
         }
 
@@ -231,6 +256,16 @@ internal static class MitigationTab
             return;
         }
 
+        if (!chosen && MitigationPlans.IsCompositionPlan(shown, _job))
+        {
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
+                "Automatic picks the plan that fits your party when you are in the duty, so it can differ from this one. " +
+                "Pin it to be sure your hit toggles and action changes are the ones used.");
+            ImGui.SameLine();
+            if (ImGui.SmallButton("Pin this plan"))
+                MitigationPlans.SelectPlan(fight.Territory, _job, shown.Name);
+        }
+
         DrawPlan(shown);
     }
 
@@ -238,10 +273,20 @@ internal static class MitigationTab
     {
         if (plan.Source.Length > 0)
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, $"Source: {plan.Source}");
+            if (ImGui.SmallButton("Open source##mitsource"))
+                foreach (var url in plan.Source.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                    if (url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                        try
+                        {
+                            Dalamud.Utility.Util.OpenLink(url);
+                        }
+                        catch (Exception ex)
+                        {
+                            Svc.Log.Warning(ex, "[MitPlans] Could not open the plan source");
+                        }
+
             ImGui.SameLine();
-            if (ImGui.SmallButton("Open##mitsource"))
-                Dalamud.Utility.Util.OpenLink(plan.Source);
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, plan.Source);
         }
 
         if (plan.UnknownNames.Length > 0)

@@ -56,6 +56,11 @@ internal sealed class MitPlan
     /// <summary>Rows per job (a plan made for one job has many; a party overview has few).</summary>
     internal Dictionary<Job, int> RowCount = [];
 
+    /// <summary>Jobs and rows per job of the plan as written (the player's edits do not change which plan is picked).</summary>
+    internal HashSet<Job> PlanJobSet = [];
+
+    internal Dictionary<Job, int> PlanRowCount = [];
+
     /// <summary>Base ids of every action the plan assigns to each job.</summary>
     internal Dictionary<Job, HashSet<uint>> ActionIds = [];
 }
@@ -513,6 +518,21 @@ internal static class MitigationPlans
             entry.AnchorKey = string.Join(",", entry.AnchorIds);
         }
 
+        // The plan as written, for picking plans automatically.
+        var planJobs = new HashSet<Job>();
+        var planRows = new Dictionary<Job, int>();
+        foreach (var entry in plan.Entries)
+        foreach (var (jobText, names) in entry.Actions)
+            if (Enum.TryParse<Job>(jobText.Trim(), true, out var job) &&
+                names.Any(n => n is not null && Vocabulary.ContainsKey(Key(n))))
+            {
+                planJobs.Add(job);
+                planRows[job] = planRows.GetValueOrDefault(job) + 1;
+            }
+
+        plan.PlanJobSet = planJobs;
+        plan.PlanRowCount = planRows;
+
         RebuildPlanAggregates(plan);
         plan.UnknownNames = unknown.Where(n => n.Length > 0).OrderBy(n => n).ToArray();
     }
@@ -612,9 +632,22 @@ internal static class MitigationPlans
     /// <summary>The plan the page shows for a fight and job: what would be used there.</summary>
     internal static MitPlan? PlanForPage(uint territory, Job job)
     {
-        if (Player.Available && territory == Svc.ClientState.TerritoryType && job == Player.Job.GetUpgradedJob())
-            return CurrentDutyPlan();
+        if (Player.Available && job == Player.Job.GetUpgradedJob())
+            return territory == Svc.ClientState.TerritoryType
+                ? CurrentDutyPlan()
+                : ResolvePlan(territory, job, PartyMaskNow());
         return ResolvePlan(territory, job, 0);
+    }
+
+    /// <summary>
+    ///     A plan written for a composition that names a partner of this job's
+    ///     role (WAR+DRK, WHM+SGE): it only fits a party that has that partner.
+    /// </summary>
+    internal static bool IsCompositionPlan(MitPlan plan, Job job)
+    {
+        var tanks = plan.PlanJobSet.Count(j => j.IsTank());
+        var healers = plan.PlanJobSet.Count(j => j.IsHealer());
+        return plan.PlanJobSet.Any(j => j != job && ((j.IsTank() && tanks <= 2) || (j.IsHealer() && healers <= 2)));
     }
 
     /// <summary>Whether the player picked a plan for this duty and job (else it is chosen automatically).</summary>
@@ -627,7 +660,7 @@ internal static class MitigationPlans
         if (string.IsNullOrEmpty(choice))
             return null;
         foreach (var plan in Plans)
-            if (plan.Territory.Contains(territory) && plan.JobSet.Contains(job) &&
+            if (plan.Territory.Contains(territory) && (plan.JobSet.Contains(job) || plan.PlanJobSet.Contains(job)) &&
                 plan.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
                 return plan;
         return null;
@@ -651,11 +684,11 @@ internal static class MitigationPlans
         var bestRows = -1;
         foreach (var plan in Plans)
         {
-            if (!plan.Territory.Contains(territory) || !plan.JobSet.Contains(job))
+            if (!plan.Territory.Contains(territory) || !plan.PlanJobSet.Contains(job) || !plan.JobSet.Contains(job))
                 continue;
             var fits = partyMask == 0 || FitsParty(plan, partyMask);
             var main = !plan.Alternative;
-            var rows = plan.RowCount.GetValueOrDefault(job);
+            var rows = plan.PlanRowCount.GetValueOrDefault(job);
             var better = best is null ||
                          (fits != bestFits ? fits : main != bestMain ? main : rows > bestRows);
             if (better)
@@ -677,7 +710,7 @@ internal static class MitigationPlans
     private static bool FitsParty(MitPlan plan, ulong partyMask)
     {
         int tanks = 0, healers = 0, missingTanks = 0, missingHealers = 0;
-        foreach (var job in plan.JobSet)
+        foreach (var job in plan.PlanJobSet)
         {
             var inParty = (partyMask & JobBit(job)) != 0;
             if (job.IsTank())
@@ -1972,10 +2005,15 @@ internal static class MitigationPlans
         if (!rows.TryGetValue(entry.Id, out var jobs))
             rows[entry.Id] = jobs = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
 
-        if (names is null)
+        var cleaned = names?.Where(n => !string.IsNullOrWhiteSpace(n)).ToArray();
+        // The same as the plan: keep following the plan (and its later corrections).
+        if (cleaned is not null &&
+            cleaned.SequenceEqual(entry.Actions.GetValueOrDefault(job) ?? [], StringComparer.OrdinalIgnoreCase))
+            cleaned = null;
+        if (cleaned is null)
             jobs.Remove(job);
         else
-            jobs[job] = names.Where(n => !string.IsNullOrWhiteSpace(n)).ToArray();
+            jobs[job] = cleaned;
         if (jobs.Count == 0)
             rows.Remove(entry.Id);
         if (rows.Count == 0)
@@ -2013,16 +2051,18 @@ internal static class MitigationPlans
     {
         if (ChoicesByJob.TryGetValue(job, out var cached))
             return cached;
-        var seen = new HashSet<uint>();
+        var seen = new HashSet<(uint, bool)>();
         var list = new List<PlanActionChoice>();
         foreach (var (key, id) in Vocabulary)
         {
-            if (!seen.Add(id) || !ActionSheet.TryGetValue(id, out var sheet))
+            // A Eukrasian shield shares its base heal's id but is its own choice.
+            var eukrasian = EukrasianNames.Contains(key);
+            if (!seen.Add((id, eukrasian)) || !ActionSheet.TryGetValue(id, out var sheet))
                 continue;
             var category = sheet.ClassJobCategory.ValueNullable;
             if (category is null || !category.Value.IsJobInCategory(job))
                 continue;
-            list.Add(new PlanActionChoice(key, sheet.Name.ToString(), id, sheet.ClassJobLevel));
+            list.Add(new PlanActionChoice(key, LabelFor(key), id, eukrasian ? Math.Max((int)sheet.ClassJobLevel, 30) : sheet.ClassJobLevel));
         }
 
         var result = list.OrderBy(c => c.Level).ThenBy(c => c.Label, StringComparer.OrdinalIgnoreCase).ToArray();
@@ -2031,10 +2071,13 @@ internal static class MitigationPlans
     }
 
     /// <summary>What the game calls a plan action name (for display).</summary>
-    internal static string LabelFor(string name) =>
-        Vocabulary.TryGetValue(Key(name), out var id) && ActionSheet.TryGetValue(id, out var sheet)
-            ? sheet.Name.ToString()
-            : name;
+    internal static string LabelFor(string name)
+    {
+        var key = Key(name);
+        if (!Vocabulary.TryGetValue(key, out var id) || !ActionSheet.TryGetValue(id, out var sheet))
+            return name;
+        return EukrasianNames.Contains(key) ? $"Eukrasian {sheet.Name}" : sheet.Name.ToString();
+    }
 
     /// <summary>Back to the plan's defaults (rows that are off by default stay off).</summary>
     internal static void ResetEntries(MitPlan plan)
