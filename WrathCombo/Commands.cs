@@ -118,6 +118,7 @@ public partial class WrathCombo
             $"{Command} mit on | off → Toggle castbar / timeline auto-mitigation (every job).\n" +
             $"{Command} mit plan list | use <name|auto> | skip <id> | unskip <id> | reset | reload → Fight mitigation plans (ultimates).\n" +
             $"{Command} mit ground me | boss → Place plan ground-targeted actions (Soil, Asylum, Star) on you or on the boss.\n" +
+            $"{Command} mit page → Open the Mitigation page: plans, role, hits and your own actions.\n" +
             $"{Command} mit role auto | mt | ot → Which tank you are for plan rows marked MT / OT (auto: whoever the boss attacks).\n" +
             $"{Command} tracker show | hide → Toggle the next-action tracker window.\n" +
             $"{Command} tracker reset → Un-hide and re-center it if you lost it.\n" +
@@ -228,6 +229,9 @@ public partial class WrathCombo
             case "customactions":
             case "custom": // unlisted
                 HandleOpenCommand(tab: OpenWindow.CustomActions, forceOpen: true); break;
+
+            case "mitpage": // unlisted
+                HandleOpenCommand(tab: OpenWindow.Mitigation, forceOpen: true); break;
 
             case "dbg": // unlisted
             case "debugtab": // unlisted
@@ -1074,6 +1078,12 @@ public partial class WrathCombo
     /// </summary>
     private void HandleAutoMitigationControl(string[] argument)
     {
+        if (argument.Length > 1 && argument[1].Equals("page", StringComparison.OrdinalIgnoreCase))
+        {
+            HandleOpenCommand(tab: OpenWindow.Mitigation, forceOpen: true);
+            return;
+        }
+
         if (argument.Length > 1 && argument[1].Equals("plan", StringComparison.OrdinalIgnoreCase))
         {
             HandleMitPlanControl(argument);

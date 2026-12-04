@@ -244,6 +244,10 @@ internal class ConfigWindow : Dalamud.Interface.Windowing.Window
             OpenWindow = OpenWindow.CustomActions;
 
         ImGui.Spacing();
+        if (ImGui.Selectable("Mitigation", OpenWindow == OpenWindow.Mitigation))
+            OpenWindow = OpenWindow.Mitigation;
+
+        ImGui.Spacing();
         ImGui.Spacing();
 
         ImGui.Spacing();
@@ -301,6 +305,9 @@ internal class ConfigWindow : Dalamud.Interface.Windowing.Window
                 break;
             case OpenWindow.CustomActions:
                 CustomActions.Draw();
+                break;
+            case OpenWindow.Mitigation:
+                MitigationTab.Draw();
                 break;
         }
         ;
@@ -397,4 +404,5 @@ public enum OpenWindow
     About = 5,
     Debug = 6,
     CustomActions = 7,
+    Mitigation = 8,
 }

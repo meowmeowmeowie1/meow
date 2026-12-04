@@ -110,6 +110,12 @@ internal sealed class MitPlanEntry
     internal uint[] AnchorIds = [];
     internal string AnchorKey = "";
 
+    /// <summary>The actions in use per job: the plan's, or the player's own where they edited the row.</summary>
+    internal Dictionary<string, string[]> EffectiveActions = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Jobs whose actions on this row the player edited.</summary>
+    internal HashSet<string> EditedJobs = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>False when nothing can make the row due (no castbar among its ids and no anchor): it is pressed by hand.</summary>
     internal bool CanFire = true;
 
@@ -224,8 +230,30 @@ internal static class MitigationPlans
         }
     }
 
+    private static string? _userPlanDirectory;
+
     internal static string UserPlanDirectory =>
-        Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "MitPlans");
+        _userPlanDirectory ??= Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "MitPlans");
+
+    /// <summary>A copy of the player's action edits, taken on the game thread for a background load.</summary>
+    private static Dictionary<string, Dictionary<string, Dictionary<string, string[]>>> SnapshotOverrides()
+    {
+        var copy = new Dictionary<string, Dictionary<string, Dictionary<string, string[]>>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (plan, rows) in Service.Configuration.AutoMitPlanActionOverrides)
+        {
+            if (rows is null)
+                continue;
+            var rowCopy = new Dictionary<string, Dictionary<string, string[]>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (row, jobs) in rows)
+                if (jobs is not null)
+                    rowCopy[row] = new Dictionary<string, string[]>(
+                        jobs.Where(j => j.Value is not null).ToDictionary(j => j.Key, j => j.Value.ToArray()),
+                        StringComparer.OrdinalIgnoreCase);
+            copy[plan] = rowCopy;
+        }
+
+        return copy;
+    }
 
     /// <summary>Re-reads the embedded and user plan files on a background thread.</summary>
     internal static void Reload()
@@ -234,11 +262,12 @@ internal static class MitigationPlans
         if (Interlocked.Exchange(ref _loading, 1) != 0)
             return;
 
+        var overrides = SnapshotOverrides();
         Task.Run(() =>
         {
             try
             {
-                LoadAll();
+                LoadAll(overrides);
             }
             catch (Exception ex)
             {
@@ -252,7 +281,7 @@ internal static class MitigationPlans
         });
     }
 
-    private static void LoadAll()
+    private static void LoadAll(Dictionary<string, Dictionary<string, Dictionary<string, string[]>>> overrides)
     {
         var list = new List<MitPlan>();
         var errors = new StringBuilder();
@@ -328,7 +357,7 @@ internal static class MitigationPlans
             }
 
         foreach (var plan in list)
-            Precompute(plan, byName);
+            Precompute(plan, byName, overrides.GetValueOrDefault(plan.Name));
 
         _plans = list.OrderBy(p => p.Fight, StringComparer.OrdinalIgnoreCase)
             .ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
@@ -440,47 +469,14 @@ internal static class MitigationPlans
     }
 
     /// <summary>Turns every string in the plan into ids / enums once, at load.</summary>
-    private static void Precompute(MitPlan plan, Dictionary<string, List<uint>> castNames)
+    private static void Precompute(MitPlan plan, Dictionary<string, List<uint>> castNames,
+        Dictionary<string, Dictionary<string, string[]>>? planOverrides)
     {
         var unknown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        plan.JobSet = [];
-        plan.RowCount = [];
-        plan.ActionIds = [];
 
         foreach (var entry in plan.Entries)
         {
-            entry.ByJob = [];
-            entry.BudgetByJob = [];
-            foreach (var (jobText, names) in entry.Actions)
-            {
-                if (!Enum.TryParse<Job>(jobText.Trim(), true, out var job))
-                {
-                    unknown.Add($"job '{jobText}'");
-                    continue;
-                }
-
-                var planned = new List<PlannedAction>(names.Length);
-                foreach (var name in names)
-                {
-                    var key = Key(name ?? "");
-                    if (Vocabulary.TryGetValue(key, out var baseId))
-                        planned.Add(new PlannedAction(baseId, EukrasianNames.Contains(key)));
-                    else
-                        unknown.Add(name ?? "");
-                }
-
-                if (planned.Count == 0)
-                    continue;
-                entry.ByJob[job] = planned.ToArray();
-                // A Eukrasian shield is two presses (Eukrasia, then the shield).
-                entry.BudgetByJob[job] = planned.Count + planned.Count(p => p.Eukrasian);
-                plan.JobSet.Add(job);
-                plan.RowCount[job] = plan.RowCount.GetValueOrDefault(job) + 1;
-                if (!plan.ActionIds.TryGetValue(job, out var ids))
-                    plan.ActionIds[job] = ids = [];
-                foreach (var p in planned)
-                    ids.Add(p.BaseId);
-            }
+            BuildEntryActions(entry, planOverrides?.GetValueOrDefault(entry.Id), unknown);
 
             var conditions = new List<(Job, bool)>();
             foreach (var raw in entry.Conditions)
@@ -517,7 +513,76 @@ internal static class MitigationPlans
             entry.AnchorKey = string.Join(",", entry.AnchorIds);
         }
 
+        RebuildPlanAggregates(plan);
         plan.UnknownNames = unknown.Where(n => n.Length > 0).OrderBy(n => n).ToArray();
+    }
+
+    /// <summary>The row's actions per job (the plan's, with the player's edits on top), resolved to ids.</summary>
+    private static void BuildEntryActions(MitPlanEntry entry, Dictionary<string, string[]>? rowOverrides,
+        HashSet<string>? unknown)
+    {
+        var effective = new Dictionary<string, string[]>(entry.Actions, StringComparer.OrdinalIgnoreCase);
+        var edited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (rowOverrides is not null)
+            foreach (var (jobText, names) in rowOverrides)
+            {
+                effective[jobText] = names ?? [];
+                edited.Add(jobText);
+            }
+
+        var byJob = new Dictionary<Job, PlannedAction[]>();
+        var budget = new Dictionary<Job, int>();
+        foreach (var (jobText, names) in effective)
+        {
+            if (!Enum.TryParse<Job>(jobText.Trim(), true, out var job))
+            {
+                unknown?.Add($"job '{jobText}'");
+                continue;
+            }
+
+            var planned = new List<PlannedAction>(names.Length);
+            foreach (var name in names)
+            {
+                var key = Key(name ?? "");
+                if (Vocabulary.TryGetValue(key, out var baseId))
+                    planned.Add(new PlannedAction(baseId, EukrasianNames.Contains(key)));
+                else
+                    unknown?.Add(name ?? "");
+            }
+
+            if (planned.Count == 0)
+                continue;
+            byJob[job] = planned.ToArray();
+            // A Eukrasian shield is two presses (Eukrasia, then the shield).
+            budget[job] = planned.Count + planned.Count(p => p.Eukrasian);
+        }
+
+        entry.EffectiveActions = effective;
+        entry.EditedJobs = edited;
+        entry.ByJob = byJob;
+        entry.BudgetByJob = budget;
+    }
+
+    /// <summary>Which jobs the plan covers, its rows per job and every action it assigns per job.</summary>
+    private static void RebuildPlanAggregates(MitPlan plan)
+    {
+        var jobSet = new HashSet<Job>();
+        var rowCount = new Dictionary<Job, int>();
+        var actionIds = new Dictionary<Job, HashSet<uint>>();
+        foreach (var entry in plan.Entries)
+        foreach (var (job, planned) in entry.ByJob)
+        {
+            jobSet.Add(job);
+            rowCount[job] = rowCount.GetValueOrDefault(job) + 1;
+            if (!actionIds.TryGetValue(job, out var ids))
+                actionIds[job] = ids = [];
+            foreach (var p in planned)
+                ids.Add(p.BaseId);
+        }
+
+        plan.JobSet = jobSet;
+        plan.RowCount = rowCount;
+        plan.ActionIds = actionIds;
     }
 
     #endregion
@@ -543,6 +608,17 @@ internal static class MitigationPlans
 
     /// <summary>Key of the stored plan choice: per duty and per job.</summary>
     internal static string ChoiceKey(uint territory, Job job) => $"{territory}/{job}";
+
+    /// <summary>The plan the page shows for a fight and job: what would be used there.</summary>
+    internal static MitPlan? PlanForPage(uint territory, Job job)
+    {
+        if (Player.Available && territory == Svc.ClientState.TerritoryType && job == Player.Job.GetUpgradedJob())
+            return CurrentDutyPlan();
+        return ResolvePlan(territory, job, 0);
+    }
+
+    /// <summary>Whether the player picked a plan for this duty and job (else it is chosen automatically).</summary>
+    internal static bool HasChoice(uint territory, Job job) => ChosenPlan(territory, job) is not null;
 
     /// <summary>The plan the player picked for this duty and job, if it still exists and covers the job.</summary>
     private static MitPlan? ChosenPlan(uint territory, Job job)
@@ -1874,6 +1950,92 @@ internal static class MitigationPlans
         Service.Configuration.Save();
     }
 
+    /// <summary>Bumped whenever the player edits a row's actions (UI caches key on it).</summary>
+    internal static int EditVersion { get; private set; }
+
+    /// <summary>The actions a row uses for a job (the player's edit, else the plan's).</summary>
+    internal static string[] ActionsFor(MitPlanEntry entry, string job) =>
+        entry.EffectiveActions.GetValueOrDefault(job) ?? [];
+
+    internal static bool IsEdited(MitPlanEntry entry, string job) => entry.EditedJobs.Contains(job);
+
+    /// <summary>
+    ///     Sets the player's own actions for a row and job (null = back to the
+    ///     plan's). Saved in the settings and applied at once; a different plan
+    ///     choice it causes waits for the pull to end like any other.
+    /// </summary>
+    internal static void SetActions(MitPlan plan, MitPlanEntry entry, string job, string[]? names)
+    {
+        var all = Service.Configuration.AutoMitPlanActionOverrides;
+        if (!all.TryGetValue(plan.Name, out var rows))
+            all[plan.Name] = rows = new Dictionary<string, Dictionary<string, string[]>>(StringComparer.OrdinalIgnoreCase);
+        if (!rows.TryGetValue(entry.Id, out var jobs))
+            rows[entry.Id] = jobs = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        if (names is null)
+            jobs.Remove(job);
+        else
+            jobs[job] = names.Where(n => !string.IsNullOrWhiteSpace(n)).ToArray();
+        if (jobs.Count == 0)
+            rows.Remove(entry.Id);
+        if (rows.Count == 0)
+            all.Remove(plan.Name);
+        Service.Configuration.Save();
+
+        BuildEntryActions(entry, rows.GetValueOrDefault(entry.Id), null);
+        RebuildPlanAggregates(plan);
+        EditVersion++;
+        _toggleVersion++;
+        _selectionVersion++; // the plan may now cover another job
+    }
+
+    /// <summary>Removes every edit the player made to a plan.</summary>
+    internal static void ResetActions(MitPlan plan)
+    {
+        if (!Service.Configuration.AutoMitPlanActionOverrides.Remove(plan.Name))
+            return;
+        Service.Configuration.Save();
+        foreach (var entry in plan.Entries)
+            BuildEntryActions(entry, null, null);
+        RebuildPlanAggregates(plan);
+        EditVersion++;
+        _toggleVersion++;
+        _selectionVersion++;
+    }
+
+    /// <summary>An action a job can put on a plan row: its plan name and what the game calls it.</summary>
+    internal readonly record struct PlanActionChoice(string Key, string Label, uint Id, int Level);
+
+    private static readonly Dictionary<Job, PlanActionChoice[]> ChoicesByJob = [];
+
+    /// <summary>The actions of the plan vocabulary this job can use, by level then name.</summary>
+    internal static PlanActionChoice[] ChoicesFor(Job job)
+    {
+        if (ChoicesByJob.TryGetValue(job, out var cached))
+            return cached;
+        var seen = new HashSet<uint>();
+        var list = new List<PlanActionChoice>();
+        foreach (var (key, id) in Vocabulary)
+        {
+            if (!seen.Add(id) || !ActionSheet.TryGetValue(id, out var sheet))
+                continue;
+            var category = sheet.ClassJobCategory.ValueNullable;
+            if (category is null || !category.Value.IsJobInCategory(job))
+                continue;
+            list.Add(new PlanActionChoice(key, sheet.Name.ToString(), id, sheet.ClassJobLevel));
+        }
+
+        var result = list.OrderBy(c => c.Level).ThenBy(c => c.Label, StringComparer.OrdinalIgnoreCase).ToArray();
+        ChoicesByJob[job] = result;
+        return result;
+    }
+
+    /// <summary>What the game calls a plan action name (for display).</summary>
+    internal static string LabelFor(string name) =>
+        Vocabulary.TryGetValue(Key(name), out var id) && ActionSheet.TryGetValue(id, out var sheet)
+            ? sheet.Name.ToString()
+            : name;
+
     /// <summary>Back to the plan's defaults (rows that are off by default stay off).</summary>
     internal static void ResetEntries(MitPlan plan)
     {
@@ -1908,143 +2070,11 @@ internal static class MitigationPlans
                (Due.Count > 1 ? $" (+{Due.Count - 1} more)" : "");
     }
 
-    private static int _previewIndex = -1;
+    /// <summary>Plans are being (re)loaded in the background.</summary>
+    internal static bool IsLoading => _loading != 0;
 
-    /// <summary>Plan picker and per-row toggles, drawn under the Auto-Mitigation options.</summary>
-    internal static void DrawConfig()
-    {
-        var territory = (uint)Svc.ClientState.TerritoryType;
-        var job = Player.Available ? Player.Job.GetUpgradedJob() : Job.ADV;
-        var here = PlansFor(territory).ToList();
-
-        ImGui.Spacing();
-        ImGui.TextUnformatted(_loading != 0 ? "Loading plans..." : $"Plans loaded: {Plans.Count}");
-        ImGui.SameLine();
-        if (ImGui.SmallButton("Reload"))
-            Reload();
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip($"Re-reads the shipped plans and your own from:\n{UserPlanDirectory}");
-        if (LoadError.Length > 0)
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, LoadError);
-
-        MitPlan? shown;
-        if (here.Count > 0)
-        {
-            var current = CurrentDutyPlan();
-            var chosen = ChosenPlan(territory, job) is not null;
-            ImGui.SetNextItemWidth(320f);
-            if (ImGui.BeginCombo($"Plan for this duty ({job})", current is null ? "none for this job" :
-                    chosen ? current.Name : $"Automatic: {current.Name}"))
-            {
-                if (ImGui.Selectable("Automatic (best match for your job and party)", !chosen))
-                    SelectPlan(territory, job, null);
-                foreach (var plan in here)
-                {
-                    if (!CoversJob(plan, job))
-                        continue;
-                    if (ImGui.Selectable(plan.Name, chosen && ReferenceEquals(plan, current)))
-                        SelectPlan(territory, job, plan.Name);
-                    if (ImGui.IsItemHovered() && plan.Source.Length > 0)
-                        ImGui.SetTooltip(plan.Source);
-                }
-
-                ImGui.EndCombo();
-            }
-
-            if (InCombat() && _switchPending)
-                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, "The new plan takes over after this pull.");
-            shown = current ?? here[0];
-        }
-        else
-        {
-            ImGui.TextUnformatted("No plan for the current duty. Preview a plan:");
-            var all = Plans;
-            if (_previewIndex < 0 || _previewIndex >= all.Count)
-                _previewIndex = all.Count > 0 ? 0 : -1;
-            ImGui.SetNextItemWidth(320f);
-            if (all.Count > 0 && ImGui.BeginCombo("Preview", all[_previewIndex].Name))
-            {
-                for (var i = 0; i < all.Count; i++)
-                    if (ImGui.Selectable($"{all[i].Fight}: {all[i].Name}", i == _previewIndex))
-                        _previewIndex = i;
-                ImGui.EndCombo();
-            }
-
-            shown = _previewIndex >= 0 ? all[_previewIndex] : null;
-        }
-
-        if (shown is null)
-            return;
-
-        DrawPlan(shown, job);
-    }
-
-    private static void DrawPlan(MitPlan plan, Job job)
-    {
-        ImGui.Spacing();
-        if (plan.Source.Length > 0)
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, $"Source: {plan.Source}");
-        ImGui.TextUnformatted($"Jobs: {string.Join(", ", plan.Jobs)}" + (CoversJob(plan, job) ? "" : $"  (no rows for {job})"));
-        if (plan.UnknownNames.Length > 0)
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudOrange, $"Unknown names (skipped): {string.Join(", ", plan.UnknownNames)}");
-
-        if (ImGui.SmallButton("Enable all"))
-            SetAllEntries(plan, true);
-        ImGui.SameLine();
-        if (ImGui.SmallButton("Disable all"))
-            SetAllEntries(plan, false);
-        ImGui.SameLine();
-        if (ImGui.SmallButton("Defaults"))
-            ResetEntries(plan);
-        ImGui.SameLine();
-        ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, "Untick a hit to skip it (e.g. the co-tank invulns it). Rows marked (off by default) cannot be timed reliably; tick them only if you know when they fire.");
-
-        var jobName = job.ToString();
-        foreach (var phase in plan.Entries.GroupBy(e => e.Phase))
-        {
-            var label = string.IsNullOrEmpty(phase.Key) ? "Rows" : phase.Key;
-            ImGui.SetNextItemOpen(true, ImGuiCond.FirstUseEver);
-            if (!ImGui.CollapsingHeader($"{label}##{plan.Name}"))
-                continue;
-
-            ImGui.Indent();
-            foreach (var entry in phase)
-            {
-                var enabled = IsEntryEnabled(plan, entry);
-                var mine = entry.Actions.TryGetValue(jobName, out var actions) && actions.Length > 0;
-                var text = (entry.Time.Length > 0 ? $"{entry.Time}  " : "") + entry.Name +
-                           (entry.Role != "ANY" ? $" ({entry.Role})" : "") +
-                           (mine ? $"  →  {string.Join(" + ", actions!)}" : "") +
-                           (entry.Target switch { "cotank" => "  [on co-tank]", "mt" => "  [on MT]", "ot" => "  [on OT]", _ => "" }) +
-                           (entry.Enabled ? "" : "  (off by default)") +
-                           (entry.CanFire ? "" : "  (no castbar: press it yourself)");
-                if (!mine)
-                    ImGui.BeginDisabled();
-                if (ImGui.Checkbox($"{text}##{plan.Name}/{entry.Id}", ref enabled))
-                    SetEntryEnabled(plan, entry, enabled);
-                if (!mine)
-                    ImGui.EndDisabled();
-
-                if (ImGui.IsItemHovered())
-                {
-                    var tip = new StringBuilder();
-                    tip.AppendLine($"Row id: {entry.Id}");
-                    if (entry.Trigger.Occurrence > 0)
-                        tip.AppendLine($"Occurrence: {entry.Trigger.Occurrence}" +
-                                       (entry.Trigger.PhaseAfter.Length > 0 ? " (counted from its phase)" : ""));
-                    foreach (var (j, a) in entry.Actions)
-                        tip.AppendLine($"{j}: {string.Join(" + ", a)}");
-                    if (entry.Conditions.Length > 0)
-                        tip.AppendLine($"Conditions: {string.Join(", ", entry.Conditions)}");
-                    if (entry.Note.Length > 0)
-                        tip.AppendLine(entry.Note);
-                    ImGui.SetTooltip(tip.ToString().TrimEnd());
-                }
-            }
-
-            ImGui.Unindent();
-        }
-    }
+    /// <summary>A different plan was chosen during the pull: it takes over when the pull ends.</summary>
+    internal static bool SwitchPending => _switchPending && InCombat();
 
     #endregion
 }

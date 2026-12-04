@@ -479,6 +479,10 @@ public partial class Configuration : IPluginConfiguration
     /// Auto-mitigation: the fight plan chosen per territory and job ("territory/JOB" -> plan name); absent = automatic.
     public Dictionary<string, string> AutoMitPlanChoice { get; set; } = [];
 
+    /// Auto-mitigation: the player's own actions for plan rows: plan name -> row id -> job -> action names
+    /// (replaces the plan's actions for that job on that row; an empty list = nothing for that job).
+    public Dictionary<string, Dictionary<string, Dictionary<string, string[]>>> AutoMitPlanActionOverrides { get; set; } = [];
+
     /// Auto-mitigation: plan rows (hits) the player turned off, by plan name.
     public Dictionary<string, HashSet<string>> AutoMitPlanDisabledEntries { get; set; } = [];
 

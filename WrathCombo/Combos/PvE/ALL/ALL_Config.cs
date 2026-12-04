@@ -38,47 +38,15 @@ internal partial class All
                     break;
 
                 case Preset.ALL_AutoMitigation:
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitRaidwide, "Raidwides",
-                        "Mitigate detected raidwides: Reprisal + party mitigation (tanks), Feint (melee), Troubadour / Tactician / Shield Samba (ranged), Addle + Magick Barrier / Manaward / Tempera Coat / Radiant Aegis (casters), Temperance / Expedient / Kerachole / Holos / Collective Unconscious (healers).");
-                    UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitRaidwideLead,
-                        "Raidwide lead time: start mitigating this many seconds before the hit", decimals: 1);
-                    UserConfig.DrawSliderInt(1, 3, AllAutoMitRaidwideBudget,
-                        "Mitigation actions per raidwide");
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbuster, "Tankbusters (tanks)",
-                        "When a tankbuster is aimed at you: a short mitigation (Holy Sheltron / Bloodwhetting / The Blackest Night / Heart of Corundum) then one big mitigation (Guardian / Damnation / Shadowed Vigil / Great Nebula, else Rampart). Never stacks two big mitigations.");
-                    UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitTankbusterLead,
-                        "Tankbuster lead time: start mitigating this many seconds before the hit", decimals: 1);
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbusterShortOnly, "Short mitigation only for unconfirmed busters",
-                        "Any single-target boss cast aimed at you counts as a tankbuster. With this on, only the short mitigation is used for those; the big mitigation is kept for busters confirmed by a tankbuster marker, the known-buster list or the BossModReborn timeline.");
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitHeals, "Self-heals (DPS)",
-                        "Also use Second Wind / Bloodbath when damage is incoming and your HP is at or below the threshold.");
-                    UserConfig.DrawSliderInt(1, 100, AllAutoMitHealHP, "Self-heal HP% threshold");
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitBossOnly, "Boss encounters only",
-                        "Only mitigate while fighting a boss, so cooldowns are not spent on trash packs.");
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitTimeline, "Use BossModReborn's timeline",
-                        "If BossModReborn is installed and has a module for the current fight, its timeline (next raidwide / tankbuster) is read too, so mitigation is queued even for instant or untelegraphed hits. Ignored when BossModReborn is not loaded.");
-                    UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlans, "Follow fight mitigation plans",
-                        "In duties that have a mitigation plan (the ultimates, transcribed from community mitigation sheets), use the plan's cooldown assignments for your job. Untick a hit below to skip it, for example when your co-tank invulns it.");
+                    DrawAutoMitGeneral();
+                    DrawAutoMitPlansToggle();
                     if (AllAutoMitPlans)
                     {
                         ImGui.Indent();
-                        UserConfig.DrawSliderFloat(1f, 10f, AllAutoMitPlanLead,
-                            "Plan lead time: start a row's actions this many seconds before its hit", decimals: 1);
-                        UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Keep the plan's cooldowns for the plan",
-                            "While a plan covers your job, the generic reaction to castbars, markers and the timeline still runs, but never spends a cooldown the plan assigns to you, so it is there for the hit the plan put it on. Off: the generic reaction may use any cooldown.");
-                        ImGui.TextUnformatted("Tanks: rows marked MT / OT are for");
-                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "Automatic",
-                            "Whoever the boss is attacking is the MT. In phases where two bosses are on the two tanks (or the boss is untargetable), the last tank that held the boss alone stays the MT.", Content.MitigationPlans.TankRoleAuto);
-                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am MT",
-                            "You follow the sheet's MT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleMain);
-                        UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am OT",
-                            "You follow the sheet's OT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleOff);
-                        ImGui.TextUnformatted("Ground-targeted actions (Sacred Soil, Asylum, Liturgy of the Bell, Earthly Star):");
-                        UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On me",
-                            "Placed where you stand.", 0);
-                        UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On the boss",
-                            "Placed on your target if it is a boss, else the nearest boss; stepped toward it if it is out of range. Falls back to you when no boss is in view.", Content.AutoMitigation.GroundOnBoss);
-                        Content.MitigationPlans.DrawConfig();
+                        DrawAutoMitPlanSettings();
+                        ImGui.Spacing();
+                        if (ImGui.Button("Open the Mitigation page (plans, hits, your actions)"))
+                            P.ConfigWindow.OpenWindow = OpenWindow.Mitigation;
                         ImGui.Unindent();
                     }
                     break;
@@ -92,6 +60,55 @@ internal partial class All
                     UserConfig.DrawHorizontalMultiChoice(AllHealerRescueRetargetingOptions, Generics.SoftTarget, string.Format(Generics.WillAdd_0_ToThePriorityStack, Generics.SoftTarget), 3, 2);
                     break;
             }
+        }
+
+        /// <summary>The generic castbar / marker / timeline reaction options (also on the Mitigation page).</summary>
+        internal static void DrawAutoMitGeneral()
+        {
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitRaidwide, "Raidwides",
+                "Mitigate detected raidwides: Reprisal + party mitigation (tanks), Feint (melee), Troubadour / Tactician / Shield Samba (ranged), Addle + Magick Barrier / Manaward / Tempera Coat / Radiant Aegis (casters), Temperance / Expedient / Kerachole / Holos / Collective Unconscious (healers).");
+            UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitRaidwideLead,
+                "Raidwide lead time: start mitigating this many seconds before the hit", decimals: 1);
+            UserConfig.DrawSliderInt(1, 3, AllAutoMitRaidwideBudget,
+                "Mitigation actions per raidwide");
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbuster, "Tankbusters (tanks)",
+                "When a tankbuster is aimed at you: a short mitigation (Holy Sheltron / Bloodwhetting / The Blackest Night / Heart of Corundum) then one big mitigation (Guardian / Damnation / Shadowed Vigil / Great Nebula, else Rampart). Never stacks two big mitigations.");
+            UserConfig.DrawSliderFloat(0.5f, 10f, AllAutoMitTankbusterLead,
+                "Tankbuster lead time: start mitigating this many seconds before the hit", decimals: 1);
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitTankbusterShortOnly, "Short mitigation only for unconfirmed busters",
+                "Any single-target boss cast aimed at you counts as a tankbuster. With this on, only the short mitigation is used for those; the big mitigation is kept for busters confirmed by a tankbuster marker, the known-buster list or the BossModReborn timeline.");
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitHeals, "Self-heals (DPS)",
+                "Also use Second Wind / Bloodbath when damage is incoming and your HP is at or below the threshold.");
+            UserConfig.DrawSliderInt(1, 100, AllAutoMitHealHP, "Self-heal HP% threshold");
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitBossOnly, "Boss encounters only",
+                "Only mitigate while fighting a boss, so cooldowns are not spent on trash packs.");
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitTimeline, "Use BossModReborn's timeline",
+                "If BossModReborn is installed and has a module for the current fight, its timeline (next raidwide / tankbuster) is read too, so mitigation is queued even for instant or untelegraphed hits. Ignored when BossModReborn is not loaded.");
+        }
+
+        internal static void DrawAutoMitPlansToggle() =>
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlans, "Follow fight mitigation plans",
+                "In duties that have a mitigation plan (the ultimates, transcribed from community mitigation sheets), use the plan's cooldown assignments for your job. Pick the plan, turn hits off and change your actions on the Mitigation page.");
+
+        /// <summary>Plan timing, tank role and ground placement (also on the Mitigation page).</summary>
+        internal static void DrawAutoMitPlanSettings()
+        {
+            UserConfig.DrawSliderFloat(1f, 10f, AllAutoMitPlanLead,
+                "Plan lead time: start a row's actions this many seconds before its hit", decimals: 1);
+            UserConfig.DrawAdditionalBoolChoice(AllAutoMitPlanOnly, "Keep the plan's cooldowns for the plan",
+                "While a plan covers your job, the generic reaction to castbars, markers and the timeline still runs, but never spends a cooldown the plan assigns to you, so it is there for the hit the plan put it on. Off: the generic reaction may use any cooldown.");
+            ImGui.TextUnformatted("Tanks: rows marked MT / OT are for");
+            UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "Automatic",
+                "Whoever the boss is attacking is the MT. In phases where two bosses are on the two tanks (or the boss is untargetable), the last tank that held the boss alone stays the MT.", Content.MitigationPlans.TankRoleAuto);
+            UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am MT",
+                "You follow the sheet's MT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleMain);
+            UserConfig.DrawHorizontalRadioButton(AllAutoMitPlanTankRole, "I am OT",
+                "You follow the sheet's OT rows for the whole fight. A castbar aimed at a specific player still counts for that player.", Content.MitigationPlans.TankRoleOff);
+            ImGui.TextUnformatted("Ground-targeted actions (Sacred Soil, Asylum, Liturgy of the Bell, Earthly Star):");
+            UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On me",
+                "Placed where you stand.", 0);
+            UserConfig.DrawHorizontalRadioButton(AllAutoMitGroundTarget, "On the boss",
+                "Placed on your target if it is a boss, else the nearest boss; stepped toward it if it is out of range. Falls back to you when no boss is in view.", Content.AutoMitigation.GroundOnBoss);
         }
 
         #region Variables
