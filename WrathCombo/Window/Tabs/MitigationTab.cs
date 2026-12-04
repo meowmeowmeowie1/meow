@@ -67,11 +67,12 @@ internal static class MitigationTab
             }
 
         Fights = list.ToArray();
-        if (_fight >= Fights.Length)
+        if (_fight >= Fights.Length || !_fightPicked)
             _fight = -1;
     }
 
     private static int _fight = -1;
+    private static bool _fightPicked;
     private static Job _job = Job.ADV;
     private static string _search = "";
     private static bool _onlyMine = true;
@@ -210,7 +211,10 @@ internal static class MitigationTab
             if (combo)
                 for (var i = 0; i < Fights.Length; i++)
                     if (ImGui.Selectable(Fights[i].Label, i == _fight))
+                    {
                         _fight = i;
+                        _fightPicked = true;
+                    }
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(90f.Scale());
@@ -239,7 +243,7 @@ internal static class MitigationTab
                     MitigationPlans.SelectPlan(fight.Territory, _job, null);
                 foreach (var plan in plans)
                 {
-                    var covers = MitigationPlans.CoversJob(plan, _job);
+                    var covers = MitigationPlans.CanPick(plan, _job);
                     using (ImRaii.Disabled(!covers))
                         if (ImGui.Selectable(covers ? plan.Name : $"{plan.Name}  (no rows for {_job})",
                                 chosen && ReferenceEquals(plan, shown)))
@@ -256,14 +260,14 @@ internal static class MitigationTab
             return;
         }
 
-        if (!chosen && MitigationPlans.IsCompositionPlan(shown, _job))
+        if (!chosen && MitigationPlans.AutomaticDependsOnParty(fight.Territory, _job))
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
-                "Automatic picks the plan that fits your party when you are in the duty, so it can differ from this one. " +
-                "Pin it to be sure your hit toggles and action changes are the ones used.");
-            ImGui.SameLine();
             if (ImGui.SmallButton("Pin this plan"))
                 MitigationPlans.SelectPlan(fight.Territory, _job, shown.Name);
+            ImGui.SameLine();
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
+                "Automatic picks the plan that fits your party's tanks / healers in the duty, so it can differ from this one. " +
+                "Pin it to be sure your hit toggles and action changes are the ones used.");
         }
 
         DrawPlan(shown);

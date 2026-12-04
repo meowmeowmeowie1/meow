@@ -623,8 +623,11 @@ internal static class MitigationPlans
     internal static IEnumerable<MitPlan> PlansFor(uint territory) =>
         Plans.Where(p => p.Territory.Contains(territory));
 
-    /// <summary>Whether the plan has rows for this job.</summary>
+    /// <summary>Whether the plan has rows for this job (with the player's edits).</summary>
     internal static bool CoversJob(MitPlan plan, Job job) => plan.JobSet.Contains(job);
+
+    /// <summary>Whether the plan can be picked for this job: it has rows for it as written or after the player's edits.</summary>
+    internal static bool CanPick(MitPlan plan, Job job) => plan.PlanJobSet.Contains(job) || plan.JobSet.Contains(job);
 
     /// <summary>Key of the stored plan choice: per duty and per job.</summary>
     internal static string ChoiceKey(uint territory, Job job) => $"{territory}/{job}";
@@ -635,9 +638,39 @@ internal static class MitigationPlans
         if (Player.Available && job == Player.Job.GetUpgradedJob())
             return territory == Svc.ClientState.TerritoryType
                 ? CurrentDutyPlan()
-                : ResolvePlan(territory, job, PartyMaskNow());
+                : ResolvePlan(territory, job, PartyListMask());
         return ResolvePlan(territory, job, 0);
     }
+
+    /// <summary>
+    ///     Jobs in the party list, members in other zones included (0 when
+    ///     solo: no composition is known yet).
+    /// </summary>
+    private static ulong PartyListMask()
+    {
+        ulong mask = 0;
+        foreach (var member in Svc.Party)
+            if (member.ClassJob.RowId is var row and not 0)
+                mask |= JobBit(((Job)row).GetUpgradedJob());
+        return Svc.Party.Length > 1 ? mask : 0;
+    }
+
+    /// <summary>Whether the automatic choice for this duty and job depends on the party (composition plans exist).</summary>
+    internal static bool AutomaticDependsOnParty(uint territory, Job job)
+    {
+        var key = (territory, job, _loadVersion);
+        if (_dependsKey == key)
+            return _dependsOnParty;
+        _dependsKey = key;
+        _dependsOnParty = false;
+        foreach (var plan in Plans)
+            if (plan.Territory.Contains(territory) && CanPick(plan, job) && IsCompositionPlan(plan, job))
+                _dependsOnParty = true;
+        return _dependsOnParty;
+    }
+
+    private static (uint, Job, int) _dependsKey = (uint.MaxValue, Job.ADV, -1);
+    private static bool _dependsOnParty;
 
     /// <summary>
     ///     A plan written for a composition that names a partner of this job's
@@ -645,9 +678,10 @@ internal static class MitigationPlans
     /// </summary>
     internal static bool IsCompositionPlan(MitPlan plan, Job job)
     {
-        var tanks = plan.PlanJobSet.Count(j => j.IsTank());
-        var healers = plan.PlanJobSet.Count(j => j.IsHealer());
-        return plan.PlanJobSet.Any(j => j != job && ((j.IsTank() && tanks <= 2) || (j.IsHealer() && healers <= 2)));
+        if (!job.IsTank() && !job.IsHealer())
+            return false;
+        var sameRole = plan.PlanJobSet.Where(j => job.IsTank() ? j.IsTank() : j.IsHealer()).ToList();
+        return sameRole.Count <= 2 && sameRole.Any(j => j != job);
     }
 
     /// <summary>Whether the player picked a plan for this duty and job (else it is chosen automatically).</summary>
@@ -660,7 +694,7 @@ internal static class MitigationPlans
         if (string.IsNullOrEmpty(choice))
             return null;
         foreach (var plan in Plans)
-            if (plan.Territory.Contains(territory) && (plan.JobSet.Contains(job) || plan.PlanJobSet.Contains(job)) &&
+            if (plan.Territory.Contains(territory) && CanPick(plan, job) &&
                 plan.Name.Equals(choice, StringComparison.OrdinalIgnoreCase))
                 return plan;
         return null;
@@ -684,9 +718,9 @@ internal static class MitigationPlans
         var bestRows = -1;
         foreach (var plan in Plans)
         {
-            if (!plan.Territory.Contains(territory) || !plan.PlanJobSet.Contains(job) || !plan.JobSet.Contains(job))
+            if (!plan.Territory.Contains(territory) || !CanPick(plan, job))
                 continue;
-            var fits = partyMask == 0 || FitsParty(plan, partyMask);
+            var fits = partyMask == 0 || FitsParty(plan, partyMask, job);
             var main = !plan.Alternative;
             var rows = plan.PlanRowCount.GetValueOrDefault(job);
             var better = best is null ||
@@ -707,27 +741,26 @@ internal static class MitigationPlans
     ///     A plan naming at most two tanks (or two healers) is for that
     ///     composition: it fits only if the party has them.
     /// </summary>
-    private static bool FitsParty(MitPlan plan, ulong partyMask)
+    /// <summary>
+    ///     A plan naming at most two jobs of this job's role (WAR+DRK, WHM+SGE)
+    ///     is for that composition: it fits only if the party has them. Other
+    ///     roles' rows in it (a tank sheet's AST rows) do not matter.
+    /// </summary>
+    private static bool FitsParty(MitPlan plan, ulong partyMask, Job job)
     {
-        int tanks = 0, healers = 0, missingTanks = 0, missingHealers = 0;
-        foreach (var job in plan.PlanJobSet)
+        if (!job.IsTank() && !job.IsHealer())
+            return true;
+        int sameRole = 0, missing = 0;
+        foreach (var other in plan.PlanJobSet)
         {
-            var inParty = (partyMask & JobBit(job)) != 0;
-            if (job.IsTank())
-            {
-                tanks++;
-                if (!inParty)
-                    missingTanks++;
-            }
-            else if (job.IsHealer())
-            {
-                healers++;
-                if (!inParty)
-                    missingHealers++;
-            }
+            if (job.IsTank() ? !other.IsTank() : !other.IsHealer())
+                continue;
+            sameRole++;
+            if ((partyMask & JobBit(other)) == 0)
+                missing++;
         }
 
-        return !(tanks <= 2 && missingTanks > 0) && !(healers <= 2 && missingHealers > 0);
+        return !(sameRole <= 2 && missing > 0);
     }
 
     private static ulong JobBit(Job job) => (byte)job < 64 ? 1UL << (byte)job : 0;
@@ -2008,7 +2041,8 @@ internal static class MitigationPlans
         var cleaned = names?.Where(n => !string.IsNullOrWhiteSpace(n)).ToArray();
         // The same as the plan: keep following the plan (and its later corrections).
         if (cleaned is not null &&
-            cleaned.SequenceEqual(entry.Actions.GetValueOrDefault(job) ?? [], StringComparer.OrdinalIgnoreCase))
+            cleaned.Select(Key).SequenceEqual((entry.Actions.GetValueOrDefault(job) ?? []).Select(n => Key(n ?? "")),
+                StringComparer.OrdinalIgnoreCase))
             cleaned = null;
         if (cleaned is null)
             jobs.Remove(job);

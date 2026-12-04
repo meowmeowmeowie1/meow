@@ -1165,7 +1165,7 @@ public partial class WrathCombo
                 {
                     var match = MitigationPlans.PlansFor(territory)
                         .FirstOrDefault(p => p.Name.Equals(rest, StringComparison.OrdinalIgnoreCase));
-                    if (match is null || !MitigationPlans.CoversJob(match, job))
+                    if (match is null || !MitigationPlans.CanPick(match, job))
                     {
                         DuoLog.Error(match is null
                             ? $"[MitPlans] No plan named '{rest}' for this duty. Use '/mytweak mit plan list'."
