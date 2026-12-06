@@ -747,7 +747,6 @@
    },
    "role": "ANY",
    "target": "self",
-   "enabled": false,
    "actions": {
     "SGE": [
      "EukrasianPrognosis"
@@ -1253,7 +1252,6 @@
    },
    "role": "ANY",
    "target": "self",
-   "enabled": false,
    "actions": {
     "SGE": [
      "EukrasianPrognosis"
