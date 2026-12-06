@@ -16,6 +16,8 @@ const hex = n => n.toString(16).toUpperCase();
     syncs: [
       { t: 0, s: 0, e: 1, type: 'InCombat', params: [[3, ['1']]] },
       { t: 10, s: 7.5, e: 12.5, type: 'Ability', params: [[4, ['AAAA']]] },
+      { t: 80, s: 77.5, e: 82.5, type: 'Ability', params: [[4, ['AAAA']]] }, // AAAA twice: windows decide
+      { t: 110, s: 107.5, e: 112.5, type: 'Ability', params: [[4, ['FFFF']]] }, // FFFF once: re-locks anywhere
       { t: 50, s: 47.5, e: 52.5, type: 'Ability', params: [[4, ['BBBB']]], jump: 100 },
       { t: 30, s: 27.5, e: 32.5, type: 'Ability', params: [[4, ['CCCC']]], force: true, jump: 5 },
       { t: 200, s: 0, e: 205, type: 'MapEffect', params: [[3, ['00020001']], [4, ['17']]] },
@@ -40,6 +42,8 @@ const hex = n => n.toString(16).toUpperCase();
   Expect('upcoming follows the loop', JSON.stringify(up) === JSON.stringify([[4, 0xAAAA], [14, 0xDDDD], [24, 0xCCCC], [29, 0xAAAA], [39, 0xDDDD]]), JSON.stringify(up));
   tl.onLine(L('257', 3, '00020001').map((v, i) => (i === 4 ? '17' : v)), base + 40000);
   Expect('a wide-window MapEffect sync jumps to its phase', Math.abs(tl.position(base + 40000) - 200) < 1e-9);
+  tl.onLine(L('21', 4, 'FFFF'), base + 40500);
+  Expect('an ability unique to the timeline re-locks it outside its window', Math.abs(tl.position(base + 40500) - 110) < 1e-9, tl.position(base + 40500));
   tl.onLine(L('33', 3, '4000000F'), base + 41000);
   Expect('jump 0 stops it', !tl.running);
   tl.onLine(L('257', 3, '00020001').map((v, i) => (i === 4 ? '17' : v)), 50000);
@@ -198,9 +202,9 @@ function replay(zone, myJob, partnerJob, early) {
 
 if (require.main !== module) { module.exports = { replay }; return; }
 
-for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0]]) {
+for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [1238, 'SGE', 'WHM', -3], [1238, 'SGE', 'WHM', -8], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0]]) {
   const r = replay(zone, mine, partner, early);
-  const label = `${zone} ${mine}+${partner}${early ? ` (phases ${early}s early)` : ''}`;
+  const label = `${zone} ${mine}+${partner}${early > 0 ? ` (phases ${early}s early)` : early < 0 ? ` (phases ${-early}s late)` : ''}`;
   console.log(`  ${label}: plans ${r.plan} / ${r.partnerPlan}; ${r.actual} castbar rows, ${r.predicted} shown ahead, ${r.close} within 1.5 s; ${r.phantom} estimates without a hit ${r.phantoms.slice(0, 6).join(', ')}`);
   if (r.errs.length) console.log(`    off: ${r.errs.slice(0, 8).join('; ')}`);
   // Branching timelines (UCoB, UMAD) replay less faithfully here than in a real pull: a lower bar.

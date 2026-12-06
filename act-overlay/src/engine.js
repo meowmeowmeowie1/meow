@@ -176,6 +176,26 @@
         }
       }
       this.forces = this.syncs.filter(s => s.force && s.jump !== undefined).sort((a, b) => a.t - b.t);
+      // Re-lock: an ability or castbar that appears once in the whole timeline places the fight exactly,
+      // even outside its sync window (a phase that ran longer or shorter than written, a missed sync).
+      const count = new Map();
+      for (const [, ids] of this.items) for (const id of new Set(ids)) count.set(id, (count.get(id) || 0) + 1);
+      const syncCount = new Map();
+      const plainIds = s => {
+        if ((s.type !== 'Ability' && s.type !== 'StartsUsing') || s.jump !== undefined || s.pairs || s.params.length !== 1 || s.params[0][0] !== 4) return null;
+        const vals = s.params[0][1];
+        return vals.every(v => /^[0-9A-Fa-f]{1,6}$/.test(v)) ? vals.map(v => parseInt(v, 16)) : null;
+      };
+      for (const s of this.syncs) { const ids = plainIds(s); if (ids) for (const id of ids) syncCount.set(id, (syncCount.get(id) || 0) + 1); }
+      this.relock = new Map(); // line type -> syncs usable to re-lock
+      for (const s of this.syncs) {
+        const ids = plainIds(s);
+        if (!ids || !ids.every(id => syncCount.get(id) === 1 && (count.get(id) || 0) <= 1)) continue;
+        for (const t of logDefs[s.type].types) {
+          if (!this.relock.has(t)) this.relock.set(t, []);
+          this.relock.get(t).push(s);
+        }
+      }
       this.stop();
     }
 
@@ -207,6 +227,10 @@
       }
       const o = this.overhang;
       if (o && pos >= o.s && pos < o.e && list.includes(o.src) && Timeline.matches(o.src, line)) { this.jumpFor(o.src, now); return true; }
+      // Outside every window: an ability unique to the timeline still says exactly where the fight is.
+      if (this.running) for (const s of this.relock.get(line[0]) || []) {
+        if (Math.abs(s.t - pos) <= 180 && Timeline.matches(s, line)) { this.jumpFor(s, now); return true; }
+      }
       return false;
     }
 
