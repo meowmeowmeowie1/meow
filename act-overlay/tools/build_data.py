@@ -84,6 +84,12 @@ UPGRADES = {
 }
 
 
+# Level-88 traits that shorten a recast (the Action sheet has the base recast). Not active in the
+# ultimates synced below 88 (UCoB and UWU at 70, TEA at 80).
+TRAIT_RECAST = {'Zoe': (88, 90), 'Shield Samba': (88, 90), 'Troubadour': (88, 90), 'Tactician': (88, 90),
+                'Deployment Tactics': (88, 90)}
+
+
 def player_ids(name):
     # Player actions, including transformed forms the game does not flag as player actions
     # (Eukrasian shields): anything tied to a job.
@@ -121,6 +127,7 @@ for k, aid in VOCAB.items():
         'recast': info.get('recast', 0) / 10, 'charges': max(1, info.get('charges', 0)),
         'level': max(info.get('level', 0), 30) if eukrasian else info.get('level', 0),
         'eukrasian': eukrasian, 'family': sorted(family),
+        'traitRecast': list(TRAIT_RECAST[name]) if name in TRAIT_RECAST else None,
         'gcd': info.get('attack', 0) in (2, 3),  # spell / weaponskill
     }
 

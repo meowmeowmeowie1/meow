@@ -17,6 +17,8 @@
 
   const TANKS = new Set(['PLD', 'WAR', 'DRK', 'GNB', 'GLA', 'MRD']);
   const HEALERS = new Set(['WHM', 'SCH', 'AST', 'SGE', 'CNJ']);
+  // Level sync of each ultimate (traits that shorten recasts are learnt at 88); elsewhere: max level.
+  const ZONE_LEVEL = { 733: 70, 777: 70, 887: 80, 968: 90, 1122: 90, 1238: 100, 1363: 100 };
   const isTank = j => TANKS.has(j);
   const isHealer = j => HEALERS.has(j);
   const key = n => String(n || '').replace(/[ '\-]/g, '').toLowerCase();
@@ -705,17 +707,19 @@
       const a = this.data.actions[key(name)];
       if (!a) return { key: name, label: name, icon: 0, state: 'unknown', cd: 0, wait: 0 };
       const uses = this.usesBy.get(whoId);
+      const level = ZONE_LEVEL[this.zone] || 100;
+      const recast = a.traitRecast && level >= a.traitRecast[0] ? a.traitRecast[1] : a.recast;
       let lastUse = -Infinity;
       const usesInWindow = [];
       if (uses) for (const id of a.family) for (const t of uses.get(id) || []) {
         if (t > lastUse) lastUse = t;
-        if (a.recast > 2.5 && now - t < a.recast * 1000) usesInWindow.push(t);
+        if (recast > 2.5 && now - t < recast * 1000) usesInWindow.push(t);
       }
       const used = lastUse >= windowStart;
       let cd = 0;
-      if (!used && a.recast > 2.5 && usesInWindow.length >= a.charges) {
+      if (!used && recast > 2.5 && usesInWindow.length >= a.charges) {
         usesInWindow.sort((x, y) => x - y);
-        cd = Math.max(0, (usesInWindow[usesInWindow.length - a.charges] + a.recast * 1000 - now) / 1000);
+        cd = Math.max(0, (usesInWindow[usesInWindow.length - a.charges] + recast * 1000 - now) / 1000);
       }
       const maxLead = this.data.maxLead[a.id];
       return {

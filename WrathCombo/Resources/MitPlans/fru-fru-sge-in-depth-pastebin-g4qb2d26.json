@@ -1,0 +1,1608 @@
+{
+ "schema": 1,
+ "name": "FRU SGE In-Depth (pastebin G4qb2d26)",
+ "source": "https://pastebin.com/G4qb2d26",
+ "fight": "FRU",
+ "territory": [
+  1238
+ ],
+ "jobs": [
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1-cyclonic-break-1-kera",
+   "phase": "P1",
+   "name": "Cyclonic Break 1 - Kera (3rd GCD)",
+   "trigger": {
+    "cast": [
+     40144,
+     40148
+    ],
+    "after": {
+     "cast": [
+      40144,
+      40148
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Shield prepull (Zoe and Physis optional, Physis early if you do). Kera on the 3rd GCD."
+  },
+  {
+   "id": "p1-utopian-sky",
+   "phase": "P1",
+   "name": "Utopian Sky - Kera + GCD shield while moving to the clone safe spots",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40154,
+      40155
+     ],
+     "delay": 15.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Kera while moving to the clone safe spots, GCD shield."
+  },
+  {
+   "id": "p1-cyclonic-break-2-physis",
+   "phase": "P1",
+   "name": "Cyclonic Break 2 - Physis",
+   "trigger": {
+    "cast": [
+     40329,
+     40330
+    ],
+    "after": {
+     "cast": [
+      40329,
+      40330
+     ],
+     "delay": 0.6
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p1-fire-stacks-before",
+   "phase": "P1",
+   "name": "Fire stacks before Burnished Glory 1 - Kera + reshield before they go off",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40150,
+      40151
+     ],
+     "delay": 14.8
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "In the downtime before BG1: reshield before and after the fire stacks; Kera before the fire stacks go off, it lasts for BG1."
+  },
+  {
+   "id": "p1-fire-stacks-after",
+   "phase": "P1",
+   "name": "Fire stacks before Burnished Glory 1 - reshield after them",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40150,
+      40151
+     ],
+     "delay": 15.8
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p1-burnished-glory-1",
+   "phase": "P1",
+   "name": "Burnished Glory 1 - Panhaima + Philosophia (early)",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 5,
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Philosophia"
+    ]
+   },
+   "note": "Both early, as the castbar starts."
+  },
+  {
+   "id": "p1-fall-of-faith-holos",
+   "phase": "P1",
+   "name": "Fall of Faith - Holos after the BG1 bleed, before the 1st tether",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Holos after the BG1 bleed runs out, before the first tether resolves."
+  },
+  {
+   "id": "p1-fall-of-faith-kera",
+   "phase": "P1",
+   "name": "Fall of Faith - Kera after the 1st hit",
+   "trigger": {
+    "cast": [
+     40137,
+     40140
+    ],
+    "after": {
+     "cast": [
+      40137,
+      40140
+     ],
+     "delay": 4.1
+    },
+    "hits": 4,
+    "interval": 2.5,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Can even Kera the towers / tankbusters for extra mit."
+  },
+  {
+   "id": "p1-burnished-glory-2-physis",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Physis",
+   "trigger": {
+    "cast": [
+     40170
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p1-burnished-glory-2-heal",
+   "phase": "P1",
+   "name": "Burnished Glory 2 - Zoe + Pneuma to heal up from the raidwide",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40170
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "Pneuma"
+    ]
+   },
+   "note": "Can press Zoe early if not GCD shielding."
+  },
+  {
+   "id": "p2-diamond-dust-kera-1",
+   "phase": "P2",
+   "name": "Diamond Dust - insta-Kera after the 2nd tankbuster",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40192
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Instant GCD after the 2nd tankbuster (Quadruple Slap 2) lands, then Kera. Kera on cooldown after for the knockback and Hallowed Ray (3 total)."
+  },
+  {
+   "id": "p2-diamond-dust-shield",
+   "phase": "P2",
+   "name": "Diamond Dust - GCD shield",
+   "trigger": {
+    "cast": [
+     40197
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "GCD shield recommended, ESPECIALLY IN COMPS WITHOUT AST."
+  },
+  {
+   "id": "p2-diamond-dust-knockback",
+   "phase": "P2",
+   "name": "Diamond Dust knockback - Panhaima before it, Kera on cooldown",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40197
+     ],
+     "delay": 15.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "If Panhaima is not up for the DD knockbacks, use it on Mirrors before the first mirror instead."
+  },
+  {
+   "id": "p2-hallowed-ray",
+   "phase": "P2",
+   "name": "Hallowed Ray - Kera (3rd)",
+   "trigger": {
+    "cast": [
+     40210
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p2-mirrors-philosophia",
+   "phase": "P2",
+   "name": "Mirrors - Philosophia",
+   "trigger": {
+    "cast": [
+     40203
+    ],
+    "after": {
+     "cast": [
+      40210
+     ],
+     "delay": 24.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia"
+    ]
+   }
+  },
+  {
+   "id": "p2-mirrors-holos",
+   "phase": "P2",
+   "name": "Mirrors - Holos before the 2nd mirror goes off (covers Light Rampant)",
+   "trigger": {
+    "cast": [
+     40205
+    ],
+    "after": {
+     "cast": [
+      40205
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p2-banish-1",
+   "phase": "P2",
+   "name": "Banish III (Mirrors) - Kera (covers Light Rampant)",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p2-light-rampant-shield",
+   "phase": "P2",
+   "name": "Light Rampant - GCD shield through it",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Can throw Krasis + Eukrasian Diagnosis on a DPS / healer taking puddles."
+  },
+  {
+   "id": "p2-light-rampant-pneuma",
+   "phase": "P2",
+   "name": "Light Rampant - Pneuma at the end of the cast to insta-heal after the raidwide",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Optional."
+  },
+  {
+   "id": "p2-banish-2",
+   "phase": "P2",
+   "name": "Banish III (Light Rampant) - Kera when the boss reappears for the tower",
+   "trigger": {
+    "cast": [
+     40220,
+     40221
+    ],
+    "after": {
+     "cast": [
+      40220,
+      40221
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p2-absolute-zero",
+   "phase": "P2",
+   "name": "Absolute Zero - Kera, Panhaima, GCD shield",
+   "trigger": {
+    "cast": [
+     40224
+    ],
+    "after": {
+     "cast": [
+      40224
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Panhaima if used on Diamond Dust. GCD shield also recommended here."
+  },
+  {
+   "id": "int-crystal-slam",
+   "phase": "Intermission",
+   "name": "Intermission - Kera at the 'G' of Endless Ice Age (with Gaia's crystal slam)",
+   "trigger": {
+    "cast": [
+     40259
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 6,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Kera at 'G' in Age, together with Gaia's crystal slam (near the end of the Endless Ice Age castbar)."
+  },
+  {
+   "id": "int-junction-shield",
+   "phase": "Intermission",
+   "name": "Junction - GCD shield for the raidwide",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Junction"
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "No castbar: shown in the table from the timeline only."
+  },
+  {
+   "id": "p3-hells-judgment-shield",
+   "phase": "P3",
+   "name": "Hell's Judgment - GCD shield when the Ascian mark appears (Loghrif voiceline)",
+   "trigger": {
+    "cast": [
+     40265
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p3-start-kera",
+   "phase": "P3",
+   "name": "P3 start - Kera after the 2nd GCD (DoT, Phlegma)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40265
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Start the phase with DoT -> Phlegma -> wait till the end of the GCD roll -> Kera."
+  },
+  {
+   "id": "p3-ur-holos",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Holos 1 GCD before the cast goes off",
+   "trigger": {
+    "cast": [
+     40266
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2.5,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p3-ur-philosophia",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Philosophia after the cast",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40266
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Philosophia"
+    ]
+   }
+  },
+  {
+   "id": "p3-ur-fire-2",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Panhaima before Fire 2, Kera on cooldown",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "GCD shield as necessary throughout UR (make sure the 20s fires are topped for their final laser baits)."
+  },
+  {
+   "id": "p3-ur-rewind-pneuma",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Pneuma before the rewinds go off (heal the 20s fires)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "hit": 3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p3-ur-after-rewind",
+   "phase": "P3",
+   "name": "Ultimate Relativity - Kera after the rewind (Shell Crusher)",
+   "trigger": {
+    "cast": [
+     40286
+    ],
+    "after": {
+     "cast": [
+      40286
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p3-apoc-water-1",
+   "phase": "P3",
+   "name": "Apocalypse - Kera right before the 1st water stacks (covers Dark Eruption)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40296
+     ],
+     "delay": 3.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p3-apoc-water-3",
+   "phase": "P3",
+   "name": "Apocalypse - Holos before the last water stacks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40181
+     ],
+     "delay": 7.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p3-shockwave-pulsar",
+   "phase": "P3",
+   "name": "Shockwave Pulsar - Kera on the 'P' of the cast (covers Memory's End)",
+   "trigger": {
+    "cast": [
+     40282
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p3-enrage-shield",
+   "phase": "P3",
+   "name": "Memory's End (enrage) - GCD shield",
+   "trigger": {
+    "cast": [
+     40300
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "GCD shield for the enrage, especially if you're already overkilling."
+  },
+  {
+   "id": "p4-darklit",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Kera, Panhaima",
+   "trigger": {
+    "cast": [
+     40239,
+     40301
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima"
+    ]
+   },
+   "note": "You can preshield on Ryne's voiceline. Start of P4: dodge middle -> 1 GCD -> Kera -> DoT Gaia + Panhaima -> DoT Ryne + pot -> Toxikon + Psyche -> Physis after the proteans."
+  },
+  {
+   "id": "p4-darklit-pneuma",
+   "phase": "P4",
+   "name": "Darklit Dragonsong - Pneuma after the raidwide (heal + cleave in the pot window)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40239,
+      40301
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Optional."
+  },
+  {
+   "id": "p4-path-of-light-physis",
+   "phase": "P4",
+   "name": "The Path of Light - Physis after the proteans",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40187
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p4-akh-morn-1",
+   "phase": "P4",
+   "name": "Akh Morn 1 - Kera after the raidwide, Philosophia",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Philosophia"
+    ]
+   },
+   "note": "GCD shield as needed throughout (especially Morn Afah)."
+  },
+  {
+   "id": "p4-morn-afah-1",
+   "phase": "P4",
+   "name": "Morn Afah 1 - GCD shield",
+   "trigger": {
+    "cast": [
+     40249,
+     40304
+    ],
+    "after": {
+     "cast": [
+      40249,
+      40304
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p4-crystallize-time",
+   "phase": "P4",
+   "name": "Crystallized Time - Zoe + GCD shield",
+   "trigger": {
+    "cast": [
+     40240,
+     40298
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "GCD shield throughout the mechanic. Eukrasian Diagnosis on the Spirit Taker target."
+  },
+  {
+   "id": "p4-crystallize-time-holos",
+   "phase": "P4",
+   "name": "Crystallized Time - Holos right before the cast goes off",
+   "trigger": {
+    "cast": [
+     40240,
+     40298
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p4-crystallize-time-kera",
+   "phase": "P4",
+   "name": "Crystallized Time - Kera 2-3 s after the cast",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40240,
+      40298
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p4-ct-dark-water",
+   "phase": "P4",
+   "name": "Crystallized Time - GCD shield for the Dark Water stacks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 3.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p4-ct-rewinds",
+   "phase": "P4",
+   "name": "Crystallized Time - Kera before the rewinds",
+   "trigger": {
+    "cast": [
+     40332
+    ],
+    "after": {
+     "cast": [
+      40240,
+      40298
+     ],
+     "delay": 43.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p4-akh-morn-2",
+   "phase": "P4",
+   "name": "Akh Morn 2 - Panhaima",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "GCD shield as needed throughout (the bosses are usually HP-locked anyway)."
+  },
+  {
+   "id": "p5-fulgent-blade-1",
+   "phase": "P5",
+   "name": "Fulgent Blade 1 - Kera after applying the DoT",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Mits in P5 depend a lot on preference: different people use different mits and it still works."
+  },
+  {
+   "id": "p5-akh-morn-1",
+   "phase": "P5",
+   "name": "Akh Morn 1 - Kera, Zoe + Eukrasian Prognosis",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Can use both early."
+  },
+  {
+   "id": "p5-paradise-regained-1-haima",
+   "phase": "P5",
+   "name": "Paradise Regained 1 - Haima on the non-invuln tank (early)",
+   "trigger": {
+    "cast": [
+     40319
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "lead": 4,
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT)."
+  },
+  {
+   "id": "p5-paradise-regained-1-krasis",
+   "phase": "P5",
+   "name": "Paradise Regained 1 - Krasis on the non-invuln tank",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "On the tank NOT using invuln (set here as the MT)."
+  },
+  {
+   "id": "p5-paradise-regained-1-taurochole",
+   "phase": "P5",
+   "name": "Paradise Regained 1 - Taurochole on the non-invuln tank",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "mt",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "Optional extra help."
+  },
+  {
+   "id": "p5-polarizing-1-panhaima",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - early Panhaima",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 6.5,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   }
+  },
+  {
+   "id": "p5-polarizing-1",
+   "phase": "P5",
+   "name": "Polarizing Strikes 1 - Kera, Holos",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Holos"
+    ]
+   },
+   "note": "Holos can also go late into the Pandora's Box cast instead."
+  },
+  {
+   "id": "p5-pandoras-box",
+   "phase": "P5",
+   "name": "Pandora's Box - Kera at the 'B' of Box (covers Fulgent Blade 2)",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-pandoras-box-holos",
+   "phase": "P5",
+   "name": "Pandora's Box - Holos late (if not used on Polarizing 1)",
+   "trigger": {
+    "cast": [
+     40326
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p5-pandoras-box-pneuma",
+   "phase": "P5",
+   "name": "Pandora's Box - Pneuma after it to heal up",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40326
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p5-fulgent-blade-2",
+   "phase": "P5",
+   "name": "Fulgent Blade 2 - GCD shield if mits are lacking",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Should have enough mits."
+  },
+  {
+   "id": "p5-akh-morn-2",
+   "phase": "P5",
+   "name": "Akh Morn 2 - Kera, Zoe + Eukrasian Prognosis",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Can use both early."
+  },
+  {
+   "id": "p5-paradise-regained-2-haima",
+   "phase": "P5",
+   "name": "Paradise Regained 2 - Haima on the non-invuln tank (early)",
+   "trigger": {
+    "cast": [
+     40319
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "lead": 4,
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT)."
+  },
+  {
+   "id": "p5-paradise-regained-2-krasis",
+   "phase": "P5",
+   "name": "Paradise Regained 2 - Krasis on the non-invuln tank",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "On the tank NOT using invuln (set here as the MT)."
+  },
+  {
+   "id": "p5-paradise-regained-2-taurochole",
+   "phase": "P5",
+   "name": "Paradise Regained 2 - Taurochole on the non-invuln tank",
+   "trigger": {
+    "cast": [
+     40233,
+     40313
+    ],
+    "after": {
+     "cast": [
+      40233,
+      40313
+     ],
+     "delay": 0.3
+    },
+    "hits": 2,
+    "interval": 3.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "mt",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Taurochole"
+    ]
+   },
+   "note": "Optional extra help."
+  },
+  {
+   "id": "p5-polarizing-2",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Panhaima when up, Philosophia",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Philosophia"
+    ]
+   }
+  },
+  {
+   "id": "p5-polarizing-2-kera",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Kera after the 3rd hit (covers Fulgent Blade 3)",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "hit": 4,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-polarizing-2-holos",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Holos when up (if used on Polarizing 1)",
+   "trigger": {
+    "cast": [
+     40316
+    ],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 0.6
+    },
+    "hits": 8,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p5-fulgent-blade-3",
+   "phase": "P5",
+   "name": "Fulgent Blade 3 - GCD shield if mits are lacking",
+   "trigger": {
+    "cast": [
+     40306
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-akh-morn-3",
+   "phase": "P5",
+   "name": "Akh Morn 3 - Kera, Zoe + Eukrasian Prognosis",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Can use both early. Can replace Zoe + E.Prog with Holos if Holos was used on Pandora's Box."
+  },
+  {
+   "id": "p5-akh-morn-3-holos",
+   "phase": "P5",
+   "name": "Akh Morn 3 - Holos instead of Zoe + E.Prog (if used on Pandora's Box)",
+   "trigger": {
+    "cast": [
+     40310
+    ],
+    "after": {
+     "cast": [
+      40310
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  }
+ ]
+}

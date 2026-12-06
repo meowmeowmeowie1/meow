@@ -184,7 +184,12 @@ function actTime(ms) {
     { id: '10000006', job: 22, inParty: true }, { id: '10000007', job: 23, inParty: true }, { id: '10000008', job: 25, inParty: true }] });
   await page3.waitForTimeout(300);
   const st3 = await page3.evaluate(() => document.getElementById('status').textContent);
-  Expect('FRU: job from the party list (no cactbot), co-healer found', /FRU · SGE · FRU Party Mit \(sheet RzN4\) · with WHM/.test(st3), st3);
+  Expect('FRU: job from the party list (no cactbot), co-healer found, in-depth Sage plan picked', /FRU · SGE · FRU SGE In-Depth \(pastebin G4qb2d26\) · with WHM/.test(st3), st3);
+  // The rest uses the party sheet (both healers on one sheet): pick it, as a player would in the settings.
+  await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { choices: { '1238/SGE': 'FRU Party Mit (sheet RzN4)' } })));
+  await page3.waitForTimeout(200);
+  const st3b = await page3.evaluate(() => document.getElementById('status').textContent);
+  Expect('picked plan applies', /FRU Party Mit \(sheet RzN4\) · with WHM/.test(st3b), st3b);
   // The pull (a change, not the state at load): the timeline starts and the table lists what is coming.
   await send3({ type: 'InCombat', inACTCombat: true, inGameCombat: true });
   await page3.waitForTimeout(600);
