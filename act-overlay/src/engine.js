@@ -748,6 +748,57 @@
     }
   }
 
+  // Party-wide mitigation per job, for the party panel, with how long each lasts (level 100; the role
+  // actions last 10 s below level 98).
+  const PARTY_MITS = {
+    PLD: ['Reprisal', 'DivineVeil', 'PassageOfArms'], WAR: ['Reprisal', 'ShakeItOff'], DRK: ['Reprisal', 'DarkMissionary'],
+    GNB: ['Reprisal', 'HeartOfLight'],
+    WHM: ['Temperance', 'LiturgyOfTheBell', 'PlenaryIndulgence', 'Asylum'],
+    SCH: ['Expedient', 'SacredSoil', 'FeyIllumination', 'Seraphism', 'SummonSeraph'],
+    AST: ['CollectiveUnconscious', 'NeutralSect', 'Macrocosmos', 'EarthlyStar'],
+    SGE: ['Kerachole', 'Holos', 'Panhaima', 'PhysisII', 'Philosophia'],
+    MNK: ['Feint', 'Mantra'], DRG: ['Feint'], NIN: ['Feint'], SAM: ['Feint'], RPR: ['Feint'], VPR: ['Feint'],
+    BRD: ['Troubadour', 'NaturesMinne'], MCH: ['Tactician', 'Dismantle'], DNC: ['ShieldSamba', 'Improvisation'],
+    BLM: ['Addle'], SMN: ['Addle'], RDM: ['Addle', 'MagickBarrier'], PCT: ['Addle', 'TemperaCoat'],
+  };
+  const MIT_SECONDS = {
+    Reprisal: 15, Feint: 15, Addle: 15, DivineVeil: 30, PassageOfArms: 18, ShakeItOff: 30, DarkMissionary: 15, HeartOfLight: 15,
+    Mantra: 15, Troubadour: 15, NaturesMinne: 15, Tactician: 15, Dismantle: 10, ShieldSamba: 15, Improvisation: 15,
+    MagickBarrier: 10, TemperaCoat: 10, Temperance: 20, LiturgyOfTheBell: 20, PlenaryIndulgence: 10, Asylum: 24, Expedient: 20,
+    SacredSoil: 15, FeyIllumination: 20, Seraphism: 20, SummonSeraph: 22, CollectiveUnconscious: 5, NeutralSect: 20,
+    Macrocosmos: 15, EarthlyStar: 20, Kerachole: 15, Holos: 20, Panhaima: 15, PhysisII: 15, Philosophia: 20,
+  };
+  const ROLE_MITS = new Set(['Reprisal', 'Feint', 'Addle']);
+
+  /**
+   * The party's party-wide mitigation: per member, each action active (seconds left), ready, or on
+   * cooldown (seconds until ready), from their presses in the log. Actions above the fight's level sync
+   * are left out.
+   */
+  Engine.prototype.partyMits = function (now) {
+    const level = ZONE_LEVEL[this.zone] || 100;
+    const out = [];
+    for (const [id, job] of this.partyJobOf) {
+      const names = PARTY_MITS[job];
+      if (!names) continue;
+      const mits = [];
+      for (const name of names) {
+        const a = this.data.actions[key(name)];
+        if (!a || (a.level && a.level > level)) continue;
+        const st = this.actionState(name, now, now, 0, id);
+        const lasts = (ROLE_MITS.has(name) && level < 98 ? 10 : MIT_SECONDS[name] || 0) * 1000;
+        let last = -Infinity;
+        const uses = this.usesBy.get(id);
+        if (uses) for (const fid of a.family) for (const t of uses.get(fid) || []) if (t > last) last = t;
+        const left = last + lasts - now;
+        mits.push({ key: a.key, label: a.label, state: left > 0 ? 'active' : st.state === 'cd' ? 'cd' : 'ready', left: left > 0 ? left / 1000 : st.cd });
+      }
+      if (mits.length) out.push({ id, job, me: id === this.playerId, mits });
+    }
+    const order = j => (isTank(j) ? 0 : isHealer(j) ? 1 : 2);
+    return out.sort((x, y) => order(x.job) - order(y.job) || (x.job < y.job ? -1 : x.job > y.job ? 1 : 0));
+  };
+
   // The plugin's generic picks (AutoMitigation.AddRaidwideCandidates / AddTankbusterCandidates).
   const GENERIC = {
     raidwide: {
@@ -764,7 +815,7 @@
     },
   };
 
-  const api = { Engine, Timeline, TriggerGroup, hitTick, seenEndNear, key, GENERIC, NONE, isTank, isHealer };
+  const api = { Engine, Timeline, TriggerGroup, hitTick, seenEndNear, key, GENERIC, NONE, isTank, isHealer, PARTY_MITS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MitEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

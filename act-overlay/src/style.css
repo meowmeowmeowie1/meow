@@ -49,14 +49,15 @@ body.idle.hide-idle #head:hover { opacity: 1; }
 
 /* ---- layout: the table (and header) at the side, the callout in the middle ---- */
 #side { position: absolute; z-index: 2; }
-body.view-split #side { top: 22%; left: 1rem; width: 25rem; max-width: 45vw; }
+body.view-split #side { top: 22%; left: 1rem; width: 29rem; max-width: 45vw; }
 body.view-split.table-right #side { left: auto; right: 1rem; }
-body.view-table #side, body.view-list #side { top: 0; left: 0; right: 0; }
+body.view-table #side, body.view-list #side, body.view-party #side { top: 0; left: 0; right: 0; }
 body.view-callout #side { top: 0; left: 50%; transform: translateX(-50%); width: 22rem; opacity: 0.6; }
 body.view-callout #head { border-radius: 0 0 0.4rem 0.4rem; justify-content: center; }
 body:not(.view-list) #rows { display: none; }
-body.view-list #table, body.view-callout #table { display: none; }
-body.view-table #callout, body.view-list #callout { display: none; }
+body.view-list #table, body.view-callout #table, body.view-party #table { display: none; }
+body.view-table #callout, body.view-list #callout, body.view-party #callout { display: none; }
+body:not(.party-on) #party { display: none; }
 
 /* ---- the callout: my actions big and bold, my partner's under them in small type ---- */
 #callout {
@@ -96,6 +97,22 @@ body.view-table #callout, body.view-list #callout { display: none; }
 #table .due .t-eta { color: var(--press); }
 #table .due .t-name, #table .due .t-mit { color: #fff; }
 #table .due .t-mit > .a.ready { color: var(--accent); }
+
+/* ---- the party panel: everyone's party mitigation ---- */
+#party { margin-top: 0.3rem; padding: 0.3rem 0.6rem 0.4rem; background: rgba(10, 12, 18, 0.55); border-radius: 0.4rem; font-size: 0.82rem; }
+#party:empty { display: none; }
+#party .p-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; margin-bottom: 0.15rem; }
+#party .p-head b { color: var(--text); }
+#party .p-row { display: flex; gap: 0.45rem; align-items: baseline; line-height: 1.45; }
+#party .p-job { width: 2.4rem; flex: none; font-weight: 800; color: var(--muted); }
+#party .p-row.me .p-job { color: var(--accent); }
+#party .p-mits { display: flex; flex-wrap: wrap; column-gap: 0.55rem; }
+#party .m { white-space: nowrap; }
+#party .m small { font-size: 0.8em; font-weight: 700; margin-left: 0.2em; }
+#party .m.ready { color: var(--text); }
+#party .m.active { color: var(--used); font-weight: 700; }
+#party .m.cd { color: #7f8796; text-decoration: line-through; text-decoration-color: rgba(127, 135, 150, 0.6); }
+#party .m.cd small { color: #ffb0a6; }
 
 #rows { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0.25rem; }
 .row {

@@ -207,6 +207,25 @@ function actTime(ms) {
     return { header: !!t.querySelector('th, thead, .header'), borders: cells.some(c => parseFloat(getComputedStyle(c).borderTopWidth) > 0 || parseFloat(getComputedStyle(c).borderBottomWidth) > 0) };
   });
   Expect('table: no header, no row lines', !deco.header && !deco.borders, JSON.stringify(deco));
+  // The party panel: everyone's party mitigation; a WAR Reprisal shows active, then on cooldown.
+  const party = () => page3.evaluate(() => {
+    const el = document.getElementById('party');
+    return { shown: getComputedStyle(el).display !== 'none' && el.children.length > 0, rows: [...el.querySelectorAll('.p-row')].map(r => ({
+      job: r.querySelector('.p-job').textContent, me: r.classList.contains('me'),
+      mits: [...r.querySelectorAll('.m')].map(m => ({ t: m.textContent, s: m.className.replace('m ', '') })) })) };
+  });
+  let pp = await party();
+  Expect('party panel: every member with their party mits', pp.shown && pp.rows.length === 8 && pp.rows.some(r => r.job === 'SGE' && r.me) &&
+    pp.rows.find(r => r.job === 'WHM').mits.map(m => m.t).join() === 'Temperance,Liturgy of the Bell,Plenary Indulgence,Asylum', JSON.stringify(pp.rows.map(r => r.job)));
+  const repId = await page3.evaluate(() => window.MitData.actions.reprisal.id);
+  await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000004', 'Tank', repId.toString(16).toUpperCase(), 'Reprisal', '40000001', 'Boss', '0');
+  await page3.waitForTimeout(300);
+  pp = await party();
+  const rep = pp.rows.find(r => r.job === 'WAR').mits.find(m => /Reprisal/.test(m.t));
+  Expect('party panel: a Reprisal just used is active with its seconds left', rep && rep.s === 'active' && /Reprisal1[45]/.test(rep.t), JSON.stringify(rep));
+  const pld = pp.rows.find(r => r.job === 'PLD').mits.find(m => /Reprisal/.test(m.t));
+  Expect('party panel: the other tank\'s Reprisal is still ready', pld && pld.s === 'ready', JSON.stringify(pld));
+  Expect('party panel: up / on cooldown count', /up · .*on cooldown/.test(await page3.evaluate(() => document.querySelector('#party .p-head').textContent)));
   Expect('callout hidden while nothing is due', !(await page3.evaluate(() => document.getElementById('callout').classList.contains('show'))));
   // Burnished Glory castbar (0x9CEA, 4 s): SGE Philosophia, WHM Liturgy of the Bell, due at once.
   const now3 = await page3.evaluate(() => Date.now());
@@ -225,6 +244,12 @@ function actTime(ms) {
   Expect('callout names the mechanic and the time', /Burnished Glory/.test(callout.what || ''), callout.what);
   await page3.addStyleTag({ content: 'html { background: linear-gradient(160deg, #3c4a5e, #1d2633 60%, #2e2a24) !important; }' });
   if (SHOTS) await page3.screenshot({ path: path.join(SHOTS, '7-fru-sge-callout-table.png') });
+  const whmTemp = await page3.evaluate(() => window.MitData.actions.temperance.id);
+  await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000002', 'Co', whmTemp.toString(16).toUpperCase(), 'Temperance', '10000002', 'Co', '0');
+  const keraId = await page3.evaluate(() => window.MitData.actions.kerachole.id);
+  await line3('21', actTime((await page3.evaluate(() => Date.now())) - 20000), '10000001', 'Me', keraId.toString(16).toUpperCase(), 'Kerachole', '10000001', 'Me', '0');
+  await page3.waitForTimeout(300);
+  if (SHOTS) await page3.screenshot({ path: path.join(SHOTS, '8-fru-party-panel.png') });
   // I press Philosophia (0x5EEE... the plan's id): it drops out of the callout; the WHM's line stays.
   const philo = await page3.evaluate(() => window.MitData.actions.philosophia.id);
   await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000001', 'Me', philo.toString(16).toUpperCase(), 'Philosophia', '10000001', 'Me', '0');
@@ -235,6 +260,11 @@ function actTime(ms) {
   await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000002', 'Co', lit.toString(16).toUpperCase(), 'Liturgy of the Bell', '10000002', 'Co', '0');
   await page3.waitForTimeout(300);
   Expect('the co-healer pressed theirs: the callout clears', !(await page3.evaluate(() => document.getElementById('callout').classList.contains('show'))));
+  // The toggle hides the party panel.
+  await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: false })));
+  await page3.waitForTimeout(250);
+  Expect('party panel toggle off hides it', !(await party()).shown);
+  await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: true })));
   Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
 
   // ---- a pull right after the overlay loads (no combat state before it) is a normal pull ----

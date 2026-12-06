@@ -7,6 +7,7 @@
 //   callout  only the callout: your mitigation in big bold text when it is time, your co-healer's / co-tank's under it
 //   table    only the table: time left, cast name, mitigation needed (yours, theirs in small type)
 //   list     the classic rows with icons
+//   party    only the party panel: everyone's party mitigation, active / ready / on cooldown
 (function () {
   'use strict';
   const data = window.MitData;
@@ -15,13 +16,14 @@
   const STORE = 'mytweak-mit-overlay';
   const CHANNEL = 'mytweak-mits';
   const INSTANCE = Math.random().toString(36).slice(2);
-  const VIEWS = ['split', 'callout', 'table', 'list'];
+  const VIEWS = ['split', 'callout', 'table', 'list', 'party'];
+  const LAYOUTS = ['split', 'callout', 'table', 'list'];
   const params = new URLSearchParams(location.search);
   const urlView = VIEWS.includes(params.get('view')) ? params.get('view') : null;
 
   const DEFAULTS = {
     layout: 'split', tableSide: 'left', calloutY: 30, calloutScale: 1, tableAhead: 60, tableRows: 8,
-    partner: 'auto', partnerInTable: true,
+    partner: 'auto', partnerInTable: true, partyPanel: true,
     lead: 5, ahead: 30, maxRows: 4, role: 'both', jobOverride: '', generic: true,
     icons: true, labels: true, scale: 1, speak: false, hideIdle: false, notes: false,
     choices: {}, partnerChoices: {}, disabled: {}, overrides: {}, savedAt: 0,
@@ -55,7 +57,7 @@
   function sanitize(s) {
     const out = Object.assign({}, DEFAULTS);
     if (!s || typeof s !== 'object') return out;
-    out.layout = VIEWS.includes(s.layout) ? s.layout : DEFAULTS.layout;
+    out.layout = LAYOUTS.includes(s.layout) ? s.layout : DEFAULTS.layout;
     out.tableSide = s.tableSide === 'right' ? 'right' : 'left';
     out.calloutY = clamp(s.calloutY, 5, 85, DEFAULTS.calloutY);
     out.calloutScale = clamp(s.calloutScale, 0.5, 3, DEFAULTS.calloutScale);
@@ -69,7 +71,7 @@
     out.role = ['both', 'mt', 'ot'].includes(s.role) ? s.role : 'both';
     out.jobOverride = PLAN_JOBS.includes(s.jobOverride) ? s.jobOverride : '';
     out.savedAt = clamp(s.savedAt, 0, 1e15, 0);
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) if (typeof s[b] === 'boolean') out[b] = s[b];
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) if (typeof s[b] === 'boolean') out[b] = s[b];
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     out.choices = {};
     for (const [k, v] of Object.entries(obj(s.choices))) if (typeof v === 'string' && v) out.choices[k] = v;
@@ -120,6 +122,7 @@
     document.body.classList.toggle('table-right', settings.tableSide === 'right');
     const view = urlView || settings.layout;
     for (const v of VIEWS) document.body.classList.toggle('view-' + v, v === view);
+    document.body.classList.toggle('party-on', view === 'party' || (settings.partyPanel && view !== 'callout'));
   }
 
   // ---- engine and ACT events ------------------------------------------------------------------
@@ -234,6 +237,7 @@
   const tableEl = $('table');
   const statusEl = $('status');
   const calloutEl = $('callout');
+  const partyEl = $('party');
   const rowEls = new Map(); // list view: row key -> element
   const spoken = new Set();
 
@@ -243,7 +247,7 @@
   }
 
   let cur = engine; // the engine shown: the real one, or the demo's
-  let last = { callout: null, table: null };
+  let last = { callout: null, table: null, party: null };
   function render(now) {
     const view = urlView || settings.layout;
     const out = cur.tick(now, view === 'list' ? 0 : settings.tableAhead);
@@ -264,11 +268,16 @@
     document.body.classList.toggle('hide-idle', settings.hideIdle);
 
     let idle;
-    if (view === 'list') idle = renderList(out);
+    if (view === 'party') idle = !renderParty(now);
+    else if (view === 'list') idle = renderList(out);
     else {
       const t = view === 'callout' ? 0 : renderTable(out);
       const c = view === 'table' ? 0 : renderCallout(out);
       idle = !t && !c;
+    }
+    if (view !== 'party' && view !== 'callout') {
+      if (settings.partyPanel) renderParty(now);
+      else if (last.party) { partyEl.innerHTML = ''; last.party = ''; }
     }
     document.body.classList.toggle('idle', idle);
 
@@ -356,6 +365,25 @@
     }).join('');
     if (html !== last.table) { tableEl.innerHTML = html; last.table = html; }
     return shown.length > 0;
+  }
+
+  /** The party panel: per member, their party mitigation: active (seconds left), ready, on cooldown (seconds until up). */
+  function renderParty(now) {
+    const members = cur.partyMits(now);
+    let up = 0, down = 0;
+    const lines = members.map(m => {
+      const mits = m.mits.map(x => {
+        if (x.state === 'cd') down++; else up++;
+        const tail = x.state === 'active' ? `<small>${Math.ceil(x.left)}</small>` : x.state === 'cd' ? `<small>${Math.ceil(x.left)}s</small>` : '';
+        return `<span class="m ${x.state}">${esc(x.label)}${tail}</span>`;
+      }).join('');
+      return `<div class="p-row${m.me ? ' me' : ''}"><span class="p-job">${esc(m.job)}</span><span class="p-mits">${mits}</span></div>`;
+    });
+    const html = members.length
+      ? `<div class="p-head"><span>Party mits</span><span class="p-count"><b>${up}</b> up · <b>${down}</b> on cooldown</span></div>${lines.join('')}`
+      : '';
+    if (html !== last.party) { partyEl.innerHTML = html; last.party = html; }
+    return members.length > 0;
   }
 
   // ---- list view (rows with icons) ---------------------------------------------------------------
@@ -526,13 +554,13 @@
     fill($('s-role'), [['both', 'Automatic (castbar target, else the tank the boss is hitting)'], ['mt', 'I am MT'], ['ot', 'I am OT']], settings.role);
     const p = engine.partner();
     fill($('s-partner'), [['auto', `Automatic: my co-healer / co-tank${p ? ` (now ${p.job})` : ''}`], ['off', 'Off']].concat(PLAN_JOBS.map(j => [j, j])), settings.partner);
-    fill($('s-layout'), [['split', 'Callout in the middle + table at the side'], ['callout', 'Callout only'], ['table', 'Table only'], ['list', 'List with icons']], settings.layout);
+    fill($('s-layout'), [['split', 'Callout in the middle + table at the side'], ['callout', 'Callout only'], ['table', 'Table only'], ['list', 'List with icons']], urlView === 'party' ? 'split' : settings.layout);
     $('s-layout').disabled = !!urlView;
     $('s-layout-note').textContent = urlView ? `This overlay shows "${urlView}" (set by ?view= in its URL).` : '';
     fill($('s-side'), [['left', 'Left'], ['right', 'Right']], settings.tableSide);
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
       ['s-cscale', 'calloutScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) $('s-' + b).checked = settings[b];
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) $('s-' + b).checked = settings[b];
     const here = ULTIMATES.find(u => u[0] === engine.zone);
     if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 1238);
     else if (here && !panel.dataset.fightPicked) $('s-fight').value = here[0];
@@ -589,7 +617,7 @@
       $(id).onchange = () => { settings[k] = Number($(id).value); changed(); };
     for (const [id, k] of [['s-scale', 'scale'], ['s-cy', 'calloutY'], ['s-cscale', 'calloutScale']])
       $(id).oninput = () => { settings[k] = Number($(id).value); changed(); };
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
     $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; changed(); refreshPlans(); };
     $('s-role').onchange = () => { settings.role = $('s-role').value; changed(); };
     $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); refreshPlans(); };

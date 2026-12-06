@@ -7,6 +7,10 @@ An [OverlayPlugin](https://github.com/OverlayPlugin/OverlayPlugin) overlay that 
   in smaller text. An action you press drops out; the callout goes away once everything is pressed.
 - **The table, at the side**: the coming hits, one per line: time left, cast name, the mitigation needed (yours,
   then your co-healer's / co-tank's in small type). No header, no lines.
+- **The party panel, under the table** (can be turned off): everyone's party-wide mitigation (Reprisal, Feint,
+  Addle, Divine Veil, Shake It Off, Troubadour, Temperance, Kerachole, Expedient, Collective Unconscious, ...),
+  each one **active** (green, seconds left), **ready**, or **on cooldown** (crossed out, seconds until it is back),
+  from everyone's presses in the log, with a count of what is up and what is on cooldown.
 
 In the ultimates (UCoB, UWU, TEA, DSR, TOP, FRU, UMAD) it follows the same fight plans as the MyTweak plugin
 (the community mitigation sheets). The callout comes from the boss's castbars, as in the plugin; the table also
@@ -30,7 +34,7 @@ It only reads ACT's log; it does not need the plugin or cactbot.
    - **Or two overlays**, to place each yourself: make a second overlay the same way, and add `?view=callout` to
      the first one's URL and `?view=table` to the other's (for example
      `file:///C:/Users/you/Documents/ACT/mytweak-mit-overlay.html?view=table`). Settings changed in one are
-     used by both.
+     used by both. `?view=party` gives the party panel its own overlay.
 5. Lock it again (and tick clickthrough) so it does not catch your mouse.
 
 To change the settings, unlock the overlay and click the gear (⚙) next to the status line. **Play a demo** plays
@@ -53,6 +57,7 @@ the first two minutes of a fight (FRU by default) so you can place and size it w
 - **From the MyTweak plugin**: in game, open `/mytweak mitpage` → *ACT overlay* → *Copy my settings for the ACT
   overlay*, then paste the text here and press *Import*. This brings your plan choices, hit toggles, action
   changes, tank role and lead. (Your own plan files are not carried over: the overlay has the shipped plans.)
+- **Party mitigation panel**: on or off.
 - **Say my actions out loud**: uses ACT's text to speech when the callout shows.
 
 The list view loads action icons from xivapi.com; without internet it shows the action names only.
