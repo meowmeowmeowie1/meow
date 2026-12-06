@@ -1,6 +1,6 @@
 // Talks to ACT's OverlayPlugin: inside an ACT overlay (OverlayPluginApi), or over OverlayPlugin's
 // WebSocket server when the page is opened with ?OVERLAY_WS=ws://127.0.0.1:10501/ws.
-// window.OverlayApi = { on(type, fn), start(), call(msg) -> Promise, mode }
+// window.OverlayApi = { on(type, fn), start(), call(msg) -> Promise, mode, ready (Promise, resolves once connected) }
 (function () {
   'use strict';
   const subscribers = {};
@@ -8,6 +8,8 @@
   let send = null;
   let started = false;
   let mode = 'waiting';
+  let markReady;
+  const ready = new Promise(resolve => { markReady = resolve; });
 
   function dispatch(msg) {
     if (!msg || !msg.type) return;
@@ -38,6 +40,7 @@
     const connect = () => {
       ws = new WebSocket(wsUrl);
       ws.onopen = () => {
+        markReady();
         if (queue) flush();
         // Re-subscribe after a reconnect.
         if (started) send({ call: 'subscribe', events: Object.keys(subscribers) });
@@ -71,17 +74,19 @@
         mode = 'act';
         window.__OverlayCallback = dispatch;
         flush();
+        markReady();
         return;
       }
       // Opened in a plain browser: nothing will ever answer (the demo still works).
       if (Date.now() - began > 3000 && mode === 'waiting') mode = 'browser';
-      setTimeout(wait, 300);
+      setTimeout(wait, 100);
     };
     wait();
   }
 
   window.OverlayApi = {
     get mode() { return mode; },
+    ready,
     on(type, fn) {
       (subscribers[type] = subscribers[type] || []).push(fn);
       if (started) send({ call: 'subscribe', events: [type] });

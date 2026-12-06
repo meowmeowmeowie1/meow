@@ -1,5 +1,7 @@
 :root {
   --scale: 1;
+  --callout-scale: 1;
+  --callout-y: 30%;
   --bg: rgba(14, 16, 22, 0.78);
   --bg-row: rgba(30, 34, 44, 0.82);
   --bg-due: rgba(96, 30, 30, 0.9);
@@ -13,6 +15,7 @@
 }
 * { box-sizing: border-box; }
 html { font-size: calc(14px * var(--scale)); }
+html, body { height: 100%; }
 body {
   margin: 0;
   background: transparent;
@@ -43,6 +46,56 @@ button, select, input, textarea { font: inherit; color: inherit; }
 #gear:hover { color: var(--text); }
 body.idle.hide-idle #head { opacity: 0; }
 body.idle.hide-idle #head:hover { opacity: 1; }
+
+/* ---- layout: the table (and header) at the side, the callout in the middle ---- */
+#side { position: absolute; z-index: 2; }
+body.view-split #side { top: 22%; left: 1rem; width: 25rem; max-width: 45vw; }
+body.view-split.table-right #side { left: auto; right: 1rem; }
+body.view-table #side, body.view-list #side { top: 0; left: 0; right: 0; }
+body.view-callout #side { top: 0; left: 50%; transform: translateX(-50%); width: 22rem; opacity: 0.6; }
+body.view-callout #head { border-radius: 0 0 0.4rem 0.4rem; justify-content: center; }
+body:not(.view-list) #rows { display: none; }
+body.view-list #table, body.view-callout #table { display: none; }
+body.view-table #callout, body.view-list #callout { display: none; }
+
+/* ---- the callout: my actions big and bold, my partner's under them in small type ---- */
+#callout {
+  position: absolute; left: 0; right: 0; top: var(--callout-y); z-index: 1;
+  text-align: center; pointer-events: none; visibility: hidden;
+  font-size: calc(14px * var(--callout-scale));
+  text-shadow: 0 0 0.25em #000, 0 0 0.5em #000, 0.06em 0.06em 0 #000, -0.06em -0.06em 0 #000, 0.06em -0.06em 0 #000, -0.06em 0.06em 0 #000;
+}
+#callout.show { visibility: visible; }
+#callout.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
+#callout .c-what { font-size: 1.3em; font-weight: 600; color: #ffd76a; letter-spacing: 0.02em; }
+#callout .c-me { font-size: 3.4em; font-weight: 900; line-height: 1.1; color: #fff; letter-spacing: 0.01em; }
+#callout .c-me .sep { color: #ffd76a; font-weight: 700; }
+#callout .c-partner { margin-top: 0.35em; font-size: 1.5em; font-weight: 600; color: #cfe3ff; }
+#callout .c-partner .job, #table .theirs .job { font-weight: 800; color: #8fb8ff; margin-right: 0.25em; }
+#callout .c-their-what { font-weight: 400; color: var(--muted); font-size: 0.85em; }
+#callout .a small, #table .a small { font-size: 0.55em; font-weight: 600; margin-left: 0.2em; color: var(--muted); }
+#callout .a.cd, #table .a.cd { color: #b9bec8; }
+#callout .a.wait, #table .a.wait { opacity: 0.7; }
+#callout .a.used, #table .a.used { color: var(--used); }
+
+/* ---- the table: time left, cast name, mitigation needed; no header, no row lines ---- */
+#table {
+  display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.7rem; row-gap: 0.15rem;
+  padding: 0.35rem 0.6rem; background: rgba(10, 12, 18, 0.55); border-radius: 0 0 0.4rem 0.4rem;
+}
+#table:empty { display: none; }
+#table .t-row { display: contents; }
+#table .t-eta { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); }
+#table .t-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 13rem; }
+#table .t-mit { font-weight: 600; }
+#table .sep { color: var(--muted); }
+#table .theirs { font-size: 0.78em; font-weight: 500; color: #cfe3ff; margin-left: 0.6em; white-space: nowrap; display: inline-block; }
+#table .only-theirs .t-name { color: var(--muted); }
+#table .est > span { opacity: 0.85; }
+#table .due .t-eta { color: var(--press); }
+#table .due .t-name, #table .due .t-mit { color: #fff; }
+#table .due .t-mit > .a.ready { color: var(--accent); }
 
 #rows { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0.25rem; }
 .row {

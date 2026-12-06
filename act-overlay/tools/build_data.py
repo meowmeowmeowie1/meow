@@ -1,7 +1,7 @@
 """Builds act-overlay/src/data.js: everything the ACT overlay needs, from the plugin's own data.
 
 Usage (from the repo root):
-  python3 -I act-overlay/tools/build_data.py <path to Action.csv (ffxiv-datamining, en)>
+  python3 -I act-overlay/tools/build_data.py <path to Action.csv (ffxiv-datamining, en)> [<cactbot checkout>]
 
 Inputs:
   WrathCombo/Resources/MitPlans/*.json   the shipped fight plans
@@ -9,6 +9,9 @@ Inputs:
                                          plugin by tools/vocabdump; regenerate when the vocabulary changes)
   WrathCombo/Data/BattleData/*.cs        the plugin's known raidwide / tankbuster / ignore lists
   Action.csv                             names, icons, recasts, charges, levels, cast shapes
+  cactbot (optional)                     the ultimates' fight timelines (ui/raidboss/data/*/ultimate/*.txt) and
+                                         log line layouts (resources/netlog_defs.ts), Apache-2.0, for the
+                                         upcoming-hits table; without it the previous data.js timelines are kept
 """
 import csv
 import json
@@ -18,6 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 action_csv = sys.argv[1]
+cactbot_dir = sys.argv[2] if len(sys.argv) > 2 else None
 vocab_dump = json.load(open(os.path.join(ROOT, 'act-overlay/tools/vocab.json'), encoding='utf-8'))
 VOCAB = vocab_dump['vocabulary']
 EUKRASIAN = {k.lower() for k in vocab_dump['eukrasian']}
@@ -148,7 +152,7 @@ for fn in sorted(os.listdir(plan_dir)):
             'role': (e.get('role') or 'ANY').upper(), 'target': (e.get('target') or 'self').lower(),
             'lead': e.get('lead'), 'conditions': e.get('conditions') or [],
             'enabled': e.get('enabled', True), 'note': (e.get('note') or '')[:400],
-            'cast': sorted(cast),
+            'cast': sorted(cast), 'castName': t.get('castName') or [],
             'after': {'cast': sorted(set(after['cast'])), 'delay': after.get('delay', 0)} if after and after.get('cast') else None,
             'hits': max(t.get('hits') or 1, (after or {}).get('hits') or 1), 'interval': t.get('interval') or (after or {}).get('interval') or 0,
             'hit': t.get('hit') or 0, 'occurrence': t.get('occurrence') or 0,
@@ -172,6 +176,8 @@ for fn in os.listdir(bd_dir):
             body = re.sub(r'//[^\n]*', '', m.group(1))
             known[kind] |= {int(x, 0) for x in re.findall(r'\b(0x[0-9A-Fa-f]+|\d+)\b', body)}
 
+# Enemy auto-attacks (ActionCategory 1): the tank they hit is the main tank. Many have no English name.
+auto_attacks = sorted(i for i, v in rows.items() if is_enemy(i) and (v['attack'] == 1 or v['name'].strip().lower() == 'attack'))
 raidwide_shape = sorted(i for i, v in rows.items() if is_enemy(i) and v['cast'] > 0 and v['castType'] in (2, 5) and v['range'] >= 30)
 single_target = sorted(i for i, v in rows.items() if is_enemy(i) and v['cast'] > 0 and v['castType'] == 1)
 
@@ -184,29 +190,260 @@ def delta(ids):
     return out
 
 
+# --- fight timelines (cactbot) ----------------------------------------------------------------
+# The upcoming-hits table needs to know when a castbar will come before it starts: the fight timeline,
+# kept in step with the fight by its sync lines, like cactbot's raidboss timeline.
+TIMELINE_FILES = {
+    733: '04-sb/ultimate/unending_coil_ultimate.txt', 777: '04-sb/ultimate/ultima_weapon_ultimate.txt',
+    887: '05-shb/ultimate/the_epic_of_alexander.txt', 968: '06-ew/ultimate/dragonsongs_reprise_ultimate.txt',
+    1122: '06-ew/ultimate/the_omega_protocol.txt', 1238: '07-dt/ultimate/futures_rewritten.txt',
+    1363: '07-dt/ultimate/dancing_mad.txt',
+}
+NAME_KEYS = {'source', 'target', 'name'}  # localized: ignored when an id-like key is also given
+
+
+def parse_json5(text):
+    """The small JSON5 subset cactbot timelines use: objects, arrays, quoted strings, barewords."""
+    pos = 0
+
+    def ws():
+        nonlocal pos
+        while pos < len(text) and text[pos] in ' \t\r\n':
+            pos += 1
+
+    def value():
+        nonlocal pos
+        ws()
+        c = text[pos]
+        if c == '{':
+            pos += 1
+            obj = {}
+            while True:
+                ws()
+                if text[pos] == '}':
+                    pos += 1
+                    return obj
+                k = value()
+                ws()
+                assert text[pos] == ':', text
+                pos += 1
+                obj[k] = value()
+                ws()
+                if text[pos] == ',':
+                    pos += 1
+        if c == '[':
+            pos += 1
+            arr = []
+            while True:
+                ws()
+                if text[pos] == ']':
+                    pos += 1
+                    return arr
+                arr.append(value())
+                ws()
+                if text[pos] == ',':
+                    pos += 1
+        if c in '"\'':
+            q = c
+            pos += 1
+            out = []
+            while text[pos] != q:
+                if text[pos] == '\\':
+                    pos += 1
+                out.append(text[pos])
+                pos += 1
+            pos += 1
+            return ''.join(out)
+        m = re.match(r'[A-Za-z0-9_.$-]+', text[pos:])
+        assert m, text[pos:]
+        pos += m.end()
+        return m.group(0)
+
+    v = value()
+    return v
+
+
+def parse_logdefs(path):
+    """Log line layouts by name: {Name: {'type': '21', 'fields': {...}}}."""
+    text = open(path, encoding='utf-8').read()
+    defs = {}
+    for m in re.finditer(r"\n  (\w+): \{\n    type: '([^']+)',\n    name: '(\w+)',(.*?)\n  \},", text, re.S):
+        fm = re.search(r'\n    fields: \{(.*?)\n    \},', m.group(4), re.S)
+        if not fm:
+            continue
+        fields = {k: int(v) for k, v in re.findall(r'^\s+(\w+): (\d+),', fm.group(1), re.M)}
+        defs[m.group(3)] = {'type': m.group(2), 'fields': fields}
+    return defs
+
+
+SYNC_RE = re.compile(r'(?P<type>[A-Z][A-Za-z]+)\s*(?P<params>\{.*\})(?P<args>\s.*)?$')
+WINDOW_RE = re.compile(r'(?:^|\s)window\s+(?:(?P<a>[0-9]+(?:\.[0-9]+)?),)?(?P<b>[0-9]+(?:\.[0-9]+)?)')
+JUMP_RE = re.compile(r'(?:^|\s)(?P<cmd>(?:force)?jump)\s+(?:"(?P<label>[^"]*)"|(?P<sec>[0-9]+(?:\.[0-9]+)?))')
+
+
+def split_comment(rest):
+    """(active part, comment) of a timeline line's tail; '#' inside quotes or braces is not a comment."""
+    quote, depth = None, 0
+    for i, c in enumerate(rest):
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in '"\'':
+            quote = c
+        elif c in '{[':
+            depth += 1
+        elif c in '}]':
+            depth -= 1
+        elif c == '#' and depth == 0:
+            return rest[:i], rest[i + 1:]
+    return rest, ''
+
+
+def parse_timeline(path, logdefs):
+    syncs, items, labels, pending_labels = [], [], {}, []
+    unsupported = {}
+    for raw in open(path, encoding='utf-8'):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        m = re.match(r'^(?P<t>[0-9]+(?:\.[0-9]+)?)\s+label\s+"(?P<label>[^"]*)"', line)
+        if m:
+            labels[m.group('label')] = float(m.group('t'))
+            continue
+        m = re.match(r'^(?P<t>[0-9]+(?:\.[0-9]+)?)\s+"(?P<name>.*?)"(?:\s+(?P<rest>.*))?$', line)
+        if not m:
+            continue
+        t = float(m.group('t'))
+        active, comment = split_comment(m.group('rest') or '')
+        for part, live in ((active, True), (comment, False)):
+            sm = SYNC_RE.search(part.strip())
+            if not sm:
+                continue
+            kind = sm.group('type')
+            try:
+                params = parse_json5(sm.group('params'))
+            except (AssertionError, IndexError):
+                continue
+            ids = params.get('id')
+            ids = [ids] if isinstance(ids, str) else ids if isinstance(ids, list) else []
+            # Hit times for the table: an effect at its time, a castbar at its end.
+            if kind in ('Ability', 'StartsUsing') and ids and all(re.fullmatch(r'[0-9A-Fa-f]{1,6}', i) for i in ids):
+                nums = sorted({int(i, 16) for i in ids})
+                if kind == 'Ability':
+                    items.append([round(t, 2), nums])
+                else:
+                    casts = [rows.get(i, {}).get('cast', 0) for i in nums]
+                    if max(casts) > 0:
+                        items.append([round(t + max(casts) / 10, 2), nums])
+            if not live:
+                continue
+            if kind not in logdefs or kind == 'None':
+                unsupported[kind] = unsupported.get(kind, 0) + 1
+                continue
+            fields = logdefs[kind]['fields']
+            keep = {}
+            ok = True
+            for k, v in params.items():
+                if k == 'capture':
+                    continue
+                vals = [v] if isinstance(v, str) else v if isinstance(v, list) and all(isinstance(x, str) for x in v) else None
+                if vals is None or k not in fields:
+                    ok = False
+                    break
+                keep[k] = vals
+            if not ok:
+                unsupported[kind] = unsupported.get(kind, 0) + 1
+                continue
+            if any(k not in NAME_KEYS for k in keep):
+                keep = {k: v for k, v in keep.items() if k not in NAME_KEYS}
+            args = sm.group('args') or ''
+            start, end = t - 2.5, t + 2.5
+            wm = WINDOW_RE.search(args)
+            if wm:
+                if wm.group('a') is not None:
+                    start, end = t - float(wm.group('a')), t + float(wm.group('b'))
+                else:
+                    start, end = t - float(wm.group('b')) / 2, t + float(wm.group('b')) / 2
+            sync = {'t': t, 's': round(start, 3), 'e': round(end, 3), 'type': kind,
+                    'params': [[fields[k], vals] for k, vals in sorted(keep.items())]}
+            jm = JUMP_RE.search(args)
+            if jm:
+                if jm.group('sec') is not None:
+                    sync['jump'] = float(jm.group('sec'))
+                else:
+                    pending_labels.append((sync, jm.group('label')))
+                if jm.group('cmd') == 'forcejump':
+                    sync['force'] = True
+            syncs.append(sync)
+    for sync, label in pending_labels:
+        if label in labels:
+            sync['jump'] = labels[label]
+        else:
+            print(f'{path}: unknown label {label!r}')
+    syncs.sort(key=lambda x: x['e'])
+    items.sort(key=lambda x: x[0])
+    return {'syncs': syncs, 'items': items}, unsupported
+
+
+timelines = {}
+logdefs = {}
+if cactbot_dir:
+    all_defs = parse_logdefs(os.path.join(cactbot_dir, 'resources', 'netlog_defs.ts'))
+    for terr, rel in TIMELINE_FILES.items():
+        path = os.path.join(cactbot_dir, 'ui', 'raidboss', 'data', rel)
+        tl, unsupported = parse_timeline(path, all_defs)
+        timelines[terr] = tl
+        print(f'timeline {terr} {os.path.basename(rel)}: {len(tl["syncs"])} syncs, {len(tl["items"])} hit times'
+              + (f', skipped syncs {unsupported}' if unsupported else ''))
+    used = {s['type'] for tl in timelines.values() for s in tl['syncs']}
+    # "Ability" syncs match both single-target (21) and area (22) effect lines, as in cactbot.
+    logdefs = {k: {'types': [v['type']] + (['22'] if k == 'Ability' else []), 'fields': v['fields']}
+               for k, v in all_defs.items() if k in used}
+else:
+    prev = os.path.join(ROOT, 'act-overlay/src/data.js')
+    if os.path.exists(prev):
+        old = json.loads(open(prev, encoding='utf-8').read().split('window.MitData = ', 1)[1].rstrip().rstrip(';'))
+        timelines = {int(k): v for k, v in old.get('timelines', {}).items()}
+        logdefs = old.get('logDefs', {})
+        print(f'kept the previous timelines ({len(timelines)}); pass a cactbot checkout to rebuild them')
+
+# Castbar lengths of the enemy actions the plans and timelines use (the table's replay test needs them).
+enemy_ids = {i for tl in timelines.values() for _, ids in tl['items'] for i in ids}
+for p in plans:
+    for e in p['entries']:
+        enemy_ids |= set(e['cast']) | set((e['after'] or {}).get('cast', []))
+cast_times = {i: rows[i]['cast'] / 10 for i in sorted(enemy_ids) if rows.get(i, {}).get('cast', 0) > 0}
+
 data = {
     'version': 1,
     'actions': actions,
     'followUps': FOLLOW_UPS,
     'maxLead': MAX_LEAD,
     'plans': plans,
+    'timelines': timelines,
+    'logDefs': logdefs,
+    'castTimes': cast_times,
     'generic': {
         'raidwideShapeDelta': delta(raidwide_shape),
         'singleTargetDelta': delta(single_target),
         'knownRaidwide': sorted(known['raidwide']),
         'knownTankbuster': sorted(known['tankbuster']),
         'ignore': sorted(known['ignore']),
+        'autoAttackDelta': delta(auto_attacks),
     },
 }
 out = os.path.join(ROOT, 'act-overlay/src/data.js')
 with open(out, 'w', encoding='utf-8', newline='\n') as f:
     f.write('// Generated by act-overlay/tools/build_data.py from the MyTweak plugin data. Do not edit.\n')
+    f.write('// "timelines" and "logDefs" are derived from cactbot (https://github.com/OverlayPlugin/cactbot),\n')
+    f.write('// Copyright cactbot contributors, Apache License 2.0.\n')
     f.write('window.MitData = ')
     json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
     f.write(';\n')
 print(f'{out}: {os.path.getsize(out)} bytes, {len(plans)} plans, {len(actions)} actions, '
       f'{len(raidwide_shape)} raidwide-shaped, {len(single_target)} single-target, '
-      f'known rw {len(known["raidwide"])} tb {len(known["tankbuster"])} ignore {len(known["ignore"])}')
+      f'known rw {len(known["raidwide"])} tb {len(known["tankbuster"])} ignore {len(known["ignore"])}, '
+      f'{len(auto_attacks)} enemy auto-attacks')
 missing = [a['key'] for a in actions.values() if not a['label'] or a['icon'] == 0]
 if missing:
     print('actions without game data:', missing)

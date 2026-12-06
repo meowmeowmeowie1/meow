@@ -1,16 +1,30 @@
 // MyTweak mitigation overlay: ACT events -> engine -> what to press. Settings live in the overlay
-// (OverlayPlugin's saveData, with localStorage as a fallback) and can be imported from the plugin.
+// (OverlayPlugin's saveData, with localStorage as a fallback), are shared between overlays showing this
+// page (OverlayPlugin broadcast), and can be imported from the plugin.
+//
+// Views (settings "Layout", or ?view=... in the overlay URL to pin one per overlay):
+//   split    the callout in the middle and the table at the side (one overlay over the whole game window)
+//   callout  only the callout: your mitigation in big bold text when it is time, your co-healer's / co-tank's under it
+//   table    only the table: time left, cast name, mitigation needed (yours, theirs in small type)
+//   list     the classic rows with icons
 (function () {
   'use strict';
   const data = window.MitData;
-  const { Engine, key: actionKey } = window.MitEngine;
+  const { Engine, key: actionKey, isTank, isHealer } = window.MitEngine;
   const api = window.OverlayApi;
   const STORE = 'mytweak-mit-overlay';
+  const CHANNEL = 'mytweak-mits';
+  const INSTANCE = Math.random().toString(36).slice(2);
+  const VIEWS = ['split', 'callout', 'table', 'list'];
+  const params = new URLSearchParams(location.search);
+  const urlView = VIEWS.includes(params.get('view')) ? params.get('view') : null;
 
   const DEFAULTS = {
+    layout: 'split', tableSide: 'left', calloutY: 30, calloutScale: 1, tableAhead: 60, tableRows: 8,
+    partner: 'auto', partnerInTable: true,
     lead: 5, ahead: 30, maxRows: 4, role: 'both', jobOverride: '', generic: true,
     icons: true, labels: true, scale: 1, speak: false, hideIdle: false, notes: false,
-    choices: {}, disabled: {}, overrides: {},
+    choices: {}, disabled: {}, overrides: {}, savedAt: 0,
   };
   // ClassJob ids (the game's ClassJob sheet) -> abbreviation
   const JOB_BY_ID = ['ADV', 'GLA', 'PGL', 'MRD', 'LNC', 'ARC', 'CNJ', 'THM', 'CRP', 'BSM', 'ARM', 'GSM', 'LTW', 'WVR',
@@ -27,8 +41,8 @@
 
   const toJob = v => {
     if (typeof v === 'number') return JOB_BY_ID[v] || '';
-    const s = String(v || '').toUpperCase().replace(/[^A-Z]/g, '');
     if (/^\d+$/.test(String(v || ''))) return JOB_BY_ID[+v] || '';
+    const s = String(v || '').toUpperCase().replace(/[^A-Z]/g, '');
     return JOB_NAMES[s] || (s.length === 3 ? s : '');
   };
   const planJob = j => CLASS_TO_JOB[j] || j;
@@ -41,13 +55,21 @@
   function sanitize(s) {
     const out = Object.assign({}, DEFAULTS);
     if (!s || typeof s !== 'object') return out;
+    out.layout = VIEWS.includes(s.layout) ? s.layout : DEFAULTS.layout;
+    out.tableSide = s.tableSide === 'right' ? 'right' : 'left';
+    out.calloutY = clamp(s.calloutY, 5, 85, DEFAULTS.calloutY);
+    out.calloutScale = clamp(s.calloutScale, 0.5, 3, DEFAULTS.calloutScale);
+    out.tableAhead = clamp(s.tableAhead, 10, 120, DEFAULTS.tableAhead);
+    out.tableRows = Math.round(clamp(s.tableRows, 1, 20, DEFAULTS.tableRows));
+    out.partner = s.partner === 'off' || PLAN_JOBS.includes(s.partner) ? s.partner : 'auto';
     out.lead = clamp(s.lead, 1, 15, DEFAULTS.lead);
     out.ahead = clamp(s.ahead, 5, 90, DEFAULTS.ahead);
     out.maxRows = Math.round(clamp(s.maxRows, 1, 10, DEFAULTS.maxRows));
     out.scale = clamp(s.scale, 0.5, 2.5, DEFAULTS.scale);
     out.role = ['both', 'mt', 'ot'].includes(s.role) ? s.role : 'both';
     out.jobOverride = PLAN_JOBS.includes(s.jobOverride) ? s.jobOverride : '';
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes']) if (typeof s[b] === 'boolean') out[b] = s[b];
+    out.savedAt = clamp(s.savedAt, 0, 1e15, 0);
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) if (typeof s[b] === 'boolean') out[b] = s[b];
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     out.choices = {};
     for (const [k, v] of Object.entries(obj(s.choices))) if (typeof v === 'string' && v) out.choices[k] = v;
@@ -68,21 +90,34 @@
   function loadLocal() {
     try { const raw = window.localStorage.getItem(STORE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
   }
+  const connected = () => api.mode === 'act' || api.mode === 'websocket';
+  let remoteLoaded = false; // OverlayPlugin's copy read (until then only localStorage is written)
   let saveTimer = 0;
   function save() {
+    settings.savedAt = Date.now();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      const json = JSON.stringify(settings);
-      try { window.localStorage.setItem(STORE, json); } catch (e) { /* private mode */ }
-      if (api.mode === 'act' || api.mode === 'websocket') api.call({ call: 'saveData', key: STORE, data: settings });
+      try { window.localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* private mode */ }
+      if (connected() && remoteLoaded) {
+        api.call({ call: 'saveData', key: STORE, data: settings });
+        // Other overlays showing this page (the callout and the table as two overlays) follow.
+        api.call({ call: 'broadcast', source: CHANNEL, msg: { from: INSTANCE, settings } });
+      }
     }, 300);
   }
   function apply(next) {
     settings = sanitize(next);
     engine.settings = settings;
-    document.documentElement.style.setProperty('--scale', settings.scale);
+    if (demo) demo.sim.settings = Object.assign({}, settings, { generic: true });
+    const root = document.documentElement.style;
+    root.setProperty('--scale', settings.scale);
+    root.setProperty('--callout-scale', settings.calloutScale);
+    root.setProperty('--callout-y', settings.calloutY + '%');
     document.body.classList.toggle('no-icons', !settings.icons);
     document.body.classList.toggle('no-labels', !settings.labels && settings.icons);
+    document.body.classList.toggle('table-right', settings.tableSide === 'right');
+    const view = urlView || settings.layout;
+    for (const v of VIEWS) document.body.classList.toggle('view-' + v, v === view);
   }
 
   // ---- engine and ACT events ------------------------------------------------------------------
@@ -91,6 +126,7 @@
   let combatKnown = false;
   let partyList = [];
   let demo = null;
+  let subscribedAt = 0;
 
   // Log line times are this PC's clock; the smallest recent delay is the delivery lag baseline.
   const delays = [];
@@ -106,12 +142,18 @@
     return Math.min(now, t + base);
   }
 
+  function myJobFromParty() {
+    const me = partyList.find(m => m.id === engine.playerId);
+    if (me && me.job) engine.setPlayer('', me.job);
+  }
+
   function onLogLine(line, now) {
     switch (line[0]) {
       case '20': { // StartsCasting: 20|time|sourceId|source|abilityId|ability|targetId|target|castTime|...
         const id = parseInt(line[4], 16);
-        if (!Number.isFinite(id)) return;
+        if (!Number.isFinite(id)) break;
         if (line[5]) castNames.set(id, line[5]);
+        if (castNames.size > 500) castNames.clear();
         engine.onStartsCasting(line[2] || '', id, line[6] || '', parseFloat(line[8]) || 0, now);
         break;
       }
@@ -126,51 +168,195 @@
         break;
       }
       case '02': // ChangePrimaryPlayer: 02|time|id|name
-        if (line[2]) engine.setPlayer(line[2], '');
+        if (line[2]) { engine.setPlayer(line[2], ''); myJobFromParty(); }
         break;
-      case '03': // AddCombatant: 03|time|id|name|job(hex)|...: the player's job when no other event gave it
-        if (line[2] && hexId(line[2]) === engine.playerId && !engine.playerJob) engine.setPlayer('', planJob(JOB_BY_ID[parseInt(line[4], 16)] || ''));
+      case '03': // AddCombatant: 03|time|id|name|job(hex)|...: the player's job on every zone-in
+        if (line[2] && hexId(line[2]) === engine.playerId) {
+          const j = planJob(JOB_BY_ID[parseInt(line[4], 16)] || '');
+          if (j) engine.setPlayer('', j);
+        }
         break;
-      case '260': // InCombat: 260|time|inACTCombat|inGameCombat|...
-        setCombat(line[3] === '1');
+      case '12': { // PlayerStats: 12|time|job(decimal)|...: sent when the player's job or gear changes
+        const j = planJob(JOB_BY_ID[parseInt(line[2], 10)] || '');
+        if (j) engine.setPlayer('', j);
+        break;
+      }
+      case '260': // InCombat: 260|time|inACTCombat|inGameCombat|isACTChanged|isGameChanged
+        setCombat(line[3] === '1', line[5] === '0', now);
         break;
       default:
     }
+    engine.onLogLine(line, now); // the fight timeline's sync lines
   }
 
-  function setCombat(inCombat) {
+  /** fromState: the current state at load (not a change): a pull already running is joined mid-pull. */
+  function setCombat(inCombat, fromState, now = Date.now()) {
     if (!combatKnown) {
       combatKnown = true;
-      if (inCombat) engine.joinedMidPull = true; // started during a pull: which occurrence comes next is unknown
+      if (inCombat && fromState) engine.joinedMidPull = true; // which occurrence comes next is unknown
     }
-    if (inCombat !== engine.inCombat) engine.setCombat(inCombat);
+    if (inCombat !== engine.inCombat) engine.setCombat(inCombat, now);
   }
+  // OverlayPlugin sends the current state to a new subscriber at once: that one is not a change.
+  const atLoad = () => Date.now() - subscribedAt < 3000;
 
   function setParty(party) {
     partyList = (party || []).filter(m => m && m.inParty !== false && m.id)
       .map(m => ({ id: hexId(m.id), job: planJob(toJob(m.job)), name: m.name || '' }));
     engine.setParty(partyList);
+    myJobFromParty();
   }
 
-  api.on('LogLine', e => { if (!demo && Array.isArray(e.line)) onLogLine(e.line, eventTime(e.line[1])); });
-  api.on('ChangeZone', e => { if (!demo) engine.setZone(Number(e.zoneID) || 0); });
-  api.on('ChangePrimaryPlayer', e => { if (!demo && e.charID) engine.setPlayer(hexId(Number(e.charID)), ''); });
-  api.on('PartyChanged', e => { if (!demo) setParty(e.party); });
+  api.on('LogLine', e => { if (Array.isArray(e.line)) onLogLine(e.line, eventTime(e.line[1])); });
+  api.on('ChangeZone', e => engine.setZone(Number(e.zoneID) || 0));
+  api.on('ChangePrimaryPlayer', e => { if (e.charID) { engine.setPlayer(hexId(Number(e.charID)), ''); myJobFromParty(); } });
+  api.on('PartyChanged', e => setParty(e.party));
+  api.on('InCombat', e => setCombat(!!e.inGameCombat, atLoad()));
+  // cactbot's events, when it is installed
   api.on('onPlayerChangedEvent', e => {
     const d = e.detail || {};
-    if (demo) return;
     if (d.id) engine.setPlayer(hexId(Number(d.id)), planJob(toJob(d.job)));
     else if (d.job) engine.setPlayer('', planJob(toJob(d.job)));
   });
-  api.on('onInCombatChangedEvent', e => { if (!demo && e.detail) setCombat(!!e.detail.inGameCombat); });
+  api.on('onInCombatChangedEvent', e => { if (e.detail) setCombat(!!e.detail.inGameCombat, atLoad()); });
+  api.on('BroadcastMessage', e => {
+    if (e.source !== CHANNEL || !e.msg || e.msg.from === INSTANCE || !e.msg.settings) return;
+    apply(e.msg.settings);
+    try { window.localStorage.setItem(STORE, JSON.stringify(settings)); } catch (err) { /* private mode */ }
+    if (!panel.hidden) refreshPanel();
+  });
 
   // ---- rendering --------------------------------------------------------------------------------
   const $ = id => document.getElementById(id);
   const rowsEl = $('rows');
+  const tableEl = $('table');
   const statusEl = $('status');
-  const rowEls = new Map(); // row key -> element
+  const calloutEl = $('callout');
+  const rowEls = new Map(); // list view: row key -> element
   const spoken = new Set();
 
+  function etaText(eta) {
+    if (eta <= 0.05) return 'now';
+    return eta < 10 ? eta.toFixed(1) : String(Math.round(eta));
+  }
+
+  let cur = engine; // the engine shown: the real one, or the demo's
+  let last = { callout: null, table: null };
+  function render(now) {
+    const view = urlView || settings.layout;
+    const out = cur.tick(now, view === 'list' ? 0 : settings.tableAhead);
+
+    // status line
+    const job = out.job || '?';
+    const zone = ULTIMATES.find(u => u[0] === cur.zone);
+    const partner = out.partner ? ` · with ${out.partner.job}` : '';
+    let status;
+    if (demo) status = `Demo: ${demo.label}`;
+    else if (api.mode === 'browser') status = 'Not in ACT: open settings for the demo';
+    else if (api.mode === 'waiting') status = 'Connecting to ACT…';
+    else if (!out.job) status = 'Waiting for your job…';
+    else if (out.plan) status = `${zone ? zone[1] : 'Plan'} · ${job} · ${out.plan.name}${partner}${cur.joinedMidPull ? ' (joined mid-pull)' : ''}`;
+    else if (zone) status = `${zone[1]} · ${job} · no plan has rows for ${job}`;
+    else status = settings.generic ? `${job} · castbar suggestions` : `${job} · outside the ultimates (castbar suggestions off)`;
+    if (statusEl.textContent !== status) statusEl.textContent = status;
+    document.body.classList.toggle('hide-idle', settings.hideIdle);
+
+    let idle;
+    if (view === 'list') idle = renderList(out);
+    else {
+      const t = view === 'callout' ? 0 : renderTable(out);
+      const c = view === 'table' ? 0 : renderCallout(out);
+      idle = !t && !c;
+    }
+    document.body.classList.toggle('idle', idle);
+
+    // Text to speech: my actions, once per hit (a hit leaving the screen is forgotten).
+    const dueNow = new Set();
+    for (const r of out.rows.concat(out.generic)) {
+      if (!r.due) continue;
+      const k = r.key || `g:${r.kind}:${r.id}:${r.start}`;
+      dueNow.add(k);
+      if (!settings.speak || spoken.has(k)) continue;
+      spoken.add(k);
+      const ready = r.actions.filter(a => a.state === 'ready').map(a => a.label);
+      if (ready.length) speak(ready.join(' and '));
+    }
+    for (const k of spoken) if (!dueNow.has(k)) spoken.delete(k);
+  }
+
+  function actText(a, small) {
+    const cls = a.state === 'used' ? 'used' : a.state === 'cd' ? 'cd' : a.wait > 0.05 ? 'wait' : 'ready';
+    const tail = a.state === 'used' ? ' ✓' : a.state === 'cd' ? ` ${Math.ceil(a.cd)}s` : a.wait > 0.05 ? ` in ${Math.ceil(a.wait)}` : '';
+    return `<span class="a ${cls}">${esc(a.label)}${tail ? `<small>${esc(tail)}</small>` : ''}</span>`;
+  }
+
+  /** The callout: my actions due now (big), my partner's (small); pressed ones drop out. */
+  function renderCallout(out) {
+    const pick = rows => {
+      const acts = new Map();
+      let first = null;
+      for (const r of rows) {
+        if (!r.due) continue;
+        const left = r.actions.filter(a => a.state !== 'used');
+        if (!left.length) continue;
+        if (!first || r.eta < first.eta) first = r;
+        for (const a of left) if (!acts.has(a.key)) acts.set(a.key, a);
+      }
+      return first ? { first, acts: [...acts.values()] } : null;
+    };
+    const generic = out.generic.map(g => Object.assign({}, g, { entry: { name: g.kind === 'raidwide' ? 'Raidwide' : 'Tankbuster on you' } }));
+    const me = pick(out.rows.concat(generic));
+    const them = out.partner ? pick(out.partner.rows) : null;
+    let html = '';
+    if (me) {
+      html += `<div class="c-what">${esc(me.first.entry.name || me.first.entry.id)} · ${etaText(me.first.eta)}</div>` +
+        `<div class="c-me">${me.acts.map(a => actText(a)).join('<span class="sep"> + </span>')}</div>`;
+    }
+    if (them) {
+      const other = !me || them.first.entry.name !== me.first.entry.name ? ` <span class="c-their-what">${esc(them.first.entry.name)}</span>` : '';
+      html += `<div class="c-partner"><span class="job">${esc(out.partner.job)}</span> ${them.acts.map(a => actText(a, true)).join(' + ')}${other}</div>`;
+    }
+    if (html !== last.callout) {
+      const appeared = !last.callout && html;
+      calloutEl.innerHTML = html;
+      calloutEl.classList.toggle('show', !!html);
+      if (appeared) { calloutEl.classList.remove('pop'); void calloutEl.offsetWidth; calloutEl.classList.add('pop'); }
+      last.callout = html;
+    }
+    return !!html;
+  }
+
+  /** The table: time left · cast name · mitigation needed (mine, then my partner's in small type). */
+  function renderTable(out) {
+    const rows = [];
+    const add = (r, mine) => {
+      if (r.eta > settings.tableAhead || r.eta < -1) return;
+      const name = r.entry.name || r.entry.id;
+      let row = rows.find(x => (x.entry === r.entry || x.name.toLowerCase() === name.toLowerCase()) && Math.abs(x.eta - r.eta) < 2);
+      if (!row) { row = { entry: r.entry, name, eta: r.eta, mine: [], theirs: [], projected: true, due: false }; rows.push(row); }
+      row.eta = Math.min(row.eta, r.eta);
+      row.projected = row.projected && !!r.projected;
+      if (mine) { row.due = row.due || r.due; for (const a of r.actions) if (!row.mine.some(b => b.key === a.key)) row.mine.push(a); }
+      else for (const a of r.actions) if (!row.theirs.some(b => b.key === a.key)) row.theirs.push(a);
+    };
+    for (const r of out.rows) add(r, true);
+    for (const g of out.generic) add(Object.assign({}, g, { entry: { id: `g${g.id}`, name: g.kind === 'raidwide' ? `Raidwide${castNames.get(g.id) ? ` (${castNames.get(g.id)})` : ''}` : 'Tankbuster on you' } }), true);
+    const showTheirs = settings.partnerInTable && out.partner;
+    if (showTheirs) for (const r of out.partner.rows) add(r, false);
+    for (const r of out.upcoming) if (r.mine || showTheirs) add(r, r.mine);
+    const shown = rows.filter(r => r.mine.length || r.theirs.length).sort((a, b) => a.eta - b.eta).slice(0, settings.tableRows);
+    const job = out.partner ? out.partner.job : '';
+    const html = shown.map(r => {
+      const mine = r.mine.map(a => actText(a)).join('<span class="sep">, </span>');
+      const theirs = r.theirs.length ? `<span class="theirs"><span class="job">${esc(job)}</span> ${r.theirs.map(a => actText(a, true)).join(', ')}</span>` : '';
+      return `<div class="t-row${r.due ? ' due' : ''}${r.projected ? ' est' : ''}${r.mine.length ? '' : ' only-theirs'}">` +
+        `<span class="t-eta">${etaText(r.eta)}</span><span class="t-name">${esc(r.name)}</span><span class="t-mit">${mine}${theirs}</span></div>`;
+    }).join('');
+    if (html !== last.table) { tableEl.innerHTML = html; last.table = html; }
+    return shown.length > 0;
+  }
+
+  // ---- list view (rows with icons) ---------------------------------------------------------------
   // Icons: the game icon id -> image URLs to try in order; a host that failed is skipped afterwards.
   const ICON_HOSTS = [
     (f, i) => `https://v2.xivapi.com/api/asset?path=ui/icon/${f}/${i}_hr1.tex&format=png`,
@@ -185,16 +371,12 @@
       const u = urls.shift();
       if (!u) { img.remove(); return; }
       img.onerror = () => { if (!img.dataset.ok) deadHosts.add(u[0]); next(); };
-      img.onload = () => { img.dataset.ok = '1'; img.parentElement && img.parentElement.classList.add('has-icon'); };
+      img.onload = () => { img.dataset.ok = '1'; if (img.parentElement) img.parentElement.classList.add('has-icon'); };
       img.src = u[1];
     };
     next();
   }
-
-  function etaText(eta) {
-    if (eta <= 0.05) return 'now';
-    return eta < 10 ? eta.toFixed(1) : String(Math.round(eta));
-  }
+  const abbr = label => label.split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase();
 
   function actionEl(a) {
     const el = document.createElement('div');
@@ -206,10 +388,8 @@
       el.firstChild.appendChild(img);
       setIcon(img, a.icon);
     }
-    el.dataset.key = a.key;
     return el;
   }
-  const abbr = label => label.split(/[\s-]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase();
 
   function updateActions(container, actions, due) {
     const keys = actions.map(a => a.key).join('|');
@@ -221,7 +401,7 @@
     actions.forEach((a, n) => {
       const el = container.children[n];
       const waiting = a.wait > 0.05;
-      el.className = `act ${a.state}${due && a.state === 'ready' && !waiting ? ' press' : ''}${el.classList.contains('has-icon') ? ' has-icon' : ''}`;
+      el.className = `act ${a.state}${due && a.state === 'ready' && !waiting ? ' press' : ''}`;
       const badge = a.state === 'used' ? '✓' : a.state === 'cd' ? `${Math.ceil(a.cd)}s` : waiting ? `in ${Math.ceil(a.wait)}` : '';
       const b = el.lastChild;
       if (b.textContent !== badge) b.textContent = badge;
@@ -242,28 +422,10 @@
     return { key: `g:${g.kind}:${g.id}`, name, sub: castNames.get(g.id) || '', note: '', eta: g.eta, due: g.due, actions: g.actions };
   }
 
-  let cur = engine; // the engine shown: the real one, or the demo's
-  function render(now) {
-    const out = cur.tick(now);
+  function renderList(out) {
     const views = out.rows.map(rowView).concat(out.generic.map(genericView))
       .filter(v => v.eta <= settings.ahead && v.actions.length)
       .slice(0, settings.maxRows);
-
-    // status line
-    const job = out.job || '?';
-    const zone = ULTIMATES.find(u => u[0] === cur.zone);
-    let status;
-    if (demo) status = `Demo: ${demo.label}`;
-    else if (api.mode === 'browser') status = 'Not in ACT: open settings for the demo';
-    else if (api.mode === 'waiting') status = 'Connecting to ACT…';
-    else if (!out.job) status = 'Waiting for your job…';
-    else if (out.plan) status = `${zone ? zone[1] : 'Plan'} · ${job} · ${out.plan.name}${cur.joinedMidPull ? ' (joined mid-pull)' : ''}`;
-    else if (zone) status = `${zone[1]} · ${job} · no plan has rows for ${job}`;
-    else status = settings.generic ? `${job} · castbar suggestions` : `${job} · outside the ultimates (castbar suggestions off)`;
-    if (statusEl.textContent !== status) statusEl.textContent = status;
-    document.body.classList.toggle('idle', views.length === 0);
-    document.body.classList.toggle('hide-idle', settings.hideIdle);
-
     const keep = new Set(views.map(v => v.key));
     for (const [k, el] of rowEls) if (!keep.has(k)) { el.remove(); rowEls.delete(k); }
     views.forEach((v, n) => {
@@ -284,60 +446,66 @@
       if (whatEl.children[1].textContent !== v.sub) whatEl.children[1].textContent = v.sub;
       const note = settings.notes && v.due ? v.note : '';
       if (whatEl.children[2].textContent !== note) whatEl.children[2].textContent = note;
-      if (v.note && el.title !== v.note) el.title = v.note;
+      if (el.title !== v.note) el.title = v.note;
       updateActions(actsEl, v.actions, v.due);
-
-      if (v.due && settings.speak && !spoken.has(v.key)) {
-        spoken.add(v.key);
-        const ready = v.actions.filter(a => a.state === 'ready').map(a => a.label);
-        if (ready.length) speak(ready.join(' and '));
-      }
     });
-    if (spoken.size > 200) spoken.clear();
+    return views.length > 0;
   }
 
   function speak(text) {
-    if (api.mode === 'act' || api.mode === 'websocket') api.call({ call: 'say', text });
+    if (connected()) api.call({ call: 'say', text });
     else if (window.speechSynthesis) try { window.speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } catch (e) { /* no voice */ }
   }
 
-  // ---- demo: a scripted pull through the real engine ----------------------------------------------
+  // ---- demo: the first two minutes of a fight, played from its timeline ---------------------------
   function startDemo() {
-    const job = settings.jobOverride || engine.playerJob || 'WAR';
-    const zone = Number($('s-fight').value) || 968;
-    const plan = engine.resolvePlan(job, zone);
-    const steps = [];
-    const boss = '40000001';
-    const me = '10000001';
-    if (plan) {
-      // Up to five castbar rows of this job's plan, one every 9 s, each castbar 5 s long.
-      const seen = new Set();
-      for (const e of plan.entries) {
-        if (steps.length >= 5) break;
-        if (!(engine.effectiveActions(plan, e)[job] || []).length) continue;
-        if (e.after || e.phaseAfter.length || e.hit > 1 || e.occurrence > 1 || !e.cast.length) continue;
-        const id = e.cast[0];
-        if (seen.has(id)) continue;
-        seen.add(id);
-        steps.push(id);
-      }
+    const zone = Number($('s-fight').value) || 1238;
+    const job = settings.jobOverride || engine.playerJob || 'SGE';
+    const tl = data.timelines[zone];
+    const me = '10000001', boss = '40000001';
+    // A party with a partner of my role, so their small-type rows show too.
+    const partnerJob = settings.partner !== 'auto' && settings.partner !== 'off' ? settings.partner
+      : isHealer(job) ? (job === 'WHM' ? 'SGE' : 'WHM') : isTank(job) ? (job === 'GNB' ? 'WAR' : 'GNB') : 'WHM';
+    const party = [job, partnerJob];
+    for (const j of ['PLD', 'WAR', 'WHM', 'SGE', 'MNK', 'DRG', 'BRD', 'BLM']) {
+      const tanks = party.filter(isTank).length, heals = party.filter(isHealer).length;
+      if (party.includes(j) || party.length >= 8) continue;
+      if ((isTank(j) && tanks < 2) || (isHealer(j) && heals < 2) || (!isTank(j) && !isHealer(j) && party.length - tanks - heals < 4)) party.push(j);
     }
-    const generic = !steps.length;
-    const rw = data.generic.knownRaidwide[0] || 1;
     const sim = new Engine(data, Object.assign({}, settings, { generic: true }));
-    sim.setZone(generic ? 1 : zone);
+    sim.setZone(zone);
     sim.setPlayer(me, job);
-    sim.setParty([{ id: me, job }]);
-    sim.setCombat(true);
-    const t0 = Date.now() + 1000;
+    sim.setParty(party.map((j, i) => ({ id: (0x10000001 + i).toString(16).toUpperCase(), job: j })));
+    const t0 = Date.now() + 1500;
     const script = [];
-    (generic ? [rw, rw] : steps).forEach((id, n) => {
-      const start = t0 + n * 9000;
-      script.push([start, s => s.onStartsCasting(boss, id, n % 2 ? boss : me, 5, start)]);
-      script.push([start + 5000, s => s.onAbility(boss, id, start + 5000, me, '')]);
-    });
-    const endAt = t0 + Math.max(1, script.length / 2) * 9000 + 4000;
-    demo = { label: generic ? `castbar suggestions as ${job}` : `${plan.name} as ${job}`, sim, script, endAt };
+    if (tl) {
+      // Timeline order, taking each unconditional jump once.
+      const forces = tl.syncs.filter(s => s.force && s.jump !== undefined && s.jump !== 0).sort((a, b) => a.t - b.t);
+      const seen = new Set();
+      let pos = 0, offset = 0;
+      for (let seg = 0; seg < 4 && pos + offset < 130; seg++) {
+        const f = forces.find(x => x.t >= pos && x.t + offset < 130);
+        const stop = f ? f.t : pos + 130;
+        for (const [t, ids] of tl.items) {
+          if (t < pos || t > stop || t + offset > 130) continue;
+          const id = ids[0], at = Math.round((t + offset) * 1000);
+          if (seen.has(`${id}@${at}`)) continue;
+          seen.add(`${id}@${at}`);
+          const ct = data.castTimes[id];
+          if (ct) script.push([t0 + at - ct * 1000, s => s.onStartsCasting(boss, id, '', ct, t0 + at - ct * 1000)]);
+          script.push([t0 + at, s => s.onAbility(boss, id, t0 + at, me, '')]);
+        }
+        if (!f) break;
+        offset += f.t - f.jump;
+        pos = f.jump;
+      }
+      if (isTank(job)) for (let t = 0; t < 130; t += 3) script.push([t0 + t * 1000, s => s.onAbility(boss, 7, t0 + t * 1000, me, 'attack')]);
+      script.sort((a, b) => a[0] - b[0]);
+    }
+    script.unshift([t0, s => s.setCombat(true, t0)]);
+    const plan = sim.resolvePlan(job, zone);
+    const name = (ULTIMATES.find(u => u[0] === zone) || [0, 'fight'])[1];
+    demo = { label: `${name} pull as ${job}${plan ? '' : ' (no plan for this job)'}`, sim, script, endAt: t0 + 132000 };
     cur = sim;
   }
   function stopDemo() { demo = null; cur = engine; }
@@ -348,26 +516,30 @@
     sel.innerHTML = options.map(([v, label, disabled]) => `<option value="${esc(v)}"${disabled ? ' disabled' : ''}>${esc(label)}</option>`).join('');
     sel.value = value;
   }
-  function panelJob() { return $('s-job').value || engine.job || 'WAR'; }
+  const panelJob = () => settings.jobOverride || engine.job || 'SGE';
 
   function refreshPanel() {
     const detected = engine.playerJob ? `Automatic (now ${engine.playerJob})` : 'Automatic (from the game)';
     fill($('s-job'), [['', detected]].concat(PLAN_JOBS.map(j => [j, j])), settings.jobOverride);
-    fill($('s-role'), [['both', 'Automatic (castbar target, else the boss\'s first auto-attack)'], ['mt', 'I am MT'], ['ot', 'I am OT']], settings.role);
-    $('s-lead').value = settings.lead;
-    $('s-ahead').value = settings.ahead;
-    $('s-rows').value = settings.maxRows;
-    $('s-scale').value = settings.scale;
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes']) $('s-' + b).checked = settings[b];
+    fill($('s-role'), [['both', 'Automatic (castbar target, else the tank the boss is hitting)'], ['mt', 'I am MT'], ['ot', 'I am OT']], settings.role);
+    const p = engine.partner();
+    fill($('s-partner'), [['auto', `Automatic: my co-healer / co-tank${p ? ` (now ${p.job})` : ''}`], ['off', 'Off']].concat(PLAN_JOBS.map(j => [j, j])), settings.partner);
+    fill($('s-layout'), [['split', 'Callout in the middle + table at the side'], ['callout', 'Callout only'], ['table', 'Table only'], ['list', 'List with icons']], settings.layout);
+    $('s-layout').disabled = !!urlView;
+    $('s-layout-note').textContent = urlView ? `This overlay shows "${urlView}" (set by ?view= in its URL).` : '';
+    fill($('s-side'), [['left', 'Left'], ['right', 'Right']], settings.tableSide);
+    for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
+      ['s-cscale', 'calloutScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) $('s-' + b).checked = settings[b];
     const here = ULTIMATES.find(u => u[0] === engine.zone);
-    if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 968);
+    if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 1238);
     else if (here && !panel.dataset.fightPicked) $('s-fight').value = here[0];
     refreshPlans();
   }
 
   function refreshPlans() {
     const zone = Number($('s-fight').value);
-    const job = settings.jobOverride || engine.job || 'WAR';
+    const job = panelJob();
     $('s-planjob').textContent = job;
     const plans = engine.plansIn(zone);
     const chosen = settings.choices[`${zone}/${job}`] || '';
@@ -395,17 +567,22 @@
   function bindPanel() {
     $('gear').onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) refreshPanel(); };
     $('s-close').onclick = () => { panel.hidden = true; };
-    const num = (id, k) => { $(id).onchange = () => { settings[k] = Number($(id).value); apply(settings); save(); }; };
-    num('s-lead', 'lead'); num('s-ahead', 'ahead'); num('s-rows', 'maxRows');
-    $('s-scale').oninput = () => { settings.scale = Number($('s-scale').value); apply(settings); save(); };
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; apply(settings); save(); };
-    $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; apply(settings); save(); refreshPlans(); };
-    $('s-role').onchange = () => { settings.role = $('s-role').value; apply(settings); save(); };
+    const changed = () => { apply(settings); save(); };
+    for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']])
+      $(id).onchange = () => { settings[k] = Number($(id).value); changed(); };
+    for (const [id, k] of [['s-scale', 'scale'], ['s-cy', 'calloutY'], ['s-cscale', 'calloutScale']])
+      $(id).oninput = () => { settings[k] = Number($(id).value); changed(); };
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
+    $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; changed(); refreshPlans(); };
+    $('s-role').onchange = () => { settings.role = $('s-role').value; changed(); };
+    $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); };
+    $('s-layout').onchange = () => { settings.layout = $('s-layout').value; changed(); };
+    $('s-side').onchange = () => { settings.tableSide = $('s-side').value; changed(); };
     $('s-fight').onchange = () => { panel.dataset.fightPicked = '1'; refreshPlans(); };
     $('s-plan').onchange = () => {
-      const k = `${$('s-fight').value}/${settings.jobOverride || engine.job || 'WAR'}`;
+      const k = `${$('s-fight').value}/${panelJob()}`;
       if ($('s-plan').value) settings.choices[k] = $('s-plan').value; else delete settings.choices[k];
-      apply(settings); save(); refreshPlans();
+      changed(); refreshPlans();
     };
     $('s-hits').onchange = ev => {
       const box = ev.target;
@@ -416,7 +593,7 @@
       if (byDefault && !box.checked) list.add(id);
       if (!byDefault && box.checked) list.add('+' + id);
       if (list.size) settings.disabled[plan] = [...list]; else delete settings.disabled[plan];
-      apply(settings); save();
+      changed();
     };
     $('s-allon').onclick = () => setAllHits(true);
     $('s-alloff').onclick = () => setAllHits(false);
@@ -436,15 +613,19 @@
       $('s-import-text').value = '';
     };
     $('s-demo').onclick = () => { if (demo) stopDemo(); else startDemo(); $('s-demo').textContent = demo ? 'Stop the demo' : 'Play a demo'; };
+    // Two clicks (a confirm() dialog may not show inside ACT's overlay browser).
+    let armed = 0;
     $('s-reset').onclick = () => {
-      if (!window.confirm('Reset every overlay setting, hit toggle and plan choice?')) return;
+      if (Date.now() - armed > 4000) { armed = Date.now(); $('s-reset').textContent = 'Click again to reset everything'; return; }
+      armed = 0;
+      $('s-reset').textContent = 'Reset all settings';
       apply({}); save(); refreshPanel();
     };
   }
   function setAllHits(on) {
-    const plan = engine.resolvePlan(settings.jobOverride || engine.job || 'WAR', Number($('s-fight').value));
+    const job = panelJob();
+    const plan = engine.resolvePlan(job, Number($('s-fight').value));
     if (!plan) return;
-    const job = settings.jobOverride || engine.job || 'WAR';
     const list = new Set(settings.disabled[plan.name] || []);
     for (const e of plan.entries) {
       if (!(engine.effectiveActions(plan, e)[job] || []).length) continue;
@@ -459,14 +640,18 @@
   // ---- start ---------------------------------------------------------------------------------------
   apply(Object.assign({}, DEFAULTS, loadLocal() || {}));
   bindPanel();
+  subscribedAt = Date.now();
   api.start();
-  // OverlayPlugin's own storage survives ACT restarts even where the browser cache does not.
-  setTimeout(() => {
-    if (api.mode !== 'act' && api.mode !== 'websocket') return;
-    api.call({ call: 'loadData', key: STORE }).then(res => {
-      if (res && res.data && typeof res.data === 'object') { apply(Object.assign({}, settings, res.data)); if (!panel.hidden) refreshPanel(); }
-    });
-  }, 500);
+  // OverlayPlugin's own storage survives ACT restarts even where the browser cache does not; the newer
+  // copy wins. Nothing is written there before it has been read.
+  api.ready.then(() => api.call({ call: 'loadData', key: STORE })).then(res => {
+    const stored = res && res.data && typeof res.data === 'object' ? res.data : null;
+    if (stored && (Number(stored.savedAt) || 0) >= (settings.savedAt || 0)) {
+      apply(Object.assign({}, settings, stored));
+      if (!panel.hidden) refreshPanel();
+    }
+    remoteLoaded = true;
+  });
 
   window.setInterval(() => {
     const now = Date.now();

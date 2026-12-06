@@ -1,0 +1,203 @@
+// Timeline tests: cactbot sync rules, and a replayed pull of each ultimate built from its own timeline,
+// checking the table's early estimates against the hits the castbars then give.
+// Run: node act-overlay/test/timeline.test.js
+'use strict';
+global.window = global;
+require('../src/data.js');
+const { Engine, Timeline } = require('../src/engine.js');
+const data = window.MitData;
+let fails = 0;
+const Expect = (name, cond, detail = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${detail}`); if (!cond) fails++; };
+const hex = n => n.toString(16).toUpperCase();
+
+// ---- 1. sync rules --------------------------------------------------------------------------------
+{
+  const def = {
+    syncs: [
+      { t: 0, s: 0, e: 1, type: 'InCombat', params: [[3, ['1']]] },
+      { t: 10, s: 7.5, e: 12.5, type: 'Ability', params: [[4, ['AAAA']]] },
+      { t: 50, s: 47.5, e: 52.5, type: 'Ability', params: [[4, ['BBBB']]], jump: 100 },
+      { t: 30, s: 27.5, e: 32.5, type: 'Ability', params: [[4, ['CCCC']]], force: true, jump: 5 },
+      { t: 200, s: 0, e: 205, type: 'MapEffect', params: [[3, ['00020001']], [4, ['17']]] },
+      { t: 300, s: 0, e: 100000, type: 'ActorControl', params: [[3, ['4000000F']]], jump: 0 },
+    ].sort((a, b) => a.e - b.e),
+    items: [[10, [0xAAAA]], [20, [0xDDDD]], [30, [0xCCCC]], [60, [0xEEEE]], [110, [0xFFFF]]],
+  };
+  const tl = new Timeline(def, data.logDefs);
+  const L = (type, idx, val) => { const l = [type, 'ts']; l[idx] = val; for (let i = 0; i < 8; i++) if (l[i] === undefined) l[i] = ''; return l; };
+  Expect('stopped at first', !tl.running);
+  tl.onLine(L('260', 3, '1'), 1000);
+  Expect('InCombat line starts it at 0', tl.running && Math.abs(tl.position(1000)) < 1e-9);
+  tl.onLine(L('21', 4, 'AAAA'), 1000 + 8500);
+  Expect('a sync in its window moves it to its time', Math.abs(tl.position(9500) - 10) < 1e-9, tl.position(9500));
+  tl.onLine(L('22', 4, 'aaaa'), 1000 + 30000);
+  Expect('outside the window: no sync (case-insensitive ids, 22 lines too)', Math.abs(tl.position(31000) - 31.5) < 1e-9, tl.position(31000));
+  // forcejump at 30 -> 5
+  const base = 9500 - 10000; // position 0 at t=-500
+  tl.advance(base + 31000);
+  Expect('forcejump loops back', Math.abs(tl.position(base + 31000) - 6) < 1e-6, tl.position(base + 31000));
+  const up = tl.upcoming(base + 31000, 40).map(u => [Math.round(u.rem * 10) / 10, u.ids[0]]);
+  Expect('upcoming follows the loop', JSON.stringify(up) === JSON.stringify([[4, 0xAAAA], [14, 0xDDDD], [24, 0xCCCC], [29, 0xAAAA], [39, 0xDDDD]]), JSON.stringify(up));
+  tl.onLine(L('257', 3, '00020001').map((v, i) => (i === 4 ? '17' : v)), base + 40000);
+  Expect('a wide-window MapEffect sync jumps to its phase', Math.abs(tl.position(base + 40000) - 200) < 1e-9);
+  tl.onLine(L('33', 3, '4000000F'), base + 41000);
+  Expect('jump 0 stops it', !tl.running);
+  tl.onLine(L('257', 3, '00020001').map((v, i) => (i === 4 ? '17' : v)), 50000);
+  Expect('a stopped timeline still takes syncs whose window starts at 0', tl.running && Math.abs(tl.position(50000) - 200) < 1e-9);
+}
+
+// ---- 2. replayed pulls --------------------------------------------------------------------------
+// The pull follows the timeline's own times, except that each phase sync (a window reaching back to 0)
+// comes `early` seconds earlier than written, as when a phase is pushed early.
+function replay(zone, myJob, partnerJob, early) {
+  const tl = data.timelines[zone];
+  const settings = { lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: false, partner: 'auto' };
+  const e = new Engine(data, settings);
+  const me = '10000001', partner = '10000002', boss = '40000001';
+  const jobs = [myJob, partnerJob].concat(['PLD', 'WAR', 'DRK', 'GNB', 'WHM', 'SCH', 'AST', 'SGE', 'MNK', 'DRG', 'BRD', 'BLM']
+    .filter(j => j !== myJob && j !== partnerJob)).slice(0, 8);
+  const isHealer = j => ['WHM', 'SCH', 'AST', 'SGE'].includes(j);
+  const isTank = j => ['PLD', 'WAR', 'DRK', 'GNB'].includes(j);
+  // two tanks, two healers, four DPS
+  const party = [myJob, partnerJob];
+  for (const j of jobs.slice(2)) {
+    const tanks = party.filter(isTank).length, heals = party.filter(isHealer).length, dps = party.length - tanks - heals;
+    if ((isTank(j) && tanks < 2) || (isHealer(j) && heals < 2) || (!isTank(j) && !isHealer(j) && dps < 4)) party.push(j);
+    if (party.length === 8) break;
+  }
+  e.setZone(zone);
+  e.setPlayer(me, myJob);
+  e.setParty(party.map((j, i) => ({ id: i === 0 ? me : i === 1 ? partner : (0x10000001 + i).toString(16).toUpperCase(), job: j })));
+
+  // The pull plays the timeline in order, taking each unconditional jump once (one loop of a looping
+  // phase); branches decided by a sync with a jump (failure loops, enrages, random orders) are left out.
+  // Each phase sync (a window reaching back to the start) comes `early` seconds earlier than written.
+  const branch = [];
+  for (const s of tl.syncs) if (s.jump !== undefined && !s.force && (s.type === 'Ability' || s.type === 'StartsUsing'))
+    for (const v of s.params.find(p => p[0] === 4)[1]) branch.push([parseInt(v, 16), s.t]);
+  const isBranch = (id, t) => branch.some(([bid, bt]) => bid === id && Math.abs(bt - t) < 15);
+  const phases = new Set(tl.syncs.filter(s => s.s <= 0 && s.t > 0 && s.jump === undefined).map(s => s.t));
+  const forces = tl.syncs.filter(s => s.force && s.jump !== undefined).sort((a, b) => a.t - b.t);
+  const lines = tl.syncs.filter(s => s.jump === undefined && !['Ability', 'StartsUsing', 'InCombat'].includes(s.type) &&
+    !s.params.some(([, v]) => /[^0-9A-Za-z ]/.test(v[0])));
+  // Enrage sections parked far past the fight (reached only by a branch, after a gap of over 3000 s) are not played.
+  let lastPhase = Infinity;
+  for (let i = 1; i < tl.items.length; i++) if (tl.items[i][0] - tl.items[i - 1][0] > 3000) { lastPhase = tl.items[i - 1][0] - 1000; break; }
+  const events = [];
+  const seen = new Set();
+  const taken = new Set();
+  let pos = 0, offset = 0, inclusive = true;
+  const push = (t, ev) => events.push([Math.round((t + offset) * 1000), ...ev]);
+  for (let guard = 0; guard < 100; guard++) {
+    const f = forces.find(x => !taken.has(x) && (inclusive ? x.t >= pos : x.t > pos));
+    const stop = f ? f.t : Infinity;
+    const inSeg = t => (inclusive ? t >= pos : t > pos) && t <= stop && t <= lastPhase + 1000;
+    const seg = [];
+    for (const [t, ids] of tl.items) if (inSeg(t)) seg.push([t, 'item', ids]);
+    for (const l of lines) if (inSeg(l.t)) seg.push([l.t, 'line', l]);
+    seg.sort((a, b) => a[0] - b[0]);
+    for (const [t, kind, x] of seg) {
+      if (phases.has(t)) offset -= early;
+      if (kind === 'line') {
+        const line = [data.logDefs[x.type].types[0], 'ts'];
+        for (const [idx, v] of x.params) line[idx] = v[0];
+        for (let i = 0; i < line.length; i++) if (line[i] === undefined) line[i] = '';
+        push(t, ['line', line]);
+        continue;
+      }
+      const id = x[0];
+      const k = `${id}@${Math.round((t + offset) * 2)}`;
+      if (seen.has(k) || isBranch(id, t)) continue;
+      seen.add(k);
+      const ct = data.castTimes[id];
+      if (ct) push(t - ct, ['cast', id, ct]);
+      push(t, ['ability', id]);
+    }
+    if (!f) break;
+    taken.add(f);
+    offset += f.t - f.jump;
+    pos = f.jump;
+    inclusive = true;
+  }
+  events.sort((a, b) => a[0] - b[0]);
+  const end = events.length ? events[events.length - 1][0] + 5000 : 0;
+
+  const T0 = 1e9;
+  e.setCombat(false, T0 - 1000);
+  e.setCombat(true, T0);
+  const predictions = new Map(); // entry|who -> [{at, hit}]
+  const actual = []; // {entry, who, hit}
+  const firstLive = new Map();
+  let lastShiftAt = T0;
+  let prevBase = e.timeline.base;
+  let ei = 0;
+  for (let now = T0; now <= T0 + end; now += 250) {
+    while (ei < events.length && T0 + events[ei][0] <= now) {
+      const [t, kind, a, b] = events[ei++];
+      const at = T0 + t;
+      if (kind === 'cast') {
+        e.onStartsCasting(boss, a, me, b, at);
+        e.onLogLine(['20', 'ts', boss, 'Boss', hex(a), 'x', me, 'Me', String(b)], at);
+      } else if (kind === 'ability') {
+        e.onAbility(boss, a, at, me, 'x');
+        e.onLogLine(['21', 'ts', boss, 'Boss', hex(a), 'x', me, 'Me', '0'], at);
+      } else e.onLogLine(a, at);
+    }
+    if (e.timeline.base !== prevBase) {
+      if (Math.abs(e.timeline.base - prevBase) > 500) lastShiftAt = now;
+      prevBase = e.timeline.base;
+    }
+    const r = e.tick(now, 60);
+    for (const row of r.upcoming) {
+      const k = `${row.entry.id}|${row.mine}`;
+      if (!predictions.has(k)) predictions.set(k, []);
+      predictions.get(k).push({ at: now, hit: now + row.eta * 1000, stable: now - lastShiftAt > 1000 });
+    }
+    for (const [rows, mine] of [[r.rows, true], [r.partner ? r.partner.rows : [], false]]) {
+      for (const row of rows) {
+        const k = `${row.entry.id}|${mine}|${row.key}`;
+        if (!firstLive.has(k)) {
+          firstLive.set(k, true);
+          actual.push({ k: `${row.entry.id}|${mine}`, hit: now + row.eta * 1000, entry: row.entry });
+        }
+      }
+    }
+  }
+  // Each actual hit: did the table show it before its castbar, and how close was the estimate?
+  let predicted = 0, close = 0, errs = [];
+  for (const a of actual) {
+    const ps = (predictions.get(a.k) || []).filter(p => p.stable && a.hit - p.at >= 3000 && a.hit - p.at <= 25000 && Math.abs(p.hit - a.hit) < 15000);
+    if (!ps.length) continue;
+    predicted++;
+    const worst = Math.max(...ps.map(p => Math.abs(p.hit - a.hit)));
+    if (worst <= 1500) close++;
+    else errs.push(`${a.entry.id} off by ${(worst / 1000).toFixed(1)}s`);
+  }
+  // Estimates that no hit followed (rows the castbars could have given).
+  let phantom = 0;
+  const phantoms = [];
+  for (const [k, ps] of predictions) {
+    const entry = k.split('|')[0];
+    const acts = actual.filter(a => a.k === k);
+    for (const p of ps) {
+      if (!p.stable || p.hit - p.at > 20000 || p.hit - p.at < 3000) continue;
+      const ok = acts.some(a => Math.abs(a.hit - p.hit) < 15000);
+      const fire = (e.plan.entries.concat(e.partnerPlan ? e.partnerPlan.entries : [])).find(x => x.id === entry);
+      if (!ok && fire && fire.canFire) { phantom++; phantoms.push(entry); break; }
+    }
+  }
+  return { plan: e.plan && e.plan.name, partnerPlan: e.partnerPlan && e.partnerPlan.name, actual: actual.length, predicted, close, errs, phantom, phantoms: [...new Set(phantoms)] };
+}
+
+for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0]]) {
+  const r = replay(zone, mine, partner, early);
+  const label = `${zone} ${mine}+${partner}${early ? ` (phases ${early}s early)` : ''}`;
+  console.log(`  ${label}: plans ${r.plan} / ${r.partnerPlan}; ${r.actual} castbar rows, ${r.predicted} shown ahead, ${r.close} within 1.5 s; ${r.phantom} estimates without a hit ${r.phantoms.slice(0, 6).join(', ')}`);
+  if (r.errs.length) console.log(`    off: ${r.errs.slice(0, 8).join('; ')}`);
+  // Branching timelines (UCoB, UMAD) replay less faithfully here than in a real pull: a lower bar.
+  Expect(`${label}: most castbar rows were in the table ahead of time`, r.actual > 0 && r.predicted / r.actual >= (zone === 1238 ? 0.9 : 0.5), `${r.predicted}/${r.actual}`);
+  Expect(`${label}: estimates within 1.5 s of the hit`, r.predicted > 0 && r.close / r.predicted >= 0.9, `${r.close}/${r.predicted}`);
+}
+
+console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`);
+process.exit(fails ? 1 : 0);

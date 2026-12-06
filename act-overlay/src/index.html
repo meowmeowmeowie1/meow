@@ -6,33 +6,51 @@
   <title>MyTweak Mitigation</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="idle">
-  <div id="head"><span class="brand">Mits</span><span id="status">Connecting to ACT…</span><button id="gear" title="Settings">⚙</button></div>
-  <div id="rows"></div>
+<body class="idle view-split">
+  <div id="side">
+    <div id="head"><span class="brand">Mits</span><span id="status">Connecting to ACT…</span><button id="gear" title="Settings">⚙</button></div>
+    <div id="table"></div>
+    <div id="rows"></div>
+  </div>
+  <div id="callout"></div>
 
   <div id="settings" hidden>
     <h2><span>Mitigation overlay settings</span><button id="s-close">Close</button></h2>
-    <div class="hint">Rows come from the MyTweak fight plans in the ultimates, and from the boss's castbars elsewhere. To click here, unlock the overlay in ACT (OverlayPlugin → this overlay → untick "Lock overlay" / "Enable clickthrough").</div>
+    <div class="hint">Rows come from the MyTweak fight plans in the ultimates (with the fight's timeline for the hits coming up), and from the boss's castbars elsewhere. To click here, unlock the overlay in ACT (OverlayPlugin → this overlay → untick "Lock overlay" / "Enable clickthrough").</div>
 
     <h3>You</h3>
     <div class="grid">
       <span>Job</span><select id="s-job"></select>
       <span>Tank role</span><select id="s-role"></select>
+      <span>Also show (small type)</span><select id="s-partner"></select>
     </div>
 
-    <h3>Display</h3>
+    <h3>Layout</h3>
     <div class="grid">
+      <span>Show</span><select id="s-layout"></select>
+    </div>
+    <div class="hint" id="s-layout-note"></div>
+    <div class="grid">
+      <span>Callout height (% from the top)</span><input id="s-cy" type="range" min="5" max="85" step="1">
+      <span>Callout size</span><input id="s-cscale" type="range" min="0.5" max="3" step="0.05">
+      <span>Table side</span><select id="s-side"></select>
+      <span>Table: hits up to (s ahead)</span><input id="s-tahead" type="number" min="10" max="120" step="5">
+      <span>Table: rows at most</span><input id="s-trows" type="number" min="1" max="20" step="1">
+      <span>Text size</span><input id="s-scale" type="range" min="0.6" max="2" step="0.05">
       <span>Press when (s before the hit)</span><input id="s-lead" type="number" min="1" max="15" step="0.5">
+    </div>
+    <label class="check"><input type="checkbox" id="s-partnerInTable"> Co-healer's / co-tank's actions in the table</label>
+    <label class="check"><input type="checkbox" id="s-hideIdle"> Hide the header when nothing is coming</label>
+    <label class="check"><input type="checkbox" id="s-speak"> Say my actions out loud when it is time (ACT text to speech)</label>
+    <label class="check"><input type="checkbox" id="s-generic"> Outside the ultimates: suggest mitigation for raidwide and tankbuster castbars</label>
+    <div class="hint">List with icons:</div>
+    <div class="grid">
       <span>Show rows up to (s ahead)</span><input id="s-ahead" type="number" min="5" max="90" step="1">
       <span>Rows at most</span><input id="s-rows" type="number" min="1" max="10" step="1">
-      <span>Size</span><input id="s-scale" type="range" min="0.6" max="2" step="0.05">
     </div>
     <label class="check"><input type="checkbox" id="s-icons"> Action icons (loaded from xivapi.com)</label>
     <label class="check"><input type="checkbox" id="s-labels"> Action names under the icons</label>
     <label class="check"><input type="checkbox" id="s-notes"> Plan notes on the row when it is time</label>
-    <label class="check"><input type="checkbox" id="s-hideIdle"> Hide the header when nothing is coming</label>
-    <label class="check"><input type="checkbox" id="s-speak"> Say the actions out loud when it is time (ACT text to speech)</label>
-    <label class="check"><input type="checkbox" id="s-generic"> Outside the ultimates: suggest mitigation for raidwide and tankbuster castbars</label>
 
     <h3>Fight plan and hits</h3>
     <div class="grid">
@@ -44,13 +62,14 @@
     <div id="s-hits"></div>
 
     <h3>From the MyTweak plugin</h3>
-    <div class="hint">In game: /mytweak mitpage → "Copy my settings for the ACT overlay", then paste here. Brings your plan choices, hit toggles, action changes, tank role and lead.</div>
+    <div class="hint">In game: /mytweak mitpage → ACT overlay → "Copy my settings for the ACT overlay", then paste here. Brings your plan choices, hit toggles, action changes, tank role and lead.</div>
     <textarea id="s-import-text" placeholder="Paste here"></textarea>
     <div class="row-buttons"><button id="s-import">Import</button><span id="s-import-msg" class="hint"></span></div>
 
     <h3>Other</h3>
     <div class="row-buttons"><button id="s-demo">Play a demo</button><button id="s-reset">Reset all settings</button></div>
-    <div class="hint">The demo plays a few castbars of the plan for your job, so you can place and size the overlay.</div>
+    <div class="hint">The demo plays the first two minutes of the fight above (castbars from its timeline) for your job, so you can place and size the overlay.</div>
+    <div class="hint">Fight timelines: cactbot (github.com/OverlayPlugin/cactbot), Apache-2.0.</div>
   </div>
 
   <script src="data.js"></script>

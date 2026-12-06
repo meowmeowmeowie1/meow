@@ -92,6 +92,7 @@ jobs:
         run: |
           node act-overlay/test/timing.test.js
           node act-overlay/test/engine.test.js
+          node act-overlay/test/timeline.test.js
           python3 -I act-overlay/tools/bundle.py
           echo "file=act-overlay/dist/mytweak-mit-overlay.html" >> "$GITHUB_OUTPUT"
 

@@ -1,7 +1,8 @@
 // MyTweak mitigation overlay: the engine (no DOM). A port of the plugin's plan timing
 // (WrathCombo/Combos/PvE/Content/MitigationPlans.cs, the <timing> block and due rows), fed by ACT
-// network log lines instead of the game's castbars. Works in the browser (window.MitEngine) and in
-// Node (module.exports) for the tests.
+// network log lines instead of the game's castbars, plus a fight timeline (cactbot's, kept in step with
+// the fight by its sync lines) for the hits whose castbar has not started yet. Works in the browser
+// (window.MitEngine) and in Node (module.exports) for the tests.
 (function (root) {
   'use strict';
 
@@ -22,6 +23,8 @@
 
   /** A real object id (not empty, 0 or the game's "no object" E0000000). */
   const isObject = id => !!id && !/^0+$/.test(id) && id.toUpperCase() !== 'E0000000';
+  /** Players' ids start with 1 (NPCs, pets and helpers with 4). */
+  const isPlayer = id => /^1/.test(id);
 
   // ---- trigger groups ------------------------------------------------------------------------
   class TriggerGroup {
@@ -146,11 +149,108 @@
     return out;
   }
 
+  // ---- fight timeline ------------------------------------------------------------------------------
+  /**
+   * A cactbot fight timeline: stopped until a sync line matches (the pull's InCombat), then running;
+   * each sync in its window moves it to the sync's time (or its jump), forcejumps loop it. Same rules as
+   * cactbot's raidboss Timeline (ui/raidboss/timeline.ts).
+   */
+  class Timeline {
+    constructor(def, logDefs) {
+      this.items = def.items || []; // [hit time, [ability ids]] sorted by time
+      this.syncs = [];
+      this.byLineType = new Map();
+      for (const s of def.syncs || []) {
+        const ld = logDefs[s.type];
+        if (!ld) continue;
+        const sync = Object.assign({}, s, {
+          tests: s.params.map(([idx, vals]) => [idx, new RegExp(`^(?:${vals.join('|')})$`, 'i')]),
+        });
+        this.syncs.push(sync);
+        for (const t of ld.types) {
+          if (!this.byLineType.has(t)) this.byLineType.set(t, []);
+          this.byLineType.get(t).push(sync);
+        }
+      }
+      this.forces = this.syncs.filter(s => s.force && s.jump !== undefined).sort((a, b) => a.t - b.t);
+      this.stop();
+    }
+
+    get running() { return this.base !== null; }
+    stop() { this.base = null; this.overhang = null; this.nextForce = 0; }
+    position(now) { return this.base === null ? 0 : (now - this.base) / 1000; }
+
+    syncTo(t, now) {
+      this.base = now - t * 1000;
+      this.nextForce = 0;
+      while (this.nextForce < this.forces.length && this.forces[this.nextForce].t <= t) this.nextForce++;
+    }
+
+    jumpFor(sync, now) {
+      this.overhang = null;
+      if (sync.jump === undefined) this.syncTo(sync.t, now);
+      else if (sync.jump === 0) this.stop();
+      else this.syncTo(sync.jump, now);
+    }
+
+    /** A log line (fields as ACT sends them). */
+    onLine(line, now) {
+      const list = this.byLineType.get(line[0]);
+      if (!list) return false;
+      const pos = this.position(now);
+      for (const s of list) {
+        if (pos < s.s || pos > s.e) continue;
+        if (s.tests.every(([idx, re]) => re.test(line[idx] || ''))) { this.jumpFor(s, now); return true; }
+      }
+      const o = this.overhang;
+      if (o && pos >= o.s && pos < o.e && list.includes(o.src) &&
+        o.src.tests.every(([idx, re]) => re.test(line[idx] || ''))) { this.jumpFor(o.src, now); return true; }
+      return false;
+    }
+
+    /** Unconditional jumps whose time has come. */
+    advance(now) {
+      for (let guard = 0; guard < 16 && this.running && this.nextForce < this.forces.length; guard++) {
+        const f = this.forces[this.nextForce];
+        const pos = this.position(now);
+        if (f.t > pos) return;
+        const over = pos - f.t;
+        if (f.jump === 0) { this.stop(); return; }
+        this.syncTo(f.jump, now - over * 1000);
+        // cactbot keeps the jump's sync window open past the jump ("overhanging" window).
+        this.overhang = { src: f, s: f.jump, e: f.e - f.t + f.jump };
+      }
+    }
+
+    /** Hits coming in the next `horizon` seconds, in play order, following unconditional jumps. */
+    upcoming(now, horizon) {
+      const out = [];
+      if (!this.running) return out;
+      let from = this.position(now), rem0 = 0, first = true, fi = this.nextForce;
+      for (let seg = 0; seg < 8 && rem0 < horizon; seg++) {
+        let f = null;
+        while (fi < this.forces.length && this.forces[fi].t <= from) fi++;
+        if (fi < this.forces.length) f = this.forces[fi];
+        const end = Math.min(from + (horizon - rem0), f ? f.t : Infinity);
+        for (const [t, ids] of this.items) {
+          if (t > end) break;
+          if (first ? t > from : t >= from) out.push({ rem: rem0 + (t - from), ids });
+        }
+        if (!f || f.t > from + (horizon - rem0) || f.jump === 0) break;
+        rem0 += f.t - from;
+        from = f.jump;
+        first = false;
+        fi = 0;
+      }
+      return out;
+    }
+  }
+
   // ---- the engine --------------------------------------------------------------------------------
   class Engine {
     constructor(data, settings) {
       this.data = data;
-      this.settings = settings; // {lead, role, choices, disabled, overrides, generic, jobOverride}
+      this.settings = settings; // {lead, role, choices, disabled, overrides, generic, jobOverride, partner}
       this.zone = 0;
       this.playerId = '';
       this.playerJob = '';
@@ -159,17 +259,22 @@
       this.partyJobOf = new Map(); // id -> job
       this.inCombat = false;
       this.joinedMidPull = false; // the pull was already running when we started: counts are unknown
-      this.mainTank = ''; // the first tank an enemy auto-attacked this pull (sticky, like the plugin)
+      this.mainTank = ''; // the tank the enemies auto-attack (sticky; follows tank swaps, like the plugin)
+      this.autoTargets = new Map(); // tank id -> last time an enemy auto-attacked them
       this.casts = new Map(); // caster|ability -> {id, start, end, caster, target}
       this.markers = new Map(); // marker id -> first tick this pull
-      this.uses = new Map(); // ability id -> [ticks] (my own presses)
-      this.live = new Map(); // entry -> {key, hitTick, since}
+      this.usesBy = new Map(); // party member id -> ability id -> [ticks]
+      this.live = new Map(); // entry -> {key, hitTick}
       this.serial = 0;
       this.plan = null;
+      this.partnerPlan = null;
       this.planKey = '';
       this.groups = new Map();
       this.groupsById = new Map();
+      this.castOf = new Map(); // plan entry -> its castbar group (per engine: the demo has its own)
+      this.anchorOf = new Map(); // plan entry -> its "after" anchor group
       this.markerIds = new Set();
+      this.timeline = null;
       this.generic = data.generic ? {
         raidwideShape: undelta(data.generic.raidwideShapeDelta),
         singleTarget: undelta(data.generic.singleTargetDelta),
@@ -177,19 +282,25 @@
         knownTankbuster: new Set(data.generic.knownTankbuster),
         ignore: new Set(data.generic.ignore),
       } : null;
-      this.followUps = new Set(data.followUps || []);
-      this.familyOf = new Map(); // used ability id -> plan keys
-      for (const [k, a] of Object.entries(data.actions)) for (const id of a.family) {
-        if (!this.familyOf.has(id)) this.familyOf.set(id, []);
-        this.familyOf.get(id).push(k);
-      }
+      this.autoAttacks = data.generic && data.generic.autoAttackDelta ? undelta(data.generic.autoAttackDelta) : new Set();
     }
 
     get job() { return this.settings.jobOverride || this.playerJob; }
+    /** My own presses (ability id -> ticks). */
+    get uses() { return this.usesOf(this.playerId); }
+    usesOf(id) {
+      if (!this.usesBy.has(id)) this.usesBy.set(id, new Map());
+      return this.usesBy.get(id);
+    }
 
     // ---- inputs ----
     setZone(territory) {
-      if (territory !== this.zone) { this.zone = territory; this.resetPull(); this.planKey = ''; }
+      if (territory === this.zone) return;
+      this.zone = territory;
+      this.resetPull();
+      this.planKey = '';
+      const def = (this.data.timelines || {})[territory];
+      this.timeline = def ? new Timeline(def, this.data.logDefs || {}) : null;
     }
     setPlayer(idHex, job) {
       if (idHex) this.playerId = idHex.toUpperCase();
@@ -200,9 +311,11 @@
       this.partyJobs = new Set(members.map(m => m.job).filter(Boolean));
       this.partyJobOf = new Map(members.map(m => [String(m.id).toUpperCase(), m.job]));
     }
-    setCombat(inCombat) {
+    setCombat(inCombat, now = Date.now()) {
       if (this.inCombat && !inCombat) this.resetPull();
       if (!inCombat) this.joinedMidPull = false;
+      // The pull starts the timeline (cactbot's first sync is the InCombat line at 0).
+      if (inCombat && !this.inCombat && this.timeline && !this.joinedMidPull) this.timeline.syncTo(0, now);
       this.inCombat = inCombat;
     }
     resetPull() {
@@ -210,12 +323,20 @@
       this.casts.clear();
       this.markers.clear();
       this.live.clear();
+      this.usesBy.clear();
       this.mainTank = '';
+      this.autoTargets.clear();
+      if (this.timeline) this.timeline.stop();
+    }
+
+    /** Any log line: the timeline's sync lines (in combat; the pull itself starts the timeline). */
+    onLogLine(line, now) {
+      if (this.timeline && this.inCombat) this.timeline.onLine(line, now);
     }
 
     onStartsCasting(caster, ability, target, castSeconds, now) {
       caster = caster.toUpperCase();
-      if (caster.startsWith('1')) return; // players
+      if (isPlayer(caster)) return; // players
       this.casts.set(caster + '|' + ability, {
         id: ability, start: now, end: now + Math.round(castSeconds * 1000), caster, target: (target || '').toUpperCase(),
       });
@@ -227,20 +348,18 @@
 
     onAbility(caster, ability, now, target, name) {
       caster = caster.toUpperCase();
-      if (caster === this.playerId) { // my own press
-        if (!this.uses.has(ability)) this.uses.set(ability, []);
-        const list = this.uses.get(ability);
+      if (isPlayer(caster)) { // a press: mine, or a party member's (my co-healer / co-tank)
+        if (caster !== this.playerId && !this.partyIds.has(caster)) return;
+        const uses = this.usesOf(caster);
+        if (!uses.has(ability)) uses.set(ability, []);
+        const list = uses.get(ability);
         // One press of an area action logs a line per target: count it once.
         if (list.length && now - list[list.length - 1] < 1000) return;
         list.push(now);
         if (list.length > 8) list.shift();
         return;
       }
-      if (caster.startsWith('1')) return; // other players never count as a boss mechanic
-      if (!this.mainTank && target && (ability === 7 || /^attack$/i.test(name || ''))) {
-        const t = target.toUpperCase();
-        if (isTank(this.partyJobOf.get(t) || '')) this.mainTank = t;
-      }
+      if (target && (ability === 7 || this.autoAttacks.has(ability) || /^attack$/i.test(name || ''))) this.onAutoAttack(target.toUpperCase(), now);
       if (this.markerIds.has(ability) && !this.markers.has(ability)) this.markers.set(ability, now);
       const castKey = caster + '|' + ability;
       const own = this.casts.get(castKey);
@@ -253,6 +372,16 @@
         }
       }
       if (own && now >= own.end - 1500) this.casts.delete(castKey);
+    }
+
+    /** Main tank: the one tank the enemies auto-attacked in the last 4 s (the plugin reads the boss's target). */
+    onAutoAttack(target, now) {
+      if (!isTank(this.partyJobOf.get(target) || '')) return;
+      this.autoTargets.set(target, now);
+      const recent = [];
+      for (const [id, at] of this.autoTargets) if (now - at <= 4000) recent.push(id);
+      if (recent.length === 1) this.mainTank = recent[0];
+      else if (!this.mainTank && recent.length) this.mainTank = recent.sort()[0];
     }
 
     visibleOf(group, now) {
@@ -295,7 +424,7 @@
         const chosen = here.find(p => p.name.toLowerCase() === choice.toLowerCase() && this.canPick(p, job));
         if (chosen) return chosen;
       }
-      const party = zone === this.zone && this.partyJobs.size > 1;
+      const party = this.partyJobs.size > 1; // the party counts for any fight (the plugin's page does the same)
       let best = null, bestFits = false, bestMain = false, bestRows = -1;
       for (const p of here) {
         if (!this.canPick(p, job)) continue;
@@ -308,16 +437,42 @@
       return best;
     }
 
-    /** Picks (and indexes) the plan; a change mid-pull waits until the pull ends. */
+    // ---- partner: my co-healer (healers) or co-tank (tanks) ----
+    /** {job, id} of the partner shown in small type, or null. settings.partner: 'auto' | 'off' | a job. */
+    partner() {
+      const me = this.job;
+      const want = this.settings.partner || 'auto';
+      if (!me || want === 'off') return null;
+      if (want !== 'auto') {
+        let id = '';
+        for (const [pid, j] of this.partyJobOf) if (j === want && pid !== this.playerId) { id = pid; break; }
+        return { job: want, id };
+      }
+      const same = isHealer(me) ? isHealer : isTank(me) ? isTank : null;
+      if (!same) return null;
+      for (const [pid, j] of this.partyJobOf) if (pid !== this.playerId && same(j)) return { job: j, id: pid };
+      return null;
+    }
+
+    /** The partner's plan: mine when it has rows for their job (one sheet for both), else theirs. */
+    partnerPlanFor(job, zone = this.zone, mine = this.resolvePlan(this.job, zone)) {
+      if (mine && this.canPick(mine, job)) return mine;
+      return this.resolvePlan(job, zone);
+    }
+
+    /** Picks (and indexes) the plans; a change mid-pull waits until the pull ends. */
     refreshPlan() {
       const job = this.job;
       const next = job ? this.resolvePlan(job) : null;
-      const k = next ? next.name : '';
-      if (k === this.planKey && (next === null || this.plan === next)) return;
-      if (this.inCombat && this.plan && this.pullInProgress()) return;
+      const p = job ? this.partner() : null;
+      const nextPartner = p ? this.partnerPlanFor(p.job, this.zone, next) : null;
+      const k = `${next ? next.name : ''}|${nextPartner ? nextPartner.name : ''}`;
+      if (k === this.planKey && this.plan === next && this.partnerPlan === nextPartner) return;
+      if (this.inCombat && (this.plan || this.partnerPlan) && this.pullInProgress()) return;
       this.plan = next;
+      this.partnerPlan = nextPartner;
       this.planKey = k;
-      this.indexPlan();
+      this.indexPlans();
     }
 
     pullInProgress() {
@@ -326,12 +481,13 @@
       return false;
     }
 
-    indexPlan() {
+    indexPlans() {
       this.groups.clear();
       this.groupsById.clear();
+      this.castOf.clear();
+      this.anchorOf.clear();
       this.markerIds.clear();
       this.live.clear();
-      if (!this.plan) return;
       const get = ids => {
         if (!ids.length) return null;
         const k = ids.slice().sort((a, b) => a - b).join(',');
@@ -345,11 +501,14 @@
         }
         return this.groups.get(k);
       };
-      for (const e of this.plan.entries) {
-        e._cast = get(e.cast);
-        e._anchor = e.after ? get(e.after.cast) : null;
-        for (const m of e.phaseAfter) this.markerIds.add(m);
-        for (const m of e.phaseBefore) this.markerIds.add(m);
+      for (const plan of new Set([this.plan, this.partnerPlan])) {
+        if (!plan) continue;
+        for (const e of plan.entries) {
+          this.castOf.set(e, get(e.cast));
+          this.anchorOf.set(e, e.after ? get(e.after.cast) : null);
+          for (const m of e.phaseAfter) this.markerIds.add(m);
+          for (const m of e.phaseBefore) this.markerIds.add(m);
+        }
       }
     }
 
@@ -375,27 +534,65 @@
     }
 
     // ---- what to show ----
-    /** Rows due now and coming up, soonest first, with this job's actions and their state. */
-    tick(now) {
+    /**
+     * Rows due now and coming up, soonest first, with this job's actions and their state; the partner's
+     * rows; and the timeline's estimate of the hits whose castbar has not started yet.
+     */
+    tick(now, horizon = 0) {
       this.expireCasts(now);
+      if (this.timeline) this.timeline.advance(now);
       this.refreshPlan();
       const job = this.job;
-      const result = { plan: this.plan, job, rows: [], generic: [] };
+      const result = { plan: this.plan, job, rows: [], generic: [], partner: null, upcoming: [] };
       if (!job) return result;
-      if (this.plan) this.planRows(now, job, result);
+      const whos = [];
+      const me = { id: this.playerId, job, plan: this.plan, role: this.settings.role || 'both', mine: true };
+      if (this.plan) whos.push(me);
+      const p = this.partner();
+      if (p && this.partnerPlan) {
+        const myRole = me.role;
+        const them = { id: p.id, job: p.job, plan: this.partnerPlan, role: myRole === 'mt' ? 'ot' : myRole === 'ot' ? 'mt' : 'both', mine: false };
+        whos.push(them);
+        result.partner = { job: p.job, id: p.id, plan: this.partnerPlan, rows: [] };
+      }
+      const seen = new Set();
+      for (const who of whos) {
+        const rows = this.planRows(now, who, seen);
+        if (who.mine) result.rows = rows; else result.partner.rows = rows;
+      }
+      for (const [entry, live] of this.live) if (!seen.has(entry) && now - live.hitTick > HIT_EXPIRY_MS) this.live.delete(entry);
+      if (horizon > 0) result.upcoming = this.projectRows(now, horizon, whos, result);
       if (this.settings.generic !== false && (!this.plan || !result.rows.length)) this.genericRows(now, job, result);
       return result;
     }
 
-    planRows(now, job, result) {
-      const plan = this.plan;
-      const role = this.settings.role || 'both';
+    /** Whether an entry is shown for this person at all (actions, toggle, party conditions, mid-pull). */
+    entryActions(who, entry) {
+      const acts = this.effectiveActions(who.plan, entry)[who.job];
+      if (!acts || !acts.length) return null;
+      if (!this.isEnabled(who.plan, entry) || !this.conditionsMet(entry)) return null;
+      if (this.joinedMidPull && entry.occurrence > 0) return null; // which occurrence it is, is unknown
+      return acts;
+    }
+
+    /** MT / OT rows: a castbar aimed at a party member decides; otherwise the role, else the boss's first auto-attack. */
+    forThem(who, entry, aimedAt) {
+      if (!isTank(who.job) || (entry.role !== 'MT' && entry.role !== 'OT')) return true;
+      let mainIsThem = null;
+      if (aimedAt && this.partyIds.has(aimedAt)) mainIsThem = aimedAt === who.id;
+      else if (who.role === 'mt') mainIsThem = true;
+      else if (who.role === 'ot') mainIsThem = false;
+      else if (this.mainTank && who.id) mainIsThem = this.mainTank === who.id;
+      return mainIsThem === null || (entry.role === 'MT') === mainIsThem;
+    }
+
+    planRows(now, who, seen) {
+      const plan = who.plan;
       const lead = this.settings.lead || 5;
-      const seen = new Set();
+      const out = [];
       for (const entry of plan.entries) {
-        const acts = this.effectiveActions(plan, entry)[job];
-        if (!acts || !acts.length) continue;
-        if (!this.isEnabled(plan, entry) || !this.conditionsMet(entry)) continue;
+        const acts = this.entryActions(who, entry);
+        if (!acts) continue;
         let phaseStart = NONE;
         if (entry.phaseAfter.length) {
           const t = this.markerTick(entry.phaseAfter);
@@ -403,25 +600,12 @@
           phaseStart = t;
         }
         if (entry.phaseBefore.length && this.markerTick(entry.phaseBefore) !== null) continue;
-        const hit = hitTick(entry, entry._cast, entry._anchor, now, this.playerId, phaseStart, g => this.visibleOf(g, now));
-        if (!hit) continue;
-
-        if (this.joinedMidPull && entry.occurrence > 0) continue; // which occurrence it is, is unknown
-
-        // MT / OT: a castbar aimed at a party member decides; otherwise the chosen role, else the tank
-        // the boss auto-attacked first this pull; not known yet: both tanks' rows show.
-        if (isTank(job) && (entry.role === 'MT' || entry.role === 'OT')) {
-          let mainIsMe = null;
-          if (hit.aimedAt && this.partyIds.has(hit.aimedAt)) mainIsMe = hit.aimedAt === this.playerId;
-          else if (role === 'mt') mainIsMe = true;
-          else if (role === 'ot') mainIsMe = false;
-          else if (this.mainTank) mainIsMe = this.mainTank === this.playerId;
-          if (mainIsMe !== null && (entry.role === 'MT') !== mainIsMe) continue;
-        }
+        const hit = hitTick(entry, this.castOf.get(entry), this.anchorOf.get(entry), now, who.id, phaseStart, g => this.visibleOf(g, now));
+        if (!hit || !this.forThem(who, entry, hit.aimedAt)) continue;
 
         let live = this.live.get(entry);
         if (!live || Math.abs(live.hitTick - hit.hitTick) > SAME_HIT_MS) {
-          live = { key: `${entry.id}#${++this.serial}`, hitTick: hit.hitTick, since: now };
+          live = { key: `${entry.id}#${++this.serial}`, hitTick: hit.hitTick };
           this.live.set(entry, live);
         } else live.hitTick = hit.hitTick;
         seen.add(entry);
@@ -429,22 +613,96 @@
         const eta = (hit.hitTick - now) / 1000;
         const rowLead = entry.lead != null ? entry.lead : lead;
         const windowStart = live.hitTick - Math.max(rowLead, 10) * 1000 - 5000;
-        result.rows.push({
-          entry, eta, due: eta <= rowLead, key: live.key,
-          aimedAtMe: hit.aimedAt ? hit.aimedAt === this.playerId : null,
-          actions: acts.map(n => this.actionState(n, now, windowStart, eta)),
+        out.push({
+          entry, eta, due: eta <= rowLead, key: live.key, projected: false,
+          aimedAtMe: hit.aimedAt ? hit.aimedAt === who.id : null,
+          actions: acts.map(n => this.actionState(n, now, windowStart, eta, who.id)),
         });
       }
-      for (const [entry, live] of this.live) if (!seen.has(entry) && now - live.hitTick > HIT_EXPIRY_MS) this.live.delete(entry);
-      result.rows.sort((a, b) => a.eta - b.eta);
+      out.sort((a, b) => a.eta - b.eta);
+      return out;
     }
 
-    /** used: pressed for this hit; cd: on cooldown (seconds left); level / max lead hints. */
-    actionState(name, now, windowStart, eta) {
+    /**
+     * The timeline's estimate of the rows whose hit is within `horizon` seconds but not on a castbar yet:
+     * the next timeline hits of each row's trigger, counted from how many happened this pull.
+     */
+    projectRows(now, horizon, whos, result) {
+      const tl = this.timeline;
+      if (!tl || !tl.running || !this.inCombat) return [];
+      const up = tl.upcoming(now, horizon + 60);
+      if (!up.length) return [];
+      const lead = this.settings.lead || 5;
+      const out = [];
+      const liveRows = result.rows.concat(result.partner ? result.partner.rows : []);
+      for (const who of whos) {
+        for (const entry of who.plan.entries) {
+          const acts = this.entryActions(who, entry);
+          if (!acts) continue;
+          const group = entry.after ? this.anchorOf.get(entry) : this.castOf.get(entry);
+          if (!group) continue;
+          const trig = group.ids;
+          // Phase markers: counted since the marker, which may itself be coming up.
+          let floor = -Infinity, ceil = Infinity, done;
+          if (entry.phaseAfter.length) {
+            const t = this.markerTick(entry.phaseAfter);
+            if (t !== null) done = group.countSince(t);
+            else {
+              const m = up.find(u => u.ids.some(id => entry.phaseAfter.includes(id)));
+              if (!m) continue;
+              floor = m.rem;
+              done = 0;
+            }
+          } else done = group.completed;
+          if (entry.phaseBefore.length) {
+            if (this.markerTick(entry.phaseBefore) !== null) continue;
+            const m = up.find(u => u.ids.some(id => entry.phaseBefore.includes(id)));
+            if (m) ceil = m.rem;
+          }
+          // The trigger's next hits on the timeline, effects within 2 s being one hit.
+          const clusters = [];
+          let last = -Infinity;
+          for (const u of up) {
+            if (u.rem <= floor || u.rem >= ceil || !u.ids.some(id => trig.has(id))) continue;
+            if (u.rem - last > RESOLVE_GAP_MS / 1000) clusters.push(u.rem);
+            last = u.rem;
+          }
+          // The rest of the hit happening right now is not the next one.
+          if (clusters.length && group.inLatestOccurrence(now) && clusters[0] <= RESOLVE_GAP_MS / 1000) clusters.shift();
+          const want = entry.occurrence || 0;
+          const offset = (entry.after ? entry.after.delay : 0) + ((entry.hit || 0) > 1 ? (entry.hit - 1) * (entry.interval || 0) : 0);
+          let shown = 0;
+          clusters.forEach((c, k) => {
+            if (shown >= 2) return;
+            const occ = done + k + 1;
+            if (want !== 0 && occ !== want) return;
+            const eta = c + offset;
+            if (eta < 0 || eta > horizon) return;
+            if (!this.forThem(who, entry, '')) return;
+            // A castbar already gave this hit: the exact row wins.
+            if (liveRows.some(r => r.entry === entry && Math.abs(r.eta - eta) < 10)) return;
+            shown++;
+            const hitAt = now + eta * 1000;
+            const rowLead = entry.lead != null ? entry.lead : lead;
+            out.push({
+              entry, eta, due: false, key: `${entry.id}~${occ}`, projected: true, mine: who.mine, aimedAtMe: null,
+              actions: acts.map(n => this.actionState(n, now, hitAt - Math.max(rowLead, 10) * 1000 - 5000, eta, who.id)),
+            });
+          });
+        }
+      }
+      out.sort((a, b) => a.eta - b.eta);
+      return out;
+    }
+
+    /** used: pressed for this hit; cd: on cooldown (seconds left); wait: short layers, press closer to the hit. */
+    actionState(name, now, windowStart, eta, whoId = this.playerId) {
       const a = this.data.actions[key(name)];
-      if (!a) return { key: name, label: name, icon: 0, state: 'unknown' };
-      let lastUse = -Infinity, usesInWindow = [];
-      for (const id of a.family) for (const t of this.uses.get(id) || []) {
+      if (!a) return { key: name, label: name, icon: 0, state: 'unknown', cd: 0, wait: 0 };
+      const uses = this.usesBy.get(whoId);
+      let lastUse = -Infinity;
+      const usesInWindow = [];
+      if (uses) for (const id of a.family) for (const t of uses.get(id) || []) {
         if (t > lastUse) lastUse = t;
         if (a.recast > 2.5 && now - t < a.recast * 1000) usesInWindow.push(t);
       }
@@ -458,7 +716,7 @@
       return {
         key: a.key, label: a.label, icon: a.icon, gcd: a.gcd,
         state: used ? 'used' : cd > 0 ? 'cd' : 'ready', cd,
-        wait: maxLead && eta > maxLead ? eta - maxLead : 0, // short layers: press closer to the hit
+        wait: maxLead && eta > maxLead ? eta - maxLead : 0,
       };
     }
 
@@ -470,10 +728,10 @@
         if (now > c.end) continue;
         const eta = (c.end - now) / 1000;
         if (!g.ignore.has(c.id) && (g.knownRaidwide.has(c.id) || g.raidwideShape.has(c.id)) && (!rw || eta < rw.eta))
-          rw = { kind: 'raidwide', eta, id: c.id };
+          rw = { kind: 'raidwide', eta, id: c.id, start: c.start };
         if (isObject(c.target) && c.target === this.playerId && c.target !== c.caster &&
           (g.knownTankbuster.has(c.id) || g.singleTarget.has(c.id)) && (!tb || eta < tb.eta))
-          tb = { kind: 'tankbuster', eta, id: c.id };
+          tb = { kind: 'tankbuster', eta, id: c.id, start: c.start };
       }
       const lead = this.settings.lead || 5;
       if (tb && isTank(job)) result.generic.push(Object.assign(tb, { due: tb.eta <= lead, actions: GENERIC.tankbuster[job].map(n => this.actionState(n, now, now - 15000, tb.eta)) }));
@@ -497,7 +755,7 @@
     },
   };
 
-  const api = { Engine, TriggerGroup, hitTick, seenEndNear, key, GENERIC, NONE };
+  const api = { Engine, Timeline, TriggerGroup, hitTick, seenEndNear, key, GENERIC, NONE, isTank, isHealer };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MitEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

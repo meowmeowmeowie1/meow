@@ -205,9 +205,10 @@ internal static class MitigationTab
 
     private static void DrawActOverlay()
     {
-        ImGuiEx.TextWrapped("The ACT overlay shows the same plans on screen: the next hits with a countdown and the actions to press, " +
-                            "from the boss's castbars (and generic raidwide / tankbuster suggestions outside the ultimates). " +
-                            "It runs in ACT's OverlayPlugin and works without this plugin.");
+        ImGuiEx.TextWrapped("The ACT overlay shows the same plans on screen: your mitigation in big text in the middle when it is time " +
+                            "(your co-healer's / co-tank's under it in smaller text), and a table at the side with the coming hits: " +
+                            "time left, cast name and the mitigation needed. Outside the ultimates it suggests mitigation for raidwide " +
+                            "and tankbuster castbars. It runs in ACT's OverlayPlugin and works without this plugin.");
         if (ImGui.Button("Copy my settings for the ACT overlay"))
         {
             ImGui.SetClipboardText(OverlaySettingsJson());
@@ -236,7 +237,8 @@ internal static class MitigationTab
 
         ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
             "In ACT: Plugins -> OverlayPlugin.dll -> New -> Preset \"Custom\", type \"MiniParse\" -> " +
-            "URL: the downloaded file. Your own plan files are not carried over; the overlay has the shipped plans.");
+            "URL: the downloaded file; size the overlay over the whole game window. Your own plan files are not carried over; " +
+            "the overlay has the shipped plans.");
     }
 
     /// <summary>The overlay's import text: the same keys and names the overlay uses.</summary>

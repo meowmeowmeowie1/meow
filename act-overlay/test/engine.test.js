@@ -140,6 +140,8 @@ const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, over
     const d = data.plans.find(x => x.name === p.name);
     if (!d) { stale.push(`${p.name}: missing`); continue; }
     if (d.entries.length !== p.entries.length) { stale.push(`${p.name}: ${d.entries.length} rows vs ${p.entries.length}`); continue; }
+    if (JSON.stringify([d.fight, d.territory, d.alternative, d.source]) !== JSON.stringify([p.fight, p.territory, p.alternative || false, p.source || '']))
+      stale.push(`${p.name}: plan fields`);
     p.entries.forEach((e, n) => {
       const x = d.entries[n];
       const t = e.trigger || {};
@@ -148,13 +150,47 @@ const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, over
         const known = names.filter(nm => nm && data.actions[key(nm)]);
         if (known.length) acts[job.toUpperCase()] = known;
       }
-      const same = x.id === e.id && x.enabled === (e.enabled !== false) && (x.occurrence || 0) === (t.occurrence || 0) &&
-        (t.cast || []).every(c => x.cast.includes(c)) && JSON.stringify(x.actions) === JSON.stringify(acts) &&
-        (x.after ? x.after.delay : null) === (t.after && t.after.cast ? (t.after.delay || 0) : null);
+      const after = t.after && t.after.cast && t.after.cast.length ? t.after : null;
+      const want = {
+        id: e.id, phase: e.phase || '', name: e.name || '', time: e.time || '', role: (e.role || 'ANY').toUpperCase(),
+        target: (e.target || 'self').toLowerCase(), lead: e.lead === undefined ? null : e.lead, conditions: e.conditions || [],
+        enabled: e.enabled !== false, castName: t.castName || [],
+        after: after ? { cast: [...new Set(after.cast)].sort((p, q) => p - q), delay: after.delay || 0 } : null,
+        hits: Math.max(t.hits || 1, (after && after.hits) || 1), interval: t.interval || (after && after.interval) || 0,
+        hit: t.hit || 0, occurrence: t.occurrence || 0, phaseAfter: t.phaseAfter || [], phaseBefore: t.phaseBefore || [], actions: acts,
+      };
+      const got = {};
+      for (const k of Object.keys(want)) got[k] = x[k];
+      const same = JSON.stringify(got) === JSON.stringify(want) && (t.cast || []).every(c => x.cast.includes(c));
       if (!same) stale.push(`${p.name}: row ${e.id}`);
     });
   }
   Expect('data.js matches the shipped plans', stale.length === 0 && data.plans.length === files.length, stale.slice(0, 5).join('; '));
+}
+
+// 7. Leaving an ultimate drops its plan; the main tank follows the boss's auto-attacks (tank swaps).
+{
+  const e = new Engine(data, settings());
+  e.setZone(733); e.setPlayer('10000001', 'WAR'); e.setParty([{ id: '10000001', job: 'WAR' }]); e.setCombat(false); e.setCombat(true);
+  Expect('in UCoB: a plan', !!e.tick(0).plan);
+  e.setCombat(false);
+  e.setZone(1044);
+  const r = e.tick(1000);
+  Expect('outside the ultimates: no plan', r.plan === null, r.plan && r.plan.name);
+  e.setCombat(true);
+  e.onStartsCasting('40000001', 1240, '10000001', 3, 2000);
+  Expect('outside the ultimates: an ultimate cast id gives no plan row', e.tick(3000).rows.length === 0);
+
+  const t = new Engine(data, settings());
+  t.setZone(968); t.setPlayer('10000001', 'WAR');
+  t.setParty([{ id: '10000001', job: 'WAR' }, { id: '10000002', job: 'GNB' }, { id: '10000003', job: 'WHM' }]);
+  t.setCombat(false); t.setCombat(true); t.tick(0);
+  t.onAbility('40000010', 0x63BB, 100, '10000001', '');
+  Expect('an unnamed boss auto-attack id makes me main tank', t.mainTank === '10000001');
+  t.onAbility('40000010', 0x63BB, 2000, '10000002', 'Unknown_63BB');
+  Expect('both tanks hit within 4 s: unchanged', t.mainTank === '10000001');
+  t.onAbility('40000010', 0x63BB, 7000, '10000002', 'Unknown_63BB');
+  Expect('after a swap only the co-tank is hit: co-tank is main tank', t.mainTank === '10000002');
 }
 
 console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`);

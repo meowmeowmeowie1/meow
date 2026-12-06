@@ -40,10 +40,10 @@ function actTime(ms) {
       },
     };
   });
-  await page.goto('file://' + DIST);
+  await page.goto('file://' + DIST + '?view=list');
   await page.waitForFunction(() => window.__sent.some(m => m.call === 'subscribe'), null, { timeout: 5000 });
   const subscribed = await page.evaluate(() => window.__sent.find(m => m.call === 'subscribe').events);
-  Expect('subscribes to the ACT events it needs', ['LogLine', 'ChangeZone', 'ChangePrimaryPlayer', 'PartyChanged', 'onPlayerChangedEvent', 'onInCombatChangedEvent'].every(e => subscribed.includes(e)), subscribed.join(','));
+  Expect('subscribes to the ACT events it needs', ['LogLine', 'ChangeZone', 'ChangePrimaryPlayer', 'PartyChanged', 'InCombat', 'BroadcastMessage', 'onPlayerChangedEvent', 'onInCombatChangedEvent'].every(e => subscribed.includes(e)), subscribed.join(','));
 
   const send = msg => page.evaluate(m => window.__OverlayCallback(m), msg);
   const line = (...f) => send({ type: 'LogLine', line: f.map(String), rawLine: f.join('|') });
@@ -152,13 +152,120 @@ function actTime(ms) {
   Expect('plain browser: says it is not in ACT', /Not in ACT/.test(await page2.evaluate(() => document.getElementById('status').textContent)));
   await page2.click('#gear');
   await page2.selectOption('#s-job', 'SGE');
+  await page2.selectOption('#s-fight', '1238');
   await page2.click('#s-demo');
   await page2.click('#s-close');
-  await page2.waitForTimeout(2500);
-  const demoRows = await page2.evaluate(() => [...document.querySelectorAll('#rows .row .name')].map(n => n.textContent));
-  Expect('demo shows plan rows', demoRows.length > 0, demoRows.join(', '));
+  await page2.waitForTimeout(3000);
+  const demoRows = await page2.evaluate(() => [...document.querySelectorAll('#table .t-name')].map(n => n.textContent));
+  Expect('demo (FRU as SGE) fills the table from the timeline', demoRows.length > 0, demoRows.join(', '));
   if (SHOTS) await page2.screenshot({ path: path.join(SHOTS, '6-demo.png') });
   Expect('no page errors in the plain browser', errors2.length === 0, errors2.join(' | '));
+
+  // ---- FRU as SGE with a WHM co-healer: the callout in the middle, the table at the side ----
+  const page3 = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: SHOTS ? 2 : 1 });
+  const errors3 = [];
+  page3.on('pageerror', e => errors3.push(String(e)));
+  page3.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors3.push(m.text()); });
+  await page3.route(/^https?:/, r => r.abort());
+  await page3.addInitScript(() => {
+    window.__sent = [];
+    window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { window.__sent.push(JSON.parse(msg)); if (cb) setTimeout(() => cb('{}'), 0); } };
+  });
+  await page3.goto('file://' + DIST);
+  await page3.waitForFunction(() => window.__sent.some(m => m.call === 'subscribe'), null, { timeout: 5000 });
+  const send3 = msg => page3.evaluate(m => window.__OverlayCallback(m), msg);
+  const line3 = (...f) => send3({ type: 'LogLine', line: f.map(String) });
+  await send3({ type: 'InCombat', inACTCombat: false, inGameCombat: false }); // OverlayPlugin's state at subscribe
+  await send3({ type: 'ChangePrimaryPlayer', charID: 0x10000001, charName: 'Me' });
+  await send3({ type: 'ChangeZone', zoneID: 1238 });
+  await send3({ type: 'PartyChanged', party: [
+    { id: '10000001', name: 'Me', job: 40, inParty: true }, { id: '10000002', name: 'Co', job: 24, inParty: true },
+    { id: '10000003', job: 19, inParty: true }, { id: '10000004', job: 21, inParty: true }, { id: '10000005', job: 20, inParty: true },
+    { id: '10000006', job: 22, inParty: true }, { id: '10000007', job: 23, inParty: true }, { id: '10000008', job: 25, inParty: true }] });
+  await page3.waitForTimeout(300);
+  const st3 = await page3.evaluate(() => document.getElementById('status').textContent);
+  Expect('FRU: job from the party list (no cactbot), co-healer found', /FRU · SGE · FRU Party Mit \(sheet RzN4\) · with WHM/.test(st3), st3);
+  // The pull (a change, not the state at load): the timeline starts and the table lists what is coming.
+  await send3({ type: 'InCombat', inACTCombat: true, inGameCombat: true });
+  await page3.waitForTimeout(600);
+  const table = () => page3.evaluate(() => [...document.querySelectorAll('#table .t-row')].map(r => ({
+    eta: r.children[0].textContent, name: r.children[1].textContent, mit: r.children[2].textContent,
+    mine: [...r.querySelectorAll('.t-mit > .a')].map(a => a.textContent), theirs: r.querySelector('.theirs') ? r.querySelector('.theirs').textContent : '',
+  })));
+  let t3 = await table();
+  Expect('not joined mid-pull', !/mid-pull/.test(await page3.evaluate(() => document.getElementById('status').textContent)));
+  Expect('table lists the coming hits from the timeline before any castbar', t3.length >= 2 && /Cyclonic Break/.test(t3[0].name) && t3[0].mine.join() === 'Kerachole', JSON.stringify(t3.slice(0, 4)));
+  Expect('table has the co-healer\'s actions in small type', t3.some(r => /WHM/.test(r.theirs)), JSON.stringify(t3.map(r => r.theirs)));
+  const deco = await page3.evaluate(() => {
+    const t = document.getElementById('table');
+    const cells = [...t.querySelectorAll('.t-row > span')];
+    return { header: !!t.querySelector('th, thead, .header'), borders: cells.some(c => parseFloat(getComputedStyle(c).borderTopWidth) > 0 || parseFloat(getComputedStyle(c).borderBottomWidth) > 0) };
+  });
+  Expect('table: no header, no row lines', !deco.header && !deco.borders, JSON.stringify(deco));
+  Expect('callout hidden while nothing is due', !(await page3.evaluate(() => document.getElementById('callout').classList.contains('show'))));
+  // Burnished Glory castbar (0x9CEA, 4 s): SGE Philosophia, WHM Liturgy of the Bell, due at once.
+  const now3 = await page3.evaluate(() => Date.now());
+  await line3('20', actTime(now3), '40000001', 'Fatebreaker', '9CEA', 'Burnished Glory', '40000001', 'Fatebreaker', '4.000', '0');
+  await page3.waitForTimeout(400);
+  const callout = await page3.evaluate(() => {
+    const c = document.getElementById('callout');
+    const me = c.querySelector('.c-me'), them = c.querySelector('.c-partner'), what = c.querySelector('.c-what');
+    const px = el => el ? parseFloat(getComputedStyle(el).fontSize) : 0;
+    const box = c.getBoundingClientRect();
+    return { show: c.classList.contains('show'), what: what && what.textContent, me: me && me.textContent, them: them && them.textContent,
+      meSize: px(me), themSize: px(them), meWeight: me ? getComputedStyle(me).fontWeight : '', centre: Math.abs((box.left + box.right) / 2 - innerWidth / 2) };
+  });
+  Expect('callout: my action mid-screen, big and bold', callout.show && /Philosophia/.test(callout.me) && callout.meSize >= 40 && +callout.meWeight >= 800 && callout.centre < 2, JSON.stringify(callout));
+  Expect('callout: co-healer\'s action under it, smaller', /WHM/.test(callout.them || '') && /Liturgy of the Bell/.test(callout.them) && callout.themSize < callout.meSize / 1.8, JSON.stringify(callout));
+  Expect('callout names the mechanic and the time', /Burnished Glory/.test(callout.what || ''), callout.what);
+  await page3.addStyleTag({ content: 'html { background: linear-gradient(160deg, #3c4a5e, #1d2633 60%, #2e2a24) !important; }' });
+  if (SHOTS) await page3.screenshot({ path: path.join(SHOTS, '7-fru-sge-callout-table.png') });
+  // I press Philosophia (0x5EEE... the plan's id): it drops out of the callout; the WHM's line stays.
+  const philo = await page3.evaluate(() => window.MitData.actions.philosophia.id);
+  await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000001', 'Me', philo.toString(16).toUpperCase(), 'Philosophia', '10000001', 'Me', '0');
+  await page3.waitForTimeout(300);
+  const after = await page3.evaluate(() => ({ me: (document.querySelector('#callout .c-me') || {}).textContent || '', them: (document.querySelector('#callout .c-partner') || {}).textContent || '' }));
+  Expect('pressed: my action leaves the callout, the co-healer\'s stays until they press it', !/Philosophia/.test(after.me) && /Liturgy/.test(after.them), JSON.stringify(after));
+  const lit = await page3.evaluate(() => window.MitData.actions.liturgyofthebell.id);
+  await line3('21', actTime(await page3.evaluate(() => Date.now())), '10000002', 'Co', lit.toString(16).toUpperCase(), 'Liturgy of the Bell', '10000002', 'Co', '0');
+  await page3.waitForTimeout(300);
+  Expect('the co-healer pressed theirs: the callout clears', !(await page3.evaluate(() => document.getElementById('callout').classList.contains('show'))));
+  Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
+
+  // ---- a pull right after the overlay loads (no combat state before it) is a normal pull ----
+  const page4 = await browser.newPage({ viewport: { width: 480, height: 300 } });
+  await page4.route(/^https?:/, r => r.abort());
+  await page4.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+  await page4.goto('file://' + DIST);
+  await page4.waitForTimeout(3300);
+  await page4.evaluate(() => window.__OverlayCallback({ type: 'onInCombatChangedEvent', detail: { inACTCombat: true, inGameCombat: true } }));
+  Expect('first combat event long after load: not mid-pull', !(await page4.evaluate(() => window.MitOverlay.engine.joinedMidPull)));
+  const page5 = await browser.newPage({ viewport: { width: 480, height: 300 } });
+  await page5.route(/^https?:/, r => r.abort());
+  await page5.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+  await page5.goto('file://' + DIST);
+  await page5.waitForTimeout(300);
+  await page5.evaluate(() => window.__OverlayCallback({ type: 'InCombat', inACTCombat: true, inGameCombat: true }));
+  Expect('in combat already when the overlay loads: joined mid-pull', await page5.evaluate(() => window.MitOverlay.engine.joinedMidPull));
+
+  // ---- settings saved in OverlayPlugin load even when the API comes late, and are not overwritten first ----
+  const page6 = await browser.newPage({ viewport: { width: 480, height: 300 } });
+  await page6.route(/^https?:/, r => r.abort());
+  await page6.addInitScript(() => {
+    window.__saved = [];
+    setTimeout(() => {
+      window.OverlayPluginApi = { ready: true, callHandler(msg, cb) {
+        const m = JSON.parse(msg);
+        if (m.call === 'saveData') window.__saved.push(m.data);
+        const res = m.call === 'loadData' ? { data: { role: 'ot', lead: 8, savedAt: 5 } } : {};
+        if (cb) setTimeout(() => cb(JSON.stringify(res)), 50);
+      } };
+    }, 900);
+  });
+  await page6.goto('file://' + DIST);
+  await page6.waitForTimeout(1600);
+  const st6 = await page6.evaluate(() => window.MitOverlay.settings());
+  Expect('OverlayPlugin settings load when the API arrives late', st6.role === 'ot' && st6.lead === 8, JSON.stringify({ role: st6.role, lead: st6.lead }));
 
   await browser.close();
   console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`);
