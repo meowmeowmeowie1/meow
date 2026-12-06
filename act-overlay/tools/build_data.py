@@ -158,7 +158,7 @@ for fn in sorted(os.listdir(plan_dir)):
             'id': e['id'], 'phase': e.get('phase', ''), 'name': e.get('name', ''), 'time': e.get('time', ''),
             'role': (e.get('role') or 'ANY').upper(), 'target': (e.get('target') or 'self').lower(),
             'lead': e.get('lead'), 'conditions': e.get('conditions') or [],
-            'enabled': e.get('enabled', True), 'note': (e.get('note') or '')[:400],
+            'enabled': e.get('enabled', True), 'manual': bool(e.get('manual')), 'note': (e.get('note') or '')[:400],
             'cast': sorted(cast), 'castName': t.get('castName') or [],
             'after': {'cast': sorted(set(after['cast'])), 'delay': after.get('delay', 0)} if after and after.get('cast') else None,
             'hits': max(t.get('hits') or 1, (after or {}).get('hits') or 1), 'interval': t.get('interval') or (after or {}).get('interval') or 0,

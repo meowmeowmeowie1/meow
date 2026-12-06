@@ -436,7 +436,7 @@ internal static class MitigationTab
 
             var who = entry.Role switch { "MT" => "MT", "OT" => "OT", _ => "" };
             var onWhom = entry.Target switch { "cotank" => "on co-tank", "mt" => "on MT", "ot" => "on OT", _ => "" };
-            var flags = (entry.Enabled ? "" : "off by default ") + (entry.CanFire ? "" : "press yourself");
+            var flags = (entry.Enabled ? "" : "off by default ") + (entry.CanFire && !entry.Manual ? "" : "press yourself");
             var tip = $"Row id: {entry.Id}" +
                       (entry.Trigger.Occurrence > 0 ? $"\nOccurrence: {entry.Trigger.Occurrence}" : "") +
                       (entry.Conditions.Length > 0 ? $"\nOnly when: {string.Join(", ", entry.Conditions)}" : "") +

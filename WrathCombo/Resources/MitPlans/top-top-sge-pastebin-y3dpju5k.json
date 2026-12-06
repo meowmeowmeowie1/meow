@@ -1,0 +1,1729 @@
+{
+ "schema": 1,
+ "name": "TOP SGE (pastebin Y3DpJU5K)",
+ "source": "https://pastebin.com/Y3DpJU5K",
+ "fight": "TOP",
+ "territory": [
+  1122
+ ],
+ "jobs": [
+  "SGE"
+ ],
+ "entries": [
+  {
+   "id": "p1-loop-haima",
+   "phase": "P1",
+   "name": "Loop - Haima on a #3 a GCD before tower 1 hits",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 0.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2.5,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "If both #3s are tanks: Haima on a #4 before the 2nd towers instead. Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p1-loop-krasis",
+   "phase": "P1",
+   "name": "Loop - Krasis on a #3 before the 3rd tower",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 18.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p1-loop-kera",
+   "phase": "P1",
+   "name": "Loop - Kerachole for towers 3 and 4",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 18.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p1-loop-taurochole",
+   "phase": "P1",
+   "name": "Loop - Taurochole on a #4, Druochole any extra #3s / #4s",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31495
+     ],
+     "delay": 27.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Taurochole",
+     "Druochole"
+    ]
+   },
+   "note": "Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p1-panto-start",
+   "phase": "P1",
+   "name": "Pantokrator start - Holos + Panhaima + Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "lead": 2,
+   "note": "As the mechanic starts (the Loop Kerachole is back a few seconds after the Pantokrator cast)."
+  },
+  {
+   "id": "p1-panto-ixo-3",
+   "phase": "P1",
+   "name": "Pantokrator - Ixochole after the 3rd beam",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 25.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "conditions": [
+    "noAST"
+   ],
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   },
+   "note": "With an Astrologian: after the 2nd beam instead."
+  },
+  {
+   "id": "p1-panto-ixo-2",
+   "phase": "P1",
+   "name": "Pantokrator - Ixochole after the 2nd beam (with an Astrologian)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 19.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "conditions": [
+    "hasAST"
+   ],
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p1-panto-zoe-pneuma",
+   "phase": "P1",
+   "name": "Pantokrator - Zoe + Pneuma after the 4th beam",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 31.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p1-panto-drk-krasis",
+   "phase": "P1",
+   "name": "Pantokrator busters - Krasis (+ Kardia) on the DRK",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31499
+     ],
+     "delay": 38.8
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "conditions": [
+    "hasDRK"
+   ],
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Krasis"
+    ]
+   },
+   "note": "A fast kill can mess up the Living Dead proc: throw an extra Druochole if the boss dies too fast. Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p2-busters",
+   "phase": "P2",
+   "name": "1st uptime - Kerachole for both busters, Physis",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p2-busters-ixo",
+   "phase": "P2",
+   "name": "1st uptime - Ixochole after the hit",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      32362,
+      32363
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p2-busters-eprog",
+   "phase": "P2",
+   "name": "1st uptime - Eukrasian Prognosis during the P1 -> P2 phasing (then Pepsis)",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Optional: shield in the phasing, then Pepsis as the busters connect for a free heal on both tanks."
+  },
+  {
+   "id": "p2-busters-pepsis",
+   "phase": "P2",
+   "name": "1st uptime - Pepsis as the busters connect",
+   "trigger": {
+    "cast": [
+     32362,
+     32363
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Pepsis"
+    ]
+   },
+   "note": "Optional, with the shield above."
+  },
+  {
+   "id": "p2-busters-topup",
+   "phase": "P2",
+   "name": "1st uptime - Soteria and Taurochole top-up where necessary",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      32362,
+      32363
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "enabled": false,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Soteria",
+     "Taurochole"
+    ]
+   },
+   "note": "Where necessary. Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p2-female-tank",
+   "phase": "P2",
+   "name": "2nd uptime - Krasis + Haima + Eukrasian Diagnosis on the female tank",
+   "trigger": {
+    "cast": [
+     31540,
+     31541
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Krasis",
+     "Haima",
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "No Eukrasian Diagnosis with the opposite knockback (you lose a GCD). Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p2-ixo-party",
+   "phase": "P2",
+   "name": "2nd uptime - Ixochole party top-up",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31544,
+      31545
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p2-panhaima",
+   "phase": "P2",
+   "name": "2nd uptime - Panhaima a GCD after the arrow",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31540,
+      31541
+     ],
+     "delay": 2.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "With a BLM / MNK / PCT comp, Panhaima is not used until P3 Latent Defect 2."
+  },
+  {
+   "id": "p2-beyond-defense",
+   "phase": "P2",
+   "name": "Beyond Defense - Holos + Kerachole as it goes off",
+   "trigger": {
+    "cast": [
+     31527
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p2-meteors-physis",
+   "phase": "P2",
+   "name": "Optimized Meteor - Physis",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p2-meteors-zoe",
+   "phase": "P2",
+   "name": "Optimized Meteor - Zoe + Eukrasian Prognosis if unsure",
+   "trigger": {
+    "cast": [
+     31537
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Optional (\"please zoe eprog this if unsure\")."
+  },
+  {
+   "id": "p2-memory-ixo",
+   "phase": "P2",
+   "name": "Cosmo Memory - Ixochole between the meteor hit and the memory hit",
+   "trigger": {
+    "cast": [
+     31522,
+     31523
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p3-hello-world",
+   "phase": "P3",
+   "name": "Hello World - Kerachole",
+   "trigger": {
+    "cast": [
+     31573
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p3-hello-world-ixo",
+   "phase": "P3",
+   "name": "Hello World - Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31573
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-1",
+   "phase": "P3",
+   "name": "Latent Defect 1 - Kerachole + Physis for the breaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "PhysisII"
+    ]
+   },
+   "note": "Physis moved here from Hello World.",
+   "lead": 1.5
+  },
+  {
+   "id": "p3-set-1-zoe",
+   "phase": "P3",
+   "name": "Latent Defect 1 - Zoe + Pneuma after the breaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 3.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-2",
+   "phase": "P3",
+   "name": "Latent Defect 2 - Panhaima",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-3",
+   "phase": "P3",
+   "name": "Latent Defect 3 - Holos + Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos",
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-3-defam",
+   "phase": "P3",
+   "name": "Latent Defect 3 - Taurochole and Krasis for defamation players",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Taurochole",
+     "Krasis"
+    ]
+   },
+   "note": "\"Taurochole and Krasis are your friend here for defam players.\" Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p3-set-4",
+   "phase": "P3",
+   "name": "Latent Defect 4 - Kerachole at 13/14 s on the debuff + Physis",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-4-haima",
+   "phase": "P3",
+   "name": "Latent Defect 4 - Haima on a squishy defamation (or the MT if both tanks have the 4th defamation)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p3-critical-error",
+   "phase": "P3",
+   "name": "Critical Error - Zoe + Eukrasian Prognosis",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Zoe is used on the Latent Defect 1 breaks, so it is back only about 7 s after Critical Error at level 90: shield anyway."
+  },
+  {
+   "id": "p3-critical-error-kera",
+   "phase": "P3",
+   "name": "Critical Error - Kerachole (if it is back from the 4th set)",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Only if the 4th set Kerachole went out fast enough."
+  },
+  {
+   "id": "p3-critical-error-ixo",
+   "phase": "P3",
+   "name": "Critical Error - Ixochole top-up after",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31588
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p4-set-1",
+   "phase": "P4",
+   "name": "1st set - preshield, then Kerachole + Physis before the spreads",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1,
+    "hits": 2,
+    "interval": 4.9
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p4-set-1-stack",
+   "phase": "P4",
+   "name": "1st set - Panhaima before the stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 1,
+    "hits": 2,
+    "interval": 4.9,
+    "hit": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   }
+  },
+  {
+   "id": "p4-set-2-ixo",
+   "phase": "P4",
+   "name": "2nd set - Ixochole after the stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 17.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p4-set-3-holos",
+   "phase": "P4",
+   "name": "3rd set - Holos before the stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 21.1
+    },
+    "occurrence": 1,
+    "hits": 2,
+    "interval": 5.0,
+    "hit": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p4-set-3-pneuma",
+   "phase": "P4",
+   "name": "3rd set - Pneuma after the stack",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31617
+     ],
+     "delay": 27.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p4-blue-screen",
+   "phase": "P4",
+   "name": "Blue Screen - Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31611
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-kera",
+   "phase": "P5",
+   "name": "Delta - Kerachole after the 1st buster hits",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      33196
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-zoe",
+   "phase": "P5",
+   "name": "Delta - Zoe + shield as both bosses vanish",
+   "trigger": {
+    "cast": [
+     31624
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-fists",
+   "phase": "P5",
+   "name": "Delta - shield for the fists",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 10.2
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-green-haima",
+   "phase": "P5",
+   "name": "Delta - Haima on a green DPS tether (debuff at about 5 s)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 21.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Haima"
+    ]
+   },
+   "note": "Optional. Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p5-delta-breaks",
+   "phase": "P5",
+   "name": "Delta - Kerachole + shield for the breaks",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 21.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "The Kerachole reaches every player stood in line with the markers."
+  },
+  {
+   "id": "p5-delta-physis",
+   "phase": "P5",
+   "name": "Delta - Physis after the pop, before Pile Pitch",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 28.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-hello-world",
+   "phase": "P5",
+   "name": "Delta - Panhaima on cooldown for Hello World",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31527
+     ],
+     "delay": 18.7
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   }
+  },
+  {
+   "id": "p5-delta-ixo",
+   "phase": "P5",
+   "name": "Delta - Ixochole before the 2nd green break",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31624
+     ],
+     "delay": 42.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p5-sigma-holos",
+   "phase": "P5",
+   "name": "Sigma - Holos midway through the buster cast (for the raidwide)",
+   "trigger": {
+    "cast": [
+     33196
+    ],
+    "occurrence": 2,
+    "hits": 2,
+    "interval": 3.3
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2.5,
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   }
+  },
+  {
+   "id": "p5-sigma-kera",
+   "phase": "P5",
+   "name": "Sigma - Kerachole between the buster hits (for the raidwide)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      33196
+     ],
+     "delay": 1.6
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-sigma-bpog",
+   "phase": "P5",
+   "name": "Sigma - Zoe + shield top-up for BPOG",
+   "trigger": {
+    "cast": [
+     31603
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-sigma-towers",
+   "phase": "P5",
+   "name": "Sigma - shield + Physis + Kerachole before the towers",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 12.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "PhysisII",
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-sigma-hello-world",
+   "phase": "P5",
+   "name": "Sigma - shield for Hello World",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      31603
+     ],
+     "delay": 37.8
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-omega-pneuma",
+   "phase": "P5",
+   "name": "Omega - Pneuma top-up after the busters",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      33197
+     ],
+     "delay": 4.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   }
+  },
+  {
+   "id": "p5-omega-raidwide",
+   "phase": "P5",
+   "name": "Omega raidwide - Panhaima + Kerachole",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p5-omega-raidwide-zoe",
+   "phase": "P5",
+   "name": "Omega raidwide - Zoe + shield if safe",
+   "trigger": {
+    "cast": [
+     32789
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Optional (\"if safe\")."
+  },
+  {
+   "id": "p5-omega-topup",
+   "phase": "P5",
+   "name": "Omega - Physis + Ixochole top-up, Soteria",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "PhysisII",
+     "Ixochole",
+     "Soteria"
+    ]
+   }
+  },
+  {
+   "id": "p5-omega-f-tank",
+   "phase": "P5",
+   "name": "Omega - Haima + Krasis on the Omega-F tank",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 1.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "manual": true,
+   "actions": {
+    "SGE": [
+     "Haima",
+     "Krasis"
+    ]
+   },
+   "note": "Pick the player yourself: the overlay shows it, the plugin never presses it."
+  },
+  {
+   "id": "p5-omega-dodges-holos",
+   "phase": "P5",
+   "name": "Omega dodges - Holos for safety (WAR + DRK / GNB)",
+   "trigger": {
+    "cast": [
+     31643,
+     31644
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "conditions": [
+    "hasWAR",
+    "noPLD"
+   ],
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "If WAR + DRK / GNB."
+  },
+  {
+   "id": "p5-omega-hello-1",
+   "phase": "P5",
+   "name": "Omega - shield for Hello World 1",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 35.2
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-omega-hello-2",
+   "phase": "P5",
+   "name": "Omega - shield for the 2nd Hello World",
+   "trigger": {
+    "cast": [],
+    "castName": [
+     "Hello, Near World",
+     "Hello, Distant World"
+    ],
+    "after": {
+     "cast": [
+      32789
+     ],
+     "delay": 53.2
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p5-busters-holos",
+   "phase": "P5",
+   "name": "End of phase busters - Holos (PLD + DRK / GNB)",
+   "trigger": {
+    "cast": [
+     33197
+    ],
+    "occurrence": 2,
+    "hits": 2,
+    "interval": 3.1
+   },
+   "role": "ANY",
+   "target": "self",
+   "conditions": [
+    "hasPLD",
+    "noWAR"
+   ],
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "If PLD + DRK / GNB."
+  },
+  {
+   "id": "p5-blind-faith",
+   "phase": "P5",
+   "name": "Blind Faith - Kerachole + Physis at the last second (regen during the cutscene)",
+   "trigger": {
+    "cast": [
+     31623
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p6-memory",
+   "phase": "P6",
+   "name": "Cosmo Memory - Kerachole + Physis",
+   "trigger": {
+    "cast": [
+     31649
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "PhysisII"
+    ]
+   }
+  },
+  {
+   "id": "p6-dive-1",
+   "phase": "P6",
+   "name": "Cosmo Dive 1 - Kerachole + Panhaima + shield",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Panhaima",
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p6-wc1-spreads",
+   "phase": "P6",
+   "name": "Wave Cannon 1 spreads - shield + Kerachole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "occurrence": 1,
+    "hits": 2,
+    "interval": 2.0
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "The Kerachole also covers the hit."
+  },
+  {
+   "id": "p6-wc1-hit",
+   "phase": "P6",
+   "name": "Wave Cannon 1 hit - shield + Physis + Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "PhysisII",
+     "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p6-wc2-spreads",
+   "phase": "P6",
+   "name": "Wave Cannon 2 spreads - Holos",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -7.9
+    },
+    "occurrence": 2,
+    "hits": 2,
+    "interval": 2.0
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "The Holos also covers the hit."
+  },
+  {
+   "id": "p6-wc2-side",
+   "phase": "P6",
+   "name": "Wave Cannon 2 - Kerachole when you move to the side",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": -4.4
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "The Kerachole also covers the hit."
+  },
+  {
+   "id": "p6-wc2-hit",
+   "phase": "P6",
+   "name": "Wave Cannon 2 hit - shield",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31657
+     ],
+     "delay": 0.4
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p6-dive-2",
+   "phase": "P6",
+   "name": "Cosmo Dive 2 - Kerachole + Zoe + shield",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31654
+     ],
+     "delay": 2.5
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole",
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p6-meteors-1",
+   "phase": "P6",
+   "name": "Cosmo Meteor hit 1 - shield + Panhaima + Physis",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 5.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "PhysisII"
+    ]
+   },
+   "note": "The Panhaima also covers hit 2 and the flares."
+  },
+  {
+   "id": "p6-meteors-2",
+   "phase": "P6",
+   "name": "Cosmo Meteor hit 2 - shield + Kerachole + Pneuma",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 11.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole",
+     "Pneuma"
+    ]
+   },
+   "note": "The Kerachole also covers the flares."
+  },
+  {
+   "id": "p6-flares",
+   "phase": "P6",
+   "name": "Cosmo Meteor flares - shield + Ixochole",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 23.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis",
+     "Ixochole"
+    ]
+   }
+  }
+ ]
+}

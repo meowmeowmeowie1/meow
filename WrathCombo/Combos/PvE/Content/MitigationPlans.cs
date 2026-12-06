@@ -112,6 +112,12 @@ internal sealed class MitPlanEntry
     /// </summary>
     public bool Enabled = true;
 
+    /// <summary>
+    ///     A reminder for the player only (an action on a player the plan cannot
+    ///     name, such as "Haima on a #3"): shown, never pressed by auto-mitigation.
+    /// </summary>
+    public bool Manual;
+
     // Built once at load
     internal Dictionary<Job, MitigationPlans.PlannedAction[]> ByJob = [];
     internal Dictionary<Job, int> BudgetByJob = [];
@@ -1366,7 +1372,7 @@ internal static class MitigationPlans
 
         foreach (var entry in plan.Entries)
         {
-            if (!entry.ByJob.ContainsKey(job))
+            if (!entry.ByJob.ContainsKey(job) || entry.Manual)
                 continue;
             if (!IsEntryEnabled(disabled, entry))
                 continue;

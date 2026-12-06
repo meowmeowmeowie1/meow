@@ -156,7 +156,7 @@ const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, over
       const want = {
         id: e.id, phase: e.phase || '', name: e.name || '', time: e.time || '', role: (e.role || 'ANY').toUpperCase(),
         target: (e.target || 'self').toLowerCase(), lead: e.lead === undefined ? null : e.lead, conditions: e.conditions || [],
-        enabled: e.enabled !== false, castName: t.castName || [],
+        enabled: e.enabled !== false, manual: !!e.manual, castName: t.castName || [],
         after: after ? { cast: [...new Set(after.cast)].sort((p, q) => p - q), delay: after.delay || 0 } : null,
         hits: Math.max(t.hits || 1, (after && after.hits) || 1), interval: t.interval || (after && after.interval) || 0,
         hit: t.hit || 0, occurrence: t.occurrence || 0, phaseAfter: t.phaseAfter || [], phaseBefore: t.phaseBefore || [], actions: acts,
