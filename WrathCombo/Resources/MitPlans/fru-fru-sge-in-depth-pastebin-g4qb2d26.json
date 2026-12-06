@@ -37,7 +37,8 @@
      "Kerachole"
     ]
    },
-   "note": "Shield prepull (Zoe and Physis optional, Physis early if you do). Kera on the 3rd GCD."
+   "note": "Shield prepull (Zoe and Physis optional, Physis early if you do). Kera on the 3rd GCD.",
+   "lead": 7
   },
   {
    "id": "p1-utopian-sky",
@@ -129,7 +130,7 @@
       40150,
       40151
      ],
-     "delay": 15.8
+     "delay": 16.5
     },
     "occurrence": 1
    },
@@ -224,6 +225,31 @@
    "note": "Can even Kera the towers / tankbusters for extra mit."
   },
   {
+   "id": "p1-towers-kera",
+   "phase": "P1",
+   "name": "Burnt Strike towers - Kera for extra mit (optional)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40129,
+      40133
+     ],
+     "delay": 3.8
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "\"Can even Kera towers/tankbusters for extra mit.\""
+  },
+  {
    "id": "p1-burnished-glory-2-physis",
    "phase": "P1",
    "name": "Burnished Glory 2 - Physis",
@@ -282,7 +308,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 2.5,
+   "lead": 1.2,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -538,7 +564,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 6,
+   "lead": 3.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -564,7 +590,7 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "No castbar: shown in the table from the timeline only."
+   "note": "No castbar for this raidwide: it shows in the table from the fight timeline, but never in the callout (and the plugin cannot press it). Shield yourself when you see it coming."
   },
   {
    "id": "p3-hells-judgment-shield",
@@ -748,7 +774,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 3,
+   "lead": 1,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -790,7 +816,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 5,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -817,13 +843,37 @@
    "note": "GCD shield for the enrage, especially if you're already overkilling."
   },
   {
-   "id": "p4-darklit",
+   "id": "p4-preshield",
    "phase": "P4",
-   "name": "Darklit Dragonsong - Kera, Panhaima",
+   "name": "P4 start - preshield on Ryne's voiceline (optional)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40300
+     ],
+     "delay": 23.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "You can preshield if you do it on Ryne's voiceline."
+  },
+  {
+   "id": "p4-start-kera",
+   "phase": "P4",
+   "name": "P4 start - Kera (covers Edge of Oblivion 1 and Darklit Dragonsong)",
    "trigger": {
     "cast": [
-     40239,
-     40301
+     40174
     ],
     "occurrence": 1
    },
@@ -831,11 +881,34 @@
    "target": "self",
    "actions": {
     "SGE": [
-     "Kerachole",
-     "Panhaima"
+     "Kerachole"
     ]
    },
-   "note": "You can preshield on Ryne's voiceline. Start of P4: dodge middle -> 1 GCD -> Kera -> DoT Gaia + Panhaima -> DoT Ryne + pot -> Toxikon + Psyche -> Physis after the proteans."
+   "note": "You can preshield on Ryne's voiceline. Start of P4: dodge middle -> 1 GCD -> Kera -> DoT Gaia + Panhaima -> DoT Ryne + pot -> Toxikon + Psyche -> Physis after the proteans.",
+   "lead": 2
+  },
+  {
+   "id": "p4-start-panhaima",
+   "phase": "P4",
+   "name": "P4 start - Panhaima with the Gaia DoT",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40174
+     ],
+     "delay": 0.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 0.5,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   }
   },
   {
    "id": "p4-darklit-pneuma",
@@ -873,7 +946,7 @@
      "cast": [
       40187
      ],
-     "delay": 1.5
+     "delay": 2.5
     },
     "occurrence": 1
    },
@@ -961,7 +1034,7 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "GCD shield throughout the mechanic. Eukrasian Diagnosis on the Spirit Taker target."
+   "note": "GCD shield throughout the mechanic. Eukrasian Diagnosis on the Spirit Taker target. The in-depth version calls Zoe optional (\"can use Zoe on this\"); the short version lists Zoe + E.Prog."
   },
   {
    "id": "p4-crystallize-time-holos",
@@ -994,7 +1067,7 @@
       40240,
       40298
      ],
-     "delay": 2.5
+     "delay": 3.5
     },
     "occurrence": 1
    },
@@ -1147,7 +1220,7 @@
      "Haima"
     ]
    },
-   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT)."
+   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT). On the tank NOT using invuln: here the MT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-paradise-regained-1-krasis",
@@ -1176,7 +1249,7 @@
      "Krasis"
     ]
    },
-   "note": "On the tank NOT using invuln (set here as the MT)."
+   "note": "On the tank NOT using invuln (set here as the MT). On the tank NOT using invuln: here the MT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-paradise-regained-1-taurochole",
@@ -1206,7 +1279,7 @@
      "Taurochole"
     ]
    },
-   "note": "Optional extra help."
+   "note": "Optional extra help. On the tank NOT using invuln: here the MT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-polarizing-1-panhaima",
@@ -1275,7 +1348,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 3,
+   "lead": 1.8,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -1375,7 +1448,7 @@
   {
    "id": "p5-paradise-regained-2-haima",
    "phase": "P5",
-   "name": "Paradise Regained 2 - Haima on the non-invuln tank (early)",
+   "name": "Paradise Regained 2 - Haima on the non-invuln tank",
    "trigger": {
     "cast": [
      40319
@@ -1383,14 +1456,14 @@
     "occurrence": 2
    },
    "role": "ANY",
-   "target": "mt",
+   "target": "ot",
    "lead": 4,
    "actions": {
     "SGE": [
      "Haima"
     ]
    },
-   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT)."
+   "note": "On the tank NOT using invuln (set here as the MT; the plugin targets the MT). On the tank NOT using invuln: here the OT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-paradise-regained-2-krasis",
@@ -1413,13 +1486,13 @@
     "occurrence": 2
    },
    "role": "ANY",
-   "target": "mt",
+   "target": "ot",
    "actions": {
     "SGE": [
      "Krasis"
     ]
    },
-   "note": "On the tank NOT using invuln (set here as the MT)."
+   "note": "On the tank NOT using invuln (set here as the MT). On the tank NOT using invuln: here the OT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-paradise-regained-2-taurochole",
@@ -1442,19 +1515,19 @@
     "occurrence": 2
    },
    "role": "ANY",
-   "target": "mt",
+   "target": "ot",
    "enabled": false,
    "actions": {
     "SGE": [
      "Taurochole"
     ]
    },
-   "note": "Optional extra help."
+   "note": "Optional extra help. On the tank NOT using invuln: here the OT (OT invulns Paradise Regained 1, MT invulns 2, as in the FRU tank plan); change the target in the plugin if your tanks swap it."
   },
   {
    "id": "p5-polarizing-2",
    "phase": "P5",
-   "name": "Polarizing Strikes 2 - Panhaima when up, Philosophia",
+   "name": "Polarizing Strikes 2 - Philosophia",
    "trigger": {
     "cast": [
      40316
@@ -1473,33 +1546,51 @@
    "target": "self",
    "actions": {
     "SGE": [
-     "Panhaima",
      "Philosophia"
     ]
    }
+  },
+  {
+   "id": "p5-polarizing-2-panhaima",
+   "phase": "P5",
+   "name": "Polarizing Strikes 2 - Panhaima when up",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40316
+     ],
+     "delay": 4.0
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Panhaima from Polarizing Strikes 1 is back about here."
   },
   {
    "id": "p5-polarizing-2-kera",
    "phase": "P5",
    "name": "Polarizing Strikes 2 - Kera after the 3rd hit (covers Fulgent Blade 3)",
    "trigger": {
-    "cast": [
-     40316
-    ],
+    "cast": [],
     "after": {
      "cast": [
       40316
      ],
-     "delay": 0.6
+     "delay": 11.8
     },
-    "hits": 8,
-    "interval": 2.0,
-    "hit": 4,
     "occurrence": 2
    },
    "role": "ANY",
    "target": "self",
-   "lead": 2,
+   "lead": 1,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -1509,29 +1600,26 @@
   {
    "id": "p5-polarizing-2-holos",
    "phase": "P5",
-   "name": "Polarizing Strikes 2 - Holos when up (if used on Polarizing 1)",
+   "name": "Polarizing Strikes 2 - Holos when up (covers Fulgent Blade 3)",
    "trigger": {
-    "cast": [
-     40316
-    ],
+    "cast": [],
     "after": {
      "cast": [
       40316
      ],
-     "delay": 0.6
+     "delay": 5.2
     },
-    "hits": 8,
-    "interval": 2.0,
     "occurrence": 2
    },
    "role": "ANY",
    "target": "self",
-   "enabled": false,
    "actions": {
     "SGE": [
      "Holos"
     ]
-   }
+   },
+   "lead": 1,
+   "note": "Holos was used on Polarizing Strikes 1, so it comes back here."
   },
   {
    "id": "p5-fulgent-blade-3",
