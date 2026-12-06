@@ -461,8 +461,10 @@ internal static class AutoMitigation
 
     private static bool TryGetCore(ref uint action)
     {
-        if (!Player.Available || InPvP() || !InCombat())
+        if (!Player.Available || InPvP())
             return false;
+        if (!InCombat())
+            return TryGetPrepull(ref action);
 
         Refresh();
 
@@ -768,6 +770,64 @@ internal static class AutoMitigation
         }
 
         return false;
+    }
+
+    private static readonly Channel PrepullChannel = new();
+    private static float _prepullRemaining;
+    private static long _prepullPlanCheck;
+    private static MitPlanEntry? _prepullEntry;
+
+    /// <summary>The countdown's last seconds belong to the opener's pre-cast: pre-pull actions stop here.</summary>
+    private const float PrepullStopSeconds = 2f;
+
+    /// <summary>
+    ///     The plan's pre-pull actions (the Sage sheet's pre-pull shield) during
+    ///     the pull countdown: from the plan lead until 2 s before the pull, each
+    ///     once per countdown. An opener that runs before mitigation keeps the
+    ///     button (nothing here changes it).
+    /// </summary>
+    private static bool TryGetPrepull(ref uint action)
+    {
+        if (!All.Config.AllAutoMitPlans || !CountdownActive)
+        {
+            if (_prepullRemaining != 0)
+            {
+                PrepullChannel.Fired.Clear();
+                _prepullRemaining = 0;
+            }
+
+            return false;
+        }
+
+        // A new countdown: forget what the last one handed out.
+        var remaining = CountdownRemaining;
+        if (remaining > _prepullRemaining + 0.5f)
+            PrepullChannel.Fired.Clear();
+        _prepullRemaining = remaining;
+
+        var now = Environment.TickCount64;
+        if (now - _prepullPlanCheck > 1000)
+        {
+            _prepullPlanCheck = now;
+            _prepullEntry = MitigationPlans.CurrentDutyPlan()?.PrepullEntry;
+        }
+
+        var job = Player.Job.GetUpgradedJob();
+        if (_prepullEntry is not { } entry || !entry.ByJob.ContainsKey(job))
+            return false;
+        if (remaining > (entry.Lead ?? All.Config.AllAutoMitPlanLead) || remaining < PrepullStopSeconds)
+            return false;
+
+        // Out of combat no GCD is rolling: oGCDs and GCD shields both go.
+        Candidates.Clear();
+        MitigationPlans.AddReadyActions(entry, job, null, remaining, Candidates, true, true, PrepullChannel.Fired.Keys);
+        if (Candidates.Count == 0 && PrepullChannel.Fired.Count == 0)
+            return false;
+        if (!TrySelect(PrepullChannel, MitigationPlans.Budget(entry, job), Candidates, out var planned))
+            return false;
+        PlanRetargets.Remove(planned);
+        action = planned;
+        return true;
     }
 
     /// <summary><see cref="All.Config.AllAutoMitGroundTarget" /> value: place ground-targeted actions on the boss.</summary>
