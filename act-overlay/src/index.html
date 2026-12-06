@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTweak Mitigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="idle">
+  <div id="head"><span class="brand">Mits</span><span id="status">Connecting to ACT…</span><button id="gear" title="Settings">⚙</button></div>
+  <div id="rows"></div>
+
+  <div id="settings" hidden>
+    <h2><span>Mitigation overlay settings</span><button id="s-close">Close</button></h2>
+    <div class="hint">Rows come from the MyTweak fight plans in the ultimates, and from the boss's castbars elsewhere. To click here, unlock the overlay in ACT (OverlayPlugin → this overlay → untick "Lock overlay" / "Enable clickthrough").</div>
+
+    <h3>You</h3>
+    <div class="grid">
+      <span>Job</span><select id="s-job"></select>
+      <span>Tank role</span><select id="s-role"></select>
+    </div>
+
+    <h3>Display</h3>
+    <div class="grid">
+      <span>Press when (s before the hit)</span><input id="s-lead" type="number" min="1" max="15" step="0.5">
+      <span>Show rows up to (s ahead)</span><input id="s-ahead" type="number" min="5" max="90" step="1">
+      <span>Rows at most</span><input id="s-rows" type="number" min="1" max="10" step="1">
+      <span>Size</span><input id="s-scale" type="range" min="0.6" max="2" step="0.05">
+    </div>
+    <label class="check"><input type="checkbox" id="s-icons"> Action icons (loaded from xivapi.com)</label>
+    <label class="check"><input type="checkbox" id="s-labels"> Action names under the icons</label>
+    <label class="check"><input type="checkbox" id="s-notes"> Plan notes on the row when it is time</label>
+    <label class="check"><input type="checkbox" id="s-hideIdle"> Hide the header when nothing is coming</label>
+    <label class="check"><input type="checkbox" id="s-speak"> Say the actions out loud when it is time (ACT text to speech)</label>
+    <label class="check"><input type="checkbox" id="s-generic"> Outside the ultimates: suggest mitigation for raidwide and tankbuster castbars</label>
+
+    <h3>Fight plan and hits</h3>
+    <div class="grid">
+      <span>Fight</span><select id="s-fight"></select>
+      <span>Plan for <b id="s-planjob"></b></span><select id="s-plan"></select>
+    </div>
+    <div class="row-buttons"><button id="s-allon">All hits on</button><button id="s-alloff">All hits off</button></div>
+    <div class="hint">Untick a hit to hide it (for example when your co-tank invulns it).</div>
+    <div id="s-hits"></div>
+
+    <h3>From the MyTweak plugin</h3>
+    <div class="hint">In game: /mytweak mitpage → "Copy my settings for the ACT overlay", then paste here. Brings your plan choices, hit toggles, action changes, tank role and lead.</div>
+    <textarea id="s-import-text" placeholder="Paste here"></textarea>
+    <div class="row-buttons"><button id="s-import">Import</button><span id="s-import-msg" class="hint"></span></div>
+
+    <h3>Other</h3>
+    <div class="row-buttons"><button id="s-demo">Play a demo</button><button id="s-reset">Reset all settings</button></div>
+    <div class="hint">The demo plays a few castbars of the plan for your job, so you can place and size the overlay.</div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="overlayplugin.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

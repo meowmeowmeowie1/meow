@@ -84,6 +84,17 @@ jobs:
           cd ..
           echo "file=MyTweak-StreamDeck.streamDeckPlugin" >> "$GITHUB_OUTPUT"
 
+      # The ACT overlay: one self-contained HTML page (act-overlay/README.md). Its tests also check that
+      # act-overlay/src/data.js matches the shipped plans; a failure leaves the overlay out of this release.
+      - name: Test and bundle the ACT overlay
+        id: overlay
+        continue-on-error: true
+        run: |
+          node act-overlay/test/timing.test.js
+          node act-overlay/test/engine.test.js
+          python3 -I act-overlay/tools/bundle.py
+          echo "file=act-overlay/dist/mytweak-mit-overlay.html" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -93,3 +104,4 @@ jobs:
           files: |
             ${{ steps.pkg.outputs.zip }}
             ${{ steps.sdplugin.outputs.file }}
+            ${{ steps.overlay.outputs.file }}

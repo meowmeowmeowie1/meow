@@ -9,3 +9,8 @@ WrathCombo/bin/
 *.v2
 /WrathCombo/packages.lock.json
 *.csproj.user
+
+# ACT overlay build output (the release workflow bundles it)
+act-overlay/dist/
+act-overlay/tools/vocabdump/bin/
+act-overlay/tools/vocabdump/obj/

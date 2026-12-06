@@ -6,6 +6,7 @@ using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -15,6 +16,7 @@ using System.Numerics;
 using WrathCombo.Combos.PvE;
 using WrathCombo.Combos.PvE.Content;
 using WrathCombo.Core;
+using WrathCombo.Services;
 
 #endregion
 
@@ -125,6 +127,12 @@ internal static class MitigationTab
             DrawPlanPicker();
         }
 
+        if (ImGui.CollapsingHeader("ACT overlay"))
+        {
+            using var indent = ImRaii.PushIndent();
+            DrawActOverlay();
+        }
+
         DrawEditor();
     }
 
@@ -185,6 +193,71 @@ internal static class MitigationTab
         {
             Svc.Log.Warning(ex, "[MitPlans] Could not open the plans folder");
         }
+    }
+
+    #endregion
+
+    #region ACT overlay
+
+    private const string OverlayDownload =
+        "https://github.com/meowmeowmeowie1/meow/releases/latest/download/mytweak-mit-overlay.html";
+    private static long _overlayCopiedAt;
+
+    private static void DrawActOverlay()
+    {
+        ImGuiEx.TextWrapped("The ACT overlay shows the same plans on screen: the next hits with a countdown and the actions to press, " +
+                            "from the boss's castbars (and generic raidwide / tankbuster suggestions outside the ultimates). " +
+                            "It runs in ACT's OverlayPlugin and works without this plugin.");
+        if (ImGui.Button("Copy my settings for the ACT overlay"))
+        {
+            ImGui.SetClipboardText(OverlaySettingsJson());
+            _overlayCopiedAt = Environment.TickCount64;
+        }
+
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Your plan choices, hit toggles, action changes, tank role and lead.\n" +
+                             "Paste it in the overlay: settings (gear) -> From the MyTweak plugin -> Import.");
+        if (_overlayCopiedAt != 0 && Environment.TickCount64 - _overlayCopiedAt < 3000)
+        {
+            ImGui.SameLine();
+            ImGui.TextColored(ImGuiColors.HealerGreen, "Copied");
+        }
+
+        ImGui.SameLine();
+        if (ImGui.Button("Download the overlay"))
+            try
+            {
+                Dalamud.Utility.Util.OpenLink(OverlayDownload);
+            }
+            catch (Exception ex)
+            {
+                Svc.Log.Warning(ex, "[MitPlans] Could not open the overlay download");
+            }
+
+        ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
+            "In ACT: Plugins -> OverlayPlugin.dll -> New -> Preset \"Custom\", type \"MiniParse\" -> " +
+            "URL: the downloaded file. Your own plan files are not carried over; the overlay has the shipped plans.");
+    }
+
+    /// <summary>The overlay's import text: the same keys and names the overlay uses.</summary>
+    internal static string OverlaySettingsJson()
+    {
+        var cfg = Service.Configuration;
+        var role = All.Config.AllAutoMitPlanTankRole.Value switch
+        {
+            MitigationPlans.TankRoleMain => "mt",
+            MitigationPlans.TankRoleOff => "ot",
+            _ => "both",
+        };
+        return JsonConvert.SerializeObject(new
+        {
+            mytweakOverlay = 1,
+            choices = cfg.AutoMitPlanChoice,
+            disabled = cfg.AutoMitPlanDisabledEntries,
+            overrides = cfg.AutoMitPlanActionOverrides,
+            role,
+            lead = (float)All.Config.AllAutoMitPlanLead,
+        });
     }
 
     #endregion

@@ -1,0 +1,884 @@
+[
+{
+"territory": 733,
+"job": "PLD",
+"solo": "UCoB Tank Mit (sheet T5re)",
+"party": "UCoB Tank Mit (sheet T5re)"
+},
+{
+"territory": 733,
+"job": "WAR",
+"solo": "UCoB Tank Mit (sheet T5re)",
+"party": "UCoB Tank Mit (sheet T5re)"
+},
+{
+"territory": 733,
+"job": "DRK",
+"solo": "UCoB Tank Mit (sheet T5re)",
+"party": "UCoB Tank Mit (sheet T5re)"
+},
+{
+"territory": 733,
+"job": "GNB",
+"solo": "UCoB Tank Mit (sheet T5re)",
+"party": "UCoB Tank Mit (sheet T5re)"
+},
+{
+"territory": 733,
+"job": "WHM",
+"solo": "UCoB WHM (pastebin)",
+"party": "UCoB WHM (pastebin)"
+},
+{
+"territory": 733,
+"job": "SCH",
+"solo": "UCoB SCH (pastebin)",
+"party": "UCoB SCH (pastebin)"
+},
+{
+"territory": 733,
+"job": "AST",
+"solo": "UCoB AST (pastebin)",
+"party": "UCoB AST (pastebin)"
+},
+{
+"territory": 733,
+"job": "SGE",
+"solo": "UCoB SGE (pastebin)",
+"party": "UCoB SGE (pastebin)"
+},
+{
+"territory": 733,
+"job": "MNK",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "DRG",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "NIN",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "SAM",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "RPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "BRD",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "MCH",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "DNC",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "BLM",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "SMN",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "RDM",
+"solo": null,
+"party": null
+},
+{
+"territory": 733,
+"job": "PCT",
+"solo": null,
+"party": null
+},
+{
+"territory": 777,
+"job": "PLD",
+"solo": "LPDU UWU Tank Mit",
+"party": "LPDU UWU Tank Mit"
+},
+{
+"territory": 777,
+"job": "WAR",
+"solo": "LPDU UWU Tank Mit",
+"party": "LPDU UWU Tank Mit"
+},
+{
+"territory": 777,
+"job": "DRK",
+"solo": "LPDU UWU Tank Mit",
+"party": "LPDU UWU Tank Mit"
+},
+{
+"territory": 777,
+"job": "GNB",
+"solo": "LPDU UWU Tank Mit",
+"party": "LPDU UWU Tank Mit"
+},
+{
+"territory": 777,
+"job": "WHM",
+"solo": "Bobr UWU Mit",
+"party": "Bobr UWU Mit"
+},
+{
+"territory": 777,
+"job": "SCH",
+"solo": "Bobr UWU Mit",
+"party": "Bobr UWU Mit"
+},
+{
+"territory": 777,
+"job": "AST",
+"solo": "Bobr UWU Mit",
+"party": "Bobr UWU Mit"
+},
+{
+"territory": 777,
+"job": "SGE",
+"solo": "Bobr UWU Mit",
+"party": "Bobr UWU Mit"
+},
+{
+"territory": 777,
+"job": "MNK",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "DRG",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "NIN",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "SAM",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "RPR",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 777,
+"job": "BRD",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "MCH",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "DNC",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "BLM",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "SMN",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "RDM",
+"solo": "UWU DPS Mit (UngaBunga)",
+"party": "UWU DPS Mit (UngaBunga)"
+},
+{
+"territory": 777,
+"job": "PCT",
+"solo": null,
+"party": null
+},
+{
+"territory": 887,
+"job": "PLD",
+"solo": "LPDU TEA Tank Mit",
+"party": "LPDU TEA Tank Mit"
+},
+{
+"territory": 887,
+"job": "WAR",
+"solo": "LPDU TEA Tank Mit",
+"party": "LPDU TEA Tank Mit"
+},
+{
+"territory": 887,
+"job": "DRK",
+"solo": "LPDU TEA Tank Mit",
+"party": "LPDU TEA Tank Mit"
+},
+{
+"territory": 887,
+"job": "GNB",
+"solo": "LPDU TEA Tank Mit",
+"party": "LPDU TEA Tank Mit"
+},
+{
+"territory": 887,
+"job": "WHM",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "SCH",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "AST",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "SGE",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "MNK",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "DRG",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "NIN",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "SAM",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "RPR",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "VPR",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "BRD",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "MCH",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "DNC",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "BLM",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "SMN",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "RDM",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 887,
+"job": "PCT",
+"solo": "LPDU TEA Heal/Mit",
+"party": "LPDU TEA Heal/Mit"
+},
+{
+"territory": 968,
+"job": "PLD",
+"solo": "LPDU DSR Tank Mit 7.0",
+"party": "LPDU DSR Tank Mit 7.0"
+},
+{
+"territory": 968,
+"job": "WAR",
+"solo": "LPDU DSR Tank Mit 7.0",
+"party": "LPDU DSR Tank Mit 7.0"
+},
+{
+"territory": 968,
+"job": "DRK",
+"solo": "LPDU DSR Tank Mit 7.0",
+"party": "LPDU DSR Tank Mit 7.0"
+},
+{
+"territory": 968,
+"job": "GNB",
+"solo": "LPDU DSR Tank Mit 7.0",
+"party": "LPDU DSR Tank Mit 7.0"
+},
+{
+"territory": 968,
+"job": "WHM",
+"solo": "DSR WHM Mit (LPDU example)",
+"party": "DSR WHM Mit (LPDU example)"
+},
+{
+"territory": 968,
+"job": "SCH",
+"solo": "DSR SCH (soyboy)",
+"party": "DSR SCH (soyboy)"
+},
+{
+"territory": 968,
+"job": "AST",
+"solo": "DSR AST (pastebin q3gXCuDy)",
+"party": "DSR AST (pastebin q3gXCuDy)"
+},
+{
+"territory": 968,
+"job": "SGE",
+"solo": "DSR SGE (pastebin x6sQsxyz)",
+"party": "DSR SGE (pastebin x6sQsxyz)"
+},
+{
+"territory": 968,
+"job": "MNK",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "DRG",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "NIN",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "SAM",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "RPR",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "VPR",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "BRD",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "MCH",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "DNC",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "BLM",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "SMN",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "RDM",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 968,
+"job": "PCT",
+"solo": "DSR DPS Mit (Pijou)",
+"party": "DSR DPS Mit (Pijou)"
+},
+{
+"territory": 1122,
+"job": "PLD",
+"solo": "LPDU TOP Tank Mit (GNB+PLD)",
+"party": "LPDU TOP Tank Mit (GNB+PLD)"
+},
+{
+"territory": 1122,
+"job": "WAR",
+"solo": "LPDU TOP Tank Mit (WAR+DRK)",
+"party": "LPDU TOP Tank Mit (WAR+GNB)"
+},
+{
+"territory": 1122,
+"job": "DRK",
+"solo": "LPDU TOP Tank Mit (DRK+GNB)",
+"party": "LPDU TOP Tank Mit (DRK+GNB)"
+},
+{
+"territory": 1122,
+"job": "GNB",
+"solo": "LPDU TOP Tank Mit (DRK+GNB)",
+"party": "LPDU TOP Tank Mit (WAR+GNB)"
+},
+{
+"territory": 1122,
+"job": "WHM",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "SCH",
+"solo": "TOP SCH 6.5",
+"party": "TOP SCH 6.5"
+},
+{
+"territory": 1122,
+"job": "AST",
+"solo": "TOP AST (pastebin ebft4nsP)",
+"party": "TOP AST (pastebin ebft4nsP)"
+},
+{
+"territory": 1122,
+"job": "SGE",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "MNK",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "DRG",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "NIN",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "SAM",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "RPR",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "VPR",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "BRD",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "MCH",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "DNC",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "BLM",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "SMN",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "RDM",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1122,
+"job": "PCT",
+"solo": "LPDU TOP Party Mit",
+"party": "LPDU TOP Party Mit"
+},
+{
+"territory": 1238,
+"job": "PLD",
+"solo": "FRU Tank Mit (landa)",
+"party": "FRU Tank Mit (landa)"
+},
+{
+"territory": 1238,
+"job": "WAR",
+"solo": "FRU Tank Mit (landa)",
+"party": "FRU Tank Mit (landa)"
+},
+{
+"territory": 1238,
+"job": "DRK",
+"solo": "FRU Tank Mit (landa)",
+"party": "FRU Tank Mit (landa)"
+},
+{
+"territory": 1238,
+"job": "GNB",
+"solo": "FRU Tank Mit (landa)",
+"party": "FRU Tank Mit (landa)"
+},
+{
+"territory": 1238,
+"job": "WHM",
+"solo": "FRU WHM Bible",
+"party": "FRU WHM Bible"
+},
+{
+"territory": 1238,
+"job": "SCH",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "AST",
+"solo": "FRU AST Bible",
+"party": "FRU AST Bible"
+},
+{
+"territory": 1238,
+"job": "SGE",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "MNK",
+"solo": "FRU DPS Mit (pastebin)",
+"party": "FRU DPS Mit (pastebin)"
+},
+{
+"territory": 1238,
+"job": "DRG",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "NIN",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "SAM",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "RPR",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "VPR",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "BRD",
+"solo": "FRU DPS Mit (pastebin)",
+"party": "FRU DPS Mit (pastebin)"
+},
+{
+"territory": 1238,
+"job": "MCH",
+"solo": "FRU DPS Mit (pastebin)",
+"party": "FRU DPS Mit (pastebin)"
+},
+{
+"territory": 1238,
+"job": "DNC",
+"solo": "FRU DPS Mit (pastebin)",
+"party": "FRU DPS Mit (pastebin)"
+},
+{
+"territory": 1238,
+"job": "BLM",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "SMN",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "RDM",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1238,
+"job": "PCT",
+"solo": "FRU Party Mit (sheet RzN4)",
+"party": "FRU Party Mit (sheet RzN4)"
+},
+{
+"territory": 1363,
+"job": "PLD",
+"solo": "LPDU UMAD Tank Mit (MT/OT)",
+"party": "LPDU UMAD Tank Mit (MT/OT)"
+},
+{
+"territory": 1363,
+"job": "WAR",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "DRK",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "GNB",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "WHM",
+"solo": "UMAD WHM Bible",
+"party": "UMAD WHM Bible"
+},
+{
+"territory": 1363,
+"job": "SCH",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "AST",
+"solo": "UMAD AST Bible",
+"party": "UMAD AST Bible"
+},
+{
+"territory": 1363,
+"job": "SGE",
+"solo": "UMAD SGE (reqcat)",
+"party": "UMAD SGE (reqcat)"
+},
+{
+"territory": 1363,
+"job": "MNK",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "DRG",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "NIN",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "SAM",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "RPR",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "VPR",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "BRD",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "MCH",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "DNC",
+"solo": "LPDU UMAD Party Mit",
+"party": "LPDU UMAD Party Mit"
+},
+{
+"territory": 1363,
+"job": "BLM",
+"solo": "UMAD DPS Mit (venaa)",
+"party": "UMAD DPS Mit (venaa)"
+},
+{
+"territory": 1363,
+"job": "SMN",
+"solo": "UMAD DPS Mit (venaa)",
+"party": "UMAD DPS Mit (venaa)"
+},
+{
+"territory": 1363,
+"job": "RDM",
+"solo": "UMAD DPS Mit (venaa)",
+"party": "UMAD DPS Mit (venaa)"
+},
+{
+"territory": 1363,
+"job": "PCT",
+"solo": "UMAD DPS Mit (venaa)",
+"party": "UMAD DPS Mit (venaa)"
+}
+]
