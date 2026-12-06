@@ -272,6 +272,29 @@ function actTime(ms) {
   await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: true })));
   Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
 
+  // ---- castbar timing: a chat line stamped by another clock must not shift castbars ----
+  {
+    const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await pg.route(/^https?:/, r => r.abort());
+    await pg.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+    await pg.goto('file://' + DIST);
+    await pg.waitForTimeout(300);
+    const s = m => pg.evaluate(x => window.__OverlayCallback(x), m);
+    await s({ type: 'InCombat', inACTCombat: false, inGameCombat: false });
+    await s({ type: 'ChangePrimaryPlayer', charID: 0x10000001 });
+    await s({ type: 'ChangeZone', zoneID: 1 });
+    await s({ type: 'PartyChanged', party: [{ id: '10000001', job: 40, inParty: true }] });
+    await pg.waitForTimeout(3200);
+    await s({ type: 'InCombat', inACTCombat: true, inGameCombat: true });
+    const t = await pg.evaluate(() => Date.now());
+    await s({ type: 'LogLine', line: ['00', actTime(t + 3000), '0044', 'Boss', 'chat stamped 3 s ahead'] });
+    const rw = await pg.evaluate(() => window.MitData.generic.knownRaidwide[0]);
+    await s({ type: 'LogLine', line: ['20', actTime(t), '40000001', 'Boss', rw.toString(16).toUpperCase(), 'Big Raidwide', '40000001', 'Boss', '5.000', '0'] });
+    await pg.waitForTimeout(200);
+    const eta = await pg.evaluate(() => parseFloat((document.querySelector('#table .t-eta') || {}).textContent));
+    Expect('castbar timing: a 5 s raidwide shows its full time (chat lines on another clock ignored)', eta >= 4.5, String(eta));
+  }
+
   // ---- a pull right after the overlay loads (no combat state before it) is a normal pull ----
   const page4 = await browser.newPage({ viewport: { width: 480, height: 300 } });
   await page4.route(/^https?:/, r => r.abort());

@@ -135,8 +135,13 @@
 
   // Log line times are this PC's clock; the smallest recent delay is the delivery lag baseline.
   const delays = [];
-  function eventTime(stamp) {
+  // Only the game's combat lines (20-39) share one clock; chat (00) and other lines can be stamped by
+  // the server or another clock, and mixing them in shifted every castbar into the past (a 5 s raidwide
+  // showed for 1-2 s). Other lines use the time they arrive. The shift is capped at 3 s.
+  const NETWORK_LINE = /^[23]\d$/;
+  function eventTime(type, stamp) {
     const now = Date.now();
+    if (!NETWORK_LINE.test(type || '')) return now;
     const m = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d{1,3})\d*)?(.*)$/.exec(stamp || '');
     if (!m) return now;
     const t = Date.parse(`${m[1]}.${(m[2] || '0').padEnd(3, '0')}${m[3]}`);
@@ -144,7 +149,7 @@
     delays.push(now - t);
     if (delays.length > 64) delays.shift();
     const base = Math.min(...delays);
-    return Math.min(now, t + base);
+    return Math.max(now - 3000, Math.min(now, t + base));
   }
 
   function myJobFromParty() {
@@ -219,7 +224,7 @@
     myJobFromParty();
   }
 
-  api.on('LogLine', e => { if (Array.isArray(e.line)) onLogLine(e.line, eventTime(e.line[1])); });
+  api.on('LogLine', e => { if (Array.isArray(e.line)) onLogLine(e.line, eventTime(e.line[0], e.line[1])); });
   api.on('ChangeZone', e => engine.setZone(Number(e.zoneID) || 0));
   api.on('ChangePrimaryPlayer', e => { if (e.charID) { engine.setPlayer(hexId(Number(e.charID)), ''); myJobFromParty(); } });
   api.on('PartyChanged', e => setParty(e.party));
