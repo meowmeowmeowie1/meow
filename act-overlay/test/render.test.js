@@ -151,8 +151,9 @@ function actTime(ms) {
   await page2.waitForTimeout(3600);
   Expect('plain browser: says it is not in ACT', /Not in ACT/.test(await page2.evaluate(() => document.getElementById('status').textContent)));
   await page2.click('#gear');
-  await page2.selectOption('#s-job', 'SGE');
-  await page2.selectOption('#s-fight', '1238');
+  const pick = async (pg, id, text) => { await pg.click(`#${id} + .pick .pick-btn`); await pg.click(`#${id} + .pick .pick-opt:text-is("${text}")`); };
+  await pick(page2, 's-job', 'SGE');
+  await pick(page2, 's-fight', 'FRU');
   await page2.click('#s-demo');
   await page2.click('#s-close');
   await page2.waitForTimeout(3000);
@@ -271,6 +272,31 @@ function actTime(ms) {
   Expect('party panel toggle off hides it', !(await party()).shown);
   await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: true })));
   Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
+
+  // ---- drop-downs are lists in the page (an overlay's <select> list never opens): turn the co-healer off ----
+  {
+    const pg = await browser.newPage({ viewport: { width: 900, height: 900 } });
+    await pg.route(/^https?:/, r => r.abort());
+    await pg.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+    await pg.goto('file://' + DIST);
+    await pg.waitForTimeout(300);
+    const s = m => pg.evaluate(x => window.__OverlayCallback(x), m);
+    await s({ type: 'ChangePrimaryPlayer', charID: 0x10000001 });
+    await s({ type: 'ChangeZone', zoneID: 1238 });
+    await s({ type: 'PartyChanged', party: [{ id: '10000001', job: 40, inParty: true }, { id: '10000002', job: 24, inParty: true }] });
+    await pg.click('#gear');
+    const native = await pg.evaluate(() => [...document.querySelectorAll('#settings select')].every(x => getComputedStyle(x).display === 'none'));
+    Expect('settings: no native drop-downs left visible', native);
+    await pg.click('#s-partner + .pick .pick-btn');
+    const opts = await pg.evaluate(() => [...document.querySelectorAll('#s-partner + .pick .pick-opt')].map(o => o.textContent).slice(0, 2));
+    await pg.click('#s-partner + .pick .pick-opt:text-is("Off")');
+    await pg.waitForTimeout(200);
+    const st = await pg.evaluate(() => ({ partner: window.MitOverlay.settings().partner, btn: document.querySelector('#s-partner + .pick .pick-btn').textContent, status: document.getElementById('status').textContent }));
+    Expect('settings: "Also show" opens and Off turns the co-healer off', st.partner === 'off' && /^Off/.test(st.btn) && !/with WHM/.test(st.status), JSON.stringify({ opts, st }));
+    await pg.click('#s-role + .pick .pick-btn');
+    await pg.click('#s-role + .pick .pick-opt:text-is("I am OT")');
+    Expect('settings: tank role list works too', (await pg.evaluate(() => window.MitOverlay.settings().role)) === 'ot');
+  }
 
   // ---- "Hide the header": the gear stays visible and clickable ----
   {

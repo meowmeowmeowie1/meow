@@ -563,6 +563,48 @@
   function fill(sel, options, value) {
     sel.innerHTML = options.map(([v, label, disabled]) => `<option value="${esc(v)}"${disabled ? ' disabled' : ''}>${esc(label)}</option>`).join('');
     sel.value = value;
+    syncSelect(sel);
+  }
+
+  // OverlayPlugin draws overlays off-screen, where a <select>'s drop-down list never opens: each select in
+  // the settings is shown as a button with a list that opens inside the panel (the select keeps the value).
+  function enhanceSelect(sel) {
+    if (sel._pick) return sel._pick;
+    const wrap = document.createElement('div');
+    wrap.className = 'pick';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pick-btn';
+    const list = document.createElement('div');
+    list.className = 'pick-list';
+    list.hidden = true;
+    wrap.append(btn, list);
+    sel.after(wrap);
+    sel.classList.add('picked');
+    btn.onclick = () => {
+      if (sel.disabled) return;
+      const open = list.hidden;
+      for (const other of document.querySelectorAll('.pick-list')) other.hidden = true;
+      list.hidden = !open;
+    };
+    list.onclick = ev => {
+      const o = ev.target.closest('[data-i]');
+      if (!o || o.classList.contains('off')) return;
+      sel.selectedIndex = Number(o.dataset.i);
+      list.hidden = true;
+      syncSelect(sel);
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    sel._pick = { btn, list };
+    return sel._pick;
+  }
+  function syncSelect(sel) {
+    const p = enhanceSelect(sel);
+    const cur = sel.options[sel.selectedIndex];
+    p.btn.textContent = `${cur ? cur.textContent : ''} ▾`;
+    p.btn.disabled = sel.disabled;
+    p.list.innerHTML = [...sel.options].map((o, i) =>
+      `<div class="pick-opt${o.disabled ? ' off' : ''}${i === sel.selectedIndex ? ' on' : ''}" data-i="${i}">${esc(o.textContent)}</div>`).join('');
   }
   const panelJob = () => settings.jobOverride || engine.job || 'SGE';
 
@@ -574,6 +616,7 @@
     fill($('s-partner'), [['auto', `Automatic: my co-healer / co-tank${p ? ` (now ${p.job})` : ''}`], ['off', 'Off']].concat(PLAN_JOBS.map(j => [j, j])), settings.partner);
     fill($('s-layout'), [['split', 'Callout in the middle + table at the side'], ['callout', 'Callout only'], ['table', 'Table only'], ['list', 'List with icons']], urlView === 'party' ? 'split' : settings.layout);
     $('s-layout').disabled = !!urlView;
+    syncSelect($('s-layout'));
     $('s-layout-note').textContent = urlView ? `This overlay shows "${urlView}" (set by ?view= in its URL).` : '';
     fill($('s-side'), [['left', 'Left'], ['right', 'Right']], settings.tableSide);
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
@@ -581,7 +624,7 @@
     for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).checked = settings[b];
     const here = ULTIMATES.find(u => u[0] === engine.zone);
     if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 1238);
-    else if (here && !panel.dataset.fightPicked) $('s-fight').value = here[0];
+    else if (here && !panel.dataset.fightPicked) { $('s-fight').value = here[0]; syncSelect($('s-fight')); }
     refreshPlans();
   }
 
@@ -606,9 +649,11 @@
         .concat(plans.map(x => [x.name, engine.canPick(x, pj) ? x.name : `${x.name} (no rows for ${pj})`, !engine.canPick(x, pj)])),
       plans.some(x => x.name === pchosen) ? pchosen : '');
       $('s-pplan').disabled = false;
+      syncSelect($('s-pplan'));
     } else {
       fill($('s-pplan'), [['', 'Join a party (or set "Also show" to a job) to pick it']], '');
       $('s-pplan').disabled = true;
+      syncSelect($('s-pplan'));
     }
     const list = $('s-hits');
     if (!plan) { list.innerHTML = `<div class="hint">No plan for ${esc(job)} in this fight.</div>`; return; }
