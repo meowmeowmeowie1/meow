@@ -241,7 +241,12 @@ function actTime(ms) {
   });
   Expect('callout: my action mid-screen, big and bold', callout.show && /Philosophia/.test(callout.me) && callout.meSize >= 40 && +callout.meWeight >= 800 && callout.centre < 2, JSON.stringify(callout));
   Expect('callout: co-healer\'s action under it, smaller', /WHM/.test(callout.them || '') && /Liturgy of the Bell/.test(callout.them) && callout.themSize < callout.meSize / 1.8, JSON.stringify(callout));
-  Expect('callout names the mechanic and the time', /Burnished Glory/.test(callout.what || ''), callout.what);
+  Expect('callout: no mechanic name above it by default', !callout.what, callout.what);
+  await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { calloutWhat: true })));
+  await page3.waitForTimeout(250);
+  const what = await page3.evaluate(() => (document.querySelector('#callout .c-what') || {}).textContent || '');
+  Expect('callout: the toggle adds the mechanic name and the time', /Burnished Glory/.test(what), what);
+  await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { calloutWhat: false })));
   await page3.addStyleTag({ content: 'html { background: linear-gradient(160deg, #3c4a5e, #1d2633 60%, #2e2a24) !important; }' });
   if (SHOTS) await page3.screenshot({ path: path.join(SHOTS, '7-fru-sge-callout-table.png') });
   const whmTemp = await page3.evaluate(() => window.MitData.actions.temperance.id);
@@ -266,6 +271,28 @@ function actTime(ms) {
   Expect('party panel toggle off hides it', !(await party()).shown);
   await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: true })));
   Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
+
+  // ---- the pull countdown: the in-depth Sage plan's pre-pull shield in the callout ----
+  {
+    const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await pg.route(/^https?:/, r => r.abort());
+    await pg.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+    await pg.goto('file://' + DIST);
+    await pg.waitForTimeout(300);
+    const s = m => pg.evaluate(x => window.__OverlayCallback(x), m);
+    await s({ type: 'InCombat', inACTCombat: false, inGameCombat: false });
+    await s({ type: 'ChangePrimaryPlayer', charID: 0x10000001 });
+    await s({ type: 'ChangeZone', zoneID: 1238 });
+    await s({ type: 'PartyChanged', party: [{ id: '10000001', job: 40, inParty: true }, { id: '10000002', job: 24, inParty: true }] });
+    const t = await pg.evaluate(() => Date.now());
+    await s({ type: 'LogLine', line: ['268', actTime(t), '10000001', '0', '6', '00', 'Me'] }); // node-side actTime
+    await pg.waitForTimeout(1600);
+    const c = await pg.evaluate(() => ({ me: (document.querySelector('#callout .c-me') || {}).textContent || '', table: [...document.querySelectorAll('#table .t-name')].map(n => n.textContent) }));
+    Expect('countdown: the pre-pull shield in the callout and the table', /Eukrasian Prognosis/.test(c.me) && c.table.includes('Pre-pull'), JSON.stringify(c));
+    await s({ type: 'LogLine', line: ['269', actTime(t + 1700), '10000001', '0', 'Me'] });
+    await pg.waitForTimeout(300);
+    Expect('countdown cancelled: gone', !(await pg.evaluate(() => document.getElementById('callout').classList.contains('show'))));
+  }
 
   // ---- a pull right after the overlay loads (no combat state before it) is a normal pull ----
   const page4 = await browser.newPage({ viewport: { width: 480, height: 300 } });

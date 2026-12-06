@@ -286,6 +286,7 @@
       this.anchorOf = new Map(); // plan entry -> its "after" anchor group
       this.markerIds = new Set();
       this.timeline = null;
+      this.countdownEnd = 0; // the pull countdown's end (ms), 0 = none
       this.generic = data.generic ? {
         raidwideShape: undelta(data.generic.raidwideShapeDelta),
         singleTarget: undelta(data.generic.singleTargetDelta),
@@ -327,6 +328,7 @@
       if (!inCombat) this.joinedMidPull = false;
       // The pull starts the timeline (cactbot's first sync is the InCombat line at 0).
       if (inCombat && !this.inCombat && this.timeline && !this.joinedMidPull && this.timeline.syncs.some(s => s.type === 'InCombat')) this.timeline.syncTo(0, now);
+      if (inCombat) this.countdownEnd = 0;
       this.inCombat = inCombat;
     }
     resetPull() {
@@ -338,6 +340,26 @@
       this.mainTank = '';
       this.autoTargets.clear();
       if (this.timeline) this.timeline.stop();
+    }
+
+    /** The game's pull countdown: seconds left, or 0 when it is cancelled. */
+    setCountdown(seconds, now) { this.countdownEnd = seconds > 0 ? now + seconds * 1000 : 0; }
+
+    /** Pre-pull actions of a plan (its "prepull" field) while the countdown runs. */
+    prepullRow(now, who) {
+      if (!this.countdownEnd || this.inCombat || !who.plan || !who.plan.prepull) return null;
+      const acts = who.plan.prepull[who.job];
+      if (!acts || !acts.length) return null;
+      const eta = (this.countdownEnd - now) / 1000;
+      if (eta < -1) { this.countdownEnd = 0; return null; }
+      const lead = this.settings.lead || 5;
+      if (!who.plan._prepullEntry) {
+        who.plan._prepullEntry = { id: 'prepull', phase: 'Pre-pull', name: 'Pre-pull', time: '', role: 'ANY', target: 'self', note: who.plan.prepullNote || '', occurrence: 0, actions: who.plan.prepull, phaseAfter: [], phaseBefore: [], canFire: true };
+      }
+      return {
+        entry: who.plan._prepullEntry, eta, due: eta <= lead, key: `prepull@${this.countdownEnd}`, projected: false, aimedAtMe: null,
+        actions: acts.map(n => this.actionState(n, now, this.countdownEnd - 15000, eta, who.id)),
+      };
     }
 
     /** Any log line: the timeline's sync lines (in combat; the pull itself starts the timeline). */
@@ -574,6 +596,8 @@
       const seen = new Set();
       for (const who of whos) {
         const rows = this.planRows(now, who, seen);
+        const pre = this.prepullRow(now, who);
+        if (pre) rows.unshift(pre);
         if (who.mine) result.rows = rows; else result.partner.rows = rows;
       }
       for (const [entry, live] of this.live) if (!seen.has(entry) && now - live.hitTick > HIT_EXPIRY_MS) this.live.delete(entry);

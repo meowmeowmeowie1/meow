@@ -166,7 +166,13 @@ for fn in sorted(os.listdir(plan_dir)):
             'phaseAfter': t.get('phaseAfter') or [], 'phaseBefore': t.get('phaseBefore') or [],
             'actions': acts, 'canFire': can_fire,
         })
+    prepull = {}
+    for job, names in (p.get('prepull') or {}).items():
+        names = [n for n in names if n and key(n) in VOCAB_BY_KEY]
+        if names:
+            prepull[job.upper()] = names
     plans.append({
+        'prepull': prepull, 'prepullNote': p.get('prepullNote', ''),
         'name': p['name'], 'fight': p['fight'], 'territory': p['territory'], 'source': p.get('source', ''),
         'alternative': p.get('alternative', False), 'jobs': sorted(row_count), 'rowCount': row_count,
         'entries': entries,

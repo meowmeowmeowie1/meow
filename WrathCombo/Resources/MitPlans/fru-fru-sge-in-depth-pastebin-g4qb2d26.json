@@ -479,6 +479,27 @@
    "note": "Can throw Krasis + Eukrasian Diagnosis on a DPS / healer taking puddles."
   },
   {
+   "id": "p2-light-rampant-krasis",
+   "phase": "P2",
+   "name": "Light Rampant - Krasis + Eukrasian Diagnosis on a DPS / healer taking puddles",
+   "trigger": {
+    "cast": [
+     40212
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Krasis",
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "Target someone taking the puddles yourself (the plugin would put these on you)."
+  },
+  {
    "id": "p2-light-rampant-pneuma",
    "phase": "P2",
    "name": "Light Rampant - Pneuma at the end of the cast to insta-heal after the raidwide",
@@ -705,6 +726,34 @@
     ]
    },
    "note": "GCD shield as necessary throughout UR (make sure the 20s fires are topped for their final laser baits)."
+  },
+  {
+   "id": "p3-ur-shields",
+   "phase": "P3",
+   "name": "Ultimate Relativity - GCD shields as necessary (keep the 20s fires topped)",
+   "trigger": {
+    "cast": [
+     40293
+    ],
+    "after": {
+     "cast": [
+      40293
+     ],
+     "delay": 2.3
+    },
+    "hits": 3,
+    "interval": 10.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Make sure the 20s fires are topped for their final laser baits."
   },
   {
    "id": "p3-ur-rewind-pneuma",
@@ -1128,6 +1177,32 @@
    }
   },
   {
+   "id": "p4-ct-spirit-taker",
+   "phase": "P4",
+   "name": "Crystallized Time - Eukrasian Diagnosis on the Spirit Taker target",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      40240,
+      40298
+     ],
+     "delay": 37.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianDiagnosis"
+    ]
+   },
+   "note": "Target the Spirit Taker player yourself (the plugin would put it on you)."
+  },
+  {
    "id": "p4-akh-morn-2",
    "phase": "P4",
    "name": "Akh Morn 2 - Panhaima",
@@ -1155,6 +1230,36 @@
     ]
    },
    "note": "GCD shield as needed throughout (the bosses are usually HP-locked anyway)."
+  },
+  {
+   "id": "p4-akh-morn-2-shield",
+   "phase": "P4",
+   "name": "Akh Morn 2 - GCD shield as needed",
+   "trigger": {
+    "cast": [
+     40247,
+     40302
+    ],
+    "after": {
+     "cast": [
+      40247,
+      40302
+     ],
+     "delay": 0.9
+    },
+    "hits": 4,
+    "interval": 1.1,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "The bosses are usually HP-locked anyway."
   },
   {
    "id": "p5-fulgent-blade-1",
@@ -1692,5 +1797,11 @@
     ]
    }
   }
- ]
+ ],
+ "prepull": {
+  "SGE": [
+   "EukrasianPrognosis"
+  ]
+ },
+ "prepullNote": "Shield prepull; Zoe and Physis also possible but not necessary (Physis early if you do)."
 }

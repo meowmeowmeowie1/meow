@@ -23,7 +23,7 @@
 
   const DEFAULTS = {
     layout: 'split', tableSide: 'left', calloutY: 30, calloutScale: 1, tableAhead: 60, tableRows: 8,
-    partner: 'auto', partnerInTable: true, partyPanel: true,
+    partner: 'auto', partnerInTable: true, partyPanel: true, calloutWhat: false,
     lead: 5, ahead: 30, maxRows: 4, role: 'both', jobOverride: '', generic: true,
     icons: true, labels: true, scale: 1, speak: false, hideIdle: false, notes: false,
     choices: {}, partnerChoices: {}, disabled: {}, overrides: {}, savedAt: 0,
@@ -71,7 +71,7 @@
     out.role = ['both', 'mt', 'ot'].includes(s.role) ? s.role : 'both';
     out.jobOverride = PLAN_JOBS.includes(s.jobOverride) ? s.jobOverride : '';
     out.savedAt = clamp(s.savedAt, 0, 1e15, 0);
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) if (typeof s[b] === 'boolean') out[b] = s[b];
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) if (typeof s[b] === 'boolean') out[b] = s[b];
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     out.choices = {};
     for (const [k, v] of Object.entries(obj(s.choices))) if (typeof v === 'string' && v) out.choices[k] = v;
@@ -186,6 +186,12 @@
         if (j) engine.setPlayer('', j);
         break;
       }
+      case '268': // Countdown: 268|time|id|worldId|countdownTime|result|name (result 00 = started)
+        if (!line[5] || line[5] === '00') engine.setCountdown(parseFloat(line[4]) || 0, now);
+        break;
+      case '269': // CountdownCancel
+        engine.setCountdown(0, now);
+        break;
       case '260': // InCombat: 260|time|inACTCombat|inGameCombat|isACTChanged|isGameChanged
         setCombat(line[3] === '1', line[5] === '0', now);
         break;
@@ -325,11 +331,11 @@
     const them = out.partner ? pick(out.partner.rows.concat(out.upcoming.filter(r => !r.mine && r.due))) : null;
     let html = '';
     if (me) {
-      html += `<div class="c-what">${esc(me.first.entry.name || me.first.entry.id)} · ${etaText(me.first.eta)}</div>` +
-        `<div class="c-me">${me.acts.map(a => actText(a)).join('<span class="sep"> + </span>')}</div>`;
+      if (settings.calloutWhat) html += `<div class="c-what">${esc(me.first.entry.name || me.first.entry.id)} · ${etaText(me.first.eta)}</div>`;
+      html += `<div class="c-me">${me.acts.map(a => actText(a)).join('<span class="sep"> + </span>')}</div>`;
     }
     if (them) {
-      const other = !me || them.first.entry.name !== me.first.entry.name ? ` <span class="c-their-what">${esc(them.first.entry.name)}</span>` : '';
+      const other = settings.calloutWhat && (!me || them.first.entry.name !== me.first.entry.name) ? ` <span class="c-their-what">${esc(them.first.entry.name)}</span>` : '';
       html += `<div class="c-partner"><span class="job">${esc(out.partner.job)}</span> ${them.acts.map(a => actText(a, true)).join(' + ')}${other}</div>`;
     }
     if (html !== last.callout) {
@@ -567,7 +573,7 @@
     fill($('s-side'), [['left', 'Left'], ['right', 'Right']], settings.tableSide);
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
       ['s-cscale', 'calloutScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) $('s-' + b).checked = settings[b];
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).checked = settings[b];
     const here = ULTIMATES.find(u => u[0] === engine.zone);
     if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 1238);
     else if (here && !panel.dataset.fightPicked) $('s-fight').value = here[0];
@@ -624,7 +630,7 @@
       $(id).onchange = () => { settings[k] = Number($(id).value); changed(); };
     for (const [id, k] of [['s-scale', 'scale'], ['s-cy', 'calloutY'], ['s-cscale', 'calloutScale']])
       $(id).oninput = () => { settings[k] = Number($(id).value); changed(); };
-    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
+    for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
     $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; changed(); refreshPlans(); };
     $('s-role').onchange = () => { settings.role = $('s-role').value; changed(); };
     $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); refreshPlans(); };

@@ -140,7 +140,9 @@ const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, over
     const d = data.plans.find(x => x.name === p.name);
     if (!d) { stale.push(`${p.name}: missing`); continue; }
     if (d.entries.length !== p.entries.length) { stale.push(`${p.name}: ${d.entries.length} rows vs ${p.entries.length}`); continue; }
-    if (JSON.stringify([d.fight, d.territory, d.alternative, d.source]) !== JSON.stringify([p.fight, p.territory, p.alternative || false, p.source || '']))
+    const pre = {};
+    for (const [job, names] of Object.entries(p.prepull || {})) { const k = names.filter(nm => data.actions[key(nm)]); if (k.length) pre[job.toUpperCase()] = k; }
+    if (JSON.stringify([d.fight, d.territory, d.alternative, d.source, d.prepull, d.prepullNote]) !== JSON.stringify([p.fight, p.territory, p.alternative || false, p.source || '', pre, p.prepullNote || '']))
       stale.push(`${p.name}: plan fields`);
     p.entries.forEach((e, n) => {
       const x = d.entries[n];

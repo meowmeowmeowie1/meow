@@ -44,6 +44,12 @@ internal sealed class MitPlan
     /// <summary>A variant of another plan for the same fight (alternative strategy): never picked automatically over the main one.</summary>
     public bool Alternative;
 
+    /// <summary>Actions per job before the pull (the ACT overlay shows them during the pull countdown).</summary>
+    public Dictionary<string, string[]>? Prepull;
+
+    /// <summary>A note shown with the pre-pull actions.</summary>
+    public string PrepullNote = "";
+
     public List<MitPlanEntry> Entries = [];
 
     [JsonIgnore] public string FileName = "";
