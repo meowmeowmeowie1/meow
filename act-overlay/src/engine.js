@@ -454,8 +454,13 @@
       return null;
     }
 
-    /** The partner's plan: mine when it has rows for their job (one sheet for both), else theirs. */
+    /** The partner's plan: the one picked for them, else mine when it has rows for their job (one sheet for both), else theirs. */
     partnerPlanFor(job, zone = this.zone, mine = this.resolvePlan(this.job, zone)) {
+      const choice = (this.settings.partnerChoices || {})[`${zone}/${job}`];
+      if (choice) {
+        const chosen = this.plansIn(zone).find(p => p.name.toLowerCase() === choice.toLowerCase() && this.canPick(p, job));
+        if (chosen) return chosen;
+      }
       if (mine && this.canPick(mine, job)) return mine;
       return this.resolvePlan(job, zone);
     }

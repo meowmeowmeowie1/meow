@@ -24,7 +24,7 @@
     partner: 'auto', partnerInTable: true,
     lead: 5, ahead: 30, maxRows: 4, role: 'both', jobOverride: '', generic: true,
     icons: true, labels: true, scale: 1, speak: false, hideIdle: false, notes: false,
-    choices: {}, disabled: {}, overrides: {}, savedAt: 0,
+    choices: {}, partnerChoices: {}, disabled: {}, overrides: {}, savedAt: 0,
   };
   // ClassJob ids (the game's ClassJob sheet) -> abbreviation
   const JOB_BY_ID = ['ADV', 'GLA', 'PGL', 'MRD', 'LNC', 'ARC', 'CNJ', 'THM', 'CRP', 'BSM', 'ARM', 'GSM', 'LTW', 'WVR',
@@ -73,6 +73,8 @@
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     out.choices = {};
     for (const [k, v] of Object.entries(obj(s.choices))) if (typeof v === 'string' && v) out.choices[k] = v;
+    out.partnerChoices = {};
+    for (const [k, v] of Object.entries(obj(s.partnerChoices))) if (typeof v === 'string' && v) out.partnerChoices[k] = v;
     out.disabled = {};
     for (const [k, v] of Object.entries(obj(s.disabled))) if (Array.isArray(v)) out.disabled[k] = v.filter(x => typeof x === 'string');
     out.overrides = {};
@@ -547,6 +549,21 @@
       .concat(plans.map(p => [p.name, engine.canPick(p, job) ? p.name : `${p.name} (no rows for ${job})`, !engine.canPick(p, job)]));
     fill($('s-plan'), opts, plans.some(p => p.name === chosen) ? chosen : '');
     const plan = engine.resolvePlan(job, zone);
+    // The co-healer's / co-tank's plan (their job from the party, or the one set under "Also show").
+    const p = engine.partner();
+    const pj = p ? p.job : '';
+    $('s-pplanjob').textContent = pj || 'co-healer / co-tank';
+    if (pj) {
+      const pchosen = settings.partnerChoices[`${zone}/${pj}`] || '';
+      const auto = engine.partnerPlanFor(pj, zone, plan);
+      fill($('s-pplan'), [['', `Automatic${auto ? ` (now ${auto.name})` : ''}: mine when it has ${pj} rows, else their best`]]
+        .concat(plans.map(x => [x.name, engine.canPick(x, pj) ? x.name : `${x.name} (no rows for ${pj})`, !engine.canPick(x, pj)])),
+      plans.some(x => x.name === pchosen) ? pchosen : '');
+      $('s-pplan').disabled = false;
+    } else {
+      fill($('s-pplan'), [['', 'Join a party (or set "Also show" to a job) to pick it']], '');
+      $('s-pplan').disabled = true;
+    }
     const list = $('s-hits');
     if (!plan) { list.innerHTML = `<div class="hint">No plan for ${esc(job)} in this fight.</div>`; return; }
     const html = [];
@@ -575,13 +592,20 @@
     for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
     $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; changed(); refreshPlans(); };
     $('s-role').onchange = () => { settings.role = $('s-role').value; changed(); };
-    $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); };
+    $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); refreshPlans(); };
     $('s-layout').onchange = () => { settings.layout = $('s-layout').value; changed(); };
     $('s-side').onchange = () => { settings.tableSide = $('s-side').value; changed(); };
     $('s-fight').onchange = () => { panel.dataset.fightPicked = '1'; refreshPlans(); };
     $('s-plan').onchange = () => {
       const k = `${$('s-fight').value}/${panelJob()}`;
       if ($('s-plan').value) settings.choices[k] = $('s-plan').value; else delete settings.choices[k];
+      changed(); refreshPlans();
+    };
+    $('s-pplan').onchange = () => {
+      const p = engine.partner();
+      if (!p) return;
+      const k = `${$('s-fight').value}/${p.job}`;
+      if ($('s-pplan').value) settings.partnerChoices[k] = $('s-pplan').value; else delete settings.partnerChoices[k];
       changed(); refreshPlans();
     };
     $('s-hits').onchange = ev => {

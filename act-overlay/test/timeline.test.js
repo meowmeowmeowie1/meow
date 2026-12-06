@@ -186,8 +186,17 @@ function replay(zone, myJob, partnerJob, early) {
       if (!ok && fire && fire.canFire) { phantom++; phantoms.push(entry); break; }
     }
   }
-  return { plan: e.plan && e.plan.name, partnerPlan: e.partnerPlan && e.partnerPlan.name, actual: actual.length, predicted, close, errs, phantom, phantoms: [...new Set(phantoms)] };
+  const per = mine => {
+    const acts = actual.filter(a => a.k.endsWith(`|${mine}`));
+    let ahead = 0;
+    for (const a of acts) if ((predictions.get(a.k) || []).some(p => p.stable && a.hit - p.at >= 3000 && a.hit - p.at <= 25000 && Math.abs(p.hit - a.hit) <= 1500)) ahead++;
+    return { rows: acts.length, ahead };
+  };
+  return { plan: e.plan && e.plan.name, partnerPlan: e.partnerPlan && e.partnerPlan.name, actual: actual.length, predicted, close, errs, phantom, phantoms: [...new Set(phantoms)],
+    me: per(true), them: per(false), myRows: e.plan ? e.plan.rowCount[myJob] || 0 : 0, theirRows: e.partnerPlan ? e.partnerPlan.rowCount[partnerJob] || 0 : 0 };
 }
+
+if (require.main !== module) { module.exports = { replay }; return; }
 
 for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0]]) {
   const r = replay(zone, mine, partner, early);
@@ -197,6 +206,28 @@ for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE
   // Branching timelines (UCoB, UMAD) replay less faithfully here than in a real pull: a lower bar.
   Expect(`${label}: most castbar rows were in the table ahead of time`, r.actual > 0 && r.predicted / r.actual >= (zone === 1238 ? 0.9 : 0.5), `${r.predicted}/${r.actual}`);
   Expect(`${label}: estimates within 1.5 s of the hit`, r.predicted > 0 && r.close / r.predicted >= 0.9, `${r.close}/${r.predicted}`);
+}
+
+// Every healer with every co-healer, in every ultimate: both get a plan; in FRU, a full replayed pull.
+{
+  const H = ['WHM', 'SCH', 'AST', 'SGE'];
+  const missing = [];
+  for (const zone of [733, 777, 887, 968, 1122, 1238, 1363]) for (const me of H) for (const them of H) {
+    if (me === them) continue;
+    const e = new Engine(data, { lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: false, partner: 'auto' });
+    e.setZone(zone); e.setPlayer('10000001', me);
+    e.setParty([me, them, 'PLD', 'WAR', 'MNK', 'DRG', 'BRD', 'BLM'].map((j, i) => ({ id: (0x10000001 + i).toString(16).toUpperCase(), job: j })));
+    const r = e.tick(0, 60);
+    if (!r.plan || !r.partner || r.partner.job !== them || !r.partner.plan) missing.push(`${zone} ${me}+${them}`);
+  }
+  Expect('every healer pair in every ultimate: my plan and my co-healer\'s', missing.length === 0, missing.join(', '));
+  for (const me of H) for (const them of H) {
+    if (me === them) continue;
+    const r = replay(1238, me, them, 0);
+    const ok = x => x.rows > 0 && x.ahead / x.rows >= 0.9;
+    Expect(`FRU ${me}+${them}: my hits and my co-healer's in the table ahead of time`, ok(r.me) && ok(r.them),
+      `mine ${r.me.ahead}/${r.me.rows} (${r.plan}), theirs ${r.them.ahead}/${r.them.rows} (${r.partnerPlan})`);
+  }
 }
 
 console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`);

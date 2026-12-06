@@ -43,7 +43,8 @@ the first two minutes of a fight (FRU by default) so you can place and size it w
   the main tank, as in the plugin), or *I am MT* / *I am OT*.
 - **Also show (small type)**: automatic shows your co-healer when you heal (the other healer in your party) and
   your co-tank when you tank; or off; or a job. Their actions come from your plan when it has rows for their job
-  (one sheet for both healers), else from their own best plan. Their presses are seen in the log too.
+  (one sheet for both healers), else from their own best plan; **Plan for (their job)** under *Fight plan and
+  hits* picks their sheet when they follow another one. Their presses are seen in the log too.
 - **Layout**: callout + table, callout only, table only, or the list with icons. Callout height and size, table
   side, how far ahead and how many rows the table shows, text size, and **Press when** (how many seconds before
   a hit the callout shows it, default 5; plan rows can set their own).
