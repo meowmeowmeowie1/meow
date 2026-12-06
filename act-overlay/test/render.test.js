@@ -272,6 +272,24 @@ function actTime(ms) {
   await page3.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { partyPanel: true })));
   Expect('no page errors (FRU split view)', errors3.length === 0, errors3.join(' | '));
 
+  // ---- "Hide the header": the gear stays visible and clickable ----
+  {
+    const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await pg.route(/^https?:/, r => r.abort());
+    await pg.addInitScript(() => { window.OverlayPluginApi = { ready: true, callHandler(msg, cb) { if (cb) setTimeout(() => cb('{}'), 0); } }; });
+    for (const view of ['', '?view=callout', '?view=table']) {
+      await pg.goto('file://' + DIST + view);
+      await pg.waitForTimeout(300);
+      await pg.evaluate(() => window.MitOverlay.apply(Object.assign({}, window.MitOverlay.settings(), { hideIdle: true })));
+      await pg.mouse.move(-50, -50); await pg.waitForTimeout(250);
+      const g = await pg.evaluate(() => { const el = document.getElementById('gear'); const r = el.getBoundingClientRect(); return { op: parseFloat(getComputedStyle(el).opacity), vis: getComputedStyle(el).visibility, x: r.x + r.width / 2, y: r.y + r.height / 2, status: getComputedStyle(document.getElementById('status')).visibility }; });
+      Expect(`hidden header ${view || '(split)'}: the gear stays visible`, g.op > 0.3 && g.vis === 'visible' && g.status === 'hidden', JSON.stringify(g));
+      await pg.mouse.click(g.x, g.y); await pg.waitForTimeout(200);
+      Expect(`hidden header ${view || '(split)'}: the gear opens the settings`, !(await pg.evaluate(() => document.getElementById('settings').hidden)));
+      await pg.click('#s-close');
+    }
+  }
+
   // ---- castbar timing: a chat line stamped by another clock must not shift castbars ----
   {
     const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });

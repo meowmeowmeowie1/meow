@@ -44,8 +44,14 @@ button, select, input, textarea { font: inherit; color: inherit; }
   font-size: 1rem; line-height: 1;
 }
 #gear:hover { color: var(--text); }
-body.idle.hide-idle #head { opacity: 0; }
-body.idle.hide-idle #head:hover { opacity: 1; }
+/* "Hide the header": the status goes, the gear stays (faint) so the settings can always be opened;
+   the mouse over an unlocked overlay brings the whole header back. */
+body.idle.hide-idle #head { background: transparent; }
+body.idle.hide-idle #head .brand, body.idle.hide-idle #status { visibility: hidden; }
+body.idle.hide-idle #gear { opacity: 0.45; }
+body.idle.hide-idle:hover #head { background: var(--bg); }
+body.idle.hide-idle:hover #head .brand, body.idle.hide-idle:hover #status { visibility: visible; }
+body.idle.hide-idle:hover #gear { opacity: 1; }
 
 /* ---- layout: the table (and header) at the side, the callout in the middle ---- */
 #side { position: absolute; z-index: 2; }
