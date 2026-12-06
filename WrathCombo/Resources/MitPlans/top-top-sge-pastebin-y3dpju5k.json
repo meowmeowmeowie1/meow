@@ -300,7 +300,7 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "Optional: shield in the phasing, then Pepsis as the busters connect for a free heal on both tanks."
+   "note": "Optional: press it yourself in the P1 -> P2 phasing (there is no castbar there), then Pepsis as the busters connect for a free heal on both tanks. With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p2-busters-pepsis",
@@ -315,7 +315,7 @@
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 0.3,
    "enabled": false,
    "actions": {
     "SGE": [
@@ -423,7 +423,69 @@
      "Panhaima"
     ]
    },
-   "note": "With a BLM / MNK / PCT comp, Panhaima is not used until P3 Latent Defect 2."
+   "note": "Skipped with a BLM / MNK / PCT comp (Panhaima is not used until P3 Latent Defect 2 there).",
+   "conditions": [
+    "noBLM"
+   ]
+  },
+  {
+   "id": "p2-panhaima-b",
+   "phase": "P2",
+   "name": "2nd uptime - Panhaima a GCD after the arrow",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31540,
+      31541
+     ],
+     "delay": 2.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Skipped with a BLM / MNK / PCT comp (Panhaima is not used until P3 Latent Defect 2 there).",
+   "conditions": [
+    "hasBLM",
+    "noMNK"
+   ]
+  },
+  {
+   "id": "p2-panhaima-c",
+   "phase": "P2",
+   "name": "2nd uptime - Panhaima a GCD after the arrow",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31540,
+      31541
+     ],
+     "delay": 2.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Skipped with a BLM / MNK / PCT comp (Panhaima is not used until P3 Latent Defect 2 there).",
+   "conditions": [
+    "hasBLM",
+    "hasMNK",
+    "noPCT"
+   ]
   },
   {
    "id": "p2-beyond-defense",
@@ -484,7 +546,7 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "Optional (\"please zoe eprog this if unsure\")."
+   "note": "Optional (\"please zoe eprog this if unsure\"). With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p2-memory-ixo",
@@ -616,12 +678,13 @@
     "SGE": [
      "Panhaima"
     ]
-   }
+   },
+   "lead": 10
   },
   {
    "id": "p3-set-3",
    "phase": "P3",
-   "name": "Latent Defect 3 - Holos + Ixochole",
+   "name": "Latent Defect 3 - Ixochole",
    "trigger": {
     "cast": [],
     "after": {
@@ -636,8 +699,30 @@
    "target": "self",
    "actions": {
     "SGE": [
-     "Holos",
      "Ixochole"
+    ]
+   }
+  },
+  {
+   "id": "p3-set-3-holos",
+   "phase": "P3",
+   "name": "Latent Defect 3 - Holos",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "SGE": [
+     "Holos"
     ]
    }
   },
@@ -670,7 +755,7 @@
   {
    "id": "p3-set-4",
    "phase": "P3",
-   "name": "Latent Defect 4 - Kerachole at 13/14 s on the debuff + Physis",
+   "name": "Latent Defect 4 - Physis",
    "trigger": {
     "cast": [],
     "after": {
@@ -685,10 +770,33 @@
    "target": "self",
    "actions": {
     "SGE": [
-     "Kerachole",
      "PhysisII"
     ]
    }
+  },
+  {
+   "id": "p3-set-4-kera",
+   "phase": "P3",
+   "name": "Latent Defect 4 - Kerachole at 13/14 s on the debuff",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31599
+     ],
+     "delay": 22.3
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 8,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Early enough that it is back for Critical Error."
   },
   {
    "id": "p3-set-4-haima",
@@ -717,7 +825,7 @@
   {
    "id": "p3-critical-error",
    "phase": "P3",
-   "name": "Critical Error - Zoe + Eukrasian Prognosis",
+   "name": "Critical Error - shield",
    "trigger": {
     "cast": [
      31588
@@ -728,11 +836,30 @@
    "target": "self",
    "actions": {
     "SGE": [
-     "Zoe",
      "EukrasianPrognosis"
     ]
    },
-   "note": "Zoe is used on the Latent Defect 1 breaks, so it is back only about 7 s after Critical Error at level 90: shield anyway."
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
+  },
+  {
+   "id": "p3-critical-error-zoe",
+   "phase": "P3",
+   "name": "Critical Error - Zoe on the shield (if it is back)",
+   "trigger": {
+    "cast": [
+     31588
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Zoe"
+    ]
+   },
+   "note": "Zoe is used on the Latent Defect 1 breaks, so at level 90 it is back only about 7 s after Critical Error."
   },
   {
    "id": "p3-critical-error-kera",
@@ -801,7 +928,8 @@
      "Kerachole",
      "PhysisII"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p4-set-1-stack",
@@ -919,19 +1047,44 @@
     "SGE": [
      "Kerachole"
     ]
-   }
+   },
+   "lead": 8
+  },
+  {
+   "id": "p4-end-shield",
+   "phase": "P4",
+   "name": "End of P4 - extra shield (2.29 GCD)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31611
+     ],
+     "delay": 1.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Optional: a 2.29 GCD can fit a shield at the end of P4 if you keep rolling your GCD and only Eukrasia once to re-dot mid-phase. With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-delta-kera",
    "phase": "P5",
-   "name": "Delta - Kerachole after the 1st buster hits",
+   "name": "Delta - Kerachole after the 1st buster (lasts to the Delta raidwide)",
    "trigger": {
     "cast": [],
     "after": {
      "cast": [
       33196
      ],
-     "delay": 1.0
+     "delay": 3.3
     },
     "occurrence": 1
    },
@@ -947,7 +1100,7 @@
   {
    "id": "p5-delta-zoe",
    "phase": "P5",
-   "name": "Delta - Zoe + shield as both bosses vanish",
+   "name": "Delta raidwide - Zoe + shield (the bosses vanish after it)",
    "trigger": {
     "cast": [
      31624
@@ -961,7 +1114,9 @@
      "Zoe",
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "lead": 3,
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-delta-fists",
@@ -984,7 +1139,8 @@
     "SGE": [
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-delta-green-haima",
@@ -1033,7 +1189,7 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "The Kerachole reaches every player stood in line with the markers."
+   "note": "The Kerachole reaches every player stood in line with the markers. With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-delta-physis",
@@ -1096,13 +1252,13 @@
      "cast": [
       31624
      ],
-     "delay": 42.0
+     "delay": 43.0
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 3,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Ixochole"
@@ -1140,7 +1296,7 @@
      "cast": [
       33196
      ],
-     "delay": 1.6
+     "delay": 3.3
     },
     "occurrence": 2
    },
@@ -1170,7 +1326,8 @@
      "Zoe",
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-sigma-towers",
@@ -1191,11 +1348,12 @@
    "lead": 4,
    "actions": {
     "SGE": [
-     "EukrasianPrognosis",
      "PhysisII",
+     "EukrasianPrognosis",
      "Kerachole"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-sigma-hello-world",
@@ -1211,7 +1369,7 @@
      "cast": [
       31603
      ],
-     "delay": 37.8
+     "delay": 36.7
     },
     "hits": 3,
     "interval": 1.0,
@@ -1223,7 +1381,8 @@
     "SGE": [
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-omega-pneuma",
@@ -1286,37 +1445,36 @@
      "EukrasianPrognosis"
     ]
    },
-   "note": "Optional (\"if safe\")."
+   "note": "Optional (\"if safe\"). Zoe from the Sigma BPOG is only back about 20 s after this raidwide. With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-omega-topup",
    "phase": "P5",
-   "name": "Omega - Physis + Ixochole top-up, Soteria",
+   "name": "Omega - Physis + Ixochole top-up",
    "trigger": {
     "cast": [],
     "after": {
      "cast": [
       32789
      ],
-     "delay": 2.5
+     "delay": 4.0
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1.5,
+   "lead": 3,
    "actions": {
     "SGE": [
      "PhysisII",
-     "Ixochole",
-     "Soteria"
+     "Ixochole"
     ]
    }
   },
   {
    "id": "p5-omega-f-tank",
    "phase": "P5",
-   "name": "Omega - Haima + Krasis on the Omega-F tank",
+   "name": "Omega - Haima + Krasis on the Omega-F tank, Soteria",
    "trigger": {
     "cast": [],
     "after": {
@@ -1334,7 +1492,8 @@
    "actions": {
     "SGE": [
      "Haima",
-     "Krasis"
+     "Krasis",
+     "Soteria"
     ]
    },
    "note": "Pick the player yourself: the overlay shows it, the plugin never presses it."
@@ -1389,7 +1548,8 @@
     "SGE": [
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-omega-hello-2",
@@ -1417,7 +1577,8 @@
     "SGE": [
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p5-busters-holos",
@@ -1505,7 +1666,8 @@
      "Panhaima",
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-wc1-spreads",
@@ -1531,7 +1693,7 @@
      "Kerachole"
     ]
    },
-   "note": "The Kerachole also covers the hit."
+   "note": "The Kerachole also covers the hit. With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-wc1-hit",
@@ -1555,7 +1717,8 @@
      "PhysisII",
      "Ixochole"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-wc2-spreads",
@@ -1626,7 +1789,8 @@
     "SGE": [
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-dive-2",
@@ -1650,7 +1814,8 @@
      "Zoe",
      "EukrasianPrognosis"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-meteors-1",
@@ -1675,12 +1840,12 @@
      "PhysisII"
     ]
    },
-   "note": "The Panhaima also covers hit 2 and the flares."
+   "note": "The Panhaima covers hits 1 and 2 (15 s), not the flares: the guide's flare Panhaima cannot be pressed again (120 s). With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   },
   {
    "id": "p6-meteors-2",
    "phase": "P6",
-   "name": "Cosmo Meteor hit 2 - shield + Kerachole + Pneuma",
+   "name": "Cosmo Meteor hit 2 - shield + Pneuma",
    "trigger": {
     "cast": [],
     "after": {
@@ -1696,11 +1861,33 @@
    "actions": {
     "SGE": [
      "EukrasianPrognosis",
-     "Kerachole",
      "Pneuma"
     ]
    },
-   "note": "The Kerachole also covers the flares."
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
+  },
+  {
+   "id": "p6-meteors-2-kera",
+   "phase": "P6",
+   "name": "Cosmo Meteor hit 2 - Kerachole (lasts to the flares)",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      31664
+     ],
+     "delay": 11.1
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   }
   },
   {
    "id": "p6-flares",
@@ -1723,7 +1910,8 @@
      "EukrasianPrognosis",
      "Ixochole"
     ]
-   }
+   },
+   "note": "With a Scholar (double shield) every E.Prognosis can be dropped (discuss if needed)."
   }
  ]
 }
