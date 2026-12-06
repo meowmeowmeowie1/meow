@@ -5,8 +5,6 @@ An [OverlayPlugin](https://github.com/OverlayPlugin/OverlayPlugin) overlay that 
 - **The callout, in the middle of the screen**: when it is time for your mitigation, your actions in big bold
   text, and your co-healer's / co-tank's actions under them in smaller text (a setting adds the mechanic name and
   the seconds left above them). An action you press drops out; the callout goes away once everything is pressed.
-  During the game's pull countdown (`/countdown`) it shows your plan's pre-pull actions (for example the Sage
-  sheet's pre-pull shield).
 - **The table, at the side**: the coming hits, one per line: time left, cast name, the mitigation needed (yours,
   then your co-healer's / co-tank's in small type). No header, no lines.
 - **The party panel, under the table** (can be turned off): everyone's party-wide mitigation (Reprisal, Feint,

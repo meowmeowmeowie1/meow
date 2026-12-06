@@ -69,9 +69,6 @@ internal sealed class MitPlan
 
     /// <summary>Base ids of every action the plan assigns to each job.</summary>
     internal Dictionary<Job, HashSet<uint>> ActionIds = [];
-
-    /// <summary>The pre-pull actions as a plan row (built at load), or null.</summary>
-    internal MitPlanEntry? PrepullEntry;
 }
 
 /// <summary>One row of a plan: a hit and the actions to use for it.</summary>
@@ -487,18 +484,6 @@ internal static class MitigationPlans
         Dictionary<string, Dictionary<string, string[]>>? planOverrides)
     {
         var unknown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        // The pre-pull actions: a row like any other (Eukrasian shields included), pressed during the countdown.
-        plan.PrepullEntry = null;
-        if (plan.Prepull is { Count: > 0 } prepull)
-        {
-            var row = new MitPlanEntry { Id = "prepull", Phase = "Pre-pull", Name = "Pre-pull", Note = plan.PrepullNote ?? "" };
-            foreach (var (jobText, names) in prepull)
-                row.Actions[jobText] = names ?? [];
-            BuildEntryActions(row, null, unknown);
-            if (row.ByJob.Count > 0)
-                plan.PrepullEntry = row;
-        }
 
         foreach (var entry in plan.Entries)
         {

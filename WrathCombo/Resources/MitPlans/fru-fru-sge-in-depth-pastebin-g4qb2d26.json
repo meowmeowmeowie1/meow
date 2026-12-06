@@ -130,13 +130,13 @@
       40150,
       40151
      ],
-     "delay": 16.5
+     "delay": 17.0
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "EukrasianPrognosis"
@@ -277,13 +277,13 @@
      "cast": [
       40170
      ],
-     "delay": 1.0
+     "delay": 1.5
     },
     "occurrence": 2
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Zoe",
@@ -302,13 +302,13 @@
      "cast": [
       40192
      ],
-     "delay": 2.5
+     "delay": 2.8
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1.2,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -816,13 +816,13 @@
      "cast": [
       40296
      ],
-     "delay": 3.5
+     "delay": 4.0
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -945,13 +945,13 @@
      "cast": [
       40174
      ],
-     "delay": 0.5
+     "delay": 1.5
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 0.5,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Panhaima"
@@ -969,13 +969,13 @@
       40239,
       40301
      ],
-     "delay": 1.0
+     "delay": 1.5
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "enabled": false,
    "actions": {
     "SGE": [
@@ -1115,13 +1115,13 @@
       40240,
       40298
      ],
-     "delay": 3.5
+     "delay": 4.0
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -1488,13 +1488,13 @@
      "cast": [
       40326
      ],
-     "delay": 1.0
+     "delay": 1.5
     },
     "occurrence": 1
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Pneuma"
@@ -1663,13 +1663,13 @@
      "cast": [
       40316
      ],
-     "delay": 4.0
+     "delay": 4.5
     },
     "occurrence": 2
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Panhaima"
@@ -1687,13 +1687,13 @@
      "cast": [
       40316
      ],
-     "delay": 11.8
+     "delay": 12.3
     },
     "occurrence": 2
    },
    "role": "ANY",
    "target": "self",
-   "lead": 1,
+   "lead": 1.5,
    "actions": {
     "SGE": [
      "Kerachole"
@@ -1710,7 +1710,7 @@
      "cast": [
       40316
      ],
-     "delay": 5.2
+     "delay": 5.7
     },
     "occurrence": 2
    },
@@ -1721,7 +1721,7 @@
      "Holos"
     ]
    },
-   "lead": 1,
+   "lead": 1.5,
    "note": "Holos was used on Polarizing Strikes 1, so it comes back here."
   },
   {
@@ -1795,11 +1795,5 @@
     ]
    }
   }
- ],
- "prepull": {
-  "SGE": [
-   "EukrasianPrognosis"
-  ]
- },
- "prepullNote": "Shield prepull; Zoe and Physis also possible but not necessary (Physis early if you do)."
+ ]
 }
