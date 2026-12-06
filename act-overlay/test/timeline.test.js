@@ -208,6 +208,64 @@ for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE
   Expect(`${label}: estimates within 1.5 s of the hit`, r.predicted > 0 && r.close / r.predicted >= 0.9, `${r.close}/${r.predicted}`);
 }
 
+// Review fixes: generic suggestions stay out of the ultimates; a late castbar is not shown twice;
+// rows with no castbar (Junction) become due from the timeline; UCoB's CombatantMemory and DSR's checkpoint.
+{
+  const S = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: true, partner: 'auto' });
+  const party = (e, jobs) => e.setParty(jobs.map((j, i) => ({ id: (0x10000001 + i).toString(16).toUpperCase(), job: j })));
+  const L = (type, f) => { const l = [type, 'ts']; for (const [i, v] of Object.entries(f)) l[i] = v; for (let i = 0; i < l.length; i++) if (l[i] === undefined) l[i] = ''; return l; };
+  const T0 = 2e9;
+
+  // generic: a raidwide-shaped castbar in FRU with no plan row up gives no suggestion
+  let e = new Engine(data, S());
+  e.setZone(1238); e.setPlayer('10000001', 'SGE'); party(e, ['SGE', 'WHM', 'PLD', 'WAR']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  const rw = [...e.generic.raidwideShape][0];
+  e.onStartsCasting('40000009', rw, '40000009', 5, T0 + 1000);
+  Expect('inside an ultimate: no generic suggestion (it would spend the plan\'s cooldowns)', e.tick(T0 + 2000, 60).generic.length === 0);
+
+  // late castbar: Burnished Glory 1 (0x9CEA, timeline 86.0) 1 s late is one row, BG2 keeps its name
+  e = new Engine(data, Object.assign(S(), { choices: { '1238/SGE': 'FRU Party Mit (sheet RzN4)' } }));
+  e.setZone(1238); e.setPlayer('10000001', 'SGE'); party(e, ['SGE', 'WHM', 'PLD', 'WAR']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  e.onStartsCasting('40000001', 0x9CEA, '40000001', 5, T0 + 82000);
+  let r = e.tick(T0 + 86500, 60);
+  const bg = r.upcoming.filter(x => /Burnished Glory/.test(x.entry.name)).map(x => `${x.entry.name}@${x.eta.toFixed(0)}`);
+  Expect('a castbar running late: its hit is not estimated again as the next one', !bg.some(n => /Burnished Glory 1@3\d/.test(n)) && bg.some(n => /Burnished Glory 2@3\d/.test(n)), bg.join(', '));
+
+  // Junction (no castbar): due from the timeline when it is time
+  e = new Engine(data, Object.assign(S(), { choices: { '1238/SGE': 'FRU Party Mit (sheet RzN4)' } }));
+  e.setZone(1238); e.setPlayer('10000001', 'SGE'); party(e, ['SGE', 'WHM', 'PLD', 'WAR']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  e.timeline.syncTo(497, T0 + 1000);
+  r = e.tick(T0 + 1000, 60);
+  const j = r.upcoming.filter(x => /Junction/.test(x.entry.name));
+  Expect('a raidwide with no castbar (Junction) is due from the timeline, for me and my co-healer', j.length === 2 && j.every(x => x.due), JSON.stringify(j.map(x => [x.mine, x.due, x.eta.toFixed(1)])));
+
+  // UCoB: the Neurolink CombatantMemory line moves the timeline to its phase
+  e = new Engine(data, S());
+  e.setZone(733); e.setPlayer('10000001', 'SCH'); party(e, ['SCH', 'AST']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  e.onLogLine(L('261', { 2: 'Add', 3: '40001234', 4: 'BNpcID', 5: '1E88FF', 6: 'Name', 7: 'Neurolink' }), T0 + 60000);
+  Expect('UCoB: Neurolink (CombatantMemory key / value pair) syncs the timeline to 100', Math.abs(e.timeline.position(T0 + 60000) - 100) < 1e-6, e.timeline.position(T0 + 60000));
+  e.onLogLine(L('267', { 4: '0A34', 5: '46B4' }), T0 + 70000);
+  Expect('UCoB: BattleTalk2 syncs too', Math.abs(e.timeline.position(T0 + 70000) - 1500) < 1e-6, e.timeline.position(T0 + 70000));
+
+  // DSR has no engage sync (checkpoints): the pull does not start the timeline at 0
+  e = new Engine(data, S());
+  e.setZone(968); e.setPlayer('10000001', 'WAR'); party(e, ['WAR', 'GNB']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  Expect('DSR: no engage sync, so the timeline waits for a phase sync', !e.timeline.running);
+
+  // FRU on a German client: the P3 sync matches the translated name
+  e = new Engine(data, S());
+  e.setZone(1238); e.setPlayer('10000001', 'SGE'); party(e, ['SGE', 'WHM']);
+  e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+  e.timeline.syncTo(470, T0);
+  e.onLogLine(L('25', { 2: '40000050', 3: 'Immerfrost-Kristall', 4: '10000001', 5: 'Me' }), T0 + 5000);
+  Expect('FRU P3 sync on a German client', Math.abs(e.timeline.position(T0 + 5000) - 488.8) < 1e-6, e.timeline.position(T0 + 5000));
+}
+
 // Every healer with every co-healer, in every ultimate: both get a plan; in FRU, a full replayed pull.
 {
   const H = ['WHM', 'SCH', 'AST', 'SGE'];

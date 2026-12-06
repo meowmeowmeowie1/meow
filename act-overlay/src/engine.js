@@ -167,6 +167,7 @@
         if (!ld) continue;
         const sync = Object.assign({}, s, {
           tests: s.params.map(([idx, vals]) => [idx, new RegExp(`^(?:${vals.join('|')})$`, 'i')]),
+          pairTests: (s.pairs || []).map(([k, v]) => [new RegExp(`^(?:${k})$`, 'i'), new RegExp(`^(?:${v})$`, 'i')]),
         });
         this.syncs.push(sync);
         for (const t of ld.types) {
@@ -202,12 +203,20 @@
       const pos = this.position(now);
       for (const s of list) {
         if (pos < s.s || pos > s.e) continue;
-        if (s.tests.every(([idx, re]) => re.test(line[idx] || ''))) { this.jumpFor(s, now); return true; }
+        if (Timeline.matches(s, line)) { this.jumpFor(s, now); return true; }
       }
       const o = this.overhang;
-      if (o && pos >= o.s && pos < o.e && list.includes(o.src) &&
-        o.src.tests.every(([idx, re]) => re.test(line[idx] || ''))) { this.jumpFor(o.src, now); return true; }
+      if (o && pos >= o.s && pos < o.e && list.includes(o.src) && Timeline.matches(o.src, line)) { this.jumpFor(o.src, now); return true; }
       return false;
+    }
+
+    static matches(s, line) {
+      if (!s.tests.every(([idx, re]) => re.test(line[idx] || ''))) return false;
+      // CombatantMemory key / value pairs: anywhere from field 4 on
+      return s.pairTests.every(([k, v]) => {
+        for (let i = 4; i + 1 < line.length; i += 2) if (k.test(line[i] || '') && v.test(line[i + 1] || '')) return true;
+        return false;
+      });
     }
 
     /** Unconditional jumps whose time has come. */
@@ -317,7 +326,7 @@
       if (this.inCombat && !inCombat) this.resetPull();
       if (!inCombat) this.joinedMidPull = false;
       // The pull starts the timeline (cactbot's first sync is the InCombat line at 0).
-      if (inCombat && !this.inCombat && this.timeline && !this.joinedMidPull) this.timeline.syncTo(0, now);
+      if (inCombat && !this.inCombat && this.timeline && !this.joinedMidPull && this.timeline.syncs.some(s => s.type === 'InCombat')) this.timeline.syncTo(0, now);
       this.inCombat = inCombat;
     }
     resetPull() {
@@ -569,7 +578,7 @@
       }
       for (const [entry, live] of this.live) if (!seen.has(entry) && now - live.hitTick > HIT_EXPIRY_MS) this.live.delete(entry);
       if (horizon > 0) result.upcoming = this.projectRows(now, horizon, whos, result);
-      if (this.settings.generic !== false && (!this.plan || !result.rows.length)) this.genericRows(now, job, result);
+      if (this.settings.generic !== false && !this.plan && !this.plansIn(this.zone).length) this.genericRows(now, job, result);
       return result;
     }
 
@@ -674,8 +683,15 @@
             if (u.rem - last > RESOLVE_GAP_MS / 1000) clusters.push(u.rem);
             last = u.rem;
           }
+          // A castbar of the trigger that is up is the next hit, at its own end (it may run late).
+          const pending = group.pendingCast(this.visibleOf(group, now));
+          const pe = pending ? (pending.end - now) / 1000 : NaN;
+          if (pending && pe > floor && pe < ceil) {
+            const tol = Math.min(5, clusters.length > 1 ? (clusters[1] - clusters[0]) / 2 : 5);
+            if (clusters.length && Math.abs(clusters[0] - pe) <= tol) clusters[0] = pe; else clusters.unshift(pe);
+          }
           // The rest of the hit happening right now is not the next one.
-          if (clusters.length && group.inLatestOccurrence(now) && clusters[0] <= RESOLVE_GAP_MS / 1000) clusters.shift();
+          else if (clusters.length && group.inLatestOccurrence(now) && clusters[0] <= RESOLVE_GAP_MS / 1000) clusters.shift();
           const want = entry.occurrence || 0;
           const offset = (entry.after ? entry.after.delay : 0) + ((entry.hit || 0) > 1 ? (entry.hit - 1) * (entry.interval || 0) : 0);
           let shown = 0;
@@ -692,7 +708,7 @@
             const hitAt = now + eta * 1000;
             const rowLead = entry.lead != null ? entry.lead : lead;
             out.push({
-              entry, eta, due: false, key: `${entry.id}~${occ}`, projected: true, mine: who.mine, aimedAtMe: null,
+              entry, eta, due: !entry.canFire && eta <= rowLead, key: `${entry.id}~${occ}`, projected: true, mine: who.mine, aimedAtMe: null,
               actions: acts.map(n => this.actionState(n, now, hitAt - Math.max(rowLead, 10) * 1000 - 5000, eta, who.id)),
             });
           });

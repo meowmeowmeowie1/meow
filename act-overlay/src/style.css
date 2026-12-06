@@ -61,12 +61,14 @@ body:not(.party-on) #party { display: none; }
 
 /* ---- the callout: my actions big and bold, my partner's under them in small type ---- */
 #callout {
-  position: absolute; left: 0; right: 0; top: var(--callout-y); z-index: 1;
+  position: absolute; left: 0; right: 0; top: var(--callout-y); z-index: 3;
   text-align: center; pointer-events: none; visibility: hidden;
   font-size: calc(14px * var(--callout-scale));
   text-shadow: 0 0 0.25em #000, 0 0 0.5em #000, 0.06em 0.06em 0 #000, -0.06em -0.06em 0 #000, 0.06em -0.06em 0 #000, -0.06em 0.06em 0 #000;
 }
 #callout.show { visibility: visible; }
+/* Keep the callout clear of the side table (and still centred on the screen). */
+body.view-split #callout { left: calc(2rem + min(29rem, 45vw)); right: calc(2rem + min(29rem, 45vw)); }
 #callout.pop { animation: pop 0.25s ease-out; }
 @keyframes pop { from { transform: scale(0.85); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
 #callout .c-what { font-size: 1.3em; font-weight: 600; color: #ffd76a; letter-spacing: 0.02em; }
@@ -82,7 +84,7 @@ body:not(.party-on) #party { display: none; }
 
 /* ---- the table: time left, cast name, mitigation needed; no header, no row lines ---- */
 #table {
-  display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.7rem; row-gap: 0.15rem;
+  display: grid; grid-template-columns: auto max-content minmax(0, 1fr); column-gap: 0.7rem; row-gap: 0.15rem;
   padding: 0.35rem 0.6rem; background: rgba(10, 12, 18, 0.55); border-radius: 0 0 0.4rem 0.4rem;
 }
 #table:empty { display: none; }
@@ -91,7 +93,7 @@ body:not(.party-on) #party { display: none; }
 #table .t-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 13rem; }
 #table .t-mit { font-weight: 600; }
 #table .sep { color: var(--muted); }
-#table .theirs { font-size: 0.78em; font-weight: 500; color: #cfe3ff; margin-left: 0.6em; white-space: nowrap; display: inline-block; }
+#table .theirs { font-size: 0.78em; font-weight: 500; color: #cfe3ff; margin-left: 0.6em; }
 #table .only-theirs .t-name { color: var(--muted); }
 #table .est > span { opacity: 0.85; }
 #table .due .t-eta { color: var(--press); }

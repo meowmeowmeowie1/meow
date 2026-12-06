@@ -196,6 +196,7 @@
 
   /** fromState: the current state at load (not a change): a pull already running is joined mid-pull. */
   function setCombat(inCombat, fromState, now = Date.now()) {
+    if (inCombat && !engine.inCombat && demo) { stopDemo(); $('s-demo').textContent = 'Play a demo'; }
     if (!combatKnown) {
       combatKnown = true;
       if (inCombat && fromState) engine.joinedMidPull = true; // which occurrence comes next is unknown
@@ -281,16 +282,19 @@
     }
     document.body.classList.toggle('idle', idle);
 
-    // Text to speech: my actions, once per hit (a hit leaving the screen is forgotten).
+    // Text to speech: each of my actions once per hit, when the callout says to press it (not while it
+    // still says "in N"). An overlay pinned to the table or party panel stays quiet (the callout speaks).
     const dueNow = new Set();
-    for (const r of out.rows.concat(out.generic)) {
+    const quiet = urlView === 'table' || urlView === 'party';
+    for (const r of out.rows.concat(out.generic, out.upcoming.filter(u => u.mine && u.due))) {
       if (!r.due) continue;
       const k = r.key || `g:${r.kind}:${r.id}:${r.start}`;
-      dueNow.add(k);
-      if (!settings.speak || spoken.has(k)) continue;
-      spoken.add(k);
-      const ready = r.actions.filter(a => a.state === 'ready').map(a => a.label);
-      if (ready.length) speak(ready.join(' and '));
+      for (const a of r.actions) dueNow.add(`${k}|${a.key}`);
+      if (!settings.speak || quiet) continue;
+      const now2 = r.actions.filter(a => a.state === 'ready' && !(a.wait > 0.05) && !spoken.has(`${k}|${a.key}`));
+      if (!now2.length) continue;
+      for (const a of now2) spoken.add(`${k}|${a.key}`);
+      speak(now2.map(a => a.label).join(' and '));
     }
     for (const k of spoken) if (!dueNow.has(k)) spoken.delete(k);
   }
@@ -316,8 +320,9 @@
       return first ? { first, acts: [...acts.values()] } : null;
     };
     const generic = out.generic.map(g => Object.assign({}, g, { entry: { name: g.kind === 'raidwide' ? 'Raidwide' : 'Tankbuster on you' } }));
-    const me = pick(out.rows.concat(generic));
-    const them = out.partner ? pick(out.partner.rows) : null;
+    // Rows with no castbar (a raidwide known only from the timeline) come from the estimates.
+    const me = pick(out.rows.concat(generic, out.upcoming.filter(r => r.mine && r.due)));
+    const them = out.partner ? pick(out.partner.rows.concat(out.upcoming.filter(r => !r.mine && r.due))) : null;
     let html = '';
     if (me) {
       html += `<div class="c-what">${esc(me.first.entry.name || me.first.entry.id)} · ${etaText(me.first.eta)}</div>` +
@@ -343,7 +348,9 @@
     const add = (r, mine) => {
       if (r.eta > settings.tableAhead || r.eta < -1) return;
       const name = r.entry.name || r.entry.id;
-      let row = rows.find(x => (x.entry === r.entry || x.name.toLowerCase() === name.toLowerCase()) && Math.abs(x.eta - r.eta) < 2);
+      // Same hit: the same row, or (when the two sheets name it differently) my row at the same time.
+      let row = rows.find(x => (x.entry === r.entry || x.name.toLowerCase() === name.toLowerCase()) && Math.abs(x.eta - r.eta) < 2) ||
+        (!mine && rows.find(x => Math.abs(x.eta - r.eta) < 1 && x.mine.length && !x.theirs.length));
       if (!row) { row = { entry: r.entry, name, eta: r.eta, mine: [], theirs: [], projected: true, due: false }; rows.push(row); }
       row.eta = Math.min(row.eta, r.eta);
       row.projected = row.projected && !!r.projected;

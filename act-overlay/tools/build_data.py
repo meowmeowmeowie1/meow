@@ -283,7 +283,7 @@ def parse_logdefs(path):
     return defs
 
 
-SYNC_RE = re.compile(r'(?P<type>[A-Z][A-Za-z]+)\s*(?P<params>\{.*\})(?P<args>\s.*)?$')
+SYNC_RE = re.compile(r'(?P<type>[A-Z][A-Za-z0-9]+)\s*(?P<params>\{.*\})(?P<args>\s.*)?$')
 WINDOW_RE = re.compile(r'(?:^|\s)window\s+(?:(?P<a>[0-9]+(?:\.[0-9]+)?),)?(?P<b>[0-9]+(?:\.[0-9]+)?)')
 JUMP_RE = re.compile(r'(?:^|\s)(?P<cmd>(?:force)?jump)\s+(?:"(?P<label>[^"]*)"|(?P<sec>[0-9]+(?:\.[0-9]+)?))')
 
@@ -306,9 +306,25 @@ def split_comment(rest):
     return rest, ''
 
 
+def parse_replace_sync(ts_path):
+    """cactbot's translations of the names in sync lines: English name -> [localized names]."""
+    out = {}
+    if not os.path.exists(ts_path):
+        return out
+    text = open(ts_path, encoding='utf-8').read()
+    for block in re.finditer(r"'replaceSync': \{(.*?)\n\s*\},", text, re.S):
+        for k, v in re.findall(r"^\s*'((?:[^'\\]|\\.)*)': '((?:[^'\\]|\\.)*)',", block.group(1), re.M):
+            k, v = k.replace("\\'", "'"), v.replace("\\'", "'")
+            out.setdefault(k, [])
+            if v not in out[k]:
+                out[k].append(v)
+    return out
+
+
 def parse_timeline(path, logdefs):
     syncs, items, labels, pending_labels = [], [], {}, []
     unsupported = {}
+    translations = parse_replace_sync(path[:-4] + '.ts')
     for raw in open(path, encoding='utf-8'):
         line = raw.strip()
         if not line or line.startswith('#'):
@@ -353,6 +369,10 @@ def parse_timeline(path, logdefs):
             for k, v in params.items():
                 if k == 'capture':
                     continue
+                # CombatantMemory: key / value pairs anywhere after the id (fields 4, 5, 6, ...)
+                if k == 'pair' and isinstance(v, list) and all(isinstance(x, dict) and 'key' in x and 'value' in x for x in v):
+                    keep['pair'] = [[x['key'], x['value']] for x in v]
+                    continue
                 vals = [v] if isinstance(v, str) else v if isinstance(v, list) and all(isinstance(x, str) for x in v) else None
                 if vals is None or k not in fields:
                     ok = False
@@ -363,6 +383,8 @@ def parse_timeline(path, logdefs):
                 continue
             if any(k not in NAME_KEYS for k in keep):
                 keep = {k: v for k, v in keep.items() if k not in NAME_KEYS}
+            else:  # only a name: add cactbot's translations so other client languages sync too
+                keep = {k: v + [re.escape(t) for n in v for t in translations.get(n, [])] for k, v in keep.items()}
             args = sm.group('args') or ''
             start, end = t - 2.5, t + 2.5
             wm = WINDOW_RE.search(args)
@@ -372,7 +394,9 @@ def parse_timeline(path, logdefs):
                 else:
                     start, end = t - float(wm.group('b')) / 2, t + float(wm.group('b')) / 2
             sync = {'t': t, 's': round(start, 3), 'e': round(end, 3), 'type': kind,
-                    'params': [[fields[k], vals] for k, vals in sorted(keep.items())]}
+                    'params': [[fields[k], vals] for k, vals in sorted(keep.items()) if k != 'pair']}
+            if 'pair' in keep:
+                sync['pairs'] = keep['pair']
             jm = JUMP_RE.search(args)
             if jm:
                 if jm.group('sec') is not None:
