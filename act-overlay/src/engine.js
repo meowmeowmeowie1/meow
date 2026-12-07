@@ -626,7 +626,9 @@
       }
       for (const [entry, live] of this.live) if (!seen.has(entry) && now - live.hitTick > HIT_EXPIRY_MS) this.live.delete(entry);
       if (horizon > 0) result.upcoming = this.projectRows(now, horizon, whos, result);
-      if (this.settings.generic !== false && !this.plan && !this.plansIn(this.zone).length) this.genericRows(now, job, result);
+      // Generic suggestions only where no plan covers my job (as the plugin): inside a planned duty they would
+      // spend the plan's cooldowns.
+      if (this.settings.generic !== false && !this.plan) this.genericRows(now, job, result);
       return result;
     }
 

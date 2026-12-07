@@ -29,7 +29,7 @@ namespace WrathCombo.Window.Tabs;
 /// </summary>
 internal static class MitigationTab
 {
-    private static readonly (string Fight, uint Territory, string Label)[] Ultimates =
+    private static readonly (string Fight, uint Territory, string Label)[] KnownFights =
     [
         ("UCOB", 733, "UCoB: The Unending Coil of Bahamut"),
         ("UWU", 777, "UWU: The Weapon's Refrain"),
@@ -38,6 +38,10 @@ internal static class MitigationTab
         ("TOP", 1122, "TOP: The Omega Protocol"),
         ("FRU", 1238, "FRU: Futures Rewritten"),
         ("UMAD", 1363, "UMAD: Dancing Mad"),
+        ("M9S", 1321, "M9S: AAC Heavyweight M1 (Savage)"),
+        ("M10S", 1323, "M10S: AAC Heavyweight M2 (Savage)"),
+        ("M11S", 1325, "M11S: AAC Heavyweight M3 (Savage)"),
+        ("M12S", 1327, "M12S: AAC Heavyweight M4 (Savage)"),
     ];
 
     private static readonly Job[] Jobs =
@@ -49,8 +53,8 @@ internal static class MitigationTab
         Job.BLM, Job.SMN, Job.RDM, Job.PCT,
     ];
 
-    // The ultimates, plus any other duty one of the loaded plans (your own) covers.
-    private static (string Fight, uint Territory, string Label)[] Fights = Ultimates;
+    // The ultimates and the savage tier, plus any other duty one of the loaded plans (your own) covers.
+    private static (string Fight, uint Territory, string Label)[] Fights = KnownFights;
     private static IReadOnlyList<MitPlan>? _fightsFor;
 
     private static void RefreshFights()
@@ -59,7 +63,7 @@ internal static class MitigationTab
         if (ReferenceEquals(plans, _fightsFor))
             return;
         _fightsFor = plans;
-        var list = Ultimates.ToList();
+        var list = KnownFights.ToList();
         foreach (var plan in plans)
         foreach (var territory in plan.Territory)
             if (list.FindIndex(f => f.Territory == territory) < 0)
@@ -100,7 +104,7 @@ internal static class MitigationTab
     {
         RefreshFights();
         ImGuiEx.TextWrapped("Auto-mitigation queues your mitigation into your rotation's weave slots shortly before a hit. " +
-                            "In the ultimates it can follow a fight plan (a community mitigation sheet): which cooldown goes on which hit, per job. " +
+                            "In the ultimates and in M9S-M12S savage it can follow a fight plan (a community mitigation sheet): which cooldown goes on which hit, per job. " +
                             "Pick your plan and role here, turn hits off (for example when your co-tank invulns them) and change the actions you use on each hit.");
         ImGui.Spacing();
         DrawStatus();
@@ -207,7 +211,7 @@ internal static class MitigationTab
     {
         ImGuiEx.TextWrapped("The ACT overlay shows the same plans on screen: your mitigation in big text in the middle when it is time " +
                             "(your co-healer's / co-tank's under it in smaller text), and a table at the side with the coming hits: " +
-                            "time left, cast name and the mitigation needed. Outside the ultimates it suggests mitigation for raidwide " +
+                            "time left, cast name and the mitigation needed. Where no plan covers your job it suggests mitigation for raidwide " +
                             "and tankbuster castbars. It runs in ACT's OverlayPlugin and works without this plugin.");
         if (ImGui.Button("Copy my settings for the ACT overlay"))
         {

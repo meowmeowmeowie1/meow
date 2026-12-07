@@ -9,7 +9,7 @@ Inputs:
                                          plugin by tools/vocabdump; regenerate when the vocabulary changes)
   WrathCombo/Data/BattleData/*.cs        the plugin's known raidwide / tankbuster / ignore lists
   Action.csv                             names, icons, recasts, charges, levels, cast shapes
-  cactbot (optional)                     the ultimates' fight timelines (ui/raidboss/data/*/ultimate/*.txt) and
+  cactbot (optional)                     the fight timelines (ui/raidboss/data/*/ultimate/*.txt, 07-dt/raid/r9s-r12s.txt) and
                                          log line layouts (resources/netlog_defs.ts), Apache-2.0, for the
                                          upcoming-hits table; without it the previous data.js timelines are kept
 """
@@ -211,6 +211,8 @@ TIMELINE_FILES = {
     887: '05-shb/ultimate/the_epic_of_alexander.txt', 968: '06-ew/ultimate/dragonsongs_reprise_ultimate.txt',
     1122: '06-ew/ultimate/the_omega_protocol.txt', 1238: '07-dt/ultimate/futures_rewritten.txt',
     1363: '07-dt/ultimate/dancing_mad.txt',
+    # AAC Heavyweight (M9S-M12S) savage
+    1321: '07-dt/raid/r9s.txt', 1323: '07-dt/raid/r10s.txt', 1325: '07-dt/raid/r11s.txt', 1327: '07-dt/raid/r12s.txt',
 }
 NAME_KEYS = {'source', 'target', 'name'}  # localized: ignored when an id-like key is also given
 

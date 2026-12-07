@@ -12,11 +12,12 @@ An [OverlayPlugin](https://github.com/OverlayPlugin/OverlayPlugin) overlay that 
   each one **active** (green, seconds left), **ready**, or **on cooldown** (crossed out, seconds until it is back),
   from everyone's presses in the log, with a count of what is up and what is on cooldown.
 
-In the ultimates (UCoB, UWU, TEA, DSR, TOP, FRU, UMAD) it follows the same fight plans as the MyTweak plugin
-(the community mitigation sheets). The callout comes from the boss's castbars, as in the plugin; the table also
-lists the hits whose castbar has not started yet, from the fight's timeline (cactbot's), kept in step with the
-fight. Elsewhere (optional) it suggests mitigation when a raidwide castbar starts, and tank cooldowns when a
-tankbuster castbar targets you.
+In the ultimates (UCoB, UWU, TEA, DSR, TOP, FRU, UMAD) and in the savage tier M9S-M12S (healers: the "Carry the
+Clear" PF healing plan) it follows the same fight plans as the MyTweak plugin (the community mitigation sheets).
+The callout comes from the boss's castbars, as in the plugin; the table also lists the hits whose castbar has not
+started yet, from the fight's timeline (cactbot's), kept in step with the fight. Where no plan covers your job
+(optional) it suggests mitigation when a raidwide castbar starts, and tank cooldowns when a tankbuster castbar
+targets you.
 
 It only reads ACT's log; it does not need the plugin or cactbot.
 
@@ -85,7 +86,8 @@ The list view loads action icons from xivapi.com; without internet it shows the 
 - `tools/bundle.py` builds `dist/mytweak-mit-overlay.html` (one file with everything inlined). The release
   workflow runs it and attaches the page to each release.
 - `tools/build_data.py <Action.csv> <cactbot checkout>` also rebuilds the fight timelines from cactbot's
-  `ui/raidboss/data/*/ultimate/*.txt` (Apache-2.0); without the checkout it keeps the ones in `src/data.js`.
+  `ui/raidboss/data/*/ultimate/*.txt` and `07-dt/raid/r9s-r12s.txt` (Apache-2.0); without the checkout it keeps
+  the ones in `src/data.js`.
 - Tests: `node test/timing.test.js`, `node test/engine.test.js`, `node test/timeline.test.js` (cactbot sync
   rules, and a replayed pull of every ultimate checking the table's estimates against the castbars), and with
   Playwright `node test/render.test.js [screenshot dir]` (after bundling).

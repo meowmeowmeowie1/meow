@@ -39,7 +39,8 @@
     BARD: 'BRD', MACHINIST: 'MCH', DANCER: 'DNC', BLACKMAGE: 'BLM', SUMMONER: 'SMN', REDMAGE: 'RDM', PICTOMANCER: 'PCT' };
   const PLAN_JOBS = ['PLD', 'WAR', 'DRK', 'GNB', 'WHM', 'SCH', 'AST', 'SGE', 'MNK', 'DRG', 'NIN', 'SAM', 'RPR', 'VPR',
     'BRD', 'MCH', 'DNC', 'BLM', 'SMN', 'RDM', 'PCT'];
-  const ULTIMATES = [[733, 'UCoB'], [777, 'UWU'], [887, 'TEA'], [968, 'DSR'], [1122, 'TOP'], [1238, 'FRU'], [1363, 'UMAD']];
+  const FIGHTS = [[733, 'UCoB'], [777, 'UWU'], [887, 'TEA'], [968, 'DSR'], [1122, 'TOP'], [1238, 'FRU'], [1363, 'UMAD'],
+    [1321, 'M9S'], [1323, 'M10S'], [1325, 'M11S'], [1327, 'M12S']];
 
   const toJob = v => {
     if (typeof v === 'number') return JOB_BY_ID[v] || '';
@@ -266,7 +267,7 @@
 
     // status line
     const job = out.job || '?';
-    const zone = ULTIMATES.find(u => u[0] === cur.zone);
+    const zone = FIGHTS.find(u => u[0] === cur.zone);
     const partner = out.partner ? ` · with ${out.partner.job}` : '';
     let status;
     if (demo) status = `Demo: ${demo.label}`;
@@ -552,7 +553,7 @@
     }
     script.unshift([t0, s => s.setCombat(true, t0)]);
     const plan = sim.resolvePlan(job, zone);
-    const name = (ULTIMATES.find(u => u[0] === zone) || [0, 'fight'])[1];
+    const name = (FIGHTS.find(u => u[0] === zone) || [0, 'fight'])[1];
     demo = { label: `${name} pull as ${job}${plan ? '' : ' (no plan for this job)'}`, sim, script, endAt: t0 + 132000 };
     cur = sim;
   }
@@ -622,8 +623,8 @@
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
       ['s-cscale', 'calloutScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
     for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).checked = settings[b];
-    const here = ULTIMATES.find(u => u[0] === engine.zone);
-    if (!$('s-fight').options.length) fill($('s-fight'), ULTIMATES.map(([t, n]) => [t, n]), here ? here[0] : 1238);
+    const here = FIGHTS.find(u => u[0] === engine.zone);
+    if (!$('s-fight').options.length) fill($('s-fight'), FIGHTS.map(([t, n]) => [t, n]), here ? here[0] : 1238);
     else if (here && !panel.dataset.fightPicked) { $('s-fight').value = here[0]; syncSelect($('s-fight')); }
     refreshPlans();
   }
