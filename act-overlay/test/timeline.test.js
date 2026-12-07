@@ -202,7 +202,8 @@ function replay(zone, myJob, partnerJob, early) {
 
 if (require.main !== module) { module.exports = { replay }; return; }
 
-for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [1238, 'SGE', 'WHM', -3], [1238, 'SGE', 'WHM', -8], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0]]) {
+for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE', 'WHM', 15], [1238, 'SGE', 'WHM', -3], [1238, 'SGE', 'WHM', -8], [968, 'WAR', 'GNB', 0], [1122, 'SCH', 'AST', 0], [887, 'PLD', 'DRK', 0], [777, 'WHM', 'SGE', 0], [733, 'AST', 'SGE', 0], [1363, 'SGE', 'WHM', 0],
+  [1321, 'SGE', 'WHM', 0], [1323, 'SCH', 'AST', 0], [1325, 'WHM', 'SGE', 0], [1327, 'AST', 'SCH', 0], [1327, 'SGE', 'WHM', 0]]) {
   const r = replay(zone, mine, partner, early);
   const label = `${zone} ${mine}+${partner}${early > 0 ? ` (phases ${early}s early)` : early < 0 ? ` (phases ${-early}s late)` : ''}`;
   console.log(`  ${label}: plans ${r.plan} / ${r.partnerPlan}; ${r.actual} castbar rows, ${r.predicted} shown ahead, ${r.close} within 1.5 s; ${r.phantom} estimates without a hit ${r.phantoms.slice(0, 6).join(', ')}`);
@@ -270,11 +271,52 @@ for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE
   Expect('FRU P3 sync on a German client', Math.abs(e.timeline.position(T0 + 5000) - 488.8) < 1e-6, e.timeline.position(T0 + 5000));
 }
 
-// Every healer with every co-healer, in every ultimate: both get a plan; in FRU, a full replayed pull.
+// Savage (M9S-M12S): the healer plans cover healers only, so a tank or DPS gets generic suggestions
+// there and a healer does not; M12S's P2 checkpoint (a pull that starts in P2) moves the timeline to P2.
+{
+  const S = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: true, partner: 'auto' });
+  const party = (e, jobs) => e.setParty(jobs.map((j, i) => ({ id: (0x10000001 + i).toString(16).toUpperCase(), job: j })));
+  const L = (type, f) => { const l = [type, 'ts']; for (const [i, v] of Object.entries(f)) l[i] = v; for (let i = 0; i < l.length; i++) if (l[i] === undefined) l[i] = ''; return l; };
+  const T0 = 3e9;
+  const pull = (zone, job) => {
+    const e = new Engine(data, S());
+    e.setZone(zone); e.setPlayer('10000001', job); party(e, [job, 'PLD', 'SGE', 'WHM', 'MNK', 'DRG', 'BRD', 'BLM'].filter((j, i, a) => a.indexOf(j) === i).slice(0, 8));
+    e.setCombat(false, T0 - 1000); e.setCombat(true, T0);
+    return e;
+  };
+  let e = pull(1321, 'WAR');
+  const rw = [...e.generic.raidwideShape][0];
+  e.onStartsCasting('40000009', rw, '40000009', 5, T0 + 1000);
+  let r = e.tick(T0 + 2000, 60);
+  Expect('M9S as WAR: no plan covers the job, so a raidwide castbar gives a generic suggestion', !r.plan && r.generic.length > 0, JSON.stringify(r.generic.map(g => g.actions || g.name)));
+  e = pull(1321, 'SGE');
+  e.onStartsCasting('40000009', rw, '40000009', 5, T0 + 1000);
+  r = e.tick(T0 + 2000, 60);
+  Expect('M9S as SGE: the healer plan covers the job, so no generic suggestion', !!r.plan && r.generic.length === 0, `${r.plan} ${r.generic.length}`);
+
+  // M12S P2 checkpoint: the pull starts at 0 and Lindschrat is added at once, which jumps to r12s-p2-start
+  e = pull(1327, 'SGE');
+  e.onLogLine(L('03', { 2: '40001234', 3: 'Lindschrat', 4: '00', 5: '64', 6: '0000', 7: '00', 9: '14380' }), T0 + 1000);
+  Expect('M12S: a pull from the P2 checkpoint (Lindschrat added) jumps the timeline to P2', Math.abs(e.timeline.position(T0 + 1000) - 3000.5) < 1e-6, e.timeline.position(T0 + 1000));
+  r = e.tick(T0 + 1000, 60);
+  const next = r.upcoming.filter(x => x.mine).map(x => x.entry.id);
+  Expect('M12S from the P2 checkpoint: the table shows the P2 rows, not P1\'s', next.length > 0 && next.every(id => id.startsWith('p2-')), next.join(', '));
+  // the same through the zone's ActorControl line
+  e = pull(1327, 'SGE');
+  e.onLogLine(L('33', { 2: '80037A2B', 3: '80000027', 4: '15', 5: '02', 6: '330A' }), T0 + 300);
+  Expect('M12S: the P2 checkpoint ActorControl line jumps the timeline to P2', Math.abs(e.timeline.position(T0 + 300) - 3000.5) < 1e-6, e.timeline.position(T0 + 300));
+  // a P1 pull stays in P1
+  e = pull(1327, 'SGE');
+  r = e.tick(T0 + 1000, 60);
+  const p1 = r.upcoming.filter(x => x.mine).map(x => x.entry.id);
+  Expect('M12S from the start: the table shows the P1 rows', p1.length > 0 && p1[0].startsWith('p1-'), p1.join(', '));
+}
+
+// Every healer with every co-healer, in every ultimate and savage fight: both get a plan; in FRU, a full replayed pull.
 {
   const H = ['WHM', 'SCH', 'AST', 'SGE'];
   const missing = [];
-  for (const zone of [733, 777, 887, 968, 1122, 1238, 1363]) for (const me of H) for (const them of H) {
+  for (const zone of [733, 777, 887, 968, 1122, 1238, 1363, 1321, 1323, 1325, 1327]) for (const me of H) for (const them of H) {
     if (me === them) continue;
     const e = new Engine(data, { lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: false, partner: 'auto' });
     e.setZone(zone); e.setPlayer('10000001', me);
@@ -282,7 +324,7 @@ for (const [zone, mine, partner, early] of [[1238, 'SGE', 'WHM', 0], [1238, 'SGE
     const r = e.tick(0, 60);
     if (!r.plan || !r.partner || r.partner.job !== them || !r.partner.plan) missing.push(`${zone} ${me}+${them}`);
   }
-  Expect('every healer pair in every ultimate: my plan and my co-healer\'s', missing.length === 0, missing.join(', '));
+  Expect('every healer pair in every ultimate and in M9S-M12S: my plan and my co-healer\'s', missing.length === 0, missing.join(', '));
   for (const me of H) for (const them of H) {
     if (me === them) continue;
     const r = replay(1238, me, them, 0);

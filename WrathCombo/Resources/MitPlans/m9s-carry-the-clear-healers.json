@@ -1,0 +1,798 @@
+{
+ "schema": 1,
+ "name": "M9S Healers (Carry the Clear PF plan)",
+ "source": "Carry the Clear: M9-12s PF Healing Plan by Space Out @Sargatanas (PDF, 29 Jan 2026 version)",
+ "fight": "M9S",
+ "territory": [
+  1321
+ ],
+ "jobs": [
+  "SCH",
+  "SGE",
+  "WHM",
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "killer-voice-1",
+   "phase": "Start",
+   "name": "Killer Voice (raidwide)",
+   "time": "00:10",
+   "trigger": {
+    "cast": [
+     45956
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   }
+  },
+  {
+   "id": "blast-beat-1",
+   "phase": "Start",
+   "name": "Blast Beat (bats cleanse) - as Vamp Stomp's castbar ends",
+   "time": "~00:35 - 00:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 4.1
+    },
+    "hits": 3,
+    "interval": 3.5,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "*Use when vamp stomp castbar ends to have up for 02:33 Crowd Kill. (Sch Expedient* / Sge Holos*: due as the Vamp Stomp castbar ends, ~5 s before the first bat; Ast Macro, no *, covers the bat hits.)"
+  },
+  {
+   "id": "brutal-rain-x3",
+   "phase": "Start",
+   "name": "Brutal Rain x3 (multi-hit)",
+   "time": "00:46 - 00:49",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 16.1
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Expedient, Sge Holos (pressed for Blast Beat). Ast: the sheet has '(or) Macro' here = the alternate row (off). The 01:01 Sadistic Screech has only grey Soil / Panhaima (leftovers of this row), so no row of its own."
+  },
+  {
+   "id": "brutal-rain-x3-alt-macro",
+   "phase": "Start",
+   "name": "Brutal Rain x3 (multi-hit) - Macro (alternate)",
+   "time": "00:46 - 00:49",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 16.1
+    },
+    "hits": 3,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate ('(or) Macro' on the sheet): Ast Macro here instead of at Blast Beat (~00:35). Extra note, Ast/Whm: I mostly prefer to mit my multi-hit stacks. But if you prefer, you can easily just map Macro/Bell to each Brutal Rain and call it a day. Do what feels best to you."
+  },
+  {
+   "id": "sadistic-screech-2",
+   "phase": "Coffinmaker",
+   "name": "Sadistic Screech (raidwide)",
+   "time": "02:18",
+   "trigger": {
+    "cast": [
+     45875
+    ],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 0.8
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Kerachole"
+    ]
+   },
+   "note": "Whm Temp / Ast Neutral of this cell: own row (sadistic-screech-2-temp-neutral), pressed 2 s before the hit so that Divine Grace / Suntouched last until the 02:51 Caress / Sun Sign."
+  },
+  {
+   "id": "sadistic-screech-2-temp-neutral",
+   "phase": "Coffinmaker",
+   "name": "Sadistic Screech (raidwide) - Temp / Neutral (late, for Finale Fatale)",
+   "time": "02:18",
+   "trigger": {
+    "cast": [
+     45875
+    ],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 0.8
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Ast: Important to pop neutral here even if you don't shield during burst. Lead 2 s (pressed ~02:16): Divine Grace / Suntouched (30 s) then last until ~02:46, for the 02:51 Caress / Sun Sign (due ~02:42). Temp / Neutral (20 s) still cover the 02:33 Crowd Kill (grey there)."
+  },
+  {
+   "id": "crowd-kill-1",
+   "phase": "Coffinmaker",
+   "name": "Crowd Kill (raidwide)",
+   "time": "02:33",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 15.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "Expedient"
+    ],
+    "SGE": [
+     "Zoe",
+     "Holos"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Boss gets 4 stacks here. Still up from before (grey on the sheet): Sch Soil, Whm Temp, Ast Neutral (pressed for 02:18). Expedient/Holos (pressed at ~00:30) are back ~02:30."
+  },
+  {
+   "id": "finale-fatale-1",
+   "phase": "Coffinmaker",
+   "name": "Finale Fatale (raidwide)",
+   "time": "02:51",
+   "trigger": {
+    "cast": [
+     45888,
+     45889
+    ],
+    "after": {
+     "cast": [
+      45888,
+      45889
+     ],
+     "delay": 1.2
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Ast: Consider this the highest priority damage event to shield. Still up from before (grey on the sheet): Sch Seraph, Expedient; Sge Holos. Whm Caress / Ast Sun Sign of this cell: own row (finale-fatale-1-caress-sunsign), due earlier, before Divine Grace / Suntouched run out."
+  },
+  {
+   "id": "finale-fatale-1-caress-sunsign",
+   "phase": "Coffinmaker",
+   "name": "Finale Fatale (raidwide) - Caress / Sun Sign (before Grace / Suntouched end)",
+   "time": "02:51",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 34.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 9,
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Ast: Consider this the highest priority damage event to shield. Caress / Sun Sign need Divine Grace / Suntouched (30 s) from the 02:18 Temp / Neutral (pressed ~02:16): due ~02:42, timed from the 02:18 Screech castbar (+34.2 s), as the Finale castbar shows only 6.2 s before the hit. Still up from before (grey on the sheet): Ast Neutral."
+  },
+  {
+   "id": "blast-beat-2-after",
+   "phase": "Coffinmaker",
+   "name": "Blast Beat (bats cleanse) - right after the last bat",
+   "time": "03:55 - 04:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 13.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "(after) on the sheet: right after the last bat hit, for Brutal Rain x4. Sheet conflict: Whm Temp / Ast Neutral were pressed at 02:18 (120 s recast) and are back only ~04:16, after this row's window, so they are not pressed here. The plan keeps them for 06:11: pressed by hand at ~04:16 they would be on cooldown at 06:11 (back ~06:16), and Temp (then pressed at 06:30) also at 08:19."
+  },
+  {
+   "id": "blast-beat-2-bell-macro",
+   "phase": "Coffinmaker",
+   "name": "Bell / Macro more than 5 s before Brutal Rain x4",
+   "time": "03:55 - 04:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 26.3
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 11,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "*Use more than 5s before multi-hit to have back for Hell in a Cell 2nd set. (Bell* / Macro* of the 03:55-04:00 row: due ~11 s before Brutal Rain x4, after the bats.)"
+  },
+  {
+   "id": "brutal-rain-x4",
+   "phase": "Coffinmaker",
+   "name": "Brutal Rain x4 (multi-hit)",
+   "time": "04:16 - 04:20",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45940
+     ],
+     "delay": 26.3
+    },
+    "hits": 4,
+    "interval": 1.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Deploy, Sge Zoe EukProg (pressed right after Blast Beat). The grey Whm Temp / Ast Neutral are up only if pressed by hand (sheet conflict, see 03:55-04:00). Ast: Sun Sign needs Suntouched from a Neutral pressed within the last 30 s: not usable here (the last Neutral was ~02:16)."
+  },
+  {
+   "id": "insatiable-thirst-1",
+   "phase": "Coffinmaker",
+   "name": "Insatiable Thirst (raidwide)",
+   "time": "04:30",
+   "trigger": {
+    "cast": [
+     45892
+    ],
+    "after": {
+     "cast": [
+      45892
+     ],
+     "delay": 3.3
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Soil, Sge Panhaima (pressed for Brutal Rain x4). Whm: Caress needs Divine Grace from a Temp pressed within the last 30 s: not usable here (the 03:55-04:00 Temp is on cooldown, sheet conflict; the last Temp was ~02:16). The grey Ast Sun Sign is not up either (not usable at 04:16)."
+  },
+  {
+   "id": "sadistic-screech-3",
+   "phase": "Adds",
+   "name": "Sadistic Screech (raidwide)",
+   "time": "04:44",
+   "trigger": {
+    "cast": [
+     45875
+    ],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 0.8
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Lookout for opportunities to cleave"
+  },
+  {
+   "id": "killer-voice-2",
+   "phase": "Adds",
+   "name": "Killer Voice (raidwide)",
+   "time": "05:05",
+   "trigger": {
+    "cast": [
+     45956
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "Recitation"
+    ],
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Sch: the sheet does not say which heal Recitation buffs. Whm/Ast: Bell/Macro (alternate) here = the alternate row (off)."
+  },
+  {
+   "id": "killer-voice-2-alt-bell-macro",
+   "phase": "Adds",
+   "name": "Killer Voice - Bell / Macro (alternate)",
+   "time": "05:05",
+   "trigger": {
+    "cast": [
+     45956
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate (small italic on the sheet): Bell/Macro here instead of before Brutal Rain x4 (03:55-04:00). 180 s recast: then not back for Amp + Spread 2 (07:11), but back for the Brutal Rain x5 alternate (08:19). 05:24 note: Tighter timing on this usage to have back for Brutal Rain at 08:19."
+  },
+  {
+   "id": "killer-voice-3",
+   "phase": "Adds",
+   "name": "Killer Voice (raidwide)",
+   "time": "05:24",
+   "trigger": {
+    "cast": [
+     45956
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "*Tighter timing on this usage to have back for Brutal Rain at 08:19"
+  },
+  {
+   "id": "sadistic-screech-4",
+   "phase": "Adds",
+   "name": "Sadistic Screech (raidwide)",
+   "time": "05:56",
+   "trigger": {
+    "cast": [
+     45875
+    ],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 0.8
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Sch: sheet conflict, Fey Illum is also used at 04:16 (Brutal Rain x4), 100 s earlier with a 120 s recast: on cooldown here (back ~06:11)."
+  },
+  {
+   "id": "crowd-kill-2",
+   "phase": "Adds End",
+   "name": "Crowd Kill (raidwide)",
+   "time": "06:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45875
+     ],
+     "delay": 15.2
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Boss gets 4 more (8 total) stacks here. Still up from before (grey on the sheet): Sch Soil; Sge Holos (pressed for 05:56). The grey Sch Fey Illum is not actually up: the 05:56 Fey Illum is on cooldown (see 05:56)."
+  },
+  {
+   "id": "finale-fatale-2",
+   "phase": "Adds End",
+   "name": "Finale Fatale (raidwide)",
+   "time": "06:30",
+   "trigger": {
+    "cast": [
+     45888,
+     45889
+    ],
+    "after": {
+     "cast": [
+      45888,
+      45889
+     ],
+     "delay": 1.2
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Whm: Temp is black on the sheet both here and at 06:11 (19 s apart, 120 s recast): the 06:11 Temperance covers this only if pressed late enough (20 s); otherwise it is on cooldown here."
+  },
+  {
+   "id": "amp-spread-1",
+   "phase": "Hell in the Cell",
+   "name": "Amp + Spread (stack/roles, 2 hits)",
+   "time": "06:49 - 06:58",
+   "trigger": {
+    "cast": [
+     45980,
+     45981
+    ],
+    "after": {
+     "cast": [
+      45980,
+      45981
+     ],
+     "delay": 0.8
+    },
+    "hits": 2,
+    "interval": 7.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "Expedient"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Panhaima"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Ultrasonic Amp (stack) + Spread (role cones), random order, ~7 s apart: press before the first."
+  },
+  {
+   "id": "amp-spread-2",
+   "phase": "Hell in the Cell",
+   "name": "Amp + Spread (stack/roles, 2 hits)",
+   "time": "07:11 - 07:18",
+   "trigger": {
+    "cast": [
+     45980,
+     45981
+    ],
+    "after": {
+     "cast": [
+      45980,
+      45981
+     ],
+     "delay": 0.8
+    },
+    "hits": 2,
+    "interval": 7.1,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Second Amp + Spread pair, after the 2nd Hell in a Cell towers: press before the first of the two. Whm Bell / Ast Macro: the Hell in a Cell 2nd set uses of the 03:55-04:00 note."
+  },
+  {
+   "id": "brutal-rain-x5",
+   "phase": "Undead Deathmatch",
+   "name": "Brutal Rain x5 (multi-hit)",
+   "time": "08:19 - 08:23",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45994,
+      45995
+     ],
+     "delay": 6.9
+    },
+    "hits": 5,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Whm/Ast: Bell (alternate) / Macro (alternate) here = the alternate row (off)."
+  },
+  {
+   "id": "brutal-rain-x5-alt-bell-macro",
+   "phase": "Undead Deathmatch",
+   "name": "Brutal Rain x5 (multi-hit) - Bell / Macro (alternate)",
+   "time": "08:19 - 08:23",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      45994,
+      45995
+     ],
+     "delay": 6.9
+    },
+    "hits": 5,
+    "interval": 1.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate (small italic on the sheet): Bell/Macro here instead of at Amp + Spread 2 (07:11), 180 s recast. Extra note, Ast/Whm: I mostly prefer to mit my multi-hit stacks. But if you prefer, you can easily just map Macro/Bell to each Brutal Rain and call it a day. Do what feels best to you."
+  }
+ ]
+}

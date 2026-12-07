@@ -9,7 +9,7 @@ let fails = 0;
 const Expect = (name, cond, detail = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${detail}`); if (!cond) fails++; };
 const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, overrides: {}, generic: true });
 
-// 1. Plan choice: the same plan as the plugin for every ultimate and job, solo and in a party.
+// 1. Plan choice: the same plan as the plugin for every ultimate and savage fight and job, solo and in a party.
 {
   const expected = require('./plan_choice.expected.json');
   let bad = 0;
@@ -24,7 +24,7 @@ const settings = () => ({ lead: 5, role: 'both', choices: {}, disabled: {}, over
       if ((got ? got.name : null) !== want) { bad++; console.log(`  mismatch ${x.territory} ${x.job} ${mode}: got ${got && got.name} want ${want}`); }
     }
   }
-  Expect('plan choice matches the plugin for all 7 fights x 21 jobs x solo/party', bad === 0, `${bad} mismatches`);
+  Expect('plan choice matches the plugin for all 11 fights x 21 jobs x solo/party', bad === 0, `${bad} mismatches`);
 }
 
 // 2. Replay: DSR, WAR main tank. Heavenly Heel (25543) P2 then P5; Ascalon's Might 6.5s after each Heel.

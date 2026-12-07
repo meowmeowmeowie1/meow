@@ -1,0 +1,1134 @@
+{
+ "schema": 1,
+ "name": "M10S Healers (Carry the Clear PF plan)",
+ "source": "Carry the Clear: M9-12s PF Healing Plan by Space Out @Sargatanas (PDF, 29 Jan 2026 version)",
+ "fight": "M10S",
+ "territory": [
+  1323
+ ],
+ "jobs": [
+  "SCH",
+  "SGE",
+  "WHM",
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "floater-dashes",
+   "phase": "Red bro",
+   "name": "Flame Floater x4 (Dashes)",
+   "time": "00:30 - 00:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46518
+     ],
+     "delay": 15.7
+    },
+    "hits": 4,
+    "interval": 3.2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Fey Illum (dashes) / Kera (dashes). Timed from the Hot Impact castbar (the Flame Floater castbar is not on the cactbot timeline)."
+  },
+  {
+   "id": "inferno-spreads-1",
+   "phase": "Red bro",
+   "name": "Alley-oop Inferno (Spreads)",
+   "time": "00:53",
+   "trigger": {
+    "cast": [
+     46528
+    ],
+    "after": {
+     "cast": [
+      46528
+     ],
+     "delay": 0.8
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Sheet: Deploy (spreads) / Zoe EukProg (spreads)."
+  },
+  {
+   "id": "cutback-pyrotation-1",
+   "phase": "Red bro",
+   "name": "Cutback Blaze + Pyrotation x3 (multi-hit)",
+   "time": "01:02 - 1:13",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46537
+     ],
+     "delay": 7.4
+    },
+    "hits": 3,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SummonSeraph",
+     "Consolation",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Press during the Cutback Blaze castbar (01:00): everything lasts through the 3 Pyrotation stacks (01:09-01:13). Philosophia is used again at 04:05 and 07:04 (180 s apart), so do not hold it."
+  },
+  {
+   "id": "divers-dare-1",
+   "phase": "Red bro",
+   "name": "Diver's Dare (Raidwide)",
+   "time": "01:22",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   }
+  },
+  {
+   "id": "slab-splash-1",
+   "phase": "Blue bro",
+   "name": "Awesome Slab/Splash (Spread/Stack)",
+   "time": "01:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46541
+     ],
+     "delay": 11.5
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Lands as Deep Blue comes back after Sickest Take-off. Still up for Double/Reverse Alley Oop (Proteans) at 02:06 (grey on the sheet): Soil, Kera."
+  },
+  {
+   "id": "divers-dare-2-pneuma",
+   "phase": "Blue bro",
+   "name": "Diver's Dare - Pneuma after Red Hot lands (optional)",
+   "time": "02:24",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46520,
+      46521
+     ],
+     "delay": 10.1
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Sge: Can Pneuma after fire bro lands for damage+healing. (Sheet note on the 02:24 Diver's Dare row, which has no healer cells; Red Hot is targetable again ~8 s after that Diver's Dare.)"
+  },
+  {
+   "id": "xtreme-spectacular",
+   "phase": "Both bros",
+   "name": "Xtreme Spectacular (multi-hit)",
+   "time": "02:48 - 02:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46553,
+      46554
+     ],
+     "delay": 7.8
+    },
+    "hits": 8,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Downtime. Send those gcds. Lead 7 so Soil/Kera are back for the 1st Insane Air bait (03:17). Whm Plenary / Ast Collective: next row (lead 3). Sch: Deploy right after the last hit (row after that)."
+  },
+  {
+   "id": "xtreme-spectacular-plenary-collective",
+   "phase": "Both bros",
+   "name": "Xtreme Spectacular (multi-hit) - Plenary / Collective",
+   "time": "02:48 - 02:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46553,
+      46554
+     ],
+     "delay": 7.8
+    },
+    "hits": 8,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet: Plenary / Collective on Xtreme Spectacular. Downtime. Send those gcds. Lead 3 (not 7 like Soil/Kera): Plenary's Confession (10 s) then lasts to ~02:55.7, past the big last hit (02:53.6), for the GCD heals the note asks for."
+  },
+  {
+   "id": "xtreme-spectacular-deploy-after",
+   "phase": "Both bros",
+   "name": "Xtreme Spectacular - Deploy (after)",
+   "time": "02:48 - 02:53",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46553,
+      46554
+     ],
+     "delay": 14.7
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Deploy (after): right after the last Xtreme Spectacular hit, in the downtime. Downtime. Send those gcds. The shield is still up for the 1st Insane Air bait (grey Deploy at 03:17)."
+  },
+  {
+   "id": "insane-air-1-hit-1",
+   "phase": "Both bros",
+   "name": "Insane Air (Spread/Stack/TB x4) - 1st",
+   "time": "03:17 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47255,
+      47256
+     ],
+     "delay": 3.0
+    },
+    "hits": 4,
+    "interval": 7.3,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Sheet: Soil (1st) / Zoe EukProg, Kera (1st) / Bell / Macro. Still up from before (grey on the sheet): Sch Deploy (from right after Xtreme Spectacular)."
+  },
+  {
+   "id": "insane-air-1-hit-3",
+   "phase": "Both bros",
+   "name": "Insane Air (Spread/Stack/TB x4) - 3rd",
+   "time": "03:17 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47257,
+      47258
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Sheet: Expedient (3rd) / Panhaima (3rd). Lead 2: Expedient (20 s) is then still up for the Diver's Dare at 03:50 (grey there). The grey Panhaima there is recent usage: its 15 s shield ends ~03:45."
+  },
+  {
+   "id": "divers-dare-3",
+   "phase": "Both bros",
+   "name": "Diver's Dare (Raidwide)",
+   "time": "3:50",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Expedient (3rd Insane Air bait). Grey Sge Panhaima = recent usage (its 15 s ended ~03:45). Lead 4 so Holos (20 s) and Seraph (22 s) still cover Fire/Watersnaking at 04:05 (grey there)."
+  },
+  {
+   "id": "firesnaking-1",
+   "phase": "Fire/Watersnaking",
+   "name": "Fire/Watersnaking (Raidwide)",
+   "time": "04:05",
+   "trigger": {
+    "cast": [
+     45953,
+     45954
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation"
+    ],
+    "SGE": [
+     "Philosophia"
+    ],
+    "WHM": [
+     "DivineCaress",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Seraph (summoned at 03:50), Sge Holos (03:50). Grey Sch Soil = recent usage: the 03:50 Soil (15 s) ends ~04:00. The sheet gives no GCD with Recitation (it buffs the next Adloquium/Concitation/Indomitability/Excogitation)."
+  },
+  {
+   "id": "inferno-alley-oop-snaking",
+   "phase": "Fire/Watersnaking",
+   "name": "Inferno/Alley-oop (Fire/Water Lps on walls)",
+   "time": "04:18",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46528
+     ],
+     "delay": 0.6
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Inferno spreads, then the Alley-oop proteans 0.6 s and 3.2 s later. Kera from the 03:50 Diver's Dare (pressed 4 s before it) is back ~2.2 s before the spreads: the row waits ~0.8 s for it."
+  },
+  {
+   "id": "slab-splash-inferno-bell-macro-alt",
+   "phase": "Fire/Watersnaking",
+   "name": "Slab/Splash + Inferno (Spreads) - Bell / Macro (alternate)",
+   "time": "04:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46528
+     ],
+     "delay": 0.7
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "*Alternate usage. Earliest next usage is end of split arena. (Italic Bell/Macro (alternate) on the sheet: with their 180 s recast this replaces the Bell/Macro at Insane Air 03:17, and the next one is then ready only at the end of split arena, not for the 07:06 row.)"
+  },
+  {
+   "id": "hot-aerial",
+   "phase": "Fire/Watersnaking",
+   "name": "Hot Aerial x4 (Fire far jumps)",
+   "time": "04:50 - 04:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46532
+     ],
+     "delay": 1.5
+    },
+    "hits": 4,
+    "interval": 2.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sge: Kera from 04:18 is back ~4.7 s before the 1st jump (tight 30 s chain 03:50 / 04:18 / 04:50 / 05:22 / 05:49)."
+  },
+  {
+   "id": "slab-splash-3-pneuma",
+   "phase": "Fire/Watersnaking",
+   "name": "Slab/Splash (Spread/Stack)",
+   "time": "05:04 - 05:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46541
+     ],
+     "delay": 11.6
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SGE": [
+     "Pneuma"
+    ]
+   },
+   "note": "Sheet row: Slab/Splash (Spread/Stack) + Cutback Blaze; Sge Pneuma (GCD heal + damage), Sch Soil for the Blaze (next row)."
+  },
+  {
+   "id": "cutback-blaze-2-soil",
+   "phase": "Fire/Watersnaking",
+   "name": "Cutback Blaze - Soil (Blaze)",
+   "time": "05:04 - 05:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46537
+     ],
+     "delay": 0.9
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Sheet: Soil (Blaze). Lead 1.5: Soil goes down just before the Blaze (after the Slab/Splash), so its 15 s still covers the 05:22 Diver's Dare (grey there; it ends only ~0.2 s after that hit, so do not place it earlier)."
+  },
+  {
+   "id": "divers-dare-4",
+   "phase": "Fire/Watersnaking",
+   "name": "Diver's Dare (Raidwide)",
+   "time": "05:22",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Soil (Cutback Blaze 05:07). Sch Deploy / Sge Zoe EukProg right after this hit (next row)."
+  },
+  {
+   "id": "divers-dare-4-shield-after",
+   "phase": "Fire/Watersnaking",
+   "name": "Diver's Dare - Deploy / Zoe EukProg (after)",
+   "time": "05:22",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46520,
+      46521
+     ],
+     "delay": 2.0
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "*Shield asap to get back for split arena. (Sheet: Deploy* (after) / Zoe EukProg* (after); the shields are still up for the first Scathing Steam, grey at 05:49.)"
+  },
+  {
+   "id": "scathing-steam-1-3",
+   "phase": "Deep Aerial (Bubble)",
+   "name": "Scathing Steam x3 (Raidwide)",
+   "time": "05:49 - 06:06",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46533,
+      46534
+     ],
+     "delay": 2.1
+    },
+    "hits": 3,
+    "interval": 8.4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Watch the spot healing on this mech for bubble and tether players. Still up from before (grey on the sheet): Sch Deploy, Sge Zoe EukProg (shields from right after the 05:22 Diver's Dare). Kera/Temp/Neutral come back only ~2-4 s before the 1st hit."
+  },
+  {
+   "id": "scathing-steam-4-6",
+   "phase": "Deep Aerial (Bubble)",
+   "name": "Scathing Steam x3 (Raidwide) - 2nd set",
+   "time": "06:15 - 06:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46535,
+      46536
+     ],
+     "delay": 2.1
+    },
+    "hits": 3,
+    "interval": 8.6,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Sheet: Seraph, Soil (last) / Holos, Kera (last) / Plenary / Collective. Soil and Kera on the last hit, Plenary and Collective on the 2nd (separate rows)."
+  },
+  {
+   "id": "scathing-steam-5-plenary-collective",
+   "phase": "Deep Aerial (Bubble)",
+   "name": "Scathing Steam x3 (Raidwide) - 2nd set, 2nd hit",
+   "time": "06:15 - 06:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46535,
+      46536
+     ],
+     "delay": 2.1
+    },
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "The sheet puts Plenary/Collective on this set without a hit; from the 05:22 Diver's Dare they are back only ~2-3 s after its 1st hit (60 s recast), so this row is for the 2nd hit."
+  },
+  {
+   "id": "scathing-steam-6-soil-kera",
+   "phase": "Deep Aerial (Bubble)",
+   "name": "Scathing Steam - Soil / Kera (last)",
+   "time": "06:15 - 06:32",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46535,
+      46536
+     ],
+     "delay": 2.1
+    },
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Soil (last) / Kera (last). Still up for the Diver's Dare at 06:41 (grey on the sheet): Soil, Kera."
+  },
+  {
+   "id": "split-soil-kera-early",
+   "phase": "Split Arena",
+   "name": "Inferno (Spreads) + Alley Oop - Soil / Kera (early)",
+   "time": "07:06 + 07:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46520,
+      46521
+     ],
+     "delay": 24.9
+    },
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 8,
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Soil (early) / Kera (early): as soon as they are back, before the Inferno castbar, so they are back again for Slab + Diver's Dare at 07:30. Timed from the 06:41 Diver's Dare (the split-arena castbars are not on the cactbot timeline)."
+  },
+  {
+   "id": "split-inferno-alley-oop",
+   "phase": "Split Arena",
+   "name": "Inferno (Spreads) + Alley Oop",
+   "time": "07:06 + 07:11",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46520,
+      46521
+     ],
+     "delay": 24.9
+    },
+    "hits": 2,
+    "interval": 5.6,
+    "occurrence": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "All healers: I heavily recommend having planned spread healing tools for split arena. You take over 300k unmitigated in 13s while being mostly out of range of one light party. Still up for Pyrotation (Pair Stacks) 07:19 (grey on the sheet): Expedient, Philosophia."
+  },
+  {
+   "id": "split-slab-divers-dare",
+   "phase": "Split Arena",
+   "name": "Slab (Lp stacks) + Diver's Dare",
+   "time": "07:30 - 7:34",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46541
+     ],
+     "delay": 11.3
+    },
+    "hits": 2,
+    "interval": 4.7,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Pneuma",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Slab LP stacks, then Diver's Dare 4.7 s later. Soil/Kera from the split (early) come back just before the stacks."
+  },
+  {
+   "id": "xtreme-snaking",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Xtreme Fire/Watersnaking (Raidwide)",
+   "time": "07:50",
+   "trigger": {
+    "cast": [
+     46510,
+     46511
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Concitation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "insane-air-2-hit-1",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Insane Air 2 (Spread/Stack/TB x4) - first",
+   "time": "08:07 - 08:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46566,
+      46567
+     ],
+     "delay": 3.0
+    },
+    "hits": 4,
+    "interval": 10.4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Seraphism/Seraph/Soil (first+last) / Panhaima/Kera (first+last). Soil and Kera again on the last bait; Seraph on the 2nd bait (it is back only then)."
+  },
+  {
+   "id": "insane-air-2-hit-1-temp-neutral-alt",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Insane Air 2 - Temp/Caress / Neutral/Sun Sign (alternate)",
+   "time": "08:07 - 08:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46566,
+      46567
+     ],
+     "delay": 3.0
+    },
+    "hits": 4,
+    "interval": 10.4,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Whm/Ast: May use Temp/Neutral here instead as the boss may die anyways. (Italic (alternate)* on the sheet: replaces the Temp/Neutral at the 08:49 Diver's Dare and the Caress/Sun Sign at 09:04.)"
+  },
+  {
+   "id": "insane-air-2-hit-2-seraph",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Insane Air 2 - Seraph (2nd)",
+   "time": "08:07 - 08:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46568,
+      46569
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ]
+   },
+   "note": "The sheet has Seraph with Seraphism at the start of Insane Air 2, but the Seraph summoned at 06:13 is back only ~08:08 (after the 1st bait, 120 s recast): summon it for the 2nd bait."
+  },
+  {
+   "id": "insane-air-2-hit-3",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Insane Air 2 - 3rd",
+   "time": "08:07 - 08:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46568,
+      46569
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet: Plenary (3rd) / Collective (3rd)."
+  },
+  {
+   "id": "insane-air-2-hit-4",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Insane Air 2 - last",
+   "time": "08:07 - 08:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46568,
+      46569
+     ],
+     "delay": 3.0
+    },
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Soil (first+last) / Kera (first+last). Still up for the Diver's Dare at 08:49 (grey on the sheet): Soil, Kera."
+  },
+  {
+   "id": "divers-dare-7",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Diver's Dare (Raidwide)",
+   "time": "08:49",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 7
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Soil, Sge Kera (last Insane Air 2 bait). Lead 1.5: Temp/Neutral (20 s) pressed just before this hit still cover the 1st protean and the Inferno at 09:04-09:07 (grey there). If you took the Insane Air 2 alternate, Temp/Neutral are already used."
+  },
+  {
+   "id": "alley-oop-inferno-final",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Reverse/Double Alley + Inferno (Spreads)",
+   "time": "09:04 + 09:07",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46520,
+      46521
+     ],
+     "delay": 16.1
+    },
+    "hits": 2,
+    "interval": 2.2,
+    "occurrence": 7
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ],
+    "WHM": [
+     "DivineCaress"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Whm Temp, Ast Neutral (pressed just before the 08:49 Diver's Dare: up to ~09:04.5, through the 1st protean and the Inferno; the protean repeat ~0.4 s later can fall just outside). Still up for Pyrotation x3 at 09:16-09:20 (grey on the sheet): Expedient, Holos."
+  },
+  {
+   "id": "divers-dare-8",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Diver's Dare + Diver's Dare (Spreads) - 1st",
+   "time": "09:29 - 09:38",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 8
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Pneuma"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sge: Kera on the 2nd Diver's Dare (next row)."
+  },
+  {
+   "id": "divers-dare-9-kera",
+   "phase": "Fire/Watersnaking 2",
+   "name": "Diver's Dare + Diver's Dare (Spreads) - 2nd",
+   "time": "09:29 - 09:38",
+   "trigger": {
+    "cast": [
+     46520,
+     46521
+    ],
+    "occurrence": 9
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Kera (2nd). Enrage (Over the Falls) at ~10:00."
+  }
+ ]
+}

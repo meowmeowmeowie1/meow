@@ -880,5 +880,509 @@
 "job": "PCT",
 "solo": "UMAD DPS Mit (venaa)",
 "party": "UMAD DPS Mit (venaa)"
+},
+{
+"territory": 1321,
+"job": "PLD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "WAR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "DRK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "GNB",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "WHM",
+"solo": "M9S Healers (Carry the Clear PF plan)",
+"party": "M9S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1321,
+"job": "SCH",
+"solo": "M9S Healers (Carry the Clear PF plan)",
+"party": "M9S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1321,
+"job": "AST",
+"solo": "M9S Healers (Carry the Clear PF plan)",
+"party": "M9S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1321,
+"job": "SGE",
+"solo": "M9S Healers (Carry the Clear PF plan)",
+"party": "M9S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1321,
+"job": "MNK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "DRG",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "NIN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "SAM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "RPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "BRD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "MCH",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "DNC",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "BLM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "SMN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "RDM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1321,
+"job": "PCT",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "PLD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "WAR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "DRK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "GNB",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "WHM",
+"solo": "M10S Healers (Carry the Clear PF plan)",
+"party": "M10S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1323,
+"job": "SCH",
+"solo": "M10S Healers (Carry the Clear PF plan)",
+"party": "M10S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1323,
+"job": "AST",
+"solo": "M10S Healers (Carry the Clear PF plan)",
+"party": "M10S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1323,
+"job": "SGE",
+"solo": "M10S Healers (Carry the Clear PF plan)",
+"party": "M10S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1323,
+"job": "MNK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "DRG",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "NIN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "SAM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "RPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "BRD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "MCH",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "DNC",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "BLM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "SMN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "RDM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1323,
+"job": "PCT",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "PLD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "WAR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "DRK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "GNB",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "WHM",
+"solo": "M11S Healers (Carry the Clear PF plan)",
+"party": "M11S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1325,
+"job": "SCH",
+"solo": "M11S Healers (Carry the Clear PF plan)",
+"party": "M11S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1325,
+"job": "AST",
+"solo": "M11S Healers (Carry the Clear PF plan)",
+"party": "M11S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1325,
+"job": "SGE",
+"solo": "M11S Healers (Carry the Clear PF plan)",
+"party": "M11S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1325,
+"job": "MNK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "DRG",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "NIN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "SAM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "RPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "BRD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "MCH",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "DNC",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "BLM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "SMN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "RDM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1325,
+"job": "PCT",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "PLD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "WAR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "DRK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "GNB",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "WHM",
+"solo": "M12S Healers (Carry the Clear PF plan)",
+"party": "M12S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1327,
+"job": "SCH",
+"solo": "M12S Healers (Carry the Clear PF plan)",
+"party": "M12S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1327,
+"job": "AST",
+"solo": "M12S Healers (Carry the Clear PF plan)",
+"party": "M12S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1327,
+"job": "SGE",
+"solo": "M12S Healers (Carry the Clear PF plan)",
+"party": "M12S Healers (Carry the Clear PF plan)"
+},
+{
+"territory": 1327,
+"job": "MNK",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "DRG",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "NIN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "SAM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "RPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "VPR",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "BRD",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "MCH",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "DNC",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "BLM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "SMN",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "RDM",
+"solo": null,
+"party": null
+},
+{
+"territory": 1327,
+"job": "PCT",
+"solo": null,
+"party": null
 }
 ]

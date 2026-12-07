@@ -1,0 +1,1195 @@
+{
+ "schema": 1,
+ "name": "M11S Healers (Carry the Clear PF plan)",
+ "source": "Carry the Clear: M9-12s PF Healing Plan by Space Out @Sargatanas (PDF, 29 Jan 2026 version)",
+ "fight": "M11S",
+ "territory": [
+  1325
+ ],
+ "jobs": [
+  "SCH",
+  "SGE",
+  "WHM",
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "crown-of-arcadia-1",
+   "phase": "Start",
+   "name": "Crown of Arcadia (raidwide)",
+   "time": "0:10",
+   "trigger": {
+    "cast": [
+     46086
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Extra note on the sheet, Ast/Whm: Consider dumping single targets on healers/casters especially in this fight as damage has amped up considerably and most of it is physical. Sheet: GCD shields are mostly omitted but still recommended unless you know you will live."
+  },
+  {
+   "id": "raw-steel-trophy-1",
+   "phase": "Start",
+   "name": "Raw Steel Trophy (Scythe/Axe) - Zoe EukProg",
+   "time": "00:25",
+   "trigger": {
+    "cast": [
+     46114,
+     46115
+    ],
+    "after": {
+     "cast": [
+      46114,
+      46115
+     ],
+     "delay": 7.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Axe or Scythe first (random): Axe = tank buster 00:24 + party spreads 00:25, Scythe = party stack + tank cleaves 00:25. Lead 4: the 30 s shield then lasts past the 00:50 weapon (grey Zoe EukProg there). Ast Macro is its own row (lead 6). Still up from before (grey on the sheet): Whm Bell (from 00:10). Sch: Deploy (after) is a later row."
+  },
+  {
+   "id": "raw-steel-trophy-1-macro",
+   "phase": "Start",
+   "name": "Raw Steel Trophy (Scythe/Axe) - Macro",
+   "time": "00:25",
+   "trigger": {
+    "cast": [
+     46114,
+     46115
+    ],
+    "after": {
+     "cast": [
+      46114,
+      46115
+     ],
+     "delay": 7.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 6,
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Lead 6 so Macro (180 s recast) is back before the 03:14 - 03:40 (middle) row is due. Axe or Scythe first (random); party hit 00:25."
+  },
+  {
+   "id": "raw-steel-trophy-1-deploy-after",
+   "phase": "Start",
+   "name": "Raw Steel Trophy - Deploy right after the hit",
+   "time": "00:25",
+   "trigger": {
+    "cast": [
+     46114,
+     46115
+    ],
+    "after": {
+     "cast": [
+      46114,
+      46115
+     ],
+     "delay": 7.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Deploy (after) on the sheet: Adlo + Deployment Tactics right after the 00:25 hit; the shields are still up for Assault Evolved at 00:50 (grey Deploy there)."
+  },
+  {
+   "id": "assault-evolved-x3-1",
+   "phase": "Start",
+   "name": "Assault Evolved x3 (weapons)",
+   "time": "00:50 - 01:00",
+   "trigger": {
+    "cast": [
+     46103
+    ],
+    "after": {
+     "cast": [
+      46103
+     ],
+     "delay": 2.1
+    },
+    "hits": 3,
+    "interval": 5.1,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Weapon hits ~00:50, 00:55, 01:00. Still up from before (grey on the sheet): Sch Deploy (Adlo/Deployment from 00:25), Sge Zoe EukProg (shield from 00:21, lasts 30 s)."
+  },
+  {
+   "id": "comet-1-assault-x3-2",
+   "phase": "Start",
+   "name": "Comet (stack/spread) + Assault Evolved x3 (weapons)",
+   "time": "01:30 + 01:34 - 01:45",
+   "trigger": {
+    "cast": [
+     46100,
+     46101
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Comet spreads or Crushing Comet stack at 01:30 (random order), then three weapon hits 01:34 - 01:45."
+  },
+  {
+   "id": "comet-2-crown-of-arcadia-2",
+   "phase": "Start",
+   "name": "Comet (stack/spread) + Crown of Arcadia",
+   "time": "01:56 + 02:02",
+   "trigger": {
+    "cast": [
+     46100,
+     46101
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Concitation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "GCD shields before the second Comet / Crushing Comet (01:56); they last 30 s, through Crown of Arcadia (02:02)."
+  },
+  {
+   "id": "dance-of-domination",
+   "phase": "Start",
+   "name": "Dance of Domination x7 (raidwides) + Hurricane pairs",
+   "time": "02:21 - 02:25 + 02:30",
+   "trigger": {
+    "cast": [
+     47035
+    ],
+    "after": {
+     "cast": [
+      47035
+     ],
+     "delay": 6.7
+    },
+    "hits": 7,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Zoe",
+     "Kerachole",
+     "Pneuma"
+    ]
+   },
+   "note": "7 raidwide hits 02:21 - 02:25, Hurricane pair stacks 02:30. Sheet note: Feels bad to not map mit to this on some healers, but the party should have a lot here. Sge Panhaima / Whm Bell / Ast Macro (alternate) are their own rows (off)."
+  },
+  {
+   "id": "dance-of-domination-alt-panhaima",
+   "phase": "Start",
+   "name": "Dance of Domination - Panhaima (alternate)",
+   "time": "02:21 - 02:25 + 02:30",
+   "trigger": {
+    "cast": [
+     47035
+    ],
+    "after": {
+     "cast": [
+      47035
+     ],
+     "delay": 6.7
+    },
+    "hits": 7,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "enabled": false,
+   "actions": {
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Alternate (italic on the sheet, *): Panhaima here instead of the 00:50 one (120 s recast: after 00:50 it is back only at ~02:45). Used here it is back only at ~04:14, so the 03:14 (early) Panhaima is lost too. Sheet note: Feels bad to not map mit to this on some healers, but the party should have a lot here."
+  },
+  {
+   "id": "dance-of-domination-alt-bell",
+   "phase": "Start",
+   "name": "Dance of Domination - Bell (alternate)",
+   "time": "02:21 - 02:25 + 02:30",
+   "trigger": {
+    "cast": [
+     47035
+    ],
+    "after": {
+     "cast": [
+      47035
+     ],
+     "delay": 6.7
+    },
+    "hits": 7,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Alternate (italic on the sheet, *): Bell here instead of the 00:10 one (180 s recast: after 00:10 it is back only at ~03:06). Used here it is back only at ~05:14, so the 03:14 - 03:40 (middle) Bell is lost too; back for 06:30. Sheet note: Feels bad to not map mit to this on some healers, but the party should have a lot here."
+  },
+  {
+   "id": "dance-of-domination-alt-macro",
+   "phase": "Start",
+   "name": "Dance of Domination - Macro (alternate)",
+   "time": "02:21 - 02:25 + 02:30",
+   "trigger": {
+    "cast": [
+     47035
+    ],
+    "after": {
+     "cast": [
+      47035
+     ],
+     "delay": 6.7
+    },
+    "hits": 7,
+    "interval": 0.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 7,
+   "enabled": false,
+   "actions": {
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate (italic on the sheet, *): Macro here instead of the 00:25 one (180 s recast: after 00:25 it is back only at ~03:19). Used here it is back only at ~05:14, so the 03:14 - 03:40 (middle) Macro is lost too; back for 06:45. Sheet note: Feels bad to not map mit to this on some healers, but the party should have a lot here."
+  },
+  {
+   "id": "charybdistopia",
+   "phase": "Blue phase",
+   "name": "Charybdistopia (HP set to 1) - healing buffs",
+   "time": "03:00",
+   "trigger": {
+    "cast": [
+     46117
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "PhysisII"
+    ],
+    "WHM": [
+     "Asylum"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Sheet note: Try and help buff shields/healing here. Can put single targets like krasis on healer/caster. (02:44 Raw Steel Trophy before it has no mits, sheet note: Don't heal!) Ast: this Neutral is also the Neutral of Neutral/Sun Sign (early) at 03:14 (120 s recast, lasts 20 s)."
+  },
+  {
+   "id": "assault-evolved-x7-early",
+   "phase": "Blue phase",
+   "name": "Assault Evolved x7 (Ultimate Trophy Weapons) - early",
+   "time": "03:14 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47085
+     ],
+     "delay": 9.9
+    },
+    "hits": 6,
+    "interval": 5.1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Concitation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "(early) on the sheet: before the first weapon hit (03:14.5; cactbot lists 6 weapon hits to 03:40), due as the Ultimate Trophy Weapons castbar ends. Whm Caress (early) is the next row (lead 5, 10 s barrier). Ast: Neutral/Sun Sign (early) on the sheet - the Neutral is the 03:00 one (120 s recast, still up), so only Sun Sign is new here."
+  },
+  {
+   "id": "assault-evolved-x7-early-caress",
+   "phase": "Blue phase",
+   "name": "Assault Evolved x7 - Divine Caress (early)",
+   "time": "03:14 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47085
+     ],
+     "delay": 9.9
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 5,
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "Temp/Caress (early) on the sheet. Caress (10 s barrier) 5 s before weapon hit 1 (03:14.5), inside the Divine Grace window of the Temperance pressed at 03:04.5 (30 s)."
+  },
+  {
+   "id": "assault-evolved-x7-middle",
+   "phase": "Blue phase",
+   "name": "Assault Evolved x7 - middle (3rd weapon)",
+   "time": "03:14 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47085
+     ],
+     "delay": 9.9
+    },
+    "hits": 6,
+    "interval": 5.1,
+    "hit": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "(middle) on the sheet: before the 3rd weapon hit (~03:25). Sge: Kera (middle) comes ~20 s after Kera (early) but Kerachole has a 30 s recast - back only at ~03:35 (sheet conflict)."
+  },
+  {
+   "id": "assault-evolved-x7-late",
+   "phase": "Blue phase",
+   "name": "Assault Evolved x7 - late (5th weapon)",
+   "time": "03:14 - 03:40",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47085
+     ],
+     "delay": 9.9
+    },
+    "hits": 6,
+    "interval": 5.1,
+    "hit": 5
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "(late) on the sheet: before the 5th weapon hit (~03:35); Seraph / Holos then also cover the 03:46 Powerful Gust."
+  },
+  {
+   "id": "gust-one-and-only",
+   "phase": "Blue phase",
+   "name": "Powerful Gust + One and Only (raidwide)",
+   "time": "03:47 + 04:01",
+   "trigger": {
+    "cast": [
+     46122
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Powerful Gust (wind cones) 03:46, One and Only raidwide 04:00. Soil / Kera last 15 s: timed for One and Only (the 3-star hit); pressed at the Gust they would only just reach it."
+  },
+  {
+   "id": "meteorain-extra-soil-kera",
+   "phase": "Meteorain",
+   "name": "Meteorain castbar - extra Soil / Kera (optional)",
+   "time": "05:00",
+   "trigger": {
+    "cast": [
+     46132
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet note, Sge/Sch: Soil/Kera after boss jump to middle or during meteorain castbar for extra use. Optional extra use (not in the cells): it covers Fearsome Fireball 1 (05:00) and is back just before the 05:20 (3rd) Soil / Kera."
+  },
+  {
+   "id": "fearsome-fireball-1",
+   "phase": "Meteorain",
+   "name": "Fearsome Fireball 1 (6 stack)",
+   "time": "05:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46132
+     ],
+     "delay": 8.0
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Line stack (wild charge) 05:00, 8 s after the Meteorain castbar. Sch Deploy (after) and Sge Zoe EukProg (after) are the next row. Sheet note, Sge/Sch: Soil/Kera after boss jump to middle or during meteorain castbar for extra use (optional row 'meteorain-extra-soil-kera', off by default)."
+  },
+  {
+   "id": "fearsome-fireball-1-after",
+   "phase": "Meteorain",
+   "name": "Fearsome Fireball 1 - shields right after the hit",
+   "time": "05:00",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46132
+     ],
+     "delay": 8.5
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "(after) on the sheet: right after the 05:00 fireball, so the shields are up for the 05:10 and 05:20 4-stacks."
+  },
+  {
+   "id": "fearsome-fireball-2",
+   "phase": "Meteorain",
+   "name": "Fearsome Fireball 2 (4 stack)",
+   "time": "05:10",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46132
+     ],
+     "delay": 18.1
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Pneuma"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Sheet: Fearsome Fireball x2 05:10 - 05:20, Sch Expedient/Soil (3rd), Sge Panhaima (2nd)/Kera (3rd)/Pneuma: the 2nd fireball here, Soil / Kera at the 3rd (next row). 05:30 Fearsome Fireball (6 stack) has only grey on the sheet (Soil, Kera, Temp, Neutral still up): no row."
+  },
+  {
+   "id": "fearsome-fireball-3",
+   "phase": "Meteorain",
+   "name": "Fearsome Fireball 3 (4 stack)",
+   "time": "05:20",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46132
+     ],
+     "delay": 28.1
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Soil (3rd) / Kera (3rd) on the sheet; still up (grey) for the 05:30 fireball."
+  },
+  {
+   "id": "flatliner",
+   "phase": "Split Arena",
+   "name": "Flatliner (knockback raidwide)",
+   "time": "06:03",
+   "trigger": {
+    "cast": [
+     46143
+    ],
+    "after": {
+     "cast": [
+      46143
+     ],
+     "delay": 2.0
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   }
+  },
+  {
+   "id": "explosion-towers-1",
+   "phase": "Split Arena",
+   "name": "Explosion towers 1",
+   "time": "06:30",
+   "trigger": {
+    "cast": [
+     46148
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ]
+   },
+   "note": "Sch Seraph and Whm Bell (no * on the sheet) before the towers; they last through the 06:45 Meteowrath/Breath. Sge Zoe EukProg*/Kera* and Ast Macro* are the next row (*Wait till after landing from tower knockup)."
+  },
+  {
+   "id": "meteowrath-breath-1",
+   "phase": "Split Arena",
+   "name": "Meteowrath / Fire Breath 1 - after landing",
+   "time": "06:45",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46148
+     ],
+     "delay": 14.9
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Sheet note: *Wait till after landing from tower knockup. Due ~5 s after the 06:29 towers, for the 06:44 Meteowrath / Fire Breath."
+  },
+  {
+   "id": "explosion-towers-2",
+   "phase": "Split Arena",
+   "name": "Explosion towers 2",
+   "time": "07:02",
+   "trigger": {
+    "cast": [
+     46148
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Sch Deploy (no * on the sheet) before the towers. Expedient*, Philosophia*, Holos* are the next row (*Wait till after landing from tower knockup)."
+  },
+  {
+   "id": "meteowrath-breath-2",
+   "phase": "Split Arena",
+   "name": "Meteowrath / Fire Breath 2 - after landing (Philosophia / Pneuma)",
+   "time": "07:17",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46148
+     ],
+     "delay": 14.9
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10,
+   "actions": {
+    "SGE": [
+     "Philosophia",
+     "Pneuma"
+    ]
+   },
+   "note": "Sheet note: *Wait till after landing from tower knockup. Due ~5 s after the 07:01 towers, for the 07:16 Meteowrath / Fire Breath. Sge Pneuma (no *) is back only at ~07:05 (05:10 + 120 s), so it is here too. Sch Expedient / Sge Holos are the next row (later, so they also cover Massive Meteor)."
+  },
+  {
+   "id": "meteowrath-breath-2-expedient-holos",
+   "phase": "Split Arena",
+   "name": "Meteowrath / Fire Breath 2 - Expedient / Holos (also for Massive Meteor)",
+   "time": "07:17",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46148
+     ],
+     "delay": 14.9
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "Sheet note: *Wait till after landing from tower knockup. Due 3 s before the 07:16 breath: the 20 s mitigation then lasts to ~07:33, through all five Massive Meteor stacks (07:26.4 - 07:32.0), where the sheet has them grey (still up)."
+  },
+  {
+   "id": "massive-meteor-x5",
+   "phase": "Split Arena",
+   "name": "Massive Meteor x5 (multi-hit stack) + Explosion towers",
+   "time": "07:28 - 07:34 + 07:40",
+   "trigger": {
+    "cast": [
+     46152
+    ],
+    "after": {
+     "cast": [
+      46152
+     ],
+     "delay": 1.1
+    },
+    "hits": 5,
+    "interval": 1.4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "NeutralSect",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Five stack hits 07:26 - 07:32, towers 07:39. Still up from before (grey on the sheet): Sch Expedient, Sge Holos (pressed ~07:13, 20 s)."
+  },
+  {
+   "id": "crown-of-arcadia-3",
+   "phase": "Rebuild Arena",
+   "name": "Crown of Arcadia (raidwide)",
+   "time": "08:02",
+   "trigger": {
+    "cast": [
+     46086
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Concitation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Arcadion Avalanche (07:49) has no cells on the sheet. Whm Caress and Ast Sun Sign are their own rows (earlier: Divine Grace / Suntouched from the 07:21 Temperance / Neutral last 30 s, to ~07:51)."
+  },
+  {
+   "id": "crown-of-arcadia-3-caress",
+   "phase": "Rebuild Arena",
+   "name": "Crown of Arcadia - Caress / Sun Sign (before Divine Grace / Suntouched run out)",
+   "time": "08:02",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46154,
+      46156,
+      46158,
+      46160
+     ],
+     "delay": 20.3
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 9,
+   "actions": {
+    "WHM": [
+     "DivineCaress"
+    ]
+   },
+   "note": "Caress needs Divine Grace from the Temperance pressed at ~07:21 (Massive Meteor row, 30 s, to ~07:51): press it as soon as the row shows (~07:50), have a weave slot ready. Its 10 s barrier reaches the 07:59 Crown. Timed from the Arcadion Avalanche castbar (Crown hit 20.3 s after it)."
+  },
+  {
+   "id": "crown-of-arcadia-3-sunsign",
+   "phase": "Rebuild Arena",
+   "name": "Crown of Arcadia - Caress / Sun Sign (before Divine Grace / Suntouched run out)",
+   "time": "08:02",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46154,
+      46156,
+      46158,
+      46160
+     ],
+     "delay": 20.3
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 12,
+   "actions": {
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Sun Sign needs Suntouched from the Neutral pressed at ~07:21 (Massive Meteor row, 30 s): press it as soon as the row shows (~07:47, before ~07:51). Its 15 s reach the 07:59 Crown. Timed from the Arcadion Avalanche castbar (Crown hit 20.3 s after it)."
+  },
+  {
+   "id": "crown-of-arcadia-4",
+   "phase": "Rebuild Arena",
+   "name": "Crown of Arcadia (raidwide)",
+   "time": "08:44",
+   "trigger": {
+    "cast": [
+     46086
+    ],
+    "occurrence": 4
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   }
+  },
+  {
+   "id": "mammoth-meteor",
+   "phase": "Ecliptic Stampede",
+   "name": "Mammoth Meteor x2 (proximity)",
+   "time": "09:03",
+   "trigger": {
+    "cast": [
+     46162
+    ],
+    "after": {
+     "cast": [
+      46162
+     ],
+     "delay": 7.1
+    }
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Sge: Kera was used for the 08:44 Crown of Arcadia, 19 s before (30 s recast): it is back only ~6 s after this hit (sheet conflict)."
+  },
+  {
+   "id": "atomic-impact-towers",
+   "phase": "Ecliptic Stampede",
+   "name": "Atomic Impact baits x6 + Impact towers",
+   "time": "09:03 - 09:18",
+   "trigger": {
+    "cast": [
+     46166,
+     46167
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ]
+   },
+   "note": "Sheet note: Watch hp on ranged baits. Six baits 09:01 - 09:16, towers 09:17; Sch Soil (Towers)."
+  },
+  {
+   "id": "meteowrath-tethers-fireball",
+   "phase": "Ecliptic Stampede",
+   "name": "Meteowrath tethers x4 + 2/4-way Fireball",
+   "time": "09:29 - 09:33",
+   "trigger": {
+    "cast": [
+     47037,
+     46170
+    ],
+    "after": {
+     "cast": [
+      46166,
+      46167
+     ],
+     "delay": 9.6
+    },
+    "hits": 2,
+    "interval": 4.3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole",
+     "Pneuma"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Sheet note: Damage is non-lethal except for tank-non tethers. Tethers 09:27, fireball 09:31. Still up from before (grey on the sheet): Sch Soil (09:18). 09:42 Crown of Arcadia has only grey on the sheet (Sch Expedient/Soil, Sge Holos/Kera, Whm Temp, Ast Sun Sign): no row."
+  },
+  {
+   "id": "heartbreak-kick-1",
+   "phase": "Ecliptic Stampede",
+   "name": "Heartbreak Kick 1 (5 tower hits)",
+   "time": "09:56 - 10:04",
+   "trigger": {
+    "cast": [
+     46173
+    ],
+    "after": {
+     "cast": [
+      46173
+     ],
+     "delay": 1.1
+    },
+    "hits": 5,
+    "interval": 2.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet note: This available mit is assuming the common PTT tower order in NA. This may change."
+  },
+  {
+   "id": "heartbreak-kick-2",
+   "phase": "Ecliptic Stampede",
+   "name": "Heartbreak Kick 2 (6 tower hits)",
+   "time": "10:19",
+   "trigger": {
+    "cast": [
+     46173
+    ],
+    "after": {
+     "cast": [
+      46173
+     ],
+     "delay": 1.1
+    },
+    "hits": 6,
+    "interval": 2.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Philosophia"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Sheet: one cell for Kick 2 + 3 (10:19 - 10:38). Sge Philosophia, Whm Bell, Ast Macro are back for Kick 2; Sch Deploy/Seraphism and Sge Zoe EukProg only for Kick 3 (next row). Sheet note: If party healing 3 instead, you will have more tools back off of cd."
+  },
+  {
+   "id": "heartbreak-kick-3",
+   "phase": "Ecliptic Stampede",
+   "name": "Heartbreak Kick 3 (7 tower hits)",
+   "time": "10:38",
+   "trigger": {
+    "cast": [
+     46173
+    ],
+    "after": {
+     "cast": [
+      46173
+     ],
+     "delay": 1.1
+    },
+    "hits": 7,
+    "interval": 2.0,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "Seraphism"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ]
+   },
+   "note": "Sch Seraphism (07:28 + 180 s) and Deploy / Sge Zoe (09:03 + 90 s) are back only for Kick 3. Sheet note: If party healing 3 instead, you will have more tools back off of cd."
+  }
+ ]
+}

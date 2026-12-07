@@ -1,0 +1,1367 @@
+{
+ "schema": 1,
+ "name": "M12S Healers (Carry the Clear PF plan)",
+ "source": "Carry the Clear: M9-12s PF Healing Plan by Space Out @Sargatanas (PDF, 29 Jan 2026 version)",
+ "fight": "M12S",
+ "territory": [
+  1327
+ ],
+ "jobs": [
+  "SCH",
+  "SGE",
+  "WHM",
+  "AST"
+ ],
+ "entries": [
+  {
+   "id": "p1-the-fixer-1",
+   "phase": "P1 Start",
+   "name": "The Fixer (raidwide)",
+   "time": "0:15",
+   "trigger": {
+    "cast": [
+     46295
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Pre-pull shields (grey on the sheet, not pressed by the plan): Sch Recitation + Concitation, Sge Zoe + Eukrasian Prognosis. Sch: Can deploy instead with tighter timing on act 1 deploy. Extra notes: The Fixer does ~400k and Ravenous Reach stack/spreads do ~300k. Don't forget to mit!"
+  },
+  {
+   "id": "p1-mortal-slayer-1",
+   "phase": "P1 Start",
+   "name": "Mortal Slayer (orbs x4)",
+   "time": "00:40 - 00:50",
+   "trigger": {
+    "cast": [
+     46229
+    ],
+    "hits": 4,
+    "interval": 3.0,
+    "hit": 2,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sch Soil/Deploy: the Deploy of this cell is pressed after the Grotesquerie: Act 1 cast (~01:10), see row p1-act1-deploy-after. Timed for orb wave 2: Soil/Kera from 0:15 are back only around the first orbs (~00:40.6 at best), so the row is due from the first orbs until wave 2 and they go out as soon as they are back, covering waves 2-4. Whm Bell / Ast Macro (alternate): own row, off."
+  },
+  {
+   "id": "p1-mortal-slayer-1-alt-bell-macro",
+   "phase": "P1 Start",
+   "name": "Mortal Slayer (orbs x4) - Bell / Macro (alternate)",
+   "time": "00:40 - 00:50",
+   "trigger": {
+    "cast": [
+     46229
+    ],
+    "hits": 4,
+    "interval": 3.0,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate (italic on the sheet): Whm Bell / Ast Macro here instead of at 01:28 Ravenous Reach (recast 180 s). With this one, the next use is the 03:51 alternate or the 05:42 Slaughtershed."
+  },
+  {
+   "id": "p1-act1-deploy-after",
+   "phase": "P1 Start",
+   "name": "Grotesquerie: Act 1 - Deploy (after the Act 1 cast)",
+   "time": "~01:10",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48829
+     ],
+     "delay": 5.0
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ]
+   },
+   "note": "Sheet row 00:40 - 00:50 Mortal Slayer, Sch: 'Soil/Deploy (after Act 1 cast)'. Due 0.5 s after the Grotesquerie: Act 1 castbar ends and kept until ~01:16 (Adloquium has a 2 s cast, Deploy waits for its Galvanize): the shields are still up for Ravenous Reach at 01:28 (grey Deploy there) and the 6 Stack at 01:37."
+  },
+  {
+   "id": "p1-ravenous-reach-1",
+   "phase": "P1 Act 1",
+   "name": "Ravenous Reach (4 Stack + 4 Spread)",
+   "time": "01:28",
+   "trigger": {
+    "cast": [
+     46237
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "Expedient"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Holos",
+     "Panhaima"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "Temperance"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "NeutralSect"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet): Sch Deploy (pressed after the Act 1 cast). Sge: Are ways to get extra Holos/Kera mit with very tight timings. Extra notes: Ravenous Reach stack/spreads do ~300k."
+  },
+  {
+   "id": "p1-six-stack-tb",
+   "phase": "P1 Act 1",
+   "name": "6 Stack (+ TB)",
+   "time": "01:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46237
+     ],
+     "delay": 9.6
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Kerachole",
+     "Pneuma"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Still up from before (grey on the sheet, pressed for Ravenous Reach at 01:28): Sch Expedient, Sge Holos + Panhaima, Whm Temperance."
+  },
+  {
+   "id": "p1-the-fixer-2",
+   "phase": "P1 Act 1",
+   "name": "The Fixer (raidwide)",
+   "time": "01:47",
+   "trigger": {
+    "cast": [
+     46295
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Concitation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "WHM": [
+     "DivineCaress",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Grey on the sheet (earlier presses still giving value, not pressed again): Sch Seraph (summoned at 01:37, its second Consolation charge) + Fey Illumination, Sge Panhaima + Kera, Whm Temperance, Ast Sun Sign."
+  },
+  {
+   "id": "p1-splattershed-1",
+   "phase": "P1 Act 2",
+   "name": "Splattershed (raidwide)",
+   "time": "03:08",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47555,
+      47556
+     ],
+     "delay": 2.4
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   }
+  },
+  {
+   "id": "p1-venomous-scourge",
+   "phase": "P1 Act 3",
+   "name": "Venomous Scourge (TBs + 6 Spreads)",
+   "time": "03:51",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47395
+     ],
+     "delay": 12.2
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination"
+    ],
+    "SGE": [
+     "Panhaima",
+     "Kerachole",
+     "Pneuma"
+    ]
+   },
+   "note": "Sge: Can use Panhaima by 1st gcd after towers to heal before fixer. Whm Bell / Ast Macro (alternate): own row, off."
+  },
+  {
+   "id": "p1-venomous-scourge-alt-bell-macro",
+   "phase": "P1 Act 3",
+   "name": "Venomous Scourge (TBs + 6 Spreads) - Bell / Macro (alternate)",
+   "time": "03:51",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47395
+     ],
+     "delay": 12.2
+    },
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "WHM": [
+     "LiturgyOfTheBell"
+    ],
+    "AST": [
+     "Macrocosmos"
+    ]
+   },
+   "note": "Alternate (italic on the sheet): Whm Bell / Ast Macro here instead of at 05:42 Slaughtershed. Only possible if Bell/Macro was not used at 01:28 (recast 180 s), i.e. with the 00:40 Mortal Slayer alternate."
+  },
+  {
+   "id": "p1-the-fixer-3",
+   "phase": "P1 Act 3",
+   "name": "The Fixer (raidwide)",
+   "time": "04:00",
+   "trigger": {
+    "cast": [
+     46295
+    ],
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Concitation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "WHM": [
+     "Temperance",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "NeutralSect",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Grey on the sheet (pressed at 03:51, not pressed again): Sch Seraph (second Consolation charge) + Fey Illumination, Sge Panhaima + Kera."
+  },
+  {
+   "id": "p1-ravenous-reach-2-kera-early",
+   "phase": "P1 Curtain Call",
+   "name": "Ravenous Reach (8x Spread + 4 in cleave) - Kera (pressed at the castbar start so it is back for 04:49 Splattershed)",
+   "time": "04:27",
+   "trigger": {
+    "cast": [
+     46237
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10.5,
+   "actions": {
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Not a sheet qualifier: the sheet has Holos/Kera at 04:27 and Kera at 04:49 (22 s apart, Kerachole recast 30 s); this Kera is moved to the castbar start so both can be pressed. Pressed as the 10.6 s Ravenous Reach castbar appears, it still covers the hit and is back ~2.5 s before Splattershed."
+  },
+  {
+   "id": "p1-ravenous-reach-2",
+   "phase": "P1 Curtain Call",
+   "name": "Ravenous Reach (8x Spread + 4 in cleave)",
+   "time": "04:27",
+   "trigger": {
+    "cast": [
+     46237
+    ],
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "Expedient"
+    ],
+    "SGE": [
+     "Holos"
+    ],
+    "WHM": [
+     "DivineCaress"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Sge Kera of this cell: own row, pressed earlier (back for 04:49 Splattershed). Sch Expedient and Sge Holos are still up for the ~04:37 tether break (grey there). Extra notes: Ravenous Reach stack/spreads do ~300k."
+  },
+  {
+   "id": "p1-tether-break-alt-seraphism-philosophia",
+   "phase": "P1 Curtain Call",
+   "name": "4x Tether break - Seraphism / Philosophia (alternate)",
+   "time": "~04:37",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46237
+     ],
+     "delay": 10.5
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "enabled": false,
+   "actions": {
+    "SCH": [
+     "Seraphism"
+    ],
+    "SGE": [
+     "Philosophia"
+    ]
+   },
+   "note": "Alternate (italic on the sheet, marked *): Sch Seraphism / Sge Philosophia here instead of at 05:42 Slaughtershed (recast 180 s: back from 01:28 by ~04:28, not again before enrage). Still up from 04:27 (grey on the sheet): Sch Expedient, Sge Holos. The row's Notes cell is empty."
+  },
+  {
+   "id": "p1-splattershed-2",
+   "phase": "P1 Curtain Call",
+   "name": "Splattershed (raidwide)",
+   "time": "04:49",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      47555,
+      47556
+     ],
+     "delay": 2.4
+    },
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Sge Kera is back ~2.5 s before the hit only if the 04:27 Kera went out as the Ravenous Reach castbar started (row p1-ravenous-reach-2-kera-early)."
+  },
+  {
+   "id": "p1-mortal-slayer-2",
+   "phase": "P1 Curtain Call",
+   "name": "Mortal Slayer (orbs x4)",
+   "time": "05:15 - 05:25",
+   "trigger": {
+    "cast": [
+     46229
+    ],
+    "hits": 4,
+    "interval": 3.0,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Concitation"
+    ],
+    "SGE": [
+     "EukrasianPrognosis"
+    ]
+   }
+  },
+  {
+   "id": "p1-slaughtershed-1",
+   "phase": "P1 Curtain Call",
+   "name": "Slaughtershed + 4 stack/4 spread",
+   "time": "05:42 - 05:51",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46275,
+      46278
+     ],
+     "delay": 2.4
+    },
+    "hits": 2,
+    "interval": 8.7,
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 5,
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "*Use more than 2s early and use on cd for rest of fight. (Sheet: Seraphism/Soil*, Philosophia/Kera*, Bell/Plenary*, Macro/Collective*.) Soil/Kera (30 s) and Plenary/Collective (60 s) are then back just in time for the next Slaughtershed (06:11 / 06:40)."
+  },
+  {
+   "id": "p1-slaughtershed-2",
+   "phase": "P1 Curtain Call",
+   "name": "Slaughtershed + 4 stack/4 spread",
+   "time": "06:11 - 06:20",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46275,
+      46278
+     ],
+     "delay": 2.4
+    },
+    "hits": 2,
+    "interval": 8.7,
+    "occurrence": 2
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "Panhaima",
+     "Kerachole",
+     "Pneuma"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Soil / Kera: on cooldown (05:42 note: use on cd), back ~1-4 s before the raidwide when the 05:42 ones went out more than 2 s early."
+  },
+  {
+   "id": "p1-slaughtershed-3",
+   "phase": "P1 Curtain Call",
+   "name": "Slaughtershed + 4 stack/4 spread",
+   "time": "06:40 - 06:49",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46275,
+      46278
+     ],
+     "delay": 2.4
+    },
+    "hits": 2,
+    "interval": 8.7,
+    "occurrence": 3
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Soil / Kera / Plenary / Collective: on cooldown (05:42 note: use on cd), back a few seconds before the raidwide. Enrage ~07:19."
+  },
+  {
+   "id": "p2-arcadia-aflame-1",
+   "phase": "P2 Start",
+   "name": "Arcadia Aflame (raidwide)",
+   "time": "0:15",
+   "trigger": {
+    "cast": [
+     46376
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Pre-pull / downtime shields (grey on the sheet, not pressed by the plan): Sch Deploy (Adloquium + Deployment Tactics), Sge Zoe + Eukrasian Prognosis. Sch Expedient (-4s): own row. Sge Kera from here is back only at ~00:40, after the 00:39 hits (sheet conflict). Extra notes: This fight is mostly a huge mit check."
+  },
+  {
+   "id": "p2-arcadia-aflame-1-expedient",
+   "phase": "P2 Start",
+   "name": "Arcadia Aflame (raidwide) - Expedient (-4s)",
+   "time": "0:15",
+   "trigger": {
+    "cast": [
+     46376
+    ],
+    "occurrence": 1
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ]
+   },
+   "note": "Sheet: Sch 'Expedient (-4s)': 4 s before the raidwide. Recast 120 s: back at ~02:11, in time for the 02:15 Heavy Slam stacks (row p2-firefall-heavy-slam). Grey Deploy of this cell: pre-pull, see the row above."
+  },
+  {
+   "id": "p2-replication-1-bait-1",
+   "phase": "P2 Replication",
+   "name": "Top-tier Slam + Mighty Magic (stack + spreads, 1st set)",
+   "time": "00:39 - 00:41",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46296
+     ],
+     "delay": 11.7
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "SunSign"
+    ]
+   },
+   "note": "Hit = the Top-tier Slam stack. Sch Soil is marked * on the sheet but the row's Notes cell is empty. Grey Seraph at 1:00: this Seraph (22 s) leaves ~00:56, before those hits, so its second Consolation must go out before then. Sge Kera: the 0:15 Kera is back only at ~00:40 (sheet conflict). Ast Sun Sign needs Neutral Sect's Suntouched (30 s); no Neutral is on the sheet before it (sheet conflict)."
+  },
+  {
+   "id": "p2-replication-1-bait-2",
+   "phase": "P2 Replication",
+   "name": "Top-tier Slam + Mighty Magic (stack + spreads, 2nd set)",
+   "time": "1:00 - 1:02",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46375
+     ],
+     "delay": 15.7
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SGE": [
+     "Holos"
+    ],
+    "WHM": [
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Hit = the 2nd Top-tier Slam stack. Still up from before (grey on the sheet): Sch Seraph (summoned ~00:34 for 00:39, it leaves ~00:56: its second Consolation must go out before then; the shield lasts into these hits). Whm Caress uses the Divine Grace of the 00:39 Temperance. Ast Neutral: only ~100 s before the 02:41 Neutral (recast 120 s, sheet conflict)."
+  },
+  {
+   "id": "p2-firefall-defams",
+   "phase": "P2 Replication 2",
+   "name": "Firefall (spreads, cones, defams) + Heavy Slam",
+   "time": "02:08 - 02:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46296
+     ],
+     "delay": 22.4
+    },
+    "occurrence": 2,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Boss jump (spread) at ~02:07, cones 02:08, defams 02:09, Heavy Slam stacks 02:15, cones 02:16. Sch Expedient and Sge Panhaima of this cell: own row on the Heavy Slam stacks (both used at 0:15, back at ~02:11)."
+  },
+  {
+   "id": "p2-firefall-heavy-slam",
+   "phase": "P2 Replication 2",
+   "name": "Firefall + Heavy Slam - Expedient / Panhaima (Heavy Slam stacks)",
+   "time": "02:08 - 02:16",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46296
+     ],
+     "delay": 30.1
+    },
+    "occurrence": 2,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3.5,
+   "actions": {
+    "SCH": [
+     "Expedient"
+    ],
+    "SGE": [
+     "Panhaima"
+    ]
+   },
+   "note": "Sheet cell 02:08 - 02:16: Sch Deploy/Expedient/Soil, Sge Zoe EukProg/Panhaima/Kera. Expedient and Panhaima were used at 0:15 (recast 120 s) and are back at ~02:11, so they go on the Heavy Slam stacks (02:15) inside the same event."
+  },
+  {
+   "id": "p2-reenactment-1",
+   "phase": "P2 Replication 2",
+   "name": "Firefall (cones/pairs) + Heavy Slam (reenactment)",
+   "time": "02:41 - 02:49",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46382,
+      46383
+     ],
+     "delay": 1.2
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance",
+     "DivineCaress"
+    ],
+    "AST": [
+     "NeutralSect",
+     "SunSign"
+    ]
+   },
+   "note": "Timeless Spite (near/far stacks) at 02:40, then the clones replay the Replication 2 mechanics at ~02:43, 02:47, 02:51. Seraph and Temperance from 00:39 (pressed ~00:34) are back at ~02:34, before this row is due. Ast Neutral: the 1:00 Neutral is back only at ~02:56 (recast 120 s, sheet conflict); Sun Sign needs it."
+  },
+  {
+   "id": "p2-bloody-burst",
+   "phase": "P2 Blood Mana",
+   "name": "Bloody Burst (shapes)",
+   "time": "~03:21",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46331
+     ],
+     "delay": 10.7
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ]
+   },
+   "note": "Consider single targets on betas. Bloody Burst goes off when the shapes are soaked, so its time can move a little."
+  },
+  {
+   "id": "p2-wailing-wave",
+   "phase": "P2 Blood Mana",
+   "name": "Wailing Wave (near/far beta stacks)",
+   "time": "03:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46379,
+      46380
+     ],
+     "delay": 1.2
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 2,
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Lead 2 s: Soil/Kera from ~03:21 are back ~1 s before, and Plenary (10 s), Collective, Soil and Kera then still cover the 03:56 Arcadia Aflame (grey there)."
+  },
+  {
+   "id": "p2-arcadia-aflame-2",
+   "phase": "P2 Blood Mana",
+   "name": "Arcadia Aflame (raidwide)",
+   "time": "03:56",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46379,
+      46380
+     ],
+     "delay": 8.2
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Holos"
+    ]
+   },
+   "note": "*Yes, this is a seraphism boosted deploy. Save your recitation. (Adloquium turns into Manifestation under Seraphism.) Still up from 03:50 (grey on the sheet): Sch Soil, Sge Kera, Whm Plenary, Ast Collective."
+  },
+  {
+   "id": "p2-idyllic-dream-1",
+   "phase": "P2 Idyllic Dream",
+   "name": "Idyllic Dream (raidwide)",
+   "time": "04:31",
+   "trigger": {
+    "cast": [
+     46345
+    ],
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Recitation",
+     "Concitation",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Sch: the Recitation saved at 03:56. Whm/Ast cells empty. Extra notes: This fight is mostly a huge mit check. Idyllic Dream tends to hit hard because mit is being used on other raid damage before/after it."
+  },
+  {
+   "id": "p2-lindwurms-meteor",
+   "phase": "P2 Idyllic Dream",
+   "name": "Lindwurm's Meteor (raidwide)",
+   "time": "05:44",
+   "trigger": {
+    "cast": [
+     46322
+    ],
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "FeyIllumination",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Panhaima",
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   }
+  },
+  {
+   "id": "p2-arcadian-arcanum-after",
+   "phase": "P2 Idyllic Dream",
+   "name": "Arcadian Arcanum (Holy x4) - shields after",
+   "time": "05:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46377
+     ],
+     "delay": 3.2
+    },
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Sheet: Deploy (after), Zoe EukProg (after), Neutral (after): right after the Holy spreads, for the 06:12-06:26 stacks/defams. Whm Temp (after)*: own row (*Whm wait a few gcds or for arena transition to press temp)."
+  },
+  {
+   "id": "p2-arcadian-arcanum-temp-arena",
+   "phase": "P2 Idyllic Dream",
+   "name": "Arcadian Arcanum - Temperance at the arena transition",
+   "time": "05:58",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 1.2
+    },
+    "occurrence": 4,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "WHM": [
+     "Temperance"
+    ]
+   },
+   "note": "*Whm wait a few gcds or for arena transition to press temp. (Sheet: Whm 'Temp (after)*' at 05:58.) Due as the platforms disappear after Twisted Vision (~06:04): its 20 s then cover the clones' stacks/defams from 06:09."
+  },
+  {
+   "id": "p2-heavy-slam-mana-burst",
+   "phase": "P2 Idyllic Dream",
+   "name": "Heavy Slam + Mana Burst (2x stack / 2x defam)",
+   "time": "06:12 - 06:26",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 6.6
+    },
+    "hits": 4,
+    "interval": 5.0,
+    "occurrence": 4,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 1.5,
+   "actions": {
+    "SCH": [
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Holos",
+     "Kerachole"
+    ],
+    "WHM": [
+     "LiturgyOfTheBell",
+     "DivineCaress"
+    ],
+    "AST": [
+     "Macrocosmos",
+     "SunSign"
+    ]
+   },
+   "note": "Clones at ~06:09, 06:14, 06:19, 06:24. Lead 1.5 s: Soil/Kera from 05:44 are back ~2 s before the first clone, and the 20 s buffs then reach the 4th. Whm Caress uses the arena-transition Temperance, Ast Sun Sign the Neutral after Arcadian Arcanum."
+  },
+  {
+   "id": "p2-glare-thunder",
+   "phase": "P2 Idyllic Dream",
+   "name": "Lindwurm's Glare + Thunder (near/far baits)",
+   "time": "06:50",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 15.1
+    },
+    "occurrence": 5,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Kerachole"
+    ],
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Esuna and spot heal dooms."
+  },
+  {
+   "id": "p2-reenactment-2-heavy-slams",
+   "phase": "P2 Idyllic Dream",
+   "name": "Heavy Slam + Heavy Slam (2x stack) - 1st",
+   "time": "07:20 - 07:41",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      46316
+     ],
+     "delay": 3.3
+    },
+    "hits": 2,
+    "interval": 20.8,
+    "occurrence": 2,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "Seraphism",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Philosophia",
+     "Kerachole"
+    ]
+   },
+   "note": "Sheet: Sch 'Seraphism/Soil (1st)', Sge 'Philosophia/Kera (1st)': on the first of the two stacks (~07:19); the second is at ~07:40. Whm/Ast cells empty."
+  },
+  {
+   "id": "p2-idyllic-dream-2-recitation",
+   "phase": "P2 Idyllic Dream",
+   "name": "Idyllic Dream - Recitation (early, before the 2nd stack)",
+   "time": "07:52",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 18.4
+    },
+    "occurrence": 8,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 15.7,
+   "actions": {
+    "SCH": [
+     "Recitation"
+    ]
+   },
+   "note": "*Recitation early and shield asap after stack (and dodge clone!). Recitation ~5 s before the second Heavy Slam stack (~07:40); Concitation right after the stack (next row)."
+  },
+  {
+   "id": "p2-idyllic-dream-2-concitation",
+   "phase": "P2 Idyllic Dream",
+   "name": "Idyllic Dream - Concitation (right after the 2nd stack)",
+   "time": "07:52",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 18.4
+    },
+    "occurrence": 8,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 10.2,
+   "actions": {
+    "SCH": [
+     "Concitation"
+    ]
+   },
+   "note": "*Recitation early and shield asap after stack (and dodge clone!). Due 0.5 s after the second Heavy Slam stack (~07:40), so the stack does not eat the shields; they last until Idyllic Dream (~07:50)."
+  },
+  {
+   "id": "p2-idyllic-dream-2-early",
+   "phase": "P2 Idyllic Dream",
+   "name": "Idyllic Dream (raidwide) - Plenary / Collective (early)",
+   "time": "07:52",
+   "trigger": {
+    "cast": [],
+    "after": {
+     "cast": [
+      48098
+     ],
+     "delay": 16.7
+    },
+    "occurrence": 8,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "WHM": [
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Sheet: Whm 'Plenary (early)', Ast 'Collective (early)': ~6 s before Idyllic Dream, as soon as they are back from 06:50 (~07:44), so they are back again for the 08:50 Arcadian Hell. The row's hit is set ~1.7 s before Idyllic Dream because Collective is held until 4 s before a row's hit."
+  },
+  {
+   "id": "p2-idyllic-dream-2",
+   "phase": "P2 Idyllic Dream",
+   "name": "Idyllic Dream (raidwide)",
+   "time": "07:52",
+   "trigger": {
+    "cast": [
+     46345
+    ],
+    "occurrence": 2,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "actions": {
+    "SCH": [
+     "SacredSoil"
+    ],
+    "SGE": [
+     "Zoe",
+     "EukrasianPrognosis",
+     "Kerachole"
+    ]
+   },
+   "note": "Sch Recitation Concit* and Whm/Ast (early): own rows. Extra notes: This fight is mostly a huge mit check. Idyllic Dream tends to hit hard because mit is being used on other raid damage before/after it."
+  },
+  {
+   "id": "p2-arcadian-hell-1",
+   "phase": "P2 End",
+   "name": "Arcadian Hell (raidwide, boss + 4 clones)",
+   "time": "08:35",
+   "trigger": {
+    "cast": [
+     46387
+    ],
+    "occurrence": 1,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 3,
+   "actions": {
+    "SCH": [
+     "SummonSeraph",
+     "Consolation",
+     "Expedient",
+     "SacredSoil"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Kerachole"
+    ],
+    "WHM": [
+     "Temperance"
+    ],
+    "AST": [
+     "NeutralSect"
+    ]
+   },
+   "note": "Lead 3 s: Temperance, Neutral Sect, Expedient (20 s) and Seraph (22 s) must still be up for the 08:50 Arcadian Hell (Temp/Neutral written again there, Seraph/Expedient grey)."
+  },
+  {
+   "id": "p2-arcadian-hell-2",
+   "phase": "P2 End",
+   "name": "Arcadian Hell (raidwide, boss + 8 clones)",
+   "time": "08:50",
+   "trigger": {
+    "cast": [
+     46387
+    ],
+    "occurrence": 2,
+    "phaseAfter": [
+     46376
+    ]
+   },
+   "role": "ANY",
+   "target": "self",
+   "lead": 4,
+   "actions": {
+    "SCH": [
+     "Adloquium",
+     "DeploymentTactics"
+    ],
+    "SGE": [
+     "EukrasianPrognosis",
+     "Holos",
+     "Panhaima"
+    ],
+    "WHM": [
+     "DivineCaress",
+     "PlenaryIndulgence"
+    ],
+    "AST": [
+     "SunSign",
+     "CollectiveUnconscious"
+    ]
+   },
+   "note": "Still up from 08:35 (grey on the sheet): Sch Seraph (2nd Consolation), Expedient. Grey Sch Soil is not: the 08:35 Soil (15 s, placed ~08:30) ends ~08:45 and is back only ~09:00. Whm Temp, Ast Neutral: black on the sheet, but the 08:35 ones (recast 120 s), still running; Caress and Sun Sign need them. Lead 4 s: Plenary/Collective from ~07:44 (early) are back just before. Enrage ~9:11."
+  }
+ ]
+}
