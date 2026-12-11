@@ -145,16 +145,18 @@ internal partial class DNC : PhysicalRanged
 
             #region Dance Fills
 
+            // Once a dance is up, always feed its steps, even with the Standard /
+            // Technical Step option off: "/mytweak burst hold" turns the Technical
+            // Step options off, and a dance started by hand then had no steps (the
+            // button resolved to a GCD that cannot be used while dancing).
             // ST Standard (Dance) Steps & Fill
-            if (IsEnabled(Preset.DNC_ST_Adv_SS) &&
-                LocalPlayer.HasStatus(Buffs.StandardStep))
+            if (LocalPlayer.HasStatus(Buffs.StandardStep))
                 return Gauge.CompletedSteps < 2
                     ? Gauge.NextStep
                     : FinishOrHold(StandardFinish2);
 
             // ST Technical (Dance) Steps & Fill
-            if ((IsEnabled(Preset.DNC_ST_Adv_TS)) &&
-                LocalPlayer.HasStatus(Buffs.TechnicalStep))
+            if (LocalPlayer.HasStatus(Buffs.TechnicalStep))
                 return Gauge.CompletedSteps < 4
                     ? Gauge.NextStep
                     : FinishOrHold(TechnicalFinish4);
@@ -773,16 +775,18 @@ internal partial class DNC : PhysicalRanged
 
             #region Dance Fills
 
+            // Once a dance is up, always feed its steps, even with the Standard /
+            // Technical Step option off: "/mytweak burst hold" turns the Technical
+            // Step options off, and a dance started by hand then had no steps (the
+            // button resolved to a GCD that cannot be used while dancing).
             // AoE Standard (Dance) Steps & Fill
-            if (IsEnabled(Preset.DNC_AoE_Adv_SS) &&
-                LocalPlayer.HasStatus(Buffs.StandardStep))
+            if (LocalPlayer.HasStatus(Buffs.StandardStep))
                 return Gauge.CompletedSteps < 2
                     ? Gauge.NextStep
                     : FinishOrHold(StandardFinish2);
 
             // AoE Technical (Dance) Steps & Fill
-            if (IsEnabled(Preset.DNC_AoE_Adv_TS) &&
-                LocalPlayer.HasStatus(Buffs.TechnicalStep))
+            if (LocalPlayer.HasStatus(Buffs.TechnicalStep))
                 return Gauge.CompletedSteps < 4
                     ? Gauge.NextStep
                     : FinishOrHold(TechnicalFinish4);
