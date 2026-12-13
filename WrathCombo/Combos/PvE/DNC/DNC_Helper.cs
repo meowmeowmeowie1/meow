@@ -27,6 +27,23 @@ internal partial class DNC
     /// </summary>
     private static DNCGauge Gauge => GetJobGauge<DNCGauge>();
 
+    /// <summary> Whether an action is one of the four dance steps. </summary>
+    internal static bool IsDanceStep(uint actionId) =>
+        actionId is >= Emboite and <= Pirouette;
+
+    /// <summary> The step the current Standard / Technical Step wants next, if one is left. </summary>
+    internal static bool TryGetCurrentDanceStep(out uint step)
+    {
+        step = 0;
+        if (!Gauge.IsDancing)
+            return false;
+        var next = Gauge.NextStep;
+        if (!IsDanceStep(next))
+            return false;
+        step = next;
+        return true;
+    }
+
     /// <summary>
     ///     DNC's GCD, truncated to two decimal places.
     /// </summary>

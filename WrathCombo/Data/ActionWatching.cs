@@ -628,6 +628,20 @@ public static class ActionWatching
                 var replacedWith = perfPress && actionId != pressed
                     ? actionId
                     : actionManager->GetAdjustedActionId(actionId);
+
+                // Dancer: a step picked before the press reaches the game (one queued during
+                // the 1 s step GCD, or picked before the last step's result came back, as in
+                // Performance Mode where the press is resolved at once) can be the step just
+                // danced; the game then drops it and nothing comes out. Use the step the
+                // dance wants now.
+                if (Player.Job == ECommons.ExcelServices.Job.DNC &&
+                    DNC.IsDanceStep(replacedWith) &&
+                    DNC.TryGetCurrentDanceStep(out var danceStep) &&
+                    danceStep != replacedWith)
+                {
+                    actionId = danceStep;
+                    replacedWith = danceStep;
+                }
                 var queuedAct = actionManager->GetAdjustedActionId(actionManager->QueuedActionId);
 
                 if (IsEnabled(Preset.NIN_Anti_Rabbit))
