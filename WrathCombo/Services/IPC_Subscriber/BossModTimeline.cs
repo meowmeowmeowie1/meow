@@ -60,6 +60,7 @@ internal static class BossModTimelineIPC
     [EzIPC("Hints.NextDamageIn")] private static Func<float> _nextDamageIn;
     [EzIPC("Hints.NextDamageType")] private static Func<int> _nextDamageType;
     [EzIPC("HasActiveModule")] private static Func<bool> _hasActiveModule;
+    [EzIPC("Timeline.NextDowntimeIn")] private static Func<float> _nextDowntimeIn;
 #pragma warning restore CS8618, CS0649
 
     private const int DamageTypeTankbuster = 1;
@@ -129,6 +130,21 @@ internal static class BossModTimelineIPC
         if (DamageType() == DamageTypeTankbuster)
             eta = MathF.Min(eta, Seconds(_nextDamageIn));
         return eta;
+    }
+
+    private static float _downtimeEta = float.PositiveInfinity;
+
+    /// <summary>
+    ///     Seconds until the boss next leaves (a phase transition or jump on the
+    ///     fight timeline: BossModReborn's DowntimeStart), or ∞ when none is known.
+    ///     Refreshed at most every 250 ms.
+    /// </summary>
+    internal static float DowntimeEta()
+    {
+        if (!EzThrottler.Throttle("BossModTimelineIPC.Downtime", 250))
+            return _downtimeEta;
+        _downtimeEta = IsAvailable ? Seconds(_nextDowntimeIn) : float.PositiveInfinity;
+        return _downtimeEta;
     }
 
     internal static void Dispose()

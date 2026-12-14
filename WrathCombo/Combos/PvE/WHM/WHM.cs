@@ -62,11 +62,13 @@ internal partial class WHM : Healer
 
             var dotAction = OriginalHook(Aero);
             AeroList.TryGetValue(dotAction, out var dotDebuffID);
-            var target = IsMoving() && !BloodLilyReady && !LocalPlayer.HasStatus(Buffs.SacredSight) && !FullLily
+            var movingDot = IsMoving() && !BloodLilyReady && !LocalPlayer.HasStatus(Buffs.SacredSight) && !FullLily;
+            var target = movingDot
                 ? SimpleTarget.DottableEnemy(dotAction, dotDebuffID, 0, 30, 99) //if moving and dont have other mobile gcds
                 : SimpleTarget.DottableEnemy(dotAction, dotDebuffID, 0, 3, 99);
 
-            if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && ActionLearned(Aero))
+            // Hold the DoT when the boss is about to leave, unless it is the only GCD usable on the move
+            if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && ActionLearned(Aero) && (movingDot || !BossLeavingWithin(DotBreakEven)))
                 return dotAction.Retarget(actionID, target);
 
             // Blood Lily Spend
@@ -233,7 +235,7 @@ internal partial class WHM : Healer
                     return OriginalHook(Aero);
 
                 //2 target Dotting System to maintain dots on 2 enemies. Works with the same sliders and one target
-                if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && WHM_ST_MainCombo_DoT_TwoTarget)
+                if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && WHM_ST_MainCombo_DoT_TwoTarget && !BossLeavingWithin(DotBreakEven))
                     return dotAction.Retarget(replacedActions, target);
             }
 

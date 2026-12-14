@@ -24,6 +24,10 @@ namespace WrathCombo.Combos.PvE;
 
 internal partial class AST
 {
+    /// <summary> Hold DoTs when the boss leaves sooner than this (s): the DoT would not tick
+    /// enough to beat the filler GCD it replaces (Combust III: 70 a tick vs Fall Malefic 270, a tick every 3 s). </summary>
+    internal const float DotBreakEven = 12f;
+
     #region Variables
     internal static readonly List<uint>
         MaleficList = [Malefic, Malefic2, Malefic3, Malefic4, FallMalefic],
@@ -68,7 +72,8 @@ internal partial class AST
                !JustUsedOn(dotAction, CurrentTarget, 5f) &&
                HasBattleTarget() &&
                GetTargetHPPercent() > hpThreshold &&
-               dotRemaining <= dotRefresh;
+               dotRemaining <= dotRefresh &&
+               !BossLeavingWithin(DotBreakEven);
     }
     #endregion
     

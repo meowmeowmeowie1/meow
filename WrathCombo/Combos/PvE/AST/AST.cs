@@ -92,11 +92,13 @@ internal partial class AST : Healer
             #region GCDS
             var dotAction = OriginalHook(Combust);
             CombustList.TryGetValue(dotAction, out var dotDebuffID);
-            var target = IsMoving() && !LocalPlayer.HasStatus(Buffs.Lightspeed)
+            var movingDot = IsMoving() && !LocalPlayer.HasStatus(Buffs.Lightspeed);
+            var target = movingDot
                 ? SimpleTarget.DottableEnemy(dotAction, dotDebuffID, 0, 30, 99)
                 : SimpleTarget.DottableEnemy(dotAction, dotDebuffID, 0, 3, 99);
             
-            if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && PartyInCombat())
+            // Hold the DoT when the boss is about to leave, unless it is the only GCD usable on the move
+            if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && PartyInCombat() && (movingDot || !BossLeavingWithin(DotBreakEven)))
                 return dotAction.Retarget(replacedActions, target);
 
             return OriginalHook(Malefic);
@@ -347,7 +349,7 @@ internal partial class AST : Healer
                     return OriginalHook(Combust);
 
                 //2 target Dotting System to maintain dots on 2 enemies. Works with the same sliders and one target
-                if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && AST_ST_DPS_CombustUptime_TwoTarget)
+                if (target is not null && ActionReady(dotAction) && target.CanApplyStatus(dotDebuffID) && !JustUsedOn(dotAction, target) && AST_ST_DPS_CombustUptime_TwoTarget && !BossLeavingWithin(DotBreakEven))
                     return dotAction.Retarget(replacedActions, target);
             }
             #endregion

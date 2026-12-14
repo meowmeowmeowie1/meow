@@ -19,6 +19,10 @@ using static WrathCombo.CustomComboNS.Functions.CustomComboFunctions;
 namespace WrathCombo.Combos.PvE;
 internal partial class SCH
 {
+    /// <summary> Hold DoTs when the boss leaves sooner than this (s): the DoT would not tick
+    /// enough to beat the filler GCD it replaces (Biolysis: 80 a tick vs Broil IV 310, a tick every 3 s). </summary>
+    internal const float DotBreakEven = 12f;
+
     #region Lists
     internal static readonly FrozenDictionary<uint, ushort> BioList = new Dictionary<uint, ushort>
     {
@@ -108,7 +112,8 @@ internal partial class SCH
                !JustUsedOn(dotAction, CurrentTarget, 5f) &&
                HasBattleTarget() &&
                GetTargetHPPercent() > hpThreshold &&
-               dotRemaining <= dotRefresh;
+               dotRemaining <= dotRefresh &&
+               !BossLeavingWithin(DotBreakEven);
     }
     
     internal static int ComputeHpThreshold(IGameObject? x)

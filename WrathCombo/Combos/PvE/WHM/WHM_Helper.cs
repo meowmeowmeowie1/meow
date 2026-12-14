@@ -31,6 +31,10 @@ namespace WrathCombo.Combos.PvE;
 
 internal partial class WHM
 {
+    /// <summary> Hold DoTs when the boss leaves sooner than this (s): the DoT would not tick
+    /// enough to beat the filler GCD it replaces (Dia: 85 on hit + 85 a tick vs Glare III 310, a tick every 3 s). </summary>
+    internal const float DotBreakEven = 8f;
+
     internal static bool NeedsDoT()
     {
         var dotAction = OriginalHook(Aero);
@@ -44,7 +48,8 @@ internal partial class WHM
                !JustUsedOn(dotAction, CurrentTarget, 5f) &&
                HasBattleTarget() &&
                GetTargetHPPercent() > hpThreshold &&
-               dotRemaining <= dotRefresh;
+               dotRemaining <= dotRefresh &&
+               !BossLeavingWithin(DotBreakEven);
     }
 
     internal static int ComputeHpThreshold(IGameObject? x)

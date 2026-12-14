@@ -16,6 +16,10 @@ namespace WrathCombo.Combos.PvE;
 
 internal partial class SGE
 {
+    /// <summary> Hold DoTs when the boss leaves sooner than this (s): the DoT would not tick
+    /// enough to beat the filler GCD it replaces (Eukrasia + Eukrasian Dosis III: 80 a tick vs Dosis III 380, a tick every 3 s). </summary>
+    internal const float DotBreakEven = 15f;
+
     private static bool IsPhlegmaCapped =>
         GetRemainingCharges(OriginalHook(Phlegma)) == GetMaxCharges(OriginalHook(Phlegma));
 
@@ -82,7 +86,8 @@ internal partial class SGE
                CurrentTarget.CanApplyStatus(dotDebuffID) &&
                HasBattleTarget() &&
                GetTargetHPPercent() > hpThreshold &&
-               dotRemaining <= dotRefresh;
+               dotRemaining <= dotRefresh &&
+               !BossLeavingWithin(DotBreakEven);
     }
 
     internal static int EDosisHpThreshold(IGameObject? x)
@@ -274,7 +279,8 @@ internal partial class SGE
         {
             var target = SimpleTarget.DottableEnemy(debuff.Eukrasian, debuff.Debuff, 0, 3, 99);
             if (target is not null && target.CanApplyStatus(debuff.Debuff) &&
-                !JustUsedOn(debuff.Eukrasian, target) && ActionLearned(Eukrasia))
+                !JustUsedOn(debuff.Eukrasian, target) && ActionLearned(Eukrasia) &&
+                !BossLeavingWithin(DotBreakEven))
             {
                 actionID = LocalPlayer.HasStatus(Buffs.Eukrasia)
                     ? dotAction.Retarget(retargetIds, target)
@@ -300,7 +306,8 @@ internal partial class SGE
 
         if (multiTarget is not null && multiTarget.CanApplyStatus(debuff.Debuff) &&
             !JustUsedOn(debuff.Eukrasian, multiTarget) &&
-            SGE_ST_Adv_DPS_EDosis_TwoTarget && ActionLearned(Eukrasia))
+            SGE_ST_Adv_DPS_EDosis_TwoTarget && ActionLearned(Eukrasia) &&
+            !BossLeavingWithin(DotBreakEven))
         {
             actionID = LocalPlayer.HasStatus(Buffs.Eukrasia)
                 ? dotAction.Retarget(retargetIds, multiTarget)
@@ -315,7 +322,8 @@ internal partial class SGE
         HasEDyskrasiaTargets() &&
         !JustUsed(EukrasianDyskrasia) &&
         TraitLevelChecked(Traits.OffensiveMagicMasteryII) &&
-        ActionReady(Eukrasia);
+        ActionReady(Eukrasia) &&
+        !BossLeavingWithin(DotBreakEven);
 
     private static bool UseAoEPhlegma(bool psycheEnabled)
     {
@@ -656,7 +664,10 @@ internal partial class SGE
         public override List<(int[] Steps, Func<bool> Condition)> SkipSteps { get; set; } =
         [
             ([1], () => CountdownActive || InCombat() || !SGE_Opener_PrepullBlock),
-            ([2], () => HasStatusEffect(Buffs.Eukrasia))
+            ([2], () => HasStatusEffect(Buffs.Eukrasia)),
+            // Phlegma III reaches 6y: out of range it cannot be used and the opener
+            // would stall on it (GCDs lost until the opener times out).
+            ([9, 11], () => !InActionRange(Phlegma3))
         ];
 
         public override List<(int[] Steps, Func<float> HoldDelay)> PrepullDelays { get; set; } =
