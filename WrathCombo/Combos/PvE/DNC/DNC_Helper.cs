@@ -27,6 +27,46 @@ internal partial class DNC
     /// </summary>
     private static DNCGauge Gauge => GetJobGauge<DNCGauge>();
 
+    /// <summary>
+    ///     The Dancer GCDs a dance locks out: every one but the steps and the finishes.
+    /// </summary>
+    private static readonly HashSet<uint> DanceLockedGcds =
+    [
+        Cascade, Fountain, ReverseCascade, Fountainfall,
+        Windmill, Bladeshower, RisingWindmill, Bloodshower,
+        SaberDance, DanceOfTheDawn, StarfallDance, Tillana, LastDance, FinishingMove,
+    ];
+
+    /// <summary>
+    ///     While dancing, what a Dancer GCD the dance locks out should be instead:
+    ///     the next step, or the finish once the steps are done (held per the
+    ///     hold-finish option). A combo that shows such a GCD mid-dance (a
+    ///     Flourishing proc during burst, Saber Dance, ...) would glow and do nothing.
+    /// </summary>
+    internal static bool TryDanceActionFor(uint action, out uint danceAction)
+    {
+        danceAction = 0;
+        if (!DanceLockedGcds.Contains(action) || !Gauge.IsDancing)
+            return false;
+
+        if (TryGetCurrentDanceStep(out danceAction))
+            return true;
+
+        if (LocalPlayer.HasStatus(Buffs.TechnicalStep) && Gauge.CompletedSteps >= 4)
+        {
+            danceAction = FinishOrHold(TechnicalFinish4);
+            return true;
+        }
+
+        if (LocalPlayer.HasStatus(Buffs.StandardStep) && Gauge.CompletedSteps >= 2)
+        {
+            danceAction = FinishOrHold(StandardFinish2);
+            return true;
+        }
+
+        return false;
+    }
+
     /// <summary> Whether an action is one of the four dance steps. </summary>
     internal static bool IsDanceStep(uint actionId) =>
         actionId is >= Emboite and <= Pirouette;

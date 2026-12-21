@@ -84,6 +84,15 @@ internal abstract partial class CustomCombo : CustomComboFunctions
 
         uint resultingActionID = Invoke(actionID);
 
+        // Dancer: while dancing, every Dancer GCD but the steps and the finishes is
+        // locked, so a combo that shows one (a Flourishing proc during burst, Saber
+        // Dance, ...) glows and does nothing. Show the next step (or the finish) instead.
+        // Both resolution paths (the icon hook and the Performance-Mode press) run here.
+        if (classJobID == Job.DNC &&
+            global::WrathCombo.Combos.PvE.DNC.TryDanceActionFor(
+                resultingActionID == 0 ? actionID : resultingActionID, out var danceAction))
+            resultingActionID = danceAction;
+
         var presetException = _presetsAllowedToReturnUnchanged
             .TryGetValue(Preset, out var actionException);
         var hasException = presetException && resultingActionID == actionException;
