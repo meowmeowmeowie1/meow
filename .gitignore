@@ -9,3 +9,6 @@ WrathCombo/bin/
 *.v2
 /WrathCombo/packages.lock.json
 *.csproj.user
+
+SimCallouts/**/obj/
+SimCallouts/**/bin/

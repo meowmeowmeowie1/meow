@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The ACT half, for players who run ACT instead of IINACT. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>SimCallouts.Act</AssemblyName>
+    <RootNamespace>SimCallouts</RootNamespace>
+    <AssemblyTitle>SimCallouts</AssemblyTitle>
+    <Description>Receives simulated fights from the SimCallouts game plugin and passes them to cactbot</Description>
+    <Version>0.1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ActPlugin.cs" />
+    <Compile Include="../Shared/*.cs" />
+    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="Stub/Act.Stub.csproj" Private="false" />
+  </ItemGroup>
+</Project>

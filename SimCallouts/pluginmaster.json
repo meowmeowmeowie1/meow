@@ -1,0 +1,19 @@
+[
+  {
+    "Author": "meowmeowmeowie1",
+    "Name": "SimCallouts",
+    "InternalName": "SimCallouts",
+    "AssemblyVersion": "0.1.0.0",
+    "TestingAssemblyVersion": "0.1.0.0",
+    "Punchline": "Cactbot callouts inside AsuMech / AnoMech simulations.",
+    "Description": "Passes the fake casts, debuffs, markers and tethers of a mechanics simulator (AsuMech, AnoMech, SevMech, XIVMechSim) to cactbot, so it calls them out as in the real fight. Works with IINACT directly, or with ACT through the SimCallouts ACT plugin. Does nothing outside a simulation, and writes nothing to your combat logs.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/meowmeowmeowie1/meow",
+    "Tags": [ "cactbot", "simulator", "practice", "raid" ],
+    "DalamudApiLevel": 15,
+    "DownloadLinkInstall": "https://github.com/meowmeowmeowie1/meow/releases/download/simcallouts-v0.1.0.0/SimCallouts.zip",
+    "DownloadLinkUpdate": "https://github.com/meowmeowmeowie1/meow/releases/download/simcallouts-v0.1.0.0/SimCallouts.zip",
+    "DownloadLinkTesting": "https://github.com/meowmeowmeowie1/meow/releases/download/simcallouts-v0.1.0.0/SimCallouts.zip",
+    "DownloadCount": 0
+  }
+]
