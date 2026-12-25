@@ -199,7 +199,7 @@ const healerCall = async (me: string, loop: string[], partyKnown: boolean, looku
   page.callOverlayHandler = (msg: Any) =>
     Promise.resolve({ combatants: lookup ? msg.names.map((n: string) => ({ Name: n, Job: jobIds[roles[n] as string] })) : [] });
   const calls = await play(me, [
-    { t: 16, type: 'StartsUsing', ...usurper, id: '9D2F', seconds: 4.7 },
+    { t: 16, type: 'StartsUsing', ...oracle, id: '9D6D', seconds: 4.7 },
     ...loop.map((a, i): Event => {
       const b = loop[(i + 1) % loop.length] as string;
       return { t: 22, type: 'Tether', sourceId: id(a), source: a, ...on(b), id: '006E' };

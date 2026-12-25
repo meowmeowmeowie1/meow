@@ -29,7 +29,7 @@ tab counts the lines.
 
 `cactbot/darklit_healer.js` says in Darklit Dragonsong whether you are chained to a healer, in the real fight
 as well as in a simulation. Put it in the `raidboss` folder of your cactbot user directory and reload the
-raidboss overlay.
+raidboss overlay. `/echo healer test` in the game chat shows a callout if it is loaded.
 
 ## Limits
 
