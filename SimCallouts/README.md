@@ -25,6 +25,12 @@ https://raw.githubusercontent.com/meowmeowmeowie1/meow/claude/kind-bohr-pgrbbx/S
 `/simcallouts` shows whether a simulation is detected and IINACT is connected; in ACT, the SimCallouts
 tab counts the lines.
 
+## Extra cactbot callouts
+
+`cactbot/darklit_healer.js` says in Darklit Dragonsong whether you are chained to a healer, in the real fight
+as well as in a simulation. Put it in the `raidboss` folder of your cactbot user directory and reload the
+raidboss overlay.
+
 ## Limits
 
 - Not yet tried in the game.

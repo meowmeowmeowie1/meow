@@ -1,7 +1,10 @@
 // Runs SimCallouts' log lines through cactbot's own Futures Rewritten triggers. Usage: see run.sh.
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 import NetRegexes, { buildNetRegexForTrigger } from '../resources/netregexes';
+import Util from '../resources/util';
+import ZoneId from '../resources/zone_id';
 import fru from '../ui/raidboss/data/07-dt/ultimate/futures_rewritten';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -16,7 +19,14 @@ const toLines = (events: Event[]): string[][] => {
   return run.stdout.trim().split('\n').map((l) => JSON.parse(l) as string[]);
 };
 
+// Our user file, loaded the way cactbot loads one, after its own triggers.
+const Options: Any = { Triggers: [] };
+const page: Any = {};
+new Function('Options', 'ZoneId', 'Util', 'window', readFileSync(process.env['USER_FILE'] as string, 'utf8'))(Options, ZoneId, Util, page);
+const userSet = Options.Triggers[0];
+
 const triggers = fru.triggers as Any[];
+const allTriggers = [...triggers, ...userSet.triggers];
 let failed = 0;
 const check = (ok: boolean, what: string) => {
   if (!ok)
@@ -52,11 +62,11 @@ const roles: Record<string, string> = {
 const names = Object.keys(roles);
 const byRole = (role: string) => names.filter((n) => roles[n] === role);
 
-const play = async (me: string, events: Event[]): Promise<string[]> => {
+const play = async (me: string, events: Event[], partyKnown = true): Promise<string[]> => {
   const data: Any = {
     me, role: roles[me], job: 'NONE', lang: 'en', parserLang: 'en', displayLang: 'en', options: {}, inCombat: true,
     party: {
-      nameToRole_: roles, partyNames: names,
+      nameToRole_: partyKnown ? roles : {}, partyNames: names,
       isTank: (n: string) => roles[n] === 'tank', isHealer: (n: string) => roles[n] === 'healer', isDPS: (n: string) => roles[n] === 'dps',
       isRole: (n: string, r: string) => roles[n] === r,
       member: (n?: string) => ({ toString: () => n ?? '???', name: n, job: 'NONE' }),
@@ -70,16 +80,16 @@ const play = async (me: string, events: Event[]): Promise<string[]> => {
     ...(fru.initData?.() as Any),
   };
   const calls: string[] = [];
-  const queue: { t: number; n: number; run: () => void }[] = [];
+  const queue: { t: number; n: number; run: () => void | Promise<void> }[] = [];
   const suppressed: Record<string, number> = {};
   let n = 0;
-  const at = (t: number, run: () => void) => queue.push({ t, n: n++, run });
+  const at = (t: number, run: () => void | Promise<void>) => queue.push({ t, n: n++, run });
   const text = (strings: Any, key: string, params: Any = {}): string => {
     const found = strings?.[key];
     const en = typeof found === 'string' ? found : found?.en;
     return String(en ?? '???').replace(/\$\{(\w+)\}/g, (_, k: string) => [params[k]].flat().map(String).join(', '));
   };
-  const fire = (t: number, trigger: Any, matches: Any) => {
+  const fire = async (t: number, trigger: Any, matches: Any) => {
     const output: Any = new Proxy({} as Any, {
       get: (target, key: string) => (params: Any) => text(target.responseOutputStrings ?? trigger.outputStrings, key, params),
       set: (target, key: string, value) => Boolean(target[key] = value) || true,
@@ -94,7 +104,8 @@ const play = async (me: string, events: Event[]): Promise<string[]> => {
     const suppress = number(trigger.suppressSeconds);
     if (suppress > 0)
       suppressed[trigger.id] = t + suppress;
-    const show = () => {
+    const show = async () => {
+      await trigger.promise?.(data, matches, output);
       const response = typeof trigger.response === 'function' ? trigger.response(data, matches, output) : trigger.response;
       for (const key of ['alarmText', 'alertText', 'infoText']) {
         const value = response?.[key] ?? trigger[key];
@@ -109,21 +120,21 @@ const play = async (me: string, events: Event[]): Promise<string[]> => {
     if (delay > 0)
       at(t + delay, show);
     else
-      show();
+      await show();
   };
   const lines = toLines(events);
-  events.forEach((e, i) => at(e.t ?? 0, () => {
+  events.forEach((e, i) => at(e.t ?? 0, async () => {
     for (const line of lines[i] ?? []) {
-      for (const trigger of triggers) {
+      for (const trigger of allTriggers) {
         const match = buildNetRegexForTrigger(trigger.type, trigger.netRegex).exec(line);
         if (match)
-          fire(e.t ?? 0, trigger, match.groups ?? {});
+          await fire(e.t ?? 0, trigger, match.groups ?? {});
       }
     }
   }));
   while (queue.length > 0) {
     queue.sort((a, b) => a.t - b.t || a.n - b.n);
-    queue.shift()?.run();
+    await queue.shift()?.run();
   }
   return calls;
 };
@@ -179,6 +190,43 @@ await scene('Darklit Dragonsong', 'Tank One', [
     .map(([a, b]): Event => ({ t: 22, type: 'Tether', sourceId: id(a), source: a, ...on(b), id: '006E' })),
   { t: 33, type: 'StartsUsing', ...oracle, id: '9D60', seconds: 2.7 },
 ], ['FRU P4 Darklit Dragonsong', 'FRU P4 Darklit Tower / Bait']);
+
+// The user file: every chain shape, seen by every player, with roles from the party list, from the
+// job lookup, and from neither.
+check(userSet.zoneId === fru.zoneId, 'the user file is for the same zone');
+const jobIds: Record<string, number> = { tank: 21, healer: 24, dps: 22 };
+const healerCall = async (me: string, loop: string[], partyKnown: boolean, lookup: boolean) => {
+  page.callOverlayHandler = (msg: Any) =>
+    Promise.resolve({ combatants: lookup ? msg.names.map((n: string) => ({ Name: n, Job: jobIds[roles[n] as string] })) : [] });
+  const calls = await play(me, [
+    { t: 16, type: 'StartsUsing', ...usurper, id: '9D2F', seconds: 4.7 },
+    ...loop.map((a, i): Event => {
+      const b = loop[(i + 1) % loop.length] as string;
+      return { t: 22, type: 'Tether', sourceId: id(a), source: a, ...on(b), id: '006E' };
+    }),
+  ], partyKnown);
+  return calls.filter((c) => c.startsWith('User FRU')).map((c) => c.split(': ')[1]);
+};
+const [T, H, A, B] = ['Tank One', 'Healer One', 'Melee One', 'Ranged One'] as [string, string, string, string];
+const wrong: string[] = [];
+let tried = 0;
+console.log('');
+for (const loop of [[T, A, H, B], [T, H, A, B], [T, A, B, H]]) {
+  for (const me of names) {
+    const i = loop.indexOf(me);
+    const partners = [loop[(i + 3) % 4], loop[(i + 1) % 4]];
+    const expected = i < 0 || me === H ? [] : [partners.includes(H) ? `Chained to healer (${H})` : 'NOT chained to healer'];
+    for (const [partyKnown, lookup] of [[true, false], [false, true]] as [boolean, boolean][]) {
+      tried++;
+      const got = await healerCall(me, loop, partyKnown, lookup);
+      if (JSON.stringify(got) !== JSON.stringify(expected))
+        wrong.push(`${me} in ${loop.join('-')}: ${got.join(' / ')}`);
+    }
+  }
+}
+check(wrong.length === 0, `chained to a healer or not: ${tried - wrong.length}/${tried} cases right ${wrong.join('; ')}`);
+const blind = await healerCall(A, [T, A, H, B], false, false);
+check(blind.length === 1 && !/healer \(|NOT/.test(blind[0] ?? ''), `with no roles at all it only names them: ${blind[0]}`);
 
 // The phase hint is what makes these fire, and by itself it must call out nothing.
 const without = await play('Melee One', relativity.map((e) => ({ ...e, noHint: true })));
