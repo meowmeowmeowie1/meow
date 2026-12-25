@@ -1,0 +1,7 @@
+{
+  "Author": "meowmeowmeowie1",
+  "Name": "SimCallouts",
+  "Punchline": "Cactbot callouts inside AsuMech / AnoMech simulations.",
+  "Description": "Passes the fake casts, debuffs, markers and tethers of a mechanics simulator (AsuMech, AnoMech, SevMech, XIVMechSim) to cactbot, so it calls them out as in the real fight. Works with IINACT directly, or with ACT through the SimCallouts ACT plugin. Does nothing outside a simulation, and writes nothing to your combat logs.",
+  "Tags": [ "cactbot", "simulator", "practice", "raid" ]
+}
