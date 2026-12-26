@@ -18,15 +18,15 @@
     "Author": "meowmeowmeowie1",
     "Name": "MyTweak Test",
     "InternalName": "MyTweakTest",
-    "AssemblyVersion": "1.3.20.1",
-    "TestingAssemblyVersion": "1.3.20.1",
+    "AssemblyVersion": "1.3.20.2",
+    "TestingAssemblyVersion": "1.3.20.2",
     "Punchline": "Test build of MyTweak. Run it instead of MyTweak, never both.",
     "Description": "Test build of MyTweak, installed next to it with its own settings (copied from MyTweak on first start). While MyTweak is enabled it pauses itself. Commands: /mytweaktest and /tweaktest.",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
-    "DownloadLinkInstall": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.1/MyTweakTest.zip",
-    "DownloadLinkUpdate": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.1/MyTweakTest.zip",
-    "DownloadLinkTesting": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.1/MyTweakTest.zip",
+    "DownloadLinkInstall": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.2/MyTweakTest.zip",
+    "DownloadLinkUpdate": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.2/MyTweakTest.zip",
+    "DownloadLinkTesting": "https://github.com/meowmeowmeowie1/meow/releases/download/mytweak-test-v1.3.20.2/MyTweakTest.zip",
     "DownloadCount": 0
   }
 ]
