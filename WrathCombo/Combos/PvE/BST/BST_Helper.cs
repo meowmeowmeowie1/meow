@@ -475,7 +475,12 @@ internal partial class BST
         var mirageRow = Svc.Data.GetExcelSheet<PetMirage>().FirstOrDefault(x => x.ModelChara.Value.Model == modelId && x.ModelChara.Value.Base == baseval).RowId;
         var petRow = Svc.Data.GetExcelSheet<Pet>().FirstOrDefault(x => x.AllowedPetMirage[0].RowId == mirageRow);
 
-        return petRow.Unknown18;
+        // The pet's XBMPet id. Newer Lumina renamed this column in the Experimental sheet
+        // (Unknown18 -> XBMPet), so read it from the stable sheet, which still calls it
+        // Unknown18 in old and new versions alike.
+        return global::ECommons.DalamudServices.Svc.Data
+            .GetExcelSheet<global::Lumina.Excel.Sheets.Pet>()
+            .GetRowOrDefault(petRow.RowId)?.Unknown18 ?? 0;
     }
 
     public static uint GetPetIdFromModel(IBattleChara? tar)
