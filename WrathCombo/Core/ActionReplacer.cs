@@ -139,7 +139,8 @@ internal sealed class ActionReplacer : IDisposable
             if (Service.Configuration.PerformanceMode)
                 return OriginalHook(actionID);
 
-            // Bail if not wanting to replace actions in this manner
+            // Not loaded in yet (zoning, login): leave the hotbar alone, so the combo
+            // set below is not rebuilt for a player that isn't there.
             if (!Player.Available)
                 return OriginalHook(actionID);
 
@@ -175,9 +176,6 @@ internal sealed class ActionReplacer : IDisposable
         try
         {
             if (ClassLocked() ||
-                Player.Object is null ||
-                !GenericHelpers.IsScreenReady() ||
-                !Svc.ClientState.IsLoggedIn ||
                 (DisabledJobsPVE.Any(x => x == Player.Job) && !Svc.ClientState.IsPvP) ||
                 (DisabledJobsPVP.Any(x => x == Player.Job) && Svc.ClientState.IsPvP))
                 return OriginalHook(actionID);
@@ -307,11 +305,9 @@ internal sealed class ActionReplacer : IDisposable
         FilteredForJob = playerJob;
         FilteredForPvP = CustomComboFunctions.InPvP();
 
-        var filteredCombos = FilteredCombos as CustomCombo[] ?? FilteredCombos.ToArray();
-
         Svc.Log.Debug(
-            $"Now running {filteredCombos.Length} combos\n" +
-            string.Join("\n", filteredCombos.Select(x => x.Preset.Attributes().Name)));
+            $"Now running {FilteredCombos.Count()} combos\n" +
+            string.Join("\n", FilteredCombos.Select(x => x.Preset.Attributes().Name)));
     }
 
     #endregion
