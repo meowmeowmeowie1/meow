@@ -439,7 +439,9 @@ internal static class MitigationTab
                 continue;
 
             var who = entry.Role switch { "MT" => "MT", "OT" => "OT", _ => "" };
-            var onWhom = entry.Target switch { "cotank" => "on co-tank", "mt" => "on MT", "ot" => "on OT", _ => "" };
+            var onWhom = entry.TargetIcon != 0
+                ? "on " + (entry.TargetName.Length > 0 ? entry.TargetName : "the marked player")
+                : entry.Target switch { "cotank" => "on co-tank", "mt" => "on MT", "ot" => "on OT", _ => "" };
             var flags = (entry.Enabled ? "" : "off by default ") + (entry.CanFire && !entry.Manual ? "" : "press yourself");
             var tip = $"Row id: {entry.Id}" +
                       (entry.Trigger.Occurrence > 0 ? $"\nOccurrence: {entry.Trigger.Occurrence}" : "") +

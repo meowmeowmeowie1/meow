@@ -97,8 +97,17 @@ internal sealed class MitPlanEntry
     ///     attacking) or ot (the other tank), for healers' single-target cooldowns.
     ///     Ground-targeted actions (Sacred Soil, Asylum, Earthly Star, ...) are
     ///     placed on this target, or on me / the boss for self.
+    ///     icon:N - a party member wearing head marker N (a Lockon row, e.g. 375 for
+    ///     FRU's Luminous Hammer puddles), someone other than me when there is a choice;
+    ///     the row waits until the marker is up.
     /// </summary>
     public string Target = "self";
+
+    /// <summary>How the page names an icon:N target ("a puddle player"); empty = "the marked player".</summary>
+    public string TargetName = "";
+
+    /// <summary>The head marker of an icon:N target, 0 otherwise.</summary>
+    [JsonIgnore] internal uint TargetIcon;
 
     /// <summary>Per job (PLD, WAR, ...), the action names in the order to use them.</summary>
     public Dictionary<string, string[]> Actions = new(StringComparer.OrdinalIgnoreCase);
@@ -437,7 +446,12 @@ internal static class MitigationPlans
             if (entry.Role is not ("MT" or "OT" or "ANY"))
                 entry.Role = "ANY";
             entry.Target = (entry.Target ?? "self").Trim().ToLowerInvariant();
-            if (entry.Target is not ("self" or "cotank" or "mt" or "ot"))
+            entry.TargetName = (entry.TargetName ?? "").Trim();
+            entry.TargetIcon = 0;
+            if (entry.Target.StartsWith("icon:", StringComparison.Ordinal) &&
+                uint.TryParse(entry.Target.AsSpan(5), out var icon) && icon > 0)
+                entry.TargetIcon = icon;
+            else if (entry.Target is not ("self" or "cotank" or "mt" or "ot"))
                 entry.Target = "self";
             entry.Trigger ??= new MitTrigger();
             entry.Conditions ??= [];
@@ -1319,6 +1333,69 @@ internal static class MitigationPlans
     {
         public required string Key;
         public long HitTick;
+
+        /// <summary>An icon:N row's player, kept for the whole hit so every action goes on the same one.</summary>
+        public ulong TargetId;
+    }
+
+    /// <summary>A head marker older than this is not the current mechanic's.</summary>
+    private const long MarkerMaxAgeMs = 15_000;
+
+    private static readonly Dictionary<uint, string?> LockonPaths = [];
+
+    /// <summary>
+    ///     The VFX of head marker <paramref name="icon" /> (a Lockon row), without the
+    ///     extension: vfx/lockon/eff/&lt;IconName&gt; (375 -> target_ae_s7k1), or null.
+    /// </summary>
+    private static string? LockonPath(uint icon)
+    {
+        if (LockonPaths.TryGetValue(icon, out var path))
+            return path;
+
+        var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Lockon>()
+            .GetRowOrDefault(icon)?.IconName.ToString();
+        path = string.IsNullOrWhiteSpace(name) ? null : $"vfx/lockon/eff/{name}";
+        LockonPaths[icon] = path;
+        return path;
+    }
+
+    /// <summary>
+    ///     The party member an icon:N row goes on: the one picked earlier for this hit
+    ///     while they are still in the party and alive, else a party member wearing the
+    ///     marker now, preferring someone other than me. Null until the marker is up.
+    /// </summary>
+    private static IBattleChara? MarkedTarget(uint icon, LiveHit live, ulong playerId)
+    {
+        if (live.TargetId != 0 && PartyIds.Contains(live.TargetId) &&
+            Svc.Objects.SearchById(live.TargetId) is IBattleChara kept && !kept.IsDead)
+            return kept;
+
+        if (LockonPath(icon) is not { } path)
+            return null;
+
+        IBattleChara? pick = null;
+        var now = Environment.TickCount64;
+        lock (ECommons.GameHelpers.VfxManager.TrackedEffects)
+        {
+            foreach (var vfx in ECommons.GameHelpers.VfxManager.TrackedEffects)
+            {
+                if (now - vfx.SpawnTick > MarkerMaxAgeMs || vfx.Path is not { } vfxPath ||
+                    !vfxPath.StartsWith(path, StringComparison.OrdinalIgnoreCase) ||
+                    (vfxPath.Length > path.Length && vfxPath[path.Length] != '.'))
+                    continue;
+
+                var id = PartyIds.Contains(vfx.TargetID) ? vfx.TargetID : vfx.CasterID;
+                if (!PartyIds.Contains(id) || Svc.Objects.SearchById(id) is not IBattleChara marked || marked.IsDead)
+                    continue;
+
+                if (pick is null || (pick.GameObjectId == playerId && id != playerId))
+                    pick = marked;
+            }
+        }
+
+        if (pick is not null)
+            live.TargetId = pick.GameObjectId;
+        return pick;
     }
 
     private static readonly Dictionary<MitPlanEntry, LiveHit> Live = [];
@@ -1404,7 +1481,7 @@ internal static class MitigationPlans
                 "ot" => _offTank,
                 _ => null,
             };
-            if (entry.Target != "self" && target is null)
+            if (entry.TargetIcon == 0 && entry.Target != "self" && target is null)
                 continue;
 
             // Same hit as before, or a new occurrence of this row?
@@ -1416,6 +1493,10 @@ internal static class MitigationPlans
             }
             else
                 live.HitTick = hitTick;
+
+            // icon:N - wait for the head marker, then stay on the same player.
+            if (entry.TargetIcon != 0 && (target = MarkedTarget(entry.TargetIcon, live, playerId)) is null)
+                continue;
 
             Due.Add(new PlanDue(entry, (hitTick - now) / 1000f, live.Key, target));
         }

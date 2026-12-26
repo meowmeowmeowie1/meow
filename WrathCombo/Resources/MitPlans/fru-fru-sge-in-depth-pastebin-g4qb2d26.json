@@ -483,21 +483,28 @@
    "phase": "P2",
    "name": "Light Rampant - Krasis + Eukrasian Diagnosis on a DPS / healer taking puddles",
    "trigger": {
-    "cast": [
-     40212
-    ],
+    "cast": [],
+    "after": {
+     "cast": [
+      40212
+     ],
+     "delay": 7.5
+    },
+    "hits": 1,
+    "interval": 0,
     "occurrence": 1
    },
    "role": "ANY",
-   "target": "self",
-   "enabled": false,
+   "lead": 6.5,
+   "target": "icon:375",
+   "targetName": "a puddle player",
    "actions": {
     "SGE": [
      "Krasis",
      "EukrasianDiagnosis"
     ]
    },
-   "note": "Target someone taking the puddles yourself (the plugin would put these on you)."
+   "note": "Goes on one of the two players with the puddle (Luminous Hammer) head marker, someone other than you when you are one of them. The markers appear about 0.8 s after the Light Rampant castbar ends and the first puddle lands about 7.9 s after it, so the row hands out from 1 s after the cast until just before the first puddle."
   },
   {
    "id": "p2-light-rampant-pneuma",
