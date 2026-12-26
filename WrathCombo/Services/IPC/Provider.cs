@@ -80,7 +80,12 @@ public partial class Provider : IDisposable
         Provider output = new();
 
         // Initiate the IPC and helper services
+#if MYTWEAK_TEST
+        // Own IPC names in the test build: the WrathCombo.* channels stay MyTweak's.
+        EzIPC.Init(output, prefix: "MyTweakTest.WrathCombo");
+#else
         EzIPC.Init(output, prefix: "WrathCombo");
+#endif
         P.IPCSearch = new Search(output.Leasing);
         P.UIHelper = new UIHelper(output.Leasing);
 
@@ -90,7 +95,11 @@ public partial class Provider : IDisposable
         return output;
     }
 
+#if MYTWEAK_TEST
+    public ICallGateProvider<ActionType, uint, object> OnActionUsedProvider = Svc.PluginInterface.GetIpcProvider<ActionType, uint, object>("MyTweakTest.OnActionUsed");
+#else
     public ICallGateProvider<ActionType, uint, object> OnActionUsedProvider = Svc.PluginInterface.GetIpcProvider<ActionType, uint, object>("OnActionUsed");
+#endif
 
     /// <summary>
     ///     A token to cancel <see cref="BuildCaches" /> if the IPC is disabled.

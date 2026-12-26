@@ -187,6 +187,10 @@ public sealed partial class WrathCombo : IDalamudPlugin
         ActionRequestIPCProvider.Initialize();
 
         TM = new();
+#if MYTWEAK_TEST
+        TestBuild.SeedSettingsFromMainPlugin(pluginInterface);
+        TestBuild.Start(pluginInterface);
+#endif
         RemoveNullAutos();
         Service.Configuration = pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Service.Address = new AddressResolver();
@@ -202,7 +206,9 @@ public sealed partial class WrathCombo : IDalamudPlugin
         ActionRetargeting = new ActionRetargeting();
         ActionWatching.Enable();
         ActionPressMirroring.Enable();
+#if !MYTWEAK_TEST
         StreamDeckBridge.Start();
+#endif
         IPC = Provider.Init();
         PingPluginIPC.Init();
         ConflictingPluginsChecks.Begin();
@@ -245,8 +251,17 @@ public sealed partial class WrathCombo : IDalamudPlugin
         Svc.PluginInterface.UiBuilder.OpenConfigUi += OnOpenConfigUi;
 
         RegisterCommands();
+#if MYTWEAK_TEST
+        // The Stream Deck port is claimed only once logged in and while MyTweak isn't
+        // running, and given back when it starts (the deck app then finds MyTweak's).
+        TestBuild.SetClaims(claim: StreamDeckBridge.Start, release: StreamDeckBridge.Stop);
+#endif
 
+#if MYTWEAK_TEST
+        DtrBarEntry ??= Svc.DtrBar.Get("MyTweak Test");
+#else
         DtrBarEntry ??= Svc.DtrBar.Get("MyTweak");
+#endif
         DtrBarEntry.OnClick = (c) =>
         {
             if (c.ClickType == MouseClickType.Right)
@@ -259,7 +274,11 @@ public sealed partial class WrathCombo : IDalamudPlugin
         new TextPayload("Right Click to toggle MyTweak's UI.\n"),
         new TextPayload("Disable this icon in /xlsettings -> Server Info Bar"));
 
+#if MYTWEAK_TEST
+        OpenerDtr ??= Svc.DtrBar.Get("MyTweak Test Opener");
+#else
         OpenerDtr ??= Svc.DtrBar.Get("MyTweak Opener");
+#endif
 
         OpenerDtr.OnClick += (_) =>
         {
@@ -302,6 +321,10 @@ public sealed partial class WrathCombo : IDalamudPlugin
 
     private void OnErrorToast(ref SeString message, ref bool isHandled)
     {
+#if MYTWEAK_TEST
+        if (TestBuild.Paused)
+            return;
+#endif
         var txt = message.TextValue;
         if (Svc.Data.GetExcelSheet<LogMessage>().TryGetFirst(x => x.Text == txt, out var row))
         {
@@ -352,6 +375,11 @@ public sealed partial class WrathCombo : IDalamudPlugin
     private void ClientState_TerritoryChanged(uint territoryId)
     {
         UpdateCaches(false, true, false);
+#if MYTWEAK_TEST
+        // Paused while MyTweak runs: no stance / dance partner casting from here.
+        if (TestBuild.Paused)
+            return;
+#endif
         Task.Run(StancePartner.CheckForIPCControl);
     }
 
@@ -365,6 +393,16 @@ public sealed partial class WrathCombo : IDalamudPlugin
             #region Checks that don't require the Player to be loaded
 
             Configuration.ProcessSaveQueue();
+
+#if MYTWEAK_TEST
+            // Paused while MyTweak runs: nothing visible (alerts, status bar) from here.
+            if (DtrBarEntry is not null) DtrBarEntry.Shown = !TestBuild.Paused;
+            if (TestBuild.Paused)
+            {
+                if (OpenerDtr is not null) OpenerDtr.Shown = false;
+                return;
+            }
+#endif
 
             //Hacky workaround to ensure it's always running
             CustomComboFunctions.IsMoving();
@@ -504,7 +542,11 @@ public sealed partial class WrathCombo : IDalamudPlugin
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Used for non-static only window initialization")]
+#if MYTWEAK_TEST
+    public string Name => MainWindowUI.Wrath_Combo + " Test";
+#else
     public string Name => MainWindowUI.Wrath_Combo;
+#endif
 
     /// <inheritdoc/>
     public void Dispose()
@@ -523,8 +565,14 @@ public sealed partial class WrathCombo : IDalamudPlugin
             }
 
         ws.RemoveAllWindows();
+#if MYTWEAK_TEST
+        Svc.DtrBar.Remove("MyTweak Test");
+        Svc.DtrBar.Remove("MyTweak Test Opener");
+        TestBuild.Stop();
+#else
         Svc.DtrBar.Remove("MyTweak");
         Svc.DtrBar.Remove("MyTweak Opener");
+#endif
         Configuration.ConfigChanged -= DebugFile.LoggingConfigChanges;
         Svc.Framework.Update -= OnFrameworkUpdate;
         Svc.ClientState.TerritoryChanged -= ClientState_TerritoryChanged;

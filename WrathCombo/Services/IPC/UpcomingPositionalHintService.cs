@@ -17,7 +17,11 @@ internal static class UpcomingPositionalHintService
     private static long _lastReportTick;
 
     internal static ICallGateProvider<object> OnUpcomingPositionalHintProvider { get; } =
+#if MYTWEAK_TEST
+        Svc.PluginInterface.GetIpcProvider<object>("MyTweakTest.OnUpcomingPositionalHint");
+#else
         Svc.PluginInterface.GetIpcProvider<object>("OnUpcomingPositionalHint");
+#endif
 
     internal static void Reset()
     {

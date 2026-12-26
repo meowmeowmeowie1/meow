@@ -1,0 +1,11 @@
+{
+  "Author": "meowmeowmeowie1",
+  "Name": "MyTweak Test",
+  "InternalName": "MyTweakTest",
+  "DalamudApiLevel": 15,
+  "Punchline": "Test build of MyTweak. Run it instead of MyTweak, never both.",
+  "Description": "Test build of MyTweak, installed next to it with its own settings (copied from MyTweak on first start). Only one of the two can be enabled at a time.",
+  "RepoUrl": "",
+  "Changelog": "",
+  "Tags": []
+}

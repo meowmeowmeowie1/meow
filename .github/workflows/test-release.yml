@@ -1,0 +1,81 @@
+name: test-build
+
+# Builds "MyTweak Test" (a separate plugin, InternalName MyTweakTest) from the
+# mytweak-test branch and publishes it as a pre-release, so a test version can be
+# installed next to MyTweak without touching the MyTweak release or its settings.
+on:
+  push:
+    branches:
+      - mytweak-test
+    paths-ignore:
+      - 'pluginmaster.json'
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Fetch Dalamud (staging)
+        run: |
+          mkdir -p "$HOME/.xlcore/dalamud/Hooks/dev"
+          curl -fsSL -o /tmp/dalamud.zip https://goatcorp.github.io/dalamud-distrib/stg/latest.zip
+          unzip -o -q /tmp/dalamud.zip -d "$HOME/.xlcore/dalamud/Hooks/dev"
+
+      - name: Build (Release, test plugin)
+        run: |
+          set -o pipefail
+          dotnet build WrathCombo/WrathCombo.csproj -c Release -p:EnableWindowsTargeting=true -p:MyTweakTest=true 2>&1 | tee build.log
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-build-log
+          path: build.log
+          retention-days: 7
+
+      - name: Read plugin version
+        id: ver
+        run: |
+          v=$(grep -oPm1 '(?<=<Version>)[^<]+' WrathCombo/WrathCombo.csproj)
+          if [ -z "$v" ]; then
+            echo "Could not read <Version> from WrathCombo.csproj"; exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Plugin version: $v"
+
+      - name: Locate packaged zip
+        id: pkg
+        run: |
+          zip=WrathCombo/bin/ReleaseTest/MyTweakTest/latest.zip
+          if [ ! -f "$zip" ]; then
+            echo "Could not find DalamudPackager output at $zip"; exit 1
+          fi
+          unzip -l "$zip" | grep -q 'MyTweakTest.json' || { echo "Zip has no MyTweakTest.json manifest"; exit 1; }
+          cp "$zip" MyTweakTest.zip
+          echo "zip=MyTweakTest.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Publish pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mytweak-test-v${{ steps.ver.outputs.version }}
+          name: MyTweak Test v${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          files: |
+            ${{ steps.pkg.outputs.zip }}

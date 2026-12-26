@@ -490,7 +490,21 @@ public partial class Configuration : IPluginConfiguration
     /// Performance-Mode press path, Auto-Rotation, the action-press mirror and
     /// the Next Action tracker all short-circuit. Slash: /mytweak disable | enable,
     /// or /tweak.
+#if MYTWEAK_TEST
+    [JsonProperty(nameof(MasterDisabled))]
+    private bool _masterDisabled;
+
+    /// Test build: also on while MyTweak is running (TestBuild.Paused). Only the
+    /// user's own choice is saved.
+    [JsonIgnore]
+    public bool MasterDisabled
+    {
+        get => _masterDisabled || TestBuild.Paused;
+        set => _masterDisabled = value;
+    }
+#else
     public bool MasterDisabled { get; set; }
+#endif
 
     /// Visibility of the floating "next action" tracker window (ST + AoE next
     /// action + burst armed/held + positional). Toggle with /mytweak tracker.

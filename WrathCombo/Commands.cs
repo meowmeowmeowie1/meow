@@ -31,11 +31,20 @@ namespace WrathCombo;
 
 public partial class WrathCombo
 {
+#if MYTWEAK_TEST
+    // The test build has its own commands, so it never takes MyTweak's.
+    private const string Command = "/mytweaktest";
+    private const string OldCommand = "/qoltweakstest";
+    private const string LegacyCommand = "/ccombotest";
+    private const string LegacyCommand2 = "/customcombotest";
+    private const string TweakToggleCommand = "/tweaktest";
+#else
     private const string Command = "/mytweak";
     private const string OldCommand = "/qoltweaks";
     private const string LegacyCommand = "/ccombo";
     private const string LegacyCommand2 = "/customcombo";
     private const string TweakToggleCommand = "/tweak";
+#endif
 
     // Per-job burst presets held by "/mytweak burst" (and the Stream Deck key).
     // Hand-curated by numeric id so the list survives upstream renames; every id
@@ -131,6 +140,7 @@ public partial class WrathCombo
         EzCmd.Add(TweakToggleCommand, OnTweakToggleCommand,
             "Toggle MyTweak's master kill-switch (combos, Auto-Rotation, mirror, tracker; silent).");
     }
+
 
     /// <summary>
     ///     Handles the command input, and calls the appropriate method.

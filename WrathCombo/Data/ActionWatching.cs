@@ -531,6 +531,10 @@ public static class ActionWatching
 
     private static unsafe bool CanQueueActionDetour(ActionManager* actionManager, ActionType actionType, uint actionID)
     {
+#if MYTWEAK_TEST
+        if (TestBuild.Paused)
+            return CanQueueAction.Original(actionManager, actionType, actionID);
+#endif
         float threshold = Service.Configuration.QueueAdjust ? Service.Configuration.QueueAdjustThreshold : 0.5f;
 
         return GetRemainingActionRecast(actionManager, actionType, actionID) is { } remaining && remaining <= threshold;
@@ -599,6 +603,11 @@ public static class ActionWatching
     /// <summary> Handles logic when an action is used. </summary>
     private unsafe static bool UseActionDetour(ActionManager* actionManager, ActionType actionType, uint actionId, ulong targetId, uint extraParam, ActionManager.UseActionMode mode, uint comboRouteId, bool* outOptAreaTargeted)
     {
+#if MYTWEAK_TEST
+        // Test build paused because MyTweak is running: leave the press to MyTweak.
+        if (TestBuild.Paused)
+            return UseActionHook.Original(actionManager, actionType, actionId, targetId, extraParam, mode, comboRouteId, outOptAreaTargeted);
+#endif
         try
         {
             if (actionType is ActionType.Action)
@@ -614,37 +623,19 @@ public static class ActionWatching
                 var perfPress = Service.Configuration.PerformanceMode
                                 && !Service.Configuration.MasterDisabled;
                 if (perfPress)
-                {
-                    global::WrathCombo.Core.ActionReplacer.EnsureFilteredCombosCurrent();
-                    if (global::WrathCombo.Core.ActionReplacer.FilteredCombos is not null)
-                    {
-                        foreach (var combo in global::WrathCombo.Core.ActionReplacer.FilteredCombos)
-                            if (combo.TryInvoke(pressed, out var resolved))
-                            {
-                                // The icon hook normally records this mapping; with it
-                                // disabled, retargeting's consumption gate
-                                // (LastActionInvokeFor[pressed] == retarget.Action)
-                                // starves unless written here.
-                                Service.ActionReplacer.LastActionInvokeFor[pressed] = resolved;
-                                actionId = resolved;
-                                break;
-                            }
+                    actionId = ResolveComboAtPress(actionManager, pressed);
 
-                        // Self-retargeting features (Clemency, Oblation, the Raises, ...)
-                        // register their Retarget during Invoke() while TryInvoke still
-                        // returns false - record the NATIVE-adjusted id (exactly what
-                        // the normal-mode icon hook writes via OriginalHook). For a
-                        // raise/self-retarget this is the id itself; for AST manual
-                        // cards it resolves Play1 -> the drawn card id, which is what
-                        // the retarget gate (LastActionInvokeFor[pressed]==retarget.Action)
-                        // requires - so manual card retargeting works in Performance Mode.
-                        if (actionId == pressed)
-                            Service.ActionReplacer.LastActionInvokeFor[pressed] =
-                                actionManager->GetAdjustedActionId(pressed);
-                    }
-                }
+                // What this press turns into, worked out once and used by everything below
+                // (custom actions, the Ninja mudra guard, retargeting, ground targeting, the
+                // queue). Normally the game reports it, through the icon hook. In Performance
+                // Mode that hook is off, so a combo resolved above is taken as is; anything
+                // else (no combo, or a queued press already holding a resolved id) gets the
+                // game's own adjustment, as in normal mode.
+                var replacedWith = perfPress && actionId != pressed
+                    ? actionId
+                    : actionManager->GetAdjustedActionId(actionId);
 
-                if (P.CustomActions.Manager.Actions.TryGetFirst(x => x.Id == actionManager->GetAdjustedActionId(actionId), out var customAct))
+                if (P.CustomActions.Manager.Actions.TryGetFirst(x => x.Id == replacedWith, out var customAct))
                 {
                     if (customAct.OnClick != null)
                     {
@@ -653,27 +644,6 @@ public static class ActionWatching
                     }
                 }
 
-                // Performance Mode: the icon hook is off, so the game cannot report the
-                // combo result - use the press-time resolution recorded above instead.
-                // (The queue already holds a press-time resolved id in that mode, so the
-                // native adjust is right for it in both modes.)
-                var replacedWith = perfPress && actionId != pressed
-                    ? actionId
-                    : actionManager->GetAdjustedActionId(actionId);
-
-                // Dancer: a step picked before the press reaches the game (one queued during
-                // the 1 s step GCD, or picked before the last step's result came back, as in
-                // Performance Mode where the press is resolved at once) can be the step just
-                // danced; the game then drops it and nothing comes out. Use the step the
-                // dance wants now.
-                if (Player.Job == ECommons.ExcelServices.Job.DNC &&
-                    DNC.IsDanceStep(replacedWith) &&
-                    DNC.TryGetCurrentDanceStep(out var danceStep) &&
-                    danceStep != replacedWith)
-                {
-                    actionId = danceStep;
-                    replacedWith = danceStep;
-                }
                 var queuedAct = actionManager->GetAdjustedActionId(actionManager->QueuedActionId);
 
                 if (IsEnabled(Preset.NIN_Anti_Rabbit))
@@ -814,6 +784,47 @@ public static class ActionWatching
             Service.ActionReplacer.EnableActionReplacingIfRequired();
             return UseActionHook.Original(actionManager, actionType, actionId, targetId, extraParam, mode, comboRouteId, outOptAreaTargeted);
         }
+    }
+
+    /// <summary>
+    ///     Performance Mode: what the pressed button's combo returns right now, or the
+    ///     pressed id itself when no combo takes it. Records the result the way the icon
+    ///     hook does in normal mode, which retargeting depends on.
+    /// </summary>
+    private static unsafe uint ResolveComboAtPress(ActionManager* actionManager, uint pressed)
+    {
+        global::WrathCombo.Core.ActionReplacer.EnsureFilteredCombosCurrent();
+        var combos = global::WrathCombo.Core.ActionReplacer.FilteredCombos;
+        if (combos is null)
+            return pressed;
+
+        foreach (var combo in combos)
+        {
+            if (!combo.TryInvoke(pressed, out var resolved))
+                continue;
+
+            // A combo allowed to hand back the pressed id unchanged is recorded below,
+            // the same as no combo at all.
+            if (resolved == pressed)
+                break;
+
+            // The icon hook normally records this mapping; with it disabled,
+            // retargeting's consumption gate (LastActionInvokeFor[pressed] ==
+            // retarget.Action) starves unless written here.
+            Service.ActionReplacer.LastActionInvokeFor[pressed] = resolved;
+            return resolved;
+        }
+
+        // Self-retargeting features (Clemency, Oblation, the Raises, ...) register their
+        // Retarget during Invoke() while TryInvoke still returns false - record the
+        // NATIVE-adjusted id (exactly what the normal-mode icon hook writes via
+        // OriginalHook). For a raise/self-retarget this is the id itself; for AST manual
+        // cards it resolves Play1 -> the drawn card id, which is what the retarget gate
+        // (LastActionInvokeFor[pressed] == retarget.Action) requires - so manual card
+        // retargeting works in Performance Mode.
+        Service.ActionReplacer.LastActionInvokeFor[pressed] =
+            actionManager->GetAdjustedActionId(pressed);
+        return pressed;
     }
 
     public static bool CheckForChangedTarget(uint actionId, ref ulong targetObjectId, out uint replacedWith)

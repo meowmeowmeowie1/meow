@@ -5,7 +5,7 @@
     <PropertyGroup>
         <Authors>Team Wrath</Authors>
         <Company>-</Company>
-        <Version>1.3.20.0</Version>
+        <Version>1.3.20.1</Version>
         <!-- This is the version that will be used when pushing to the repo.-->
         <Description>Personal WrathCombo fork: job rotation toggles, hold keys, Stream Deck bridge and keyboard/mouse press mirror.</Description>
         <Copyright>Copyleft attick 2021 thanks attick UwU</Copyright>
@@ -30,6 +30,15 @@
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
         <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+    <!-- Side-by-side test build (dotnet build -p:MyTweakTest=true): a separate plugin,
+         "MyTweak Test" (InternalName MyTweakTest, manifest MyTweakTest.json), with its own
+         settings, so a test version can be tried without touching the MyTweak install. -->
+    <PropertyGroup Condition="'$(MyTweakTest)' == 'true'">
+        <AssemblyName>MyTweakTest</AssemblyName>
+        <PackageId>MyTweakTest</PackageId>
+        <Product>MyTweakTest</Product>
+        <DefineConstants>$(DefineConstants);MYTWEAK_TEST</DefineConstants>
     </PropertyGroup>
     <ItemGroup>
       <Compile Remove="Native\Icons\**" />
@@ -72,6 +81,13 @@
     <!-- Build Parameter Overrides for Release -->
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
         <OutputPath>bin\Release</OutputPath>
+    </PropertyGroup>
+
+    <!-- The test build keeps its own output and intermediate folders, so it never
+         packages files left over from a normal build (or the other way round). -->
+    <PropertyGroup Condition="'$(MyTweakTest)' == 'true'">
+        <OutputPath>bin\$(Configuration)Test</OutputPath>
+        <IntermediateOutputPath>obj\$(Configuration)Test\</IntermediateOutputPath>
     </PropertyGroup>
 
     <!-- Logo -->
@@ -469,7 +485,16 @@
         <None Update="Resources\WrathAutoToggle.png">
           <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
+    </ItemGroup>
+
+    <!-- Each build ships only its own manifest. -->
+    <ItemGroup Condition="'$(MyTweakTest)' != 'true'">
         <None Update="MyTweak.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="'$(MyTweakTest)' == 'true'">
+        <None Update="MyTweakTest.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
     </ItemGroup>

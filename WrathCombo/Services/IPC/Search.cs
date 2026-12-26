@@ -228,17 +228,9 @@ public class Search(Leasing leasing)
     /// </summary>
     internal string ConfigFilePath
     {
-        get
-        {
-            var pluginConfig = Svc.PluginInterface.GetPluginConfigDirectory();
-            if (Path.EndsInDirectorySeparator(pluginConfig))
-                pluginConfig = Path.TrimEndingDirectorySeparator(pluginConfig);
-            pluginConfig =
-                pluginConfig
-                    [..pluginConfig.LastIndexOf(Path.DirectorySeparatorChar)];
-            pluginConfig = Path.Combine(pluginConfig, "MyTweak.json");
-            return pluginConfig;
-        }
+        // This plugin's own settings file (pluginConfigs/<InternalName>.json), so the
+        // test build watches its own copy rather than MyTweak's.
+        get => Svc.PluginInterface.ConfigFile.FullName;
     }
 
     /// <summary>
