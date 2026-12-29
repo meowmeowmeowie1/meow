@@ -3,7 +3,8 @@
 // page (OverlayPlugin broadcast), and can be imported from the plugin.
 //
 // Views (settings "Layout", or ?view=... in the overlay URL to pin one per overlay):
-//   split    the callout in the middle and the table at the side (one overlay over the whole game window)
+//   split    the callout in the middle and the table at the side (one overlay over the whole game window);
+//            "Arrange" places and sizes each of the two anywhere in it
 //   callout  only the callout: your mitigation in big bold text when it is time, your co-healer's / co-tank's under it
 //   table    only the table: time left, cast name, mitigation needed (yours, theirs in small type)
 //   list     the classic rows with icons
@@ -22,7 +23,8 @@
   const urlView = VIEWS.includes(params.get('view')) ? params.get('view') : null;
 
   const DEFAULTS = {
-    layout: 'split', tableSide: 'left', calloutY: 30, calloutScale: 1, tableAhead: 60, tableRows: 8,
+    layout: 'split', tableSide: 'left', calloutX: 50, calloutY: 30, calloutScale: 1, tableAhead: 60, tableRows: 8,
+    tableX: null, tableY: null, tableScale: 1, // tableX/Y: placed with Arrange (% of the window), null = at its side
     partner: 'auto', partnerInTable: true, partyPanel: true, calloutWhat: false,
     lead: 5, ahead: 30, maxRows: 4, role: 'both', jobOverride: '', generic: true,
     icons: true, labels: true, scale: 1, speak: false, hideIdle: false, notes: false,
@@ -60,8 +62,14 @@
     if (!s || typeof s !== 'object') return out;
     out.layout = LAYOUTS.includes(s.layout) ? s.layout : DEFAULTS.layout;
     out.tableSide = s.tableSide === 'right' ? 'right' : 'left';
-    out.calloutY = clamp(s.calloutY, 5, 85, DEFAULTS.calloutY);
+    out.calloutX = clamp(s.calloutX, 5, 95, DEFAULTS.calloutX);
+    out.calloutY = clamp(s.calloutY, 0, 95, DEFAULTS.calloutY);
     out.calloutScale = clamp(s.calloutScale, 0.5, 3, DEFAULTS.calloutScale);
+    const placed = v => (v === null || v === undefined || v === '' ? null : clamp(v, 0, 95, null));
+    out.tableX = placed(s.tableX);
+    out.tableY = placed(s.tableY);
+    if (out.tableX === null || out.tableY === null) out.tableX = out.tableY = null;
+    out.tableScale = clamp(s.tableScale, 0.5, 2.5, DEFAULTS.tableScale);
     out.tableAhead = clamp(s.tableAhead, 10, 120, DEFAULTS.tableAhead);
     out.tableRows = Math.round(clamp(s.tableRows, 1, 20, DEFAULTS.tableRows));
     out.partner = s.partner === 'off' || PLAN_JOBS.includes(s.partner) ? s.partner : 'auto';
@@ -117,7 +125,12 @@
     const root = document.documentElement.style;
     root.setProperty('--scale', settings.scale);
     root.setProperty('--callout-scale', settings.calloutScale);
+    root.setProperty('--callout-x', settings.calloutX + '%');
     root.setProperty('--callout-y', settings.calloutY + '%');
+    root.setProperty('--table-scale', settings.tableScale);
+    root.setProperty('--table-x', (settings.tableX ?? 0) + '%');
+    root.setProperty('--table-y', (settings.tableY ?? 0) + '%');
+    document.body.classList.toggle('table-free', settings.tableX !== null);
     document.body.classList.toggle('no-icons', !settings.icons);
     document.body.classList.toggle('no-labels', !settings.labels && settings.icons);
     document.body.classList.toggle('table-right', settings.tableSide === 'right');
@@ -292,7 +305,8 @@
       if (settings.partyPanel) renderParty(now);
       else if (last.party) { partyEl.innerHTML = ''; last.party = ''; }
     }
-    document.body.classList.toggle('idle', idle);
+    document.body.classList.toggle('idle', idle && !arranging);
+    if (arranging) showSamples();
 
     // Text to speech: each of my actions once per hit, when the callout says to press it (not while it
     // still says "in N"). An overlay pinned to the table or party panel stays quiet (the callout speaks).
@@ -344,8 +358,9 @@
       const other = settings.calloutWhat && (!me || them.first.entry.name !== me.first.entry.name) ? ` <span class="c-their-what">${esc(them.first.entry.name)}</span>` : '';
       html += `<div class="c-partner"><span class="job">${esc(out.partner.job)}</span> ${them.acts.map(a => actText(a, true)).join(' + ')}${other}</div>`;
     }
-    if (html !== last.callout) {
+    if (html !== last.callout || (html && calloutEl.dataset.sample)) {
       const appeared = !last.callout && html;
+      delete calloutEl.dataset.sample;
       calloutEl.innerHTML = html;
       calloutEl.classList.toggle('show', !!html);
       if (appeared) { calloutEl.classList.remove('pop'); void calloutEl.offsetWidth; calloutEl.classList.add('pop'); }
@@ -382,7 +397,7 @@
       return `<div class="t-row${r.due ? ' due' : ''}${r.projected ? ' est' : ''}${r.mine.length ? '' : ' only-theirs'}">` +
         `<span class="t-eta">${etaText(r.eta)}</span><span class="t-name">${esc(r.name)}</span><span class="t-mit">${mine}${theirs}</span></div>`;
     }).join('');
-    if (html !== last.table) { tableEl.innerHTML = html; last.table = html; }
+    if (html !== last.table || (html && tableEl.dataset.sample)) { delete tableEl.dataset.sample; tableEl.innerHTML = html; last.table = html; }
     return shown.length > 0;
   }
 
@@ -559,6 +574,81 @@
   }
   function stopDemo() { demo = null; cur = engine; }
 
+  // ---- Arrange: move and resize the callout and the table inside the one overlay ----------------------
+  // Drag a box to move it, its corner square to resize it. Positions are % of the overlay (so they follow
+  // a resize of the game window); sizes scale everything in the box. Needs the overlay to take the mouse
+  // (click-through off in ACT).
+  let arranging = false;
+  const SAMPLE_CALLOUT = '<div class="c-me"><span class="a ready">Your mitigation</span></div>' +
+    '<div class="c-partner"><span class="job">Co</span> your co-healer\'s / co-tank\'s</div>';
+  const SAMPLE_TABLE = [['12', 'Next raidwide', 'Your mitigation'], ['31', 'Tankbuster', 'Another action'], ['58', 'Raidwide', 'And so on']]
+    .map(([t, n, m]) => `<div class="t-row"><span class="t-eta">${t}</span><span class="t-name">${n}</span><span class="t-mit"><span class="a ready">${m}</span></span></div>`).join('');
+  function showSamples() {
+    // Something to grab while nothing is coming: placeholders, replaced as soon as a real row shows.
+    if (!calloutEl.classList.contains('show') && !calloutEl.dataset.sample) { calloutEl.innerHTML = SAMPLE_CALLOUT; calloutEl.dataset.sample = '1'; }
+    if (!tableEl.children.length) { tableEl.innerHTML = SAMPLE_TABLE; tableEl.dataset.sample = '1'; }
+  }
+  function clearSamples() {
+    if (calloutEl.dataset.sample) { calloutEl.innerHTML = last.callout || ''; delete calloutEl.dataset.sample; }
+    if (tableEl.dataset.sample) { tableEl.innerHTML = last.table || ''; delete tableEl.dataset.sample; }
+  }
+  function setArranging(on) {
+    if (on && !urlView && settings.layout !== 'split') { settings.layout = 'split'; apply(settings); }
+    arranging = on;
+    document.body.classList.toggle('arranging', on);
+    $('arrange-bar').hidden = !on;
+    if (on) { panel.hidden = true; showSamples(); }
+    else { clearSamples(); save(); }
+  }
+  function bindArrange() {
+    $('a-done').onclick = () => setArranging(false);
+    $('a-reset').onclick = () => {
+      Object.assign(settings, { calloutX: DEFAULTS.calloutX, calloutY: DEFAULTS.calloutY, calloutScale: DEFAULTS.calloutScale, tableX: null, tableY: null, tableScale: 1 });
+      apply(settings); save();
+    };
+    document.addEventListener('pointerdown', ev => {
+      if (!arranging || ev.button !== 0) return;
+      const box = ev.target.closest('#callout-box, #side');
+      if (!box) return;
+      ev.preventDefault();
+      const table = box.id === 'side';
+      const resize = !!ev.target.closest('.grip');
+      const W = window.innerWidth, H = window.innerHeight;
+      const rect = box.getBoundingClientRect();
+      // A table still docked at its side starts from where it is now.
+      if (table && settings.tableX === null) {
+        settings.tableX = clamp(rect.left / W * 100, 0, 95, 1);
+        settings.tableY = clamp(rect.top / H * 100, 0, 95, 22);
+        apply(settings);
+      }
+      const start = { x: ev.clientX, y: ev.clientY, width: Math.max(20, rect.width), s: Object.assign({}, settings) };
+      const move = e => {
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (resize) {
+          const k = Math.max(0.1, (start.width + dx) / start.width);
+          if (table) settings.tableScale = clamp(start.s.tableScale * k, 0.5, 2.5, 1);
+          else settings.calloutScale = clamp(start.s.calloutScale * k, 0.5, 3, 1);
+        } else if (table) {
+          settings.tableX = clamp(start.s.tableX + dx / W * 100, 0, 95, 1);
+          settings.tableY = clamp(start.s.tableY + dy / H * 100, 0, 95, 22);
+        } else {
+          settings.calloutX = clamp(start.s.calloutX + dx / W * 100, 5, 95, 50);
+          settings.calloutY = clamp(start.s.calloutY + dy / H * 100, 0, 95, 30);
+        }
+        apply(settings);
+      };
+      const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        save();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+
   // ---- settings panel ------------------------------------------------------------------------------
   const panel = $('settings');
   function fill(sel, options, value) {
@@ -619,9 +709,12 @@
     $('s-layout').disabled = !!urlView;
     syncSelect($('s-layout'));
     $('s-layout-note').textContent = urlView ? `This overlay shows "${urlView}" (set by ?view= in its URL).` : '';
-    fill($('s-side'), [['left', 'Left'], ['right', 'Right']], settings.tableSide);
+    $('s-arrange').disabled = urlView === 'table' || urlView === 'list' || urlView === 'party';
+    const placedByHand = settings.tableX !== null;
+    fill($('s-side'), (placedByHand ? [['', 'Placed with Arrange (pick a side to put it back there)', true]] : []).concat([['left', 'Left'], ['right', 'Right']]),
+      placedByHand ? '' : settings.tableSide);
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-scale', 'scale'], ['s-cy', 'calloutY'],
-      ['s-cscale', 'calloutScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
+      ['s-cscale', 'calloutScale'], ['s-tscale', 'tableScale'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']]) $(id).value = settings[k];
     for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).checked = settings[b];
     const here = FIGHTS.find(u => u[0] === engine.zone);
     if (!$('s-fight').options.length) fill($('s-fight'), FIGHTS.map(([t, n]) => [t, n]), here ? here[0] : 1238);
@@ -679,14 +772,20 @@
     const changed = () => { apply(settings); save(); };
     for (const [id, k] of [['s-lead', 'lead'], ['s-ahead', 'ahead'], ['s-rows', 'maxRows'], ['s-tahead', 'tableAhead'], ['s-trows', 'tableRows']])
       $(id).onchange = () => { settings[k] = Number($(id).value); changed(); };
-    for (const [id, k] of [['s-scale', 'scale'], ['s-cy', 'calloutY'], ['s-cscale', 'calloutScale']])
+    for (const [id, k] of [['s-scale', 'scale'], ['s-cy', 'calloutY'], ['s-cscale', 'calloutScale'], ['s-tscale', 'tableScale']])
       $(id).oninput = () => { settings[k] = Number($(id).value); changed(); };
+    $('s-arrange').onclick = () => setArranging(true);
     for (const b of ['generic', 'icons', 'labels', 'speak', 'hideIdle', 'notes', 'partnerInTable', 'partyPanel', 'calloutWhat']) $('s-' + b).onchange = () => { settings[b] = $('s-' + b).checked; changed(); };
     $('s-job').onchange = () => { settings.jobOverride = $('s-job').value; changed(); refreshPlans(); };
     $('s-role').onchange = () => { settings.role = $('s-role').value; changed(); };
     $('s-partner').onchange = () => { settings.partner = $('s-partner').value; changed(); refreshPlans(); };
     $('s-layout').onchange = () => { settings.layout = $('s-layout').value; changed(); };
-    $('s-side').onchange = () => { settings.tableSide = $('s-side').value; changed(); };
+    $('s-side').onchange = () => {
+      if (!$('s-side').value) return;
+      settings.tableSide = $('s-side').value;
+      settings.tableX = settings.tableY = null; // docked at that side again
+      changed(); refreshPanel();
+    };
     $('s-fight').onchange = () => { panel.dataset.fightPicked = '1'; refreshPlans(); };
     $('s-plan').onchange = () => {
       const k = `${$('s-fight').value}/${panelJob()}`;
@@ -756,6 +855,7 @@
   // ---- start ---------------------------------------------------------------------------------------
   apply(Object.assign({}, DEFAULTS, loadLocal() || {}));
   bindPanel();
+  bindArrange();
   subscribedAt = Date.now();
   api.start();
   // OverlayPlugin's own storage survives ACT restarts even where the browser cache does not; the newer
@@ -779,5 +879,5 @@
   }, 100);
 
   // Tests drive the overlay through this.
-  window.MitOverlay = { engine, settings: () => settings, apply, onLogLine, setParty, setCombat, render: () => render(Date.now()) };
+  window.MitOverlay = { engine, settings: () => settings, apply, onLogLine, setParty, setCombat, render: () => render(Date.now()), arrange: setArranging };
 })();

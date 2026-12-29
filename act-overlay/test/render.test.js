@@ -374,6 +374,76 @@ function actTime(ms) {
   const st6 = await page6.evaluate(() => window.MitOverlay.settings());
   Expect('OverlayPlugin settings load when the API arrives late', st6.role === 'ot' && st6.lead === 8, JSON.stringify({ role: st6.role, lead: st6.lead }));
 
+  // ---- Arrange: one overlay over the game window; drag the callout and the table, resize each ----
+  const page7 = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+  const errors7 = [];
+  page7.on('pageerror', e => errors7.push(String(e)));
+  await page7.route(/^https?:/, r => r.abort());
+  await page7.addInitScript(() => {
+    window.__store = window.__store || {};
+    try { Object.assign(window.__store, JSON.parse(sessionStorage.getItem('__store') || '{}')); } catch (e) { /* first load */ }
+    window.OverlayPluginApi = { ready: true, callHandler(msg, cb) {
+      const m = JSON.parse(msg);
+      let res = {};
+      if (m.call === 'loadData') res = { key: m.key, data: window.__store[m.key] };
+      if (m.call === 'saveData') { window.__store[m.key] = m.data; sessionStorage.setItem('__store', JSON.stringify(window.__store)); }
+      if (cb) setTimeout(() => cb(JSON.stringify(res)), 0);
+    } };
+  });
+  await page7.goto('file://' + DIST);
+  await page7.waitForTimeout(600);
+  await page7.click('#gear');
+  await page7.click('#s-arrange');
+  await page7.waitForTimeout(250);
+  const boxes = () => page7.evaluate(() => {
+    const r = id => { const b = document.getElementById(id).getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
+    return { callout: r('callout-box'), table: r('side'), arranging: document.body.classList.contains('arranging'), bar: !document.getElementById('arrange-bar').hidden,
+      sample: !!document.querySelector('#callout .c-me') && document.querySelectorAll('#table .t-row').length > 0, settings: document.getElementById('settings').hidden };
+  });
+  const b0 = await boxes();
+  Expect('arrange: settings close, the bar and both boxes (with placeholders) show', b0.arranging && b0.bar && b0.sample && b0.settings, JSON.stringify(b0));
+  if (SHOTS) await page7.screenshot({ path: path.join(SHOTS, '9-arrange.png') });
+  const drag = async (fx, fy, dx, dy) => { await page7.mouse.move(fx, fy); await page7.mouse.down(); await page7.mouse.move(fx + dx / 2, fy + dy / 2); await page7.mouse.move(fx + dx, fy + dy); await page7.mouse.up(); await page7.waitForTimeout(150); };
+  // The callout: from the middle to the lower right.
+  await drag(b0.callout.x + b0.callout.w / 2, b0.callout.y + b0.callout.h / 2, 400, 250);
+  // The table: from the left side to the top middle (it was docked at its side until now).
+  await drag(b0.table.x + 60, b0.table.y + 40, 500, -150);
+  const b1 = await boxes();
+  Expect('arrange: the callout moved on its own', Math.abs(b1.callout.x - b0.callout.x - 400) < 3 && Math.abs(b1.callout.y - b0.callout.y - 250) < 3, JSON.stringify([b0.callout, b1.callout]));
+  Expect('arrange: the table moved on its own', Math.abs(b1.table.x - b0.table.x - 500) < 3 && Math.abs(b1.table.y - b0.table.y + 150) < 3, JSON.stringify([b0.table, b1.table]));
+  // Resize each with its corner square.
+  const grip = async id => page7.evaluate(i => { const g = document.querySelector(`#${i} .grip`).getBoundingClientRect(); return { x: g.left + g.width / 2, y: g.top + g.height / 2 }; }, id);
+  let g = await grip('callout-box');
+  await drag(g.x, g.y, 120, 0);
+  g = await grip('side');
+  await drag(g.x, g.y, -100, 0);
+  const st7 = await page7.evaluate(() => window.MitOverlay.settings());
+  const b2 = await boxes();
+  Expect('arrange: the callout corner makes it bigger', st7.calloutScale > 1.2 && b2.callout.w > b1.callout.w * 1.2, JSON.stringify({ scale: st7.calloutScale, w: [b1.callout.w, b2.callout.w] }));
+  Expect('arrange: the table corner makes it smaller', st7.tableScale < 0.85 && b2.table.w < b1.table.w * 0.85, JSON.stringify({ scale: st7.tableScale, w: [b1.table.w, b2.table.w] }));
+  Expect('arrange: the table stays where it was put while it is resized', Math.abs(b2.table.x - b1.table.x) < 3 && Math.abs(b2.table.y - b1.table.y) < 3, JSON.stringify([b1.table, b2.table]));
+  await page7.click('#a-done');
+  await page7.waitForTimeout(500);
+  const b3 = await boxes();
+  Expect('arrange: Done ends it and the placeholders go', !b3.arranging && !b3.bar && !(await page7.evaluate(() => document.getElementById('callout').classList.contains('show') || document.querySelectorAll('#table .t-row').length > 0)), JSON.stringify(b3));
+  if (SHOTS) await page7.screenshot({ path: path.join(SHOTS, '10-arranged.png') });
+  // The places and sizes are kept (OverlayPlugin's storage) across a reload.
+  await page7.reload();
+  await page7.waitForTimeout(800);
+  const st8 = await page7.evaluate(() => window.MitOverlay.settings());
+  Expect('arrange: places and sizes survive a reload', Math.abs(st8.calloutX - st7.calloutX) < 0.01 && Math.abs(st8.calloutY - st7.calloutY) < 0.01 && st8.tableX !== null &&
+    Math.abs(st8.tableX - st7.tableX) < 0.01 && Math.abs(st8.calloutScale - st7.calloutScale) < 0.01 && Math.abs(st8.tableScale - st7.tableScale) < 0.01, JSON.stringify([st7, st8].map(s => [s.calloutX, s.calloutY, s.calloutScale, s.tableX, s.tableY, s.tableScale])));
+  // Picking a table side docks it at that side again.
+  await page7.click('#gear');
+  const pick7 = async (id, text) => { await page7.click(`#${id} + .pick .pick-btn`); await page7.click(`#${id} + .pick .pick-opt:text-is("${text}")`); };
+  await pick7('s-side', 'Right');
+  await page7.click('#s-close');
+  await page7.waitForTimeout(200);
+  const b4 = await boxes();
+  const st9 = await page7.evaluate(() => window.MitOverlay.settings());
+  Expect('arrange: a table side puts the table back at that side', st9.tableX === null && st9.tableSide === 'right' && b4.table.x + b4.table.w > 1600 - 40, JSON.stringify({ x: st9.tableX, side: st9.tableSide, box: b4.table }));
+  Expect('no page errors while arranging', errors7.length === 0, errors7.join(' | '));
+
   await browser.close();
   console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`);
   process.exit(fails ? 1 : 0);

@@ -1,7 +1,11 @@
 :root {
   --scale: 1;
   --callout-scale: 1;
+  --callout-x: 50%;
   --callout-y: 30%;
+  --table-scale: 1;
+  --table-x: 1%;
+  --table-y: 22%;
   --bg: rgba(14, 16, 22, 0.78);
   --bg-row: rgba(30, 34, 44, 0.82);
   --bg-due: rgba(96, 30, 30, 0.9);
@@ -55,26 +59,30 @@ body.idle.hide-idle:hover #gear { opacity: 1; }
 
 /* ---- layout: the table (and header) at the side, the callout in the middle ---- */
 #side { position: absolute; z-index: 2; }
-body.view-split #side { top: 22%; left: 1rem; width: 29rem; max-width: 45vw; }
-body.view-split.table-right #side { left: auto; right: 1rem; }
+body.view-split #side { top: 22%; left: 1rem; width: 29rem; max-width: 45vw; transform: scale(var(--table-scale)); transform-origin: top left; }
+body.view-split.table-right #side { left: auto; right: 1rem; transform-origin: top right; }
+/* Placed with Arrange: anywhere on the screen. */
+body.view-split.table-free #side { left: var(--table-x); top: var(--table-y); right: auto; transform-origin: top left; }
 body.view-table #side, body.view-list #side, body.view-party #side { top: 0; left: 0; right: 0; }
 body.view-callout #side { top: 0; left: 50%; transform: translateX(-50%); width: 22rem; opacity: 0.6; }
 body.view-callout #head { border-radius: 0 0 0.4rem 0.4rem; justify-content: center; }
 body:not(.view-list) #rows { display: none; }
 body.view-list #table, body.view-callout #table, body.view-party #table { display: none; }
-body.view-table #callout, body.view-list #callout, body.view-party #callout { display: none; }
+body.view-table #callout-box, body.view-list #callout-box, body.view-party #callout-box { display: none; }
 body:not(.party-on) #party { display: none; }
 
 /* ---- the callout: my actions big and bold, my partner's under them in small type ---- */
+/* Its box is centred on --callout-x (default the middle of the screen), its top at --callout-y. */
+#callout-box {
+  position: absolute; left: var(--callout-x); top: var(--callout-y); z-index: 3;
+  transform: translateX(-50%); width: max-content; max-width: 92vw; pointer-events: none;
+}
 #callout {
-  position: absolute; left: 0; right: 0; top: var(--callout-y); z-index: 3;
-  text-align: center; pointer-events: none; visibility: hidden;
+  text-align: center; visibility: hidden;
   font-size: calc(14px * var(--callout-scale));
   text-shadow: 0 0 0.25em #000, 0 0 0.5em #000, 0.06em 0.06em 0 #000, -0.06em -0.06em 0 #000, 0.06em -0.06em 0 #000, -0.06em 0.06em 0 #000;
 }
 #callout.show { visibility: visible; }
-/* Keep the callout clear of the side table (and still centred on the screen). */
-body.view-split #callout { left: calc(2rem + min(29rem, 45vw)); right: calc(2rem + min(29rem, 45vw)); }
 #callout.pop { animation: pop 0.25s ease-out; }
 @keyframes pop { from { transform: scale(0.85); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
 #callout .c-what { font-size: 1.3em; font-weight: 600; color: #ffd76a; letter-spacing: 0.02em; }
@@ -180,6 +188,32 @@ body.no-icons .act.press .lbl { border-color: var(--accent); color: #fff; }
 body.no-icons .act.used .lbl { opacity: 0.5; border-color: var(--used); }
 body.no-icons .act .badge { position: static; display: inline; }
 body.no-labels .act .lbl { display: none; }
+
+/* ---- Arrange: drag the callout and the table, corner squares resize ---- */
+.grip { display: none; }
+#arrange-bar {
+  position: fixed; top: 0.5rem; left: 50%; transform: translateX(-50%); z-index: 12; max-width: 96vw;
+  display: flex; gap: 0.5rem; align-items: center; padding: 0.35rem 0.6rem; font-size: 0.85rem;
+  background: rgba(14, 16, 22, 0.95); border: 1px solid var(--accent); border-radius: 0.4rem; text-shadow: none;
+}
+#arrange-bar[hidden] { display: none; }
+#arrange-bar b { color: var(--accent); }
+#arrange-bar button { background: #2c3445; border: 1px solid var(--line); border-radius: 0.25rem; padding: 0.15rem 0.6rem; cursor: pointer; white-space: nowrap; }
+#arrange-bar button:hover { background: #3a4459; }
+body.arranging #callout-box, body.arranging #side {
+  pointer-events: auto; cursor: move; outline: 2px dashed var(--accent); outline-offset: 6px; touch-action: none;
+}
+body.arranging #side * { pointer-events: none; }
+body.arranging #side .grip, body.arranging #callout-box .grip { pointer-events: auto; }
+body.arranging #callout { visibility: visible; }
+body.arranging #callout-box::before, body.arranging #side::before {
+  content: attr(data-label); position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(14, 16, 22, 0.85); padding: 1px 6px; border-radius: 3px;
+}
+body.arranging .grip {
+  display: block; position: absolute; right: -14px; bottom: -14px; width: 18px; height: 18px; z-index: 5;
+  background: var(--accent); border: 2px solid #000; border-radius: 3px; cursor: nwse-resize; pointer-events: auto;
+}
 
 /* ---- settings ---- */
 #settings {

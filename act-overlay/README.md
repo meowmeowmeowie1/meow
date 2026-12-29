@@ -29,16 +29,22 @@ It only reads ACT's log; it does not need the plugin or cactbot.
 2. In ACT: **Plugins → OverlayPlugin.dll → New**. Name: `Mits`. Preset: **Custom**, type: **MiniParse**. OK.
 3. In the new overlay's **General** tab, set **URL** to the file, for example
    `file:///C:/Users/you/Documents/ACT/mytweak-mit-overlay.html`, and press **Reload overlay**.
-4. Untick **Lock overlay** / **Enable clickthrough** and place it:
-   - **One overlay (simplest)**: size it to cover the whole game window. The callout shows in the middle and the
-     table at the left (or right) side.
-   - **Or two overlays**, to place each yourself: make a second overlay the same way, and add `?view=callout` to
-     the first one's URL and `?view=table` to the other's (for example
-     `file:///C:/Users/you/Documents/ACT/mytweak-mit-overlay.html?view=table`). Settings changed in one are
-     used by both. `?view=party` gives the party panel its own overlay.
-5. Lock it again (and tick clickthrough) so it does not catch your mouse.
+4. Untick **Lock overlay** and size the overlay to cover the whole game window. The callout shows in the middle
+   and the table at the left side.
+5. **Arrange** the callout and the table, each on its own: tick **Lock overlay** again, untick **Enable
+   clickthrough**, click the gear (⚙) and press **Arrange** under *Layout*. Drag the callout and the table where
+   you want them (the party panel moves with the table), and drag the yellow corner square of either to make it
+   bigger or smaller. Press **Done**. Places and sizes are kept (as a share of the screen, so they follow a
+   resize of the game window); **Reset positions** puts both back, and picking a **Table side** docks the table
+   at that side again.
+6. Tick **Enable clickthrough** again so the overlay does not catch your mouse.
 
-To change the settings, unlock the overlay and click the gear (⚙) next to the status line. **Play a demo** plays
+Two overlays still work if you prefer them: make a second overlay the same way, and add `?view=callout` to the
+first one's URL and `?view=table` to the other's (for example
+`file:///C:/Users/you/Documents/ACT/mytweak-mit-overlay.html?view=table`); `?view=party` gives the party panel
+its own overlay. Settings changed in one are used by both. Arrange is simpler: one overlay, nothing to line up.
+
+To change the settings, untick **Enable clickthrough** and click the gear (⚙) next to the status line. **Play a demo** plays
 the first two minutes of a fight (FRU by default) so you can place and size it without a pull.
 
 ## Settings
@@ -50,9 +56,10 @@ the first two minutes of a fight (FRU by default) so you can place and size it w
   your co-tank when you tank; or off; or a job. Their actions come from your plan when it has rows for their job
   (one sheet for both healers), else from their own best plan; **Plan for (their job)** under *Fight plan and
   hits* picks their sheet when they follow another one. Their presses are seen in the log too.
-- **Layout**: callout + table, callout only, table only, or the list with icons. Callout height and size, table
-  side, how far ahead and how many rows the table shows, text size, and **Press when** (how many seconds before
-  a hit the callout shows it, default 5; plan rows can set their own).
+- **Layout**: callout + table, callout only, table only, or the list with icons. **Arrange** places and sizes the
+  callout and the table by dragging (see above). Also callout height and size, table size and side, how far
+  ahead and how many rows the table shows, text size, and **Press when** (how many seconds before a hit the
+  callout shows it, default 5; plan rows can set their own).
 - **Fight plan and hits**: the plan for your job (automatic picks the one that fits your party's tanks and
   healers), and every hit with a checkbox. Untick a hit to hide it, for example when your co-tank invulns it.
 - **From the MyTweak plugin**: in game, open `/mytweak mitpage` → *ACT overlay* → *Copy my settings for the ACT
