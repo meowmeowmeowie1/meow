@@ -579,6 +579,16 @@
   // a resize of the game window); sizes scale everything in the box. Needs the overlay to take the mouse
   // (click-through off in ACT).
   let arranging = false;
+  // OverlayPlugin says whether the overlay is locked: unlocked, a drag outside the boxes moves the whole overlay.
+  let overlayLocked = null;
+  document.addEventListener('onOverlayStateUpdate', e => {
+    overlayLocked = !!(e && e.detail && e.detail.isLocked);
+    showLockHint();
+  });
+  function showLockHint() {
+    const el = $('a-lock');
+    if (el) el.textContent = overlayLocked === false ? ' The overlay is unlocked: a drag outside the two boxes moves the whole overlay.' : '';
+  }
   const SAMPLE_CALLOUT = '<div class="c-me"><span class="a ready">Your mitigation</span></div>' +
     '<div class="c-partner"><span class="job">Co</span> your co-healer\'s / co-tank\'s</div>';
   const SAMPLE_TABLE = [['12', 'Next raidwide', 'Your mitigation'], ['31', 'Tankbuster', 'Another action'], ['58', 'Raidwide', 'And so on']]
@@ -597,7 +607,7 @@
     arranging = on;
     document.body.classList.toggle('arranging', on);
     $('arrange-bar').hidden = !on;
-    if (on) { panel.hidden = true; showSamples(); }
+    if (on) { panel.hidden = true; showSamples(); showLockHint(); }
     else { clearSamples(); save(); }
   }
   function bindArrange() {

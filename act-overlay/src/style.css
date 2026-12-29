@@ -190,6 +190,13 @@ body.no-icons .act .badge { position: static; display: inline; }
 body.no-labels .act .lbl { display: none; }
 
 /* ---- Arrange: drag the callout and the table, corner squares resize ---- */
+/* OverlayPlugin: on an UNLOCKED overlay, a drag that starts in a "drag" region moves the whole overlay
+   window (the page never sees the mouse move); one that starts in a "no-drag" region reaches the page.
+   The page stays one drag region, as without these rules, except what has to take the mouse itself:
+   the boxes being arranged (so each moves on its own, locked or not), the Arrange bar and the settings. */
+body { -webkit-app-region: drag; }
+#settings, #arrange-bar,
+body.arranging #callout-box, body.arranging #side, body.arranging .grip { -webkit-app-region: no-drag; }
 .grip { display: none; }
 #arrange-bar {
   position: fixed; top: 0.5rem; left: 50%; transform: translateX(-50%); z-index: 12; max-width: 96vw;
@@ -256,3 +263,4 @@ body.arranging .grip {
 #s-hits .hit .a { color: var(--muted); }
 #s-hits .hit.nofire { opacity: 0.6; }
 .row-buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.3rem; }
+#arrange-bar #a-lock { color: #ffb36b; }

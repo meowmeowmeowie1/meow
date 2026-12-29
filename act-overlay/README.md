@@ -31,10 +31,11 @@ It only reads ACT's log; it does not need the plugin or cactbot.
    `file:///C:/Users/you/Documents/ACT/mytweak-mit-overlay.html`, and press **Reload overlay**.
 4. Untick **Lock overlay** and size the overlay to cover the whole game window. The callout shows in the middle
    and the table at the left side.
-5. **Arrange** the callout and the table, each on its own: tick **Lock overlay** again, untick **Enable
-   clickthrough**, click the gear (⚙) and press **Arrange** under *Layout*. Drag the callout and the table where
-   you want them (the party panel moves with the table), and drag the yellow corner square of either to make it
-   bigger or smaller. Press **Done**. Places and sizes are kept (as a share of the screen, so they follow a
+5. **Arrange** the callout and the table, each on its own: with **Enable clickthrough** unticked, click the gear
+   (⚙) and press **Arrange** under *Layout*. Drag the callout and the table where you want them (the party panel
+   moves with the table), and drag the yellow corner square of either to make it bigger or smaller. While the
+   overlay is unlocked, a drag that starts outside the two boxes still moves the whole overlay (if the boxes
+   ever move together, tick **Lock overlay** and drag again). Press **Done**. Places and sizes are kept (as a share of the screen, so they follow a
    resize of the game window); **Reset positions** puts both back, and picking a **Table side** docks the table
    at that side again.
 6. Tick **Enable clickthrough** again so the overlay does not catch your mouse.

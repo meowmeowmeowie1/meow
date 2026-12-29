@@ -402,6 +402,15 @@ function actTime(ms) {
   });
   const b0 = await boxes();
   Expect('arrange: settings close, the bar and both boxes (with placeholders) show', b0.arranging && b0.bar && b0.sample && b0.settings, JSON.stringify(b0));
+  // OverlayPlugin moves the whole (unlocked) overlay window on a drag that starts in a "drag" app-region; the
+  // boxes being arranged must be "no-drag" so each moves on its own, and the rest stays "drag" as before.
+  const regions = () => page7.evaluate(() => Object.fromEntries(['body', '#side', '#callout-box', '#settings', '#arrange-bar'].map(q =>
+    [q, getComputedStyle(document.querySelector(q)).getPropertyValue('-webkit-app-region')])));
+  const r7 = await regions();
+  Expect('arrange: the boxes take the mouse even on an unlocked overlay (app-region no-drag), the page still drags it',
+    r7.body === 'drag' && r7['#side'] === 'no-drag' && r7['#callout-box'] === 'no-drag' && r7['#arrange-bar'] === 'no-drag', JSON.stringify(r7));
+  await page7.evaluate(() => document.dispatchEvent(new CustomEvent('onOverlayStateUpdate', { detail: { isLocked: false } })));
+  Expect('arrange: says when the overlay is unlocked', /unlocked/.test(await page7.evaluate(() => document.getElementById('a-lock').textContent)));
   if (SHOTS) await page7.screenshot({ path: path.join(SHOTS, '9-arrange.png') });
   const drag = async (fx, fy, dx, dy) => { await page7.mouse.move(fx, fy); await page7.mouse.down(); await page7.mouse.move(fx + dx / 2, fy + dy / 2); await page7.mouse.move(fx + dx, fy + dy); await page7.mouse.up(); await page7.waitForTimeout(150); };
   // The callout: from the middle to the lower right.
@@ -425,6 +434,8 @@ function actTime(ms) {
   await page7.click('#a-done');
   await page7.waitForTimeout(500);
   const b3 = await boxes();
+  const r8 = await regions();
+  Expect('arrange: after Done the whole page drags the overlay again (settings excepted)', r8.body === 'drag' && r8['#side'] === 'drag' && r8['#callout-box'] === 'drag' && r8['#settings'] === 'no-drag', JSON.stringify(r8));
   Expect('arrange: Done ends it and the placeholders go', !b3.arranging && !b3.bar && !(await page7.evaluate(() => document.getElementById('callout').classList.contains('show') || document.querySelectorAll('#table .t-row').length > 0)), JSON.stringify(b3));
   if (SHOTS) await page7.screenshot({ path: path.join(SHOTS, '10-arranged.png') });
   // The places and sizes are kept (OverlayPlugin's storage) across a reload.
